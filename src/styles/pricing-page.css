@@ -223,6 +223,41 @@
   letter-spacing: -0.015em;
 }
 
+.aee-pricing .plan-trust {
+  margin: 14px auto 0;
+  max-width: 34em;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.aee-pricing .plan-trust a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.aee-pricing .plan-included {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  display: grid;
+  gap: 8px;
+}
+
+.aee-pricing .plan-included li {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.aee-pricing .plan-included strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .aee-pricing .plan-try {
   margin-top: 22px;
   font-size: 22px;
@@ -1119,7 +1154,7 @@
   }
 
   .aee-pricing .sticky-cta {
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -1137,7 +1172,11 @@
     box-shadow: 0 -8px 24px rgba(2, 16, 14, 0.25);
   }
 
-  body:has(.aee-pricing) {
+  .aee-pricing .sticky-cta.is-on {
+    display: flex;
+  }
+
+  body:has(.aee-pricing .sticky-cta.is-on) {
     padding-bottom: calc(84px + env(safe-area-inset-bottom));
   }
 

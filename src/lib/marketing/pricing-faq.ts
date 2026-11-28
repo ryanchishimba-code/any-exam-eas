@@ -1,12 +1,6 @@
+import { TRIAL_LIFETIME_QUESTIONS } from "@/lib/billing-config";
 import { QUESTION_COUNT_AND_REPORT_NOTE } from "@/lib/legal";
-import { PAID_REFUND_PARAGRAPH } from "@/lib/marketing/legal-copy";
-import {
-  SITE_NAME,
-  TRIAL_DAYS,
-  formatMonthlyPrice,
-  formatTrialLabel,
-  formatTrialQuestionLimit,
-} from "@/lib/site";
+import { TRIAL_DAYS, formatMonthlyPrice } from "@/lib/site";
 
 export type PricingFaqItem = {
   question: string;
@@ -19,23 +13,25 @@ export function pricingFaqItems(): PricingFaqItem[] {
   return [
     {
       question: "What is included in the free trial?",
-      answer: `${formatTrialLabel()} with ${formatTrialQuestionLimit()} across all six board exams — no payment method required.`,
+      answer: `A ${TRIAL_DAYS}-day free trial includes ${TRIAL_LIFETIME_QUESTIONS} practice questions across all six boards. No card required.`,
     },
     {
       question: "What happens after the trial?",
-      answer: `${TRIAL_DAYS} days free, then ${monthly}/month. Cancel anytime in Settings.`,
+      answer: `The trial is ${TRIAL_DAYS} days, then ${monthly}/month. Cancel in Settings before it ends and you are not charged.`,
     },
     {
       question: "Can I cancel?",
-      answer: "Cancel anytime in Settings.",
+      answer:
+        "Yes. Cancel anytime in Settings before the next renewal. That stops the next charge.",
     },
     {
       question: "What is the refund policy?",
-      answer: PAID_REFUND_PARAGRAPH,
+      answer:
+        "Paid charges are non-refundable except where the law requires a refund. Reporting a flawed question sends it for review. That review is not a refund.",
     },
     {
-      question: "What is included in Pro?",
-      answer: `${SITE_NAME} Pro includes NCLEX, USMLE (Steps 1–3), NAPLEX, PANCE, AANP FNP, and NPTE-PT on one subscription at ${monthly}/mo, plus the question bank with a rationale for every option, Roadmap, Deep Dives, full-length practice exams, Quick Bites video lectures, drug cards, study guides, Anatomy Explorer, lab values and clinical calculators, and daily practice including Daily Vitals, Question of the Day, and the daily crossword.`,
+      question: "What is included for each board?",
+      answer: `Each board includes practice questions, a Roadmap, Deep Dives, and full-length practice exams. One plan covers all six boards at ${monthly}/month.`,
     },
     {
       question: "Why does the question count say “about”?",

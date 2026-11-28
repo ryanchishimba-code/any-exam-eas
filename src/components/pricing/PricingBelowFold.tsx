@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { TRIAL_LIFETIME_QUESTIONS } from "@/lib/billing-config";
 import { formatPlanUsd, getBillingPlanTier } from "@/lib/billing-plans";
-import { LANDING_TRIAL_HREF } from "@/lib/landing/trial-href";
+import { PRICING_MONTHLY_TRIAL_HREF } from "@/lib/marketing/pricing-page-offer";
 import { PRICING_NONREFUNDABLE_NOTE, TESTIMONIAL_RESULTS_NOTE } from "@/lib/marketing/legal-copy";
 import { pricingFaqItems } from "@/lib/marketing/pricing-faq";
 import {
@@ -11,7 +11,7 @@ import {
   pricingBoardRows,
 } from "@/lib/marketing/pricing-page-model";
 import type { LandingExamCountDisplay } from "@/lib/marketing/question-bank-counts";
-import { TRIAL_DAYS } from "@/lib/site";
+import { TRIAL_CTA_LABEL, TRIAL_DAYS } from "@/lib/site";
 import { CONSENTED_TESTIMONIAL_SEEDS } from "@/lib/testimonials/consented-seed";
 
 const QUOTE_ORDER = ["Nathan C.", "Priscilla J.", "Frank C.", "Steven", "Nick B.", "Mag B."] as const;
@@ -90,18 +90,6 @@ export function PricingBelowFold({ totalLabel, exams, countNote }: PricingBelowF
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className="stack-row">
-              <span className="stack-name">Roadmap</span>
-              <span className="stack-meta">Personalized plan on the official blueprint</span>
-            </div>
-            <div className="stack-row">
-              <span className="stack-name">Deep Dives</span>
-              <span className="stack-meta">Review modules from missed questions</span>
-            </div>
-            <div className="stack-row">
-              <span className="stack-name">Full-length timed exams</span>
-              <span className="stack-meta">Board-day pacing</span>
             </div>
             <div className="stack-row">
               <span className="stack-name">Drug cards</span>
@@ -387,8 +375,8 @@ export function PricingBelowFold({ totalLabel, exams, countNote }: PricingBelowF
           <p className="final-sub">
             {TRIAL_DAYS} days free, then {price}/month
           </p>
-          <Link className="btn btn-primary btn-lg" href={LANDING_TRIAL_HREF} prefetch={false}>
-            Start {TRIAL_DAYS}-day free trial, no card needed
+          <Link className="btn btn-primary btn-lg" href={PRICING_MONTHLY_TRIAL_HREF} prefetch={false}>
+            {TRIAL_CTA_LABEL}
           </Link>
           <p className="final-note">No card needed. Cancel anytime in Settings.</p>
         </div>
@@ -399,7 +387,7 @@ export function PricingBelowFold({ totalLabel, exams, countNote }: PricingBelowF
           <div className="s-price">{price}/month</div>
           <div className="s-sub">{TRIAL_DAYS} days free. Cancel anytime.</div>
         </div>
-        <Link className="btn btn-primary" href={LANDING_TRIAL_HREF} prefetch={false}>
+        <Link className="btn btn-primary" href={PRICING_MONTHLY_TRIAL_HREF} prefetch={false}>
           Start free trial
         </Link>
       </div>

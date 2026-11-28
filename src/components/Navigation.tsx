@@ -22,6 +22,7 @@ import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import { ROUTES, MARKETING_BOARD_LINKS } from "@/lib/routes";
 import { LANDING_TRIAL_HREF, landingTrialHrefForExam } from "@/lib/landing/trial-href";
+import { PRICING_MONTHLY_TRIAL_HREF } from "@/lib/marketing/pricing-page-offer";
 import { formatTrialCtaLabel } from "@/lib/site";
 import { isMarketingLandingPath, marketingExamKeyFromPath } from "@/lib/marketing/board-paths";
 import { HERO_TRIAL_CTA_LABEL } from "@/lib/marketing/home-cta";
@@ -169,9 +170,12 @@ export function Navigation() {
     pathname.startsWith("/full-exam");
 
   const examFromPath = marketingExamKeyFromPath(pathname);
-  const guestTrialHref = examFromPath
-    ? landingTrialHrefForExam(examFromPath)
-    : LANDING_TRIAL_HREF;
+  const guestTrialHref =
+    pathname === ROUTES.pricing
+      ? PRICING_MONTHLY_TRIAL_HREF
+      : examFromPath
+        ? landingTrialHrefForExam(examFromPath)
+        : LANDING_TRIAL_HREF;
   const landingMinimal = isMarketingLandingPath(pathname);
   // Full guest links plus the long trial label overflow this bar. The actions
   // column then hangs left and the Log in icon covers About.

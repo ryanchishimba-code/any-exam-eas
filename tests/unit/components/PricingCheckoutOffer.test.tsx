@@ -10,8 +10,12 @@ import { CheckoutOrderSummary } from "@/components/checkout/CheckoutOrderSummary
 import { UpgradeIntervalChoice } from "@/components/checkout/UpgradeIntervalChoice";
 import { PricingBelowFold } from "@/components/pricing/PricingBelowFold";
 import { PricingTiers } from "@/components/pricing/PricingTiers";
-import { LANDING_TRIAL_HREF } from "@/lib/landing/trial-href";
-import { PAID_REFUND_PARAGRAPH } from "@/lib/marketing/legal-copy";
+import { PRICING_NONREFUNDABLE_NOTE } from "@/lib/marketing/legal-copy";
+import {
+  PRICING_FOLD_TRIAL_LINE,
+  PRICING_MONTHLY_TRIAL_HREF,
+  PRICING_TRUST_LINE,
+} from "@/lib/marketing/pricing-page-offer";
 import { buildPlanPricing } from "@/lib/promo-pricing";
 
 vi.mock("@/lib/analytics", () => ({
@@ -29,13 +33,17 @@ describe("pricing and checkout offer copy", () => {
 
     expect(screen.getByText("$27.99")).toBeInTheDocument();
     expect(screen.getByText("/month")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /start 5-day free trial, no card needed/i })).toHaveAttribute(
-      "href",
-      LANDING_TRIAL_HREF
-    );
+    const trial = screen.getByRole("link", { name: /start free trial, no card required/i });
+    expect(trial).toHaveAttribute("href", PRICING_MONTHLY_TRIAL_HREF);
+    expect(screen.getAllByRole("link", { name: /start free trial/i })).toHaveLength(1);
+    expect(screen.getByText(PRICING_FOLD_TRIAL_LINE)).toBeInTheDocument();
+    expect(screen.getByText(PRICING_TRUST_LINE).closest("a")).toBeNull();
+    expect(screen.getByText(/Roadmap\./)).toBeInTheDocument();
+    expect(screen.getByText(/Deep Dive\./)).toBeInTheDocument();
+    expect(screen.getByText(/Full Exam\./)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /^log in$/i })).toHaveAttribute("href", "/login");
-    expect(screen.getByText(/no card needed\. cancel anytime in settings\./i)).toBeInTheDocument();
     expect(screen.queryByText(/5 days free, then \$27\.99\/month/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/start 5-day free trial/i)).not.toBeInTheDocument();
     expect(screen.queryByText(APPROVED)).not.toBeInTheDocument();
     expect(screen.queryByText(/other billing options/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/save 30%/i)).not.toBeInTheDocument();
@@ -65,16 +73,25 @@ describe("pricing and checkout offer copy", () => {
     expect(screen.getByText("$0.93 a day")).toBeInTheDocument();
     expect(screen.getByText("4,192")).toBeInTheDocument();
     expect(screen.getByText("10,826")).toBeInTheDocument();
-    expect(screen.getByText(PAID_REFUND_PARAGRAPH)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Paid charges are non-refundable except where the law requires a refund. Reporting a flawed question sends it for review. That review is not a refund."
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByText(PRICING_NONREFUNDABLE_NOTE)).toBeInTheDocument();
     expect(screen.getByText(/payments are non-refundable/i)).toBeInTheDocument();
+    expect(screen.queryByText(/stripe/i)).not.toBeInTheDocument();
     expect(screen.getByText("Individual experiences. Results vary.")).toBeInTheDocument();
     expect(screen.getByText(/The best questions I've found for NCLEX prep/)).toBeInTheDocument();
     expect(screen.queryByText(/uworld|kaplan|archer|rxprep|amboss/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /start 5-day free trial, no card needed/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /start free trial, no card required/i })).toHaveAttribute(
       "href",
-      LANDING_TRIAL_HREF
+      PRICING_MONTHLY_TRIAL_HREF
     );
-    expect(screen.getByRole("link", { name: /^start free trial$/i })).toHaveAttribute("href", LANDING_TRIAL_HREF);
+    expect(screen.getByRole("link", { name: /^start free trial$/i })).toHaveAttribute(
+      "href",
+      PRICING_MONTHLY_TRIAL_HREF
+    );
   });
 
   it("keeps interval dollar prices on the shared billing picker and drops percent-off badges", async () => {

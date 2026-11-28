@@ -26,6 +26,10 @@ import {
 } from "@/lib/site";
 import { getBillingPlanTier } from "@/lib/billing-plans";
 import { pricingFaqItems } from "@/lib/marketing/pricing-faq";
+import {
+  PRICING_ANNUAL_OFFER_ENABLED,
+  PRICING_MONTHLY_TRIAL_HREF,
+} from "@/lib/marketing/pricing-page-offer";
 import { TIER_MONTHLY_USD } from "@/lib/subscription-tiers";
 import { comparePageFaqJsonLdEntities } from "@/lib/seo/compare-faq";
 import { SEO_LIVE_STATS, seoPlatformPitch } from "@/lib/seo/seo-copy";
@@ -385,14 +389,21 @@ export function buildPricingJsonLd(totalLabel?: string) {
         url,
         providerUrl: getSiteUrl(),
         image: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
-        offers: (["monthly", "yearly"] as const).map((interval) => {
+        offers: (PRICING_ANNUAL_OFFER_ENABLED
+          ? (["monthly", "yearly"] as const)
+          : (["monthly"] as const)
+        ).map((interval) => {
           const plan = getBillingPlanTier("pro", interval);
+          const signupPath =
+            interval === "monthly"
+              ? PRICING_MONTHLY_TRIAL_HREF
+              : `/signup?plan=trial&tier=pro&interval=${interval}`;
           return {
             name: interval === "monthly" ? `${SCHEMA_BRAND_NAME} Pro monthly` : `${SCHEMA_BRAND_NAME} Pro annual`,
             price: plan.totalUsd.toFixed(2),
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
-            url: absoluteUrl(`/signup?plan=trial&tier=pro&interval=${interval}`),
+            url: absoluteUrl(signupPath),
             description: formatPricingCheckoutTrialOffer(),
             priceSpecification: {
               "@type": "UnitPriceSpecification" as const,
