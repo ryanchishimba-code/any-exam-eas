@@ -3,8 +3,12 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { factualYearlySavingsBadge, getBillingPlanTier } from "@/lib/billing-plans";
 import { QUESTION_COUNT_AND_REPORT_NOTE } from "@/lib/legal";
-import { PAID_REFUND_PARAGRAPH } from "@/lib/marketing/legal-copy";
 import { pricingFaqItems } from "@/lib/marketing/pricing-faq";
+import {
+  PRICING_ANNUAL_OFFER_ENABLED,
+  PRICING_FOLD_TRIAL_LINE,
+  PRICING_MONTHLY_TRIAL_HREF,
+} from "@/lib/marketing/pricing-page-offer";
 import { formatMonthlyDailyUsd, pricingBoardRows } from "@/lib/marketing/pricing-page-model";
 import { PRO_MONTHLY_PRICE_USD, PRO_YEARLY_PRICE_USD } from "@/lib/pricing-defaults";
 import { buildPricingJsonLd } from "@/lib/seo/marketing-metadata";
@@ -23,21 +27,23 @@ describe("pricing offer math and schema", () => {
     expect(yearly.monthlyEquivalentUsd).toBe(19.59);
   });
 
-  it("publishes monthly and annual offers plus the visible FAQ", () => {
+  it("publishes the monthly offer and the visible FAQ", () => {
+    expect(PRICING_ANNUAL_OFFER_ENABLED).toBe(false);
     const data = buildPricingJsonLd();
     const graph = data["@graph"] as Array<Record<string, unknown>>;
     const course = graph.find((node) => node["@type"] === "Course");
     const faq = graph.find((node) => node["@type"] === "FAQPage");
     const offers = course?.offers as Array<Record<string, unknown>>;
     expect(course?.name).toBe("AnyExamEasy Pro — All 6 Board Exams");
-    expect(offers.map((offer) => offer.price)).toEqual(["27.99", "235.12"]);
-    expect(offers.map((offer) => offer.priceCurrency)).toEqual(["USD", "USD"]);
-    expect(offers.map((offer) => offer.category)).toEqual(["Subscription", "Subscription"]);
-    expect(offers.map((offer) => offer.name)).toEqual([
-      "AnyExamEasy Pro monthly",
-      "AnyExamEasy Pro annual",
-    ]);
-    expect(JSON.stringify(data)).not.toMatch(/883-6375|2148836375|telephone/);
+    expect(offers.map((offer) => offer.price)).toEqual(["27.99"]);
+    expect(offers.map((offer) => offer.priceCurrency)).toEqual(["USD"]);
+    expect(offers.map((offer) => offer.category)).toEqual(["Subscription"]);
+    expect(offers.map((offer) => offer.name)).toEqual(["AnyExamEasy Pro monthly"]);
+    expect(String(offers[0]?.url).endsWith(PRICING_MONTHLY_TRIAL_HREF)).toBe(true);
+    const serialized = JSON.stringify(data);
+    expect(serialized).not.toMatch(/883-6375|2148836375|telephone/);
+    expect(serialized).not.toMatch(/235\.12|19\.59|Save 30%|Pro annual|interval=year/);
+    expect(serialized).not.toMatch(/stripe/i);
 
     const questions = (faq?.mainEntity as Array<{ name: string; acceptedAnswer: { text: string } }>).map(
       (item) => item.name
@@ -46,7 +52,9 @@ describe("pricing offer math and schema", () => {
     const refund = (faq?.mainEntity as Array<{ acceptedAnswer: { text: string } }>).find((item) =>
       item.acceptedAnswer.text.includes("non-refundable")
     );
-    expect(refund?.acceptedAnswer.text).toBe(PAID_REFUND_PARAGRAPH);
+    expect(refund?.acceptedAnswer.text).toBe(
+      "Paid charges are non-refundable except where the law requires a refund. Reporting a flawed question sends it for review. That review is not a refund."
+    );
   });
 
   it("server-renders the pricing H1 and plan card outside a client bailout", () => {
@@ -78,18 +86,27 @@ describe("pricing offer math and schema", () => {
       "What happens after the trial?",
       "Can I cancel?",
       "What is the refund policy?",
-      "What is included in Pro?",
+      "What is included for each board?",
       "Why does the question count say “about”?",
     ]);
     expect(items.find((item) => item.question === "What is the refund policy?")?.answer).toBe(
-      PAID_REFUND_PARAGRAPH
+      "Paid charges are non-refundable except where the law requires a refund. Reporting a flawed question sends it for review. That review is not a refund."
     );
     expect(items.find((item) => item.question.startsWith("Why"))?.answer).toBe(
       QUESTION_COUNT_AND_REPORT_NOTE
     );
     expect(items.find((item) => item.question === "What happens after the trial?")?.answer).toBe(
-      "5 days free, then $27.99/month. Cancel anytime in Settings."
+      "The trial is 5 days, then $27.99/month. Cancel in Settings before it ends and you are not charged."
     );
+    const trial = items.find((item) => item.question === "What is included in the free trial?")?.answer ?? "";
+    expect(trial.match(/5-day/gi)).toHaveLength(1);
+    expect(trial).toBe(
+      "A 5-day free trial includes 100 practice questions across all six boards. No card required."
+    );
+    expect(items.find((item) => item.question === "Can I cancel?")?.answer).not.toMatch(/stripe/i);
+    expect(items.map((item) => item.answer).join(" ")).not.toMatch(/you will pass|pass guarantee|24\/7|support hours/i);
+    expect(PRICING_FOLD_TRIAL_LINE).toBe("5-day free trial · no card required · cancel anytime");
+    expect(PRICING_FOLD_TRIAL_LINE.match(/5-day/gi)).toHaveLength(1);
     expect(formatMonthlyDailyUsd(27.99)).toBe("$0.93");
     expect(formatMonthlyDailyUsd(0)).toBe("");
     const rows = pricingBoardRows([

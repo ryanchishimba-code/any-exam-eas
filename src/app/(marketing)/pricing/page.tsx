@@ -9,7 +9,7 @@ import { fraunces } from "@/lib/fonts/fraunces";
 import { QUESTION_COUNT_AND_REPORT_NOTE } from "@/lib/legal";
 import { loadPublicQuestionCounts } from "@/lib/marketing/public-question-count";
 import { buildPricingJsonLd, buildPricingMetadata } from "@/lib/seo/marketing-metadata";
-import { TRIAL_DAYS, formatMonthlyPrice } from "@/lib/site";
+import { formatMonthlyPrice } from "@/lib/site";
 import "@/styles/pricing-page.css";
 
 /**
@@ -41,8 +41,7 @@ export default async function PricingPage() {
             <h1>Six boards. One monthly price.</h1>
             <p className="hero-lead">
               <strong>
-                {TRIAL_DAYS} days free, then <span className="nobr">{monthly}/month</span>.{" "}
-                <span className="nobr">Cancel anytime.</span>
+                All six boards for <span className="nobr">{monthly}/month</span>.
               </strong>
             </p>
             <p className="hero-sub">
