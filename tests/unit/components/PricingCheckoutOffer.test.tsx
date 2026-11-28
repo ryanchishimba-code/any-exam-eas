@@ -8,7 +8,10 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CheckoutOrderSummary } from "@/components/checkout/CheckoutOrderSummary";
 import { UpgradeIntervalChoice } from "@/components/checkout/UpgradeIntervalChoice";
+import { PricingBelowFold } from "@/components/pricing/PricingBelowFold";
 import { PricingTiers } from "@/components/pricing/PricingTiers";
+import { LANDING_TRIAL_HREF } from "@/lib/landing/trial-href";
+import { PAID_REFUND_PARAGRAPH } from "@/lib/marketing/legal-copy";
 import { buildPlanPricing } from "@/lib/promo-pricing";
 
 vi.mock("@/lib/analytics", () => ({
@@ -21,31 +24,57 @@ vi.mock("@/lib/analytics", () => ({
 const APPROVED = "5-day free trial · no payment method required · then $27.99/mo";
 
 describe("pricing and checkout offer copy", () => {
-  it("keeps refund terms on the pricing card and drops the first-month promo", async () => {
-    const user = userEvent.setup();
+  it("shows only the monthly plan on the pricing card", () => {
     render(<PricingTiers />);
 
-    const offer = screen.getByText(APPROVED);
-    expect(screen.getAllByText(APPROVED)).toHaveLength(1);
-    expect(offer.className).toContain("text-sm");
-    const trialButtons = screen.getAllByRole("link", { name: /start free trial/i });
-    expect(trialButtons[0]).toHaveAttribute("href", expect.stringContaining("interval=monthly"));
-    expect(trialButtons.some((link) => link.getAttribute("href")?.includes("interval=yearly"))).toBe(true);
-    const cancel = screen.getAllByText(/cancel anytime in settings/i)[0];
-    expect(trialButtons[0].compareDocumentPosition(offer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(offer.compareDocumentPosition(cancel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByText(/payments are non-refundable/i)).toBeInTheDocument();
-    expect(offer.textContent ?? "").not.toMatch(/no card/i);
+    expect(screen.getByText("$27.99")).toBeInTheDocument();
+    expect(screen.getByText("/month")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /start 5-day free trial, no card needed/i })).toHaveAttribute(
+      "href",
+      LANDING_TRIAL_HREF
+    );
+    expect(screen.getByRole("link", { name: /^log in$/i })).toHaveAttribute("href", "/login");
+    expect(screen.getByText(/no card needed\. cancel anytime in settings\./i)).toBeInTheDocument();
+    expect(screen.queryByText(/5 days free, then \$27\.99\/month/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(APPROVED)).not.toBeInTheDocument();
+    expect(screen.queryByText(/other billing options/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/save 30%/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/\$235\.12/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/\$147\.79/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/\$79\.77/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/non-refundable/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/20% off first month/i)).not.toBeInTheDocument();
-    expect(screen.getByText("Save 30%")).toBeInTheDocument();
-    expect(screen.queryByText(/best value/i)).not.toBeInTheDocument();
-    expect(screen.getByText("$27.99/mo")).toBeInTheDocument();
-    expect(screen.getByText("$235.12 · ≈ $19.59/mo")).toBeInTheDocument();
+    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href") ?? "");
+    expect(hrefs.some((href) => href.includes("interval=yearly"))).toBe(false);
+    expect(hrefs.some((href) => href.includes("semiannual") || href.includes("quarterly"))).toBe(false);
+  });
 
-    await user.click(screen.getByText("Other billing options"));
-    expect(screen.getAllByText("Save 30%")).toHaveLength(1);
-    expect(screen.getByText("$147.79 · ≈ $24.63/mo")).toBeInTheDocument();
-    expect(screen.getByText("$79.77 · ≈ $26.59/mo")).toBeInTheDocument();
+  it("keeps the value stack, testimonials, and refund wording below the card", () => {
+    render(
+      <PricingBelowFold
+        totalLabel="29,113"
+        exams={[
+          { slug: "nclex", countLabel: "4,192" },
+          { slug: "usmle", countLabel: "10,826" },
+        ]}
+        countNote="Question counts are approximate."
+      />
+    );
+
+    expect(screen.getByRole("heading", { name: "Six board-prep programs. One price." })).toBeInTheDocument();
+    expect(screen.getByText("$0.93 a day")).toBeInTheDocument();
+    expect(screen.getByText("4,192")).toBeInTheDocument();
+    expect(screen.getByText("10,826")).toBeInTheDocument();
+    expect(screen.getByText(PAID_REFUND_PARAGRAPH)).toBeInTheDocument();
+    expect(screen.getByText(/payments are non-refundable/i)).toBeInTheDocument();
+    expect(screen.getByText("Individual experiences. Results vary.")).toBeInTheDocument();
+    expect(screen.getByText(/The best questions I've found for NCLEX prep/)).toBeInTheDocument();
+    expect(screen.queryByText(/uworld|kaplan|archer|rxprep|amboss/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /start 5-day free trial, no card needed/i })).toHaveAttribute(
+      "href",
+      LANDING_TRIAL_HREF
+    );
+    expect(screen.getByRole("link", { name: /^start free trial$/i })).toHaveAttribute("href", LANDING_TRIAL_HREF);
   });
 
   it("keeps interval dollar prices on the shared billing picker and drops percent-off badges", async () => {
