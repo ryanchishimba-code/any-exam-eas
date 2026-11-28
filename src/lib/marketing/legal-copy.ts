@@ -18,6 +18,10 @@ export const PRICING_TRIAL_OFFER_LINE = `${TRIAL_DAYS}-day free trial · no paym
 export const PAID_REFUND_PARAGRAPH =
   "Cancel anytime in Settings. That opens Stripe's billing portal — we do not store full card numbers, and this app does not cancel the subscription by itself. Paid charges are non-refundable except where the law requires a refund. Study access follows the subscription status Stripe returns.";
 
+/** Fine print under the pricing FAQ. The refund answer itself is PAID_REFUND_PARAGRAPH. */
+export const PRICING_NONREFUNDABLE_NOTE =
+  "Payments are non-refundable (except where required by law). Found a flawed question? Report it and we'll review it. This is not a refund. Cancel anytime in Settings.";
+
 /** Shown under the existing marketing disclaimer in the footer. */
 export const NOT_FOR_PATIENT_CARE_LINE =
   "For exam study only. Not medical, nursing, or pharmacy advice, and not for patient care.";

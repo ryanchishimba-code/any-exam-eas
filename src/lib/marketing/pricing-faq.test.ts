@@ -2,8 +2,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { factualYearlySavingsBadge, getBillingPlanTier } from "@/lib/billing-plans";
+import { QUESTION_COUNT_AND_REPORT_NOTE } from "@/lib/legal";
 import { PAID_REFUND_PARAGRAPH } from "@/lib/marketing/legal-copy";
 import { pricingFaqItems } from "@/lib/marketing/pricing-faq";
+import { formatMonthlyDailyUsd, pricingBoardRows } from "@/lib/marketing/pricing-page-model";
 import { PRO_MONTHLY_PRICE_USD, PRO_YEARLY_PRICE_USD } from "@/lib/pricing-defaults";
 import { buildPricingJsonLd } from "@/lib/seo/marketing-metadata";
 
@@ -61,5 +63,49 @@ describe("pricing offer math and schema", () => {
     expect(card).not.toContain("useSearchParams");
     expect(card).not.toContain("883-6375");
     expect(card).not.toContain("SupportPhoneLink");
+    expect(card).not.toContain("semiannual");
+    expect(card).not.toContain("quarterly");
+    expect(card).not.toContain("yearly");
+    expect(card).not.toContain("billing-interval");
+    expect(page).toContain("QUESTION_COUNT_AND_REPORT_NOTE");
+    expect(page).toContain("fraunces");
+  });
+
+  it("keeps refund wording in the FAQ and prices a day from the monthly plan", () => {
+    const items = pricingFaqItems();
+    expect(items.map((item) => item.question)).toEqual([
+      "What is included in the free trial?",
+      "What happens after the trial?",
+      "Can I cancel?",
+      "What is the refund policy?",
+      "What is included in Pro?",
+      "Why does the question count say “about”?",
+    ]);
+    expect(items.find((item) => item.question === "What is the refund policy?")?.answer).toBe(
+      PAID_REFUND_PARAGRAPH
+    );
+    expect(items.find((item) => item.question.startsWith("Why"))?.answer).toBe(
+      QUESTION_COUNT_AND_REPORT_NOTE
+    );
+    expect(items.find((item) => item.question === "What happens after the trial?")?.answer).toBe(
+      "5 days free, then $27.99/month. Cancel anytime in Settings."
+    );
+    expect(formatMonthlyDailyUsd(27.99)).toBe("$0.93");
+    expect(formatMonthlyDailyUsd(0)).toBe("");
+    const rows = pricingBoardRows([
+      { slug: "usmle", countLabel: "10,826" },
+      { slug: "nclex", countLabel: "4,192" },
+    ]);
+    expect(rows.map((row) => row.label)).toEqual([
+      "NCLEX",
+      "USMLE Steps 1–3",
+      "NAPLEX",
+      "PANCE",
+      "AANP FNP",
+      "NPTE-PT",
+    ]);
+    expect(rows[0]?.countLabel).toBe("4,192");
+    expect(rows[1]?.countLabel).toBe("10,826");
+    expect(rows[2]?.countLabel).toBe("");
   });
 });
