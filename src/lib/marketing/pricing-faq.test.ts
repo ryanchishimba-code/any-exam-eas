@@ -8,6 +8,7 @@ import {
   PRICING_ANNUAL_OFFER_ENABLED,
   PRICING_FOLD_TRIAL_LINE,
   PRICING_MONTHLY_TRIAL_HREF,
+  PRICING_TRUST_LINE,
 } from "@/lib/marketing/pricing-page-offer";
 import { formatMonthlyDailyUsd, pricingBoardRows } from "@/lib/marketing/pricing-page-model";
 import { PRO_MONTHLY_PRICE_USD, PRO_YEARLY_PRICE_USD } from "@/lib/pricing-defaults";
@@ -107,6 +108,8 @@ describe("pricing offer math and schema", () => {
     expect(items.map((item) => item.answer).join(" ")).not.toMatch(/you will pass|pass guarantee|24\/7|support hours/i);
     expect(PRICING_FOLD_TRIAL_LINE).toBe("5-day free trial · no card required · cancel anytime");
     expect(PRICING_FOLD_TRIAL_LINE.match(/5-day/gi)).toHaveLength(1);
+    expect(PRICING_TRUST_LINE).toBe("PharmD and RN review leads · sources shown where available");
+    expect(PRICING_TRUST_LINE).not.toMatch(/\bPTs?\b|\bMDs?\b|every explanation|clinician-reviewed/i);
     expect(formatMonthlyDailyUsd(27.99)).toBe("$0.93");
     expect(formatMonthlyDailyUsd(0)).toBe("");
     const rows = pricingBoardRows([

@@ -19,15 +19,14 @@ export const PRICING_MONTHLY_TRIAL_HREF = LANDING_TRIAL_HREF;
 /** One trial line under the pricing CTA. "5-day" appears once. */
 export const PRICING_FOLD_TRIAL_LINE = `${TRIAL_DAYS}-day free trial · no card required · cancel anytime`;
 
-export const PRICING_TRUST_LINE =
-  "Clinician-reviewed by RNs, PTs and MDs · sources on every explanation";
-
 /**
- * Unlinked on purpose. The review page names a PharmD and an RN, says not
- * every item is individually clinician-reviewed, and shows a source only when
- * the question has one. Do not point this sentence at /about or
- * /how-questions-are-reviewed until that page supports it.
+ * Short and unlinked. Matches /how-questions-are-reviewed: a PharmD leads
+ * pharmacy review, an RN leads nursing review, and a source is shown only
+ * when the question has one. Does not say every item was clinician-reviewed.
  */
+export const PRICING_TRUST_LINE =
+  "PharmD and RN review leads · sources shown where available";
+
 export const PRICING_TRUST_HREF: "/about" | "/how-questions-are-reviewed" | null = null;
 
 /** Short "what's included" sitting directly under the pricing CTA. */
