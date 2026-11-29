@@ -1402,6 +1402,9 @@ body {
 .aee-blog-article-cover {
   margin-top: 2rem;
   width: 100%;
+  height: auto;
+  /* Stored covers are 1168×784. Reserve that box so the photo does not push the article. */
+  aspect-ratio: 1168 / 784;
   max-height: 26rem;
   object-fit: cover;
   border-radius: 1.5rem;

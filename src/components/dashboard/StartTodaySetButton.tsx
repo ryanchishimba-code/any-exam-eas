@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { browserStudyTimeZone } from "@/lib/learning/today-set";
 import { stashDailySet } from "@/lib/learning/today-set-stash";
+import { ROUTES } from "@/lib/routes";
 import { dbUi } from "@/lib/study/dashboard-ui";
 import { redirectToUpgradeIfTrialCapReached } from "@/lib/study/usage-limit-messages";
 import { cn } from "@/lib/utils";
@@ -23,6 +24,13 @@ export function StartTodaySetButton({
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      router.prefetch(ROUTES.questionBank);
+    }, 800);
+    return () => window.clearTimeout(id);
+  }, [router]);
 
   async function start() {
     if (disabled || loading) return;

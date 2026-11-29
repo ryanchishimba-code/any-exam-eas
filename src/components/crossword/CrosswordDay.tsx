@@ -1,5 +1,5 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { CrosswordPlayer } from "@/components/crossword/CrosswordPlayer";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { archiveAnswers, toPublicPuzzle } from "@/lib/crossword/bank";
 import {
@@ -20,6 +20,10 @@ import {
 } from "@/lib/crossword/schedule";
 import type { CrosswordBoard } from "@/lib/crossword/boards";
 import { notFound } from "next/navigation";
+
+const CrosswordPlayer = dynamic(() =>
+  import("@/components/crossword/CrosswordPlayer").then((m) => m.CrosswordPlayer)
+);
 
 export function CrosswordDay({ board, date }: { board: CrosswordBoard; date: string }) {
   const puzzle = toPublicPuzzle(board, date);

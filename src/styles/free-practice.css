@@ -878,6 +878,17 @@
   }
 }
 
+/* Later boards stay in the HTML for search. The browser skips their layout until they scroll near. */
+.fp-board + .fp-board {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 2800px;
+}
+
+.fp-faq {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fp-cta,
   .fp-cta-spin,

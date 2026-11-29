@@ -22,6 +22,7 @@ const HIDDEN_PREFIXES = [
   "/about",
   "/contact",
   "/daily",
+  "/blog",
   "/how-to-pass",
   "/free-practice-questions",
   "/nclex-study-guide",

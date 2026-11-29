@@ -11,6 +11,7 @@ import {
   getPublishedBlogPostBySlug,
   listPublishedBlogSlugs,
   listRelatedBlogPosts,
+  sizedCoverSrc,
 } from "@/lib/blog/public";
 import {
   blogArticleJsonLd,
@@ -201,7 +202,16 @@ export default async function BlogPostPage({ params }: Props) {
             ) : null}
             {post.coverImage ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={post.coverImage} alt={post.title} className="aee-blog-article-cover" />
+              <img
+                src={sizedCoverSrc(post.coverImage, 960) ?? post.coverImage}
+                alt={post.title}
+                width={1168}
+                height={784}
+                className="aee-blog-article-cover"
+                decoding="async"
+                loading="lazy"
+                fetchPriority="low"
+              />
             ) : null}
             <div className="mt-7 flex items-center justify-between gap-4 border-y border-[var(--color-border)] py-4">
               <BlogShareButtons url={url} title={post.title} />
@@ -242,7 +252,11 @@ export default async function BlogPostPage({ params }: Props) {
                 <img
                   src={post.authorImage}
                   alt={post.authorName}
+                  width={56}
+                  height={56}
                   className="h-14 w-14 rounded-full object-cover"
+                  decoding="async"
+                  loading="lazy"
                 />
               ) : (
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-surface)] text-base font-bold text-[var(--color-ink)]">

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { sizedCoverSrc } from "@/lib/blog/cover-src";
 import type { PublicBlogPostCard } from "@/lib/blog/public";
 import { sortBlogCategories } from "@/lib/blog/categories";
 import { ROUTES } from "@/lib/routes";
@@ -28,10 +29,14 @@ function Cover({
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={post.coverImage}
+        src={sizedCoverSrc(post.coverImage, priority ? 960 : 480) ?? post.coverImage}
         alt={post.title}
+        width={1168}
+        height={784}
         className={className}
+        decoding="async"
         loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "auto" : "low"}
       />
     );
   }
@@ -61,7 +66,7 @@ export function BlogIndexBody({
   return (
     <div className="aee-blog">
       <section className="aee-blog-hero">
-        <div className="aee-blog-hero-inner apple-animate-in">
+        <div className="aee-blog-hero-inner">
           <p className="aee-blog-kicker">Blog</p>
           <h1 className="aee-blog-title">Guides for the exam in front of you.</h1>
           <p className="aee-blog-lede">
@@ -94,7 +99,7 @@ export function BlogIndexBody({
 
       <div className="aee-blog-body">
         {visible.length === 0 ? (
-          <div className="aee-blog-empty apple-animate-in">
+          <div className="aee-blog-empty">
             <p>
               {category
                 ? `No ${category} articles yet.`
@@ -110,7 +115,7 @@ export function BlogIndexBody({
             {featured ? (
               <Link
                 href={`/blog/${featured.slug}`}
-                className="aee-blog-featured apple-animate-in group"
+                className="aee-blog-featured group"
               >
                 <div className="aee-blog-featured-media">
                   <Cover post={featured} className="aee-blog-featured-img" priority />
@@ -136,12 +141,8 @@ export function BlogIndexBody({
 
             {rest.length > 0 ? (
               <ul className="aee-blog-list">
-                {rest.map((post, index) => (
-                  <li
-                    key={post.id}
-                    className="apple-animate-in"
-                    style={{ animationDelay: `${0.12 + index * 0.08}s` }}
-                  >
+                {rest.map((post) => (
+                  <li key={post.id}>
                     <Link href={`/blog/${post.slug}`} className="aee-blog-row group">
                       <div className="aee-blog-row-media">
                         <Cover post={post} className="aee-blog-row-img" />

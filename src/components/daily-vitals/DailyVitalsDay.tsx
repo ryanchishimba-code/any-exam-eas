@@ -1,6 +1,10 @@
-import { DailyVitalsPlayer } from "@/components/daily-vitals/DailyVitalsPlayer";
+import dynamic from "next/dynamic";
 import { toPublicPuzzle } from "@/lib/daily-vitals/bank";
 import { todayIsoCentral } from "@/lib/daily-vitals/schedule";
+
+const DailyVitalsPlayer = dynamic(() =>
+  import("@/components/daily-vitals/DailyVitalsPlayer").then((m) => m.DailyVitalsPlayer)
+);
 
 export function DailyVitalsDay({ date }: { date: string }) {
   const now = new Date();
