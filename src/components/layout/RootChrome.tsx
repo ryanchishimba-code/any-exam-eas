@@ -48,6 +48,7 @@ const FOLD_HIDDEN_PREFIXES = [
   "/about",
   "/contact",
   "/daily",
+  "/blog",
   "/crossword",
   "/daily-vitals",
   "/how-to-pass",

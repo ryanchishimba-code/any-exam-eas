@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { redirect } from "next/navigation";
-import { PanceFeed } from "@/components/pance-feed/PanceFeed";
 import { PanceFeedUpgrade } from "@/components/pance-feed/PanceFeedUpgrade";
 import "@/components/pance-feed/pance-feed.css";
 import { getCachedSession } from "@/lib/auth/session";
@@ -9,6 +9,8 @@ import { redirectIfDbUnavailable } from "@/lib/page-access-error";
 import { flashcardFeedLevel } from "@/lib/pance-feed/access";
 import { type StudyFeedBoard } from "@/lib/study-feed/catalog";
 import type { UsmleFeedStepChoice } from "@/lib/study-feed/usmle-feed";
+
+const PanceFeed = dynamic(() => import("@/components/pance-feed/PanceFeed").then((m) => m.PanceFeed));
 
 export function studyFeedMetadata(board: StudyFeedBoard): Metadata {
   return {

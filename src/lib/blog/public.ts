@@ -52,6 +52,8 @@ export function blogShareImagePath(slug: string): string | null {
   return null;
 }
 
+export { sizedCoverSrc } from "@/lib/blog/cover-src";
+
 /** Prefer a cacheable cover URL over inlining multi-MB data: images in HTML. */
 export function publicCoverImageUrl(
   slug: string,
