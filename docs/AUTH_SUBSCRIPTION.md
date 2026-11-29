@@ -58,11 +58,8 @@ GRACE_PERIOD_DAYS=3
 MONTHLY_PRICE_USD=3.99
 YEARLY_PRICE_USD=39.99
 
-# Email verification (off by default locally)
-# When true in production: unverified *trialing* users are blocked until they
-# confirm the magic link. Paid subscribers are not gated. Free-trial signup
-# also rejects known disposable / temp-mail domains.
-REQUIRE_EMAIL_VERIFICATION=false
+# Transactional email. Account access does not wait on email confirmation.
+# Free-trial signup still rejects known disposable / temp-mail domains.
 RESEND_API_KEY=
 EMAIL_FROM=onboarding@resend.dev
 
@@ -83,10 +80,9 @@ STRIPE_PRICE_ID_YEARLY=   # yearly price id (optional)
 
 1. `npx prisma migrate deploy` (or `npm run db:push` on SQLite dev).
 2. Set all env vars on Vercel; redeploy.
-3. Set `REQUIRE_EMAIL_VERIFICATION=true` in production (trial access only; needs working Resend).
-4. Stripe Dashboard → Webhook → `https://your-app/api/stripe/webhook` (checkout, subscription, invoice events).
-5. Enable Google OAuth redirect: `{NEXTAUTH_URL}/api/auth/callback/google`.
-6. `npm run db:seed-admin` for staff access; sign out/in to refresh JWT.
+3. Stripe Dashboard → Webhook → `https://your-app/api/stripe/webhook` (checkout, subscription, invoice events).
+4. Enable Google OAuth redirect: `{NEXTAUTH_URL}/api/auth/callback/google`.
+5. `npm run db:seed-admin` for staff access; sign out/in to refresh JWT.
 
 ## Admin actions
 

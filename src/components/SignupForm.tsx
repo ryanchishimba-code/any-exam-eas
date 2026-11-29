@@ -277,7 +277,7 @@ export function SignupForm({
       }
 
       if (data.passRedeemed) {
-        window.location.href = examSlug ? `/dashboard?verify=1` : `/select-exam?verify=1`;
+        window.location.href = examSlug ? "/dashboard" : "/select-exam";
       } else if (plan === "subscribe") {
         window.location.href = subscribeCheckoutPath;
       } else {

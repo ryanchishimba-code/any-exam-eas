@@ -30,15 +30,6 @@ export async function PremiumGate({
     return <AccessBlockedNotice reason="suspended" />;
   }
 
-  if (access.blockReason === "email_unverified") {
-    return (
-      <AccessBlockedNotice
-        reason="email_unverified"
-        email={session.user.email}
-      />
-    );
-  }
-
   if (!access.hasPremiumAccess) {
     const destination = await resolvePaywallRedirect(
       session.user.id,

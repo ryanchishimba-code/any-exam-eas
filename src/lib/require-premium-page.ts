@@ -3,7 +3,6 @@ import { getCachedSession } from "@/lib/auth/session";
 import { getUserAccess, type UserAccess } from "@/lib/access-control";
 import { redirectIfDbUnavailable } from "@/lib/page-access-error";
 import { resolvePaywallRedirect } from "@/lib/reactivation";
-import { ROUTES } from "@/lib/routes";
 
 async function loadPageAccess(callbackPath: string): Promise<UserAccess> {
   const session = await getCachedSession();
@@ -28,17 +27,10 @@ async function loadPageAccess(callbackPath: string): Promise<UserAccess> {
   return access;
 }
 
-const VERIFY_EMAIL_PATH = `${ROUTES.dashboard}?verify=1`;
-
-/** Dashboard and account home — trial, paid, post-trial free, or email-verify gate. */
+/** Dashboard and account home — trial, paid, or post-trial free. */
 export async function requireAppPage(callbackPath = "/dashboard"): Promise<UserAccess> {
   const session = await getCachedSession();
   const access = await loadPageAccess(callbackPath);
-
-  // Unverified trial users stay on dashboard verify UI — never send them to pricing.
-  if (access.blockReason === "email_unverified") {
-    return access;
-  }
 
   if (!access.hasAppAccess) {
     const destination = await resolvePaywallRedirect(
@@ -57,10 +49,6 @@ export async function requireAppPage(callbackPath = "/dashboard"): Promise<UserA
 export async function requireStudyPage(callbackPath = "/study"): Promise<UserAccess> {
   const session = await getCachedSession();
   const access = await loadPageAccess(callbackPath);
-
-  if (access.blockReason === "email_unverified") {
-    redirect(VERIFY_EMAIL_PATH);
-  }
 
   if (!access.hasStudyAccess) {
     if (access.hasFreeTierAccess) {
@@ -84,7 +72,7 @@ export type StudyGuideAccessResult =
 
 /**
  * Study-guide pages render an upsell instead of sending anonymous visitors to login.
- * Email verification, suspension, and the premium reader stay on the existing rules.
+ * Suspension and the premium reader stay on the existing rules.
  */
 export async function resolveStudyGuideAccess(
   _callbackPath: string
@@ -107,10 +95,6 @@ export async function resolveStudyGuideAccess(
     redirect("/pricing?paywall=suspended");
   }
 
-  if (access.blockReason === "email_unverified") {
-    redirect(`${ROUTES.dashboard}?verify=1`);
-  }
-
   if (access.hasPremiumAccess) {
     return { status: "allowed", access };
   }
@@ -124,10 +108,6 @@ export async function requirePremiumPage(
 ): Promise<UserAccess> {
   const session = await getCachedSession();
   const access = await loadPageAccess(callbackPath);
-
-  if (access.blockReason === "email_unverified") {
-    redirect(VERIFY_EMAIL_PATH);
-  }
 
   if (!access.hasPremiumAccess) {
     if (access.hasFreeTierAccess) {

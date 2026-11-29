@@ -55,8 +55,6 @@ export function TrialWelcomeHost({ onActiveChange }: TrialWelcomeHostProps) {
   const [visible, setVisible] = useState(false);
   const [daysRemaining, setDaysRemaining] = useState(TRIAL_DAYS);
   const [trialDays, setTrialDays] = useState(TRIAL_DAYS);
-  const [showVerifyPrompt, setShowVerifyPrompt] = useState(false);
-  const [verifyRequired, setVerifyRequired] = useState(false);
   const [resolved, setResolved] = useState(false);
 
   useLayoutEffect(() => {
@@ -68,16 +66,23 @@ export function TrialWelcomeHost({ onActiveChange }: TrialWelcomeHostProps) {
   }, []);
 
   useLayoutEffect(() => {
+    if (searchParams.get("verify") !== "1") return;
+    if (searchParams.get("welcome") === "trial") return;
+    const next = new URLSearchParams(searchParams.toString());
+    next.delete("verify");
+    const qs = next.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }, [pathname, router, searchParams]);
+
+  useLayoutEffect(() => {
     if (validated.current) return;
 
     const welcomeParam = searchParams.get("welcome") === "trial";
-    const verifyParam = searchParams.get("verify") === "1";
     const pending = peekTrialWelcomePending();
 
-    if (!welcomeParam && !pending && !verifyParam) return;
+    if (!welcomeParam && !pending) return;
 
     setVisible(true);
-    if (verifyParam) setShowVerifyPrompt(true);
     if (pending) {
       const shown = resolveDisplayedTrial({
         pendingDays: pending.daysRemaining,
@@ -92,9 +97,8 @@ export function TrialWelcomeHost({ onActiveChange }: TrialWelcomeHostProps) {
     if (status !== "authenticated" || validated.current) return;
 
     const welcomeParam = searchParams.get("welcome") === "trial";
-    const verifyParam = searchParams.get("verify") === "1";
     const pending = peekTrialWelcomePending();
-    if (!welcomeParam && !pending && !verifyParam && !visible) return;
+    if (!welcomeParam && !pending && !visible) return;
 
     validated.current = true;
 
@@ -102,24 +106,12 @@ export function TrialWelcomeHost({ onActiveChange }: TrialWelcomeHostProps) {
       const sub = await fetchSubscriptionStatus();
       clearTrialWelcomePending();
 
-      if (welcomeParam || verifyParam) {
+      if (welcomeParam) {
         router.replace(pathname, { scroll: false });
       }
 
-      const unverified =
-        sub?.emailVerified === false ||
-        sub?.blockReason === "email_unverified" ||
-        verifyParam;
-
-      if (unverified) {
-        setShowVerifyPrompt(true);
-        setVerifyRequired(sub?.blockReason === "email_unverified");
-        setVisible(true);
-        if (sub?.blockReason === "email_unverified") return;
-      }
-
       if (sub?.status !== "trialing" || !sub.hasAccess) {
-        if (!unverified) setVisible(false);
+        setVisible(false);
         return;
       }
 
@@ -130,7 +122,7 @@ export function TrialWelcomeHost({ onActiveChange }: TrialWelcomeHostProps) {
       });
       setDaysRemaining(shown.daysRemaining);
       setTrialDays(shown.trialDays);
-      if (!unverified) setVisible(true);
+      setVisible(true);
 
       if (welcomeParam) {
         analytics.trialStarted({ plan_type: "trial" }, { persist: false });
@@ -150,9 +142,6 @@ export function TrialWelcomeHost({ onActiveChange }: TrialWelcomeHostProps) {
           daysRemaining={daysRemaining}
           trialDays={trialDays}
           userName={session?.user?.name}
-          userEmail={session?.user?.email}
-          showVerifyPrompt={showVerifyPrompt}
-          verifyRequired={verifyRequired}
           onDismiss={dismiss}
         />
       )}

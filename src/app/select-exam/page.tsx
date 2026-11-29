@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { auth } from "@/auth";
-import { AccessBlockedNotice } from "@/components/AccessBlockedNotice";
 import { ExamSelectionScreen } from "@/components/edtech/ExamSelectionScreen";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getUserExamPreference } from "@/lib/edtech/exam-preference";
@@ -21,7 +20,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
 type PageProps = {
-  searchParams: Promise<{ switch?: string; welcome?: string; verify?: string }>;
+  searchParams: Promise<{ switch?: string; welcome?: string }>;
 };
 
 export default async function SelectExamPage({ searchParams }: PageProps) {
@@ -34,19 +33,9 @@ export default async function SelectExamPage({ searchParams }: PageProps) {
   const switchMode = params.switch === "1" || params.switch === "true";
   const access = await getUserAccess(session.user.id);
 
-  if (access.blockReason === "email_unverified") {
-    return (
-      <AccessBlockedNotice
-        reason="email_unverified"
-        email={session.user.email}
-      />
-    );
-  }
-
   const pref = await getUserExamPreference(session.user.id);
   const destination = selectExamDestination({
     signedIn: true,
-    emailUnverified: false,
     hasPreference: Boolean(pref),
     switchMode,
     hasAppAccess: access.hasAppAccess,

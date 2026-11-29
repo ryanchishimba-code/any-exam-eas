@@ -23,8 +23,6 @@ export function TourPreview() {
       <TrialWelcomeScreen
         daysRemaining={5}
         trialDays={5}
-        userEmail="student@example.com"
-        showVerifyPrompt
         onDismiss={() => {}}
       />
     );

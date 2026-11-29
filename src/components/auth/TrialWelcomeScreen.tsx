@@ -3,7 +3,7 @@
 import "@/styles/auth-focus.css";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { firstName, maskEmail } from "@/lib/client/returning-user";
+import { firstName } from "@/lib/client/returning-user";
 import { useAppPreferences } from "@/lib/client/use-app-preferences";
 import { TRIAL_DAYS, TRIAL_LIFETIME_QUESTIONS } from "@/lib/billing-config";
 import { formatSignupTrialScope } from "@/lib/site";
@@ -14,17 +14,11 @@ import {
   trialDayCaption,
   trialUrgencyMessage,
 } from "@/lib/auth/trial-welcome-math";
-import { VERIFY_EMAIL_SPAM_CALLOUT_HEADLINE } from "@/lib/auth/verify-email-copy";
 
 type TrialWelcomeScreenProps = {
   daysRemaining: number;
   trialDays?: number;
   userName?: string | null;
-  userEmail?: string | null;
-  /** Show the confirmation-email note. Does not replace the start action. */
-  showVerifyPrompt?: boolean;
-  /** When true, verify is required before study access. */
-  verifyRequired?: boolean;
   /** Overrides the saved exam. Null means the exam is not chosen yet. */
   examSlug?: string | null;
   onDismiss: () => void;
@@ -34,9 +28,6 @@ export function TrialWelcomeScreen({
   daysRemaining,
   trialDays = TRIAL_DAYS,
   userName,
-  userEmail,
-  showVerifyPrompt = false,
-  verifyRequired = false,
   examSlug: examSlugProp,
   onDismiss,
 }: TrialWelcomeScreenProps) {
@@ -46,7 +37,6 @@ export function TrialWelcomeScreen({
   const hasExam = Boolean(startHref);
   const name = userName ? firstName(userName) : null;
   const offer = approvedTrialOfferLine();
-  const emailLabel = userEmail?.trim() ? maskEmail(userEmail.trim()) : "your email";
 
   return (
     <motion.div
@@ -56,7 +46,6 @@ export function TrialWelcomeScreen({
       transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
       className="aee-youre-in-overlay"
       data-tour-block="true"
-      data-verify-required={verifyRequired ? "true" : "false"}
       aria-labelledby="youre-in-heading"
     >
       <div className="aee-youre-in-panel">
@@ -76,11 +65,6 @@ export function TrialWelcomeScreen({
         <p className="text-sm text-[#64748b]" data-testid="trial-day-caption">
           {trialDayCaption(daysRemaining, trialDays)}
         </p>
-        {showVerifyPrompt ? (
-          <p className="mt-4 text-sm leading-relaxed text-[#334155]">
-            We sent a confirmation link to {emailLabel}. {VERIFY_EMAIL_SPAM_CALLOUT_HEADLINE}
-          </p>
-        ) : null}
         <div className="mt-8 flex flex-col gap-3">
           {hasExam && startHref ? (
             <Link href={startHref} className="aee-auth-submit text-center" onClick={onDismiss}>

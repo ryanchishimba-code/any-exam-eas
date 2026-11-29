@@ -49,15 +49,8 @@ describe("TrialWelcomeScreen trial length", () => {
     expect(screen.queryByText(/% off/i)).not.toBeInTheDocument();
   });
 
-  it("opens on you're in, then the tour, while email verification is pending", () => {
-    render(
-      <TrialWelcomeScreen
-        daysRemaining={5}
-        showVerifyPrompt
-        userEmail="student@example.com"
-        onDismiss={() => {}}
-      />
-    );
+  it("opens on you're in and the tour without an email confirmation step", () => {
+    render(<TrialWelcomeScreen daysRemaining={5} onDismiss={() => {}} />);
     expect(screen.getByRole("heading", { name: /you're in/i })).toBeInTheDocument();
     expect(screen.getByTestId("trial-offer")).toHaveTextContent(
       "5-day free trial · no payment method required · then $27.99/mo"
@@ -67,7 +60,8 @@ describe("TrialWelcomeScreen trial length", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Start 10 questions" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /show me around/i })).toBeInTheDocument();
-    expect(screen.getByText(/Don't see it\? Check your Spam or Junk folder\./i)).toBeInTheDocument();
+    expect(screen.queryByText(/confirm/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/spam or junk/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/halfway/i)).not.toBeInTheDocument();
   });
 

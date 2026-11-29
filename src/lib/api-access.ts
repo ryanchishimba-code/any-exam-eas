@@ -57,15 +57,6 @@ export async function requirePremiumApi(req?: Request): Promise<ApiAuthResult> {
         response: accountDisabledResponse(access.accountStatus),
       };
     }
-    if (access.blockReason === "email_unverified") {
-      return {
-        ok: false,
-        response: NextResponse.json(
-          { error: "Email verification required", code: "EMAIL_UNVERIFIED" },
-          { status: 403 }
-        ),
-      };
-    }
     return {
       ok: false,
       response: subscriptionRequiredResponse(access.subscription),
@@ -89,15 +80,6 @@ export async function requireStudyApi(req?: Request): Promise<ApiAuthResult> {
     return {
       ok: false,
       response: accountDisabledResponse(access.accountStatus),
-    };
-  }
-  if (access.blockReason === "email_unverified") {
-    return {
-      ok: false,
-      response: NextResponse.json(
-        { error: "Email verification required", code: "EMAIL_UNVERIFIED" },
-        { status: 403 }
-      ),
     };
   }
   return {

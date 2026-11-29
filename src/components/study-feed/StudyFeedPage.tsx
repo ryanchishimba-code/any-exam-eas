@@ -48,9 +48,6 @@ export async function StudyFeedPage({
   if (access.blockReason === "suspended" || access.blockReason === "deleted") {
     redirect("/pricing?paywall=suspended");
   }
-  if (access.blockReason === "email_unverified") {
-    redirect(`/dashboard?verify=1`);
-  }
   if (flashcardFeedLevel(access) === "locked") {
     return <PanceFeedUpgrade board={board} />;
   }

@@ -58,7 +58,7 @@ describe("isDisposableEmail", () => {
 });
 
 describe("blocksUnverifiedTrialAccess", () => {
-  it("blocks unverified trialing users when verification is required", () => {
+  it("does not block unverified trial, paid, or staff accounts", () => {
     expect(
       blocksUnverifiedTrialAccess({
         requireVerification: true,
@@ -66,10 +66,7 @@ describe("blocksUnverifiedTrialAccess", () => {
         staff: false,
         subscriptionStatus: "trialing",
       })
-    ).toBe(true);
-  });
-
-  it("does not block paid active subscribers even if unverified", () => {
+    ).toBe(false);
     expect(
       blocksUnverifiedTrialAccess({
         requireVerification: true,
@@ -78,9 +75,6 @@ describe("blocksUnverifiedTrialAccess", () => {
         subscriptionStatus: "active",
       })
     ).toBe(false);
-  });
-
-  it("does not block when verification is off, verified, or staff", () => {
     expect(
       blocksUnverifiedTrialAccess({
         requireVerification: false,

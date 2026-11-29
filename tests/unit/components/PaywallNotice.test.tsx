@@ -1,13 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { PaywallNotice } from "@/components/PaywallNotice";
-import { VERIFY_EMAIL_SPAM_CALLOUT_HEADLINE } from "@/lib/auth/verify-email-copy";
 
-describe("PaywallNotice verify", () => {
-  it("shows verify copy with spam callout", () => {
+describe("PaywallNotice", () => {
+  it("does not turn a stale verify query into an email confirmation wall", () => {
     render(<PaywallNotice reason="verify" />);
 
-    expect(screen.getByText(/We sent a link to your email/i)).toBeInTheDocument();
-    expect(screen.getByText(VERIFY_EMAIL_SPAM_CALLOUT_HEADLINE)).toBeInTheDocument();
+    expect(screen.queryByText(/We sent a link to your email/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/confirm your email/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Subscription required/i)).toBeInTheDocument();
   });
 });
