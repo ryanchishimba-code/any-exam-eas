@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation";
-import { AccessBlockedNotice } from "@/components/AccessBlockedNotice";
 import { UsmleVideoQuickBites } from "@/components/quick-bites/UsmleVideoQuickBites";
 import { VideoQuickBitesSection } from "@/components/quick-bites/VideoQuickBitesSection";
 import { getCachedSession } from "@/lib/auth/session";
@@ -36,9 +35,6 @@ export async function QuickBitesPage({
   }
 
   const access = await runPageDb(() => requireAppPage(board.route));
-  if (access.blockReason === "email_unverified") {
-    return <AccessBlockedNotice reason="email_unverified" email={session.user.email} />;
-  }
 
   const upgradeHref =
     access.role === "free"

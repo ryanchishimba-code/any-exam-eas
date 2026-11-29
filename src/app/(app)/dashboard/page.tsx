@@ -9,7 +9,6 @@ import { QuickBitesDashboardRedirect } from "@/components/app/QuickBitesDashboar
 import type { UserAccess } from "@/lib/access-control";
 import { DashboardPageContent } from "@/components/app/DashboardPageContent";
 import { StudyProgressCard } from "@/components/dashboard/StudyProgressCard";
-import { AccessBlockedNotice } from "@/components/AccessBlockedNotice";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getUserExamPreference } from "@/lib/edtech/exam-preference";
 import {
@@ -318,12 +317,6 @@ export default async function DashboardPage() {
     pref ? startDashboardRead(session.user.id, pref.examSlug) : Promise.resolve(null)
   );
   const [access, pref] = await Promise.all([accessPromise, prefPromise]);
-
-  if (access.blockReason === "email_unverified") {
-    return (
-      <AccessBlockedNotice reason="email_unverified" email={session.user.email} />
-    );
-  }
 
   if (!pref) redirect(ROUTES.selectExam);
 

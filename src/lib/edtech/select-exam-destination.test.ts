@@ -6,7 +6,6 @@ describe("selectExamDestination", () => {
     expect(
       selectExamDestination({
         signedIn: true,
-        emailUnverified: false,
         hasPreference: true,
         switchMode: false,
         hasAppAccess: true,
@@ -15,7 +14,6 @@ describe("selectExamDestination", () => {
     expect(
       selectExamDestination({
         signedIn: true,
-        emailUnverified: false,
         hasPreference: true,
         switchMode: true,
         hasAppAccess: true,
@@ -23,20 +21,10 @@ describe("selectExamDestination", () => {
     ).toBe("chooser");
   });
 
-  it("keeps the unverified notice and the reactivate redirect", () => {
+  it("keeps the reactivate redirect and the logged-out login redirect", () => {
     expect(
       selectExamDestination({
         signedIn: true,
-        emailUnverified: true,
-        hasPreference: true,
-        switchMode: false,
-        hasAppAccess: true,
-      })
-    ).toBe("unverified");
-    expect(
-      selectExamDestination({
-        signedIn: true,
-        emailUnverified: false,
         hasPreference: true,
         switchMode: false,
         hasAppAccess: false,
@@ -45,7 +33,6 @@ describe("selectExamDestination", () => {
     expect(
       selectExamDestination({
         signedIn: false,
-        emailUnverified: false,
         hasPreference: false,
         switchMode: false,
         hasAppAccess: false,

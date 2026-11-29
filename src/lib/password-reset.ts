@@ -34,6 +34,7 @@ function logEmail(email: string): string {
 /**
  * Request a password reset email. Always resolves without revealing whether the email exists.
  * Supports credentials and OAuth-only accounts (sets password on reset).
+ * The link goes to the address on the account. Email confirmation is not required.
  */
 export async function requestPasswordReset(email: string): Promise<PasswordResetOutcome> {
   const normalized = normalizeEmail(email);

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Button } from "./ui/Button";
-import { VerifyEmailInboxCard } from "@/components/auth/verify-email/VerifyEmailInboxCard";
 import { AUTH_LOGIN_PATH } from "@/lib/auth/verify-email-urls";
 import { LANDING_TRIAL_HREF } from "@/lib/landing/content";
 import {
@@ -16,20 +15,6 @@ export function PaywallNotice({
   reason?: string | null;
 }) {
   const isSuspended = reason === "suspended";
-  const isVerify = reason === "verify";
-
-  if (isVerify) {
-    return (
-      <div className="mb-10 flex justify-center px-4">
-        <VerifyEmailInboxCard
-          emailLabel="your email"
-          showResend={false}
-          resendHint="after-login"
-          showBackToLoginLink
-        />
-      </div>
-    );
-  }
 
   return (
     <div className="apple-bento mb-10 border-[var(--color-accent)]/20 bg-[var(--color-accent)]/5 text-center">

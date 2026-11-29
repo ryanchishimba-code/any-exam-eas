@@ -35,7 +35,7 @@ export type UserAccess = {
   hasAppAccess: boolean;
   /** Question bank / study entry — trial and paid only (not post-trial free). */
   hasStudyAccess: boolean;
-  blockReason?: "suspended" | "deleted" | "subscription" | "email_unverified";
+  blockReason?: "suspended" | "deleted" | "subscription";
 };
 
 export { subscriptionHasFeature };
@@ -57,27 +57,18 @@ export function userHasFeature(
   );
 }
 
-const REQUIRE_EMAIL_VERIFICATION =
-  process.env.REQUIRE_EMAIL_VERIFICATION === "true";
-
 /**
- * Trial-only: when verification is required, unverified trialing users lose product access.
- * Paid subscribers and post-trial free tiers are not gated by email verification.
+ * Email confirmation is not an access gate. Trial, paid, and free accounts
+ * behave the same whether or not the address has been confirmed.
+ * The argument shape stays so older callers cannot reintroduce a block.
  */
-export function blocksUnverifiedTrialAccess(params: {
+export function blocksUnverifiedTrialAccess(_params: {
   requireVerification?: boolean;
   emailVerified: boolean;
   staff: boolean;
   subscriptionStatus: string;
 }): boolean {
-  const requireVerification =
-    params.requireVerification ?? REQUIRE_EMAIL_VERIFICATION;
-  return (
-    requireVerification &&
-    !params.emailVerified &&
-    !params.staff &&
-    params.subscriptionStatus === "trialing"
-  );
+  return false;
 }
 
 export function accessRoleForSubscription(
@@ -205,18 +196,6 @@ async function resolveUserAccess(userId: string): Promise<UserAccess> {
     blockReason = "suspended";
   } else if (!hasPremiumAccess && !hasFreeTierAccess && !staff) {
     blockReason = "subscription";
-  } else if (
-    blocksUnverifiedTrialAccess({
-      emailVerified,
-      staff,
-      subscriptionStatus: subscription.status,
-    })
-  ) {
-    hasPremiumAccess = false;
-    hasFreeTierAccess = false;
-    hasAppAccess = false;
-    hasStudyAccess = false;
-    blockReason = "email_unverified";
   }
 
   return {

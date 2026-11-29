@@ -20,7 +20,6 @@ import { parseBillingInterval } from "@/lib/billing-plans";
 import { parseSubscriptionTier } from "@/lib/subscription-tiers";
 import { scheduleTrialStartAlert } from "@/lib/billing/trial-alert";
 import { scheduleWelcomeTrialEmail } from "@/lib/trial-email-triggers";
-import { scheduleSignupEmailVerification } from "@/lib/email-verification";
 import { hasConsumedTrial } from "@/lib/trial-eligibility";
 import { trialEndsAtFromNow } from "@/lib/billing-config";
 import { redeemFreePassOnTx } from "@/lib/promo/redeem-free-pass";
@@ -279,8 +278,6 @@ export async function registerUser(
         recordTrial: true,
       });
     }
-
-    scheduleSignupEmailVerification(user.id, user.email, parsed.examSlug ?? null);
 
     // Do not redeem promo codes at signup — that blocked checkout reuse after
     // abandoned or mid-trial upgrades. Redemption happens on successful Stripe pay.
