@@ -51,6 +51,20 @@ describe("public pages for every board stay cacheable", () => {
     expect(dated).not.toContain('dynamic = "force-dynamic"');
   });
 
+  it("404s invalid dated params without connection() so ISR does not 500", () => {
+    for (const file of [
+      "src/app/(marketing)/crossword/[board]/[date]/page.tsx",
+      "src/app/(marketing)/daily-vitals/[date]/page.tsx",
+      "src/app/(marketing)/(with-flagship)/daily/[exam]/[date]/page.tsx",
+    ]) {
+      const text = source(file);
+      expect(text, file).toContain("notFound(");
+      expect(text, file).not.toContain('from "next/server"');
+      expect(text, file).not.toMatch(/await connection\(/);
+      expect(text, file).not.toContain('dynamic = "force-dynamic"');
+    }
+  });
+
   it("does not read the session from the shared public shell", () => {
     const layout = source("src/app/layout.tsx");
     const footer = source("src/components/Footer.tsx");
