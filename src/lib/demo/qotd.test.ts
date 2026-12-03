@@ -170,7 +170,9 @@ describe("question of the day items", () => {
     );
     expect(dated).toContain("toPublicQotd(");
     expect(dated).toContain("notFound(");
-    expect(dated).toContain("connection(");
+    // connection() on this ISR fallback is HTTP 500 (DYNAMIC_SERVER_USAGE).
+    expect(dated).not.toContain('from "next/server"');
+    expect(dated).not.toMatch(/await connection\(/);
     expect(dated).not.toContain("todayIsoUtc");
     expect(today).toContain("toPublicQotd(");
     expect(today).toContain("todayIsoCentral(");

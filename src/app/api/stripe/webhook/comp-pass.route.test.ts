@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type Stripe from "stripe";
 
-const compUntil = new Date("2026-12-01T00:00:00.000Z");
+/** A fixed calendar day lapses and these access checks flip. Keep the pass open. */
+const compUntil = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
 
 const state = vi.hoisted(() => ({
   row: {
     userId: "user_comp",
-    compAccessUntil: new Date("2026-12-01T00:00:00.000Z"),
+    compAccessUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
     stripeSubscriptionId: null as string | null,
     stripeCustomerId: null as string | null,
     status: "inactive",
