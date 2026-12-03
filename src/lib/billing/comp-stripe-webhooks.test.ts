@@ -26,7 +26,8 @@ import {
   evaluateSubscriptionAccess,
 } from "@/lib/subscription-access";
 
-const COMP_UNTIL = new Date("2026-12-01T00:00:00.000Z");
+/** A fixed calendar day lapses and these access checks flip. Keep the pass open. */
+const COMP_UNTIL = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
 
 function compSubscription(partial: Partial<Subscription> = {}): Subscription {
   return {
