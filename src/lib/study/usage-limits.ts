@@ -10,6 +10,7 @@ import {
   resolveStudyUsagePlan,
   STUDY_USAGE_LIMITS,
   trialLifetimeCapDecision,
+  trialLifetimeServedCount,
   type StudyUsageLimits,
   type StudyUsagePlan,
 } from "@/lib/study/usage-limits-config";
@@ -22,6 +23,7 @@ export {
   resolveStudyUsagePlan,
   STUDY_USAGE_LIMITS,
   trialLifetimeCapDecision,
+  trialLifetimeServedCount,
 } from "@/lib/study/usage-limits-config";
 
 export const STUDY_USAGE_ACTION = "study_questions_served";
@@ -503,36 +505,55 @@ export async function checkStudyQuestionUsage(
   ) {
     const used = snapshot.usedTrialTotal;
     const limit = limits.trialLifetimeQuestions;
-    const decision = trialLifetimeCapDecision(used, allowedCount, limit);
-    if (decision !== "allow") {
-      const remaining = snapshot.remainingTrialTotal ?? Math.max(0, limit - used);
-      const label = plan === "free" ? "Free plan" : "Trial";
-      const questionWord = remaining === 1 ? "question" : "questions";
-      // Already at or past the cap: the upgrade screen, not an error page.
-      // A shorter session that would still cross the cap keeps the allowance note.
-      const trialCapReached = plan === "trial" && decision === "upgrade";
-      return {
-        ok: false,
-        response: NextResponse.json(
-          {
-            error: trialCapReached
-              ? `You've used your ${limit} practice questions.`
-              : remaining > 0
-                ? `${label} allowance: ${remaining} ${questionWord} left. Upgrade to keep studying.`
-                : plan === "free"
-                  ? "You've used your free questions. Upgrade to keep studying."
-                  : `You've used your ${limit} practice questions.`,
-            code: plan === "free" ? "FREE_LIFETIME_LIMIT" : "TRIAL_LIFETIME_LIMIT",
-            plan,
-            usedTrialTotal: used,
-            trialLimit: limit,
-            remainingTrialTotal: remaining,
-            upgradeScreen: trialCapReached,
-            upgradeUrl: upgradeUrl(plan, plan === "free" ? "free_total" : "trial_total"),
-          },
-          { status: trialCapReached ? 403 : 429 }
-        ),
-      };
+    if (plan === "trial") {
+      const served = trialLifetimeServedCount(used, allowedCount, limit);
+      if (served.action === "trim") {
+        return { ok: true, plan, allowedCount: served.allowedCount, snapshot };
+      }
+      if (served.action === "deny") {
+        const remaining = snapshot.remainingTrialTotal ?? served.remaining;
+        return {
+          ok: false,
+          response: NextResponse.json(
+            {
+              error: `You've used your ${limit} practice questions.`,
+              code: "TRIAL_LIFETIME_LIMIT",
+              plan,
+              usedTrialTotal: used,
+              trialLimit: limit,
+              remainingTrialTotal: remaining,
+              upgradeScreen: true,
+              upgradeUrl: upgradeUrl(plan, "trial_total"),
+            },
+            { status: served.status }
+          ),
+        };
+      }
+    } else {
+      const decision = trialLifetimeCapDecision(used, allowedCount, limit);
+      if (decision !== "allow") {
+        const remaining = snapshot.remainingTrialTotal ?? Math.max(0, limit - used);
+        const questionWord = remaining === 1 ? "question" : "questions";
+        return {
+          ok: false,
+          response: NextResponse.json(
+            {
+              error:
+                remaining > 0
+                  ? `Free plan allowance: ${remaining} ${questionWord} left. Upgrade to keep studying.`
+                  : "You've used your free questions. Upgrade to keep studying.",
+              code: "FREE_LIFETIME_LIMIT",
+              plan,
+              usedTrialTotal: used,
+              trialLimit: limit,
+              remainingTrialTotal: remaining,
+              upgradeScreen: false,
+              upgradeUrl: upgradeUrl(plan, "free_total"),
+            },
+            { status: 429 }
+          ),
+        };
+      }
     }
   }
 

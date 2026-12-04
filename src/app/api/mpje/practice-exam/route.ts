@@ -60,7 +60,11 @@ export async function GET(req: Request) {
   );
 
   try {
-    const questions = await buildMpjePracticeExam(stateCode);
+    const built = await buildMpjePracticeExam(stateCode);
+    const questions =
+      usageCheck.plan === "trial"
+        ? built.slice(0, Math.max(0, usageCheck.allowedCount))
+        : built;
     await recordStudyQuestionsServed(
       premium.userId,
       questions.length,

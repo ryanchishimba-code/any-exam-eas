@@ -3,7 +3,12 @@ import { createExamSession } from "@/lib/exam-sessions/service";
 import type { ExamSlug } from "@/lib/exams/catalog";
 import { getExamHub } from "@/lib/exams/catalog";
 import { getExamQuestionCountBySlug } from "@/lib/exam/exam-lengths";
-import { buildSessionConfig, fullExamSessionHref } from "@/lib/full-exam/config";
+import {
+  buildSessionConfig,
+  computeTimeLimitSec,
+  fullExamSessionHref,
+  resolveExamServeCount,
+} from "@/lib/full-exam/config";
 import { parseRequestedLengthPreset } from "@/lib/exam/session-count";
 import { isExamSlug } from "@/lib/edtech/exams";
 import { getUserExamPreference } from "@/lib/edtech/exam-preference";
@@ -52,22 +57,51 @@ export async function POST(req: Request) {
       });
       if (!usageCheck.ok) return usageCheck.response;
 
-      if (usageCheck.allowedCount !== sessionConfig.questionCount) {
+      const serve = resolveExamServeCount({
+        plan: usageCheck.plan,
+        nclexCat: sessionConfig.nclexCat === true,
+        requestedCount: sessionConfig.questionCount,
+        allowedCount: usageCheck.allowedCount,
+        remaining: usageCheck.snapshot.remainingTrialTotal,
+      });
+      if (!serve.ok) {
         return NextResponse.json(
           {
-            error: `Your plan allows ${usageCheck.allowedCount} questions per session. Choose ${usageCheck.allowedCount} or fewer, or upgrade for larger sessions.`,
-            code: "SESSION_SIZE_CAPPED",
-            allowedCount: usageCheck.allowedCount,
+            error: serve.error,
+            code: serve.code,
+            ...(serve.code === "SESSION_SIZE_CAPPED"
+              ? { allowedCount: usageCheck.allowedCount }
+              : {}),
+            ...(serve.remainingTrialTotal != null
+              ? { remainingTrialTotal: serve.remainingTrialTotal }
+              : {}),
           },
-          { status: 403 }
+          { status: serve.status }
         );
       }
+      const seatedConfig =
+        serve.questionCount === sessionConfig.questionCount
+          ? sessionConfig
+          : {
+              ...sessionConfig,
+              questionCount: serve.questionCount,
+              timeLimitSec: sessionConfig.nclexCat
+                ? sessionConfig.timeLimitSec
+                : sessionConfig.timed
+                  ? computeTimeLimitSec(
+                      examType,
+                      serve.questionCount,
+                      true,
+                      body.fieldId ? String(body.fieldId) : undefined
+                    )
+                  : 0,
+            };
 
       const id = await createExamSession(premium.userId, examType, {
-        questionCount: sessionConfig.questionCount,
-        timeLimitSec: sessionConfig.timeLimitSec,
+        questionCount: seatedConfig.questionCount,
+        timeLimitSec: seatedConfig.timeLimitSec,
         title: body.title ?? `${examType.toUpperCase()} full exam`,
-        sessionConfig,
+        sessionConfig: seatedConfig,
       });
       return NextResponse.json({
         sessionId: id,

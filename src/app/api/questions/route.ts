@@ -137,7 +137,7 @@ export async function GET(req: Request) {
     );
   }
 
-  if (usageCheck.allowedCount < requestedSessionCount) {
+  if (usageCheck.allowedCount < requestedSessionCount && usageCheck.plan !== "trial") {
     return NextResponse.json(
       {
         error: `Your plan allows ${usageCheck.allowedCount} questions per session. Choose ${usageCheck.allowedCount} or fewer, or upgrade for larger sessions.`,

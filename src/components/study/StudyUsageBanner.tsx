@@ -5,6 +5,11 @@ import Link from "next/link";
 import { AlertTriangle, Sparkles, Zap } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import {
+  trialUsageCompactLine,
+  trialUsageFullLine,
+  trialUsageRunningLow,
+} from "@/lib/study/trial-usage-copy";
 
 type StudyUsageResponse = {
   plan: "trial" | "free" | "pro" | "staff";
@@ -14,6 +19,7 @@ type StudyUsageResponse = {
   usedTrialTotal: number | null;
   remainingTrialTotal: number | null;
   trialLimit: number | null;
+  trialDaysRemaining?: number | null;
   limits: {
     maxPerSession: number | null;
     maxTimedExamLength: number | null;
@@ -46,11 +52,10 @@ export function StudyUsageBanner({ className, compact }: StudyUsageBannerProps) 
 
   const upgradeHref = "/pricing?upgrade=subscribe&reason=study_limits";
   const isFree = usage.plan === "free";
-  const runningLow =
-    (usage.remainingToday ?? 99) <= 5 ||
-    (!isFree &&
-      usage.remainingTrialTotal != null &&
-      usage.remainingTrialTotal <= 20);
+  const trialDays = usage.trialDaysRemaining ?? 0;
+  const runningLow = isFree
+    ? (usage.remainingToday ?? 99) <= 5
+    : trialUsageRunningLow(usage.remainingTrialTotal);
 
   if (compact) {
     return (
@@ -65,10 +70,7 @@ export function StudyUsageBanner({ className, compact }: StudyUsageBannerProps) 
           </>
         ) : (
           <>
-            Trial: {usage.remainingToday ?? 0} questions left today
-            {usage.remainingTrialTotal != null
-              ? ` · ${usage.remainingTrialTotal} total remaining`
-              : ""}
+            {trialUsageCompactLine(usage.remainingTrialTotal ?? 0, trialDays)}
             .{" "}
           </>
         )}
@@ -107,23 +109,16 @@ export function StudyUsageBanner({ className, compact }: StudyUsageBannerProps) 
                 Pro for unlimited questions and advanced tools.
               </>
             ) : (
-              <>
-                Up to {usage.dailyLimit} questions/day · {usage.trialLimit} total during trial · max{" "}
-                {usage.limits.maxPerSession ?? 15} per session · short timed drills only. Subscribe
-                for unlimited questions; upgrade to Pro for advanced tools.
-              </>
+              trialUsageFullLine(usage.usedTrialTotal ?? 0, trialDays)
             )}
           </p>
-          <div className="mt-2 flex flex-wrap gap-2 text-xs">
-            <span className="rounded-full bg-white/80 px-2.5 py-1 font-medium text-[var(--color-ink)]">
-              Today: {usage.usedToday}/{usage.dailyLimit ?? "∞"}
-            </span>
-            {!isFree && usage.trialLimit != null && (
+          {isFree ? (
+            <div className="mt-2 flex flex-wrap gap-2 text-xs">
               <span className="rounded-full bg-white/80 px-2.5 py-1 font-medium text-[var(--color-ink)]">
-                Trial total: {usage.usedTrialTotal}/{usage.trialLimit}
+                Today: {usage.usedToday}/{usage.dailyLimit ?? "∞"}
               </span>
-            )}
-          </div>
+            </div>
+          ) : null}
         </div>
         <Button href={upgradeHref} className="shrink-0 gap-1.5">
           <Sparkles className="h-4 w-4" aria-hidden />

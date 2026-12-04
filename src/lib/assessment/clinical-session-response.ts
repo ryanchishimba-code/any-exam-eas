@@ -67,6 +67,18 @@ export async function tryClinicalSessionResponse(params: {
     requestedCount: scored,
   });
   if (!usage.ok) return usage.response;
+  if (usage.allowedCount < scored) {
+    return NextResponse.json(
+      {
+        error:
+          "Choose a shorter set. Published items are served in full cases or as individual items.",
+        code: "SESSION_UNAVAILABLE",
+        practiceFormat: params.format,
+        allowedCount: usage.allowedCount,
+      },
+      { status: 400 }
+    );
+  }
 
   const payload: ClinicalSessionPayload = {
     practiceFormat: params.format,
