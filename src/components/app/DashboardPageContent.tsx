@@ -37,6 +37,7 @@ import type { DomainMapTile } from "@/components/dashboard/DomainMap";
 import type { ExamSlug, StudyHubQuickStats } from "@/types/edtech";
 import { isTodayEngineNaplexEnabled, isTodayEngineUsmleEnabled } from "@/lib/engine/mastery/feature-flag";
 import { FirstLoginTour } from "@/components/onboarding/FirstLoginTour";
+import { TrialDayOneStart } from "@/components/trial/TrialDayOneStart";
 import { TrialStartHerePath } from "@/components/trial/TrialStartHerePath";
 import type { TrialStartHereRecord } from "@/lib/trial/trial-start-here";
 import { ReadinessDashboardCard } from "@/components/readiness/ReadinessDashboardCard";
@@ -87,6 +88,7 @@ export function DashboardPageContent({
   accountAttemptCount = null,
   todaySet = null,
   deferTodayMix = false,
+  trialDayOne = null,
   trialStartHere = null,
   studyCompletion = null,
   belowToday = null,
@@ -118,6 +120,11 @@ export function DashboardPageContent({
   todaySet?: TodaySetPreviewView | null;
   /** Mix line loads after the shell, from the served preview, so back navigation is not blocked on it. */
   deferTodayMix?: boolean;
+  /** Brand-new trial: one practice action and the trial cue. */
+  trialDayOne?: {
+    cue: string;
+    href: string;
+  } | null;
   trialStartHere?: {
     record: TrialStartHereRecord | null;
     step: 1 | 2 | 3;
@@ -184,7 +191,14 @@ export function DashboardPageContent({
         <DashboardUpgradeBanner {...upgrade} trialEndOffer={offerView} />
       ) : null}
 
-      {trialStartHere?.show ? (
+      {trialDayOne ? (
+        <TrialDayOneStart
+          examSlug={examSlug}
+          boardName={boardName}
+          href={trialDayOne.href}
+          cue={trialDayOne.cue}
+        />
+      ) : trialStartHere?.show ? (
         <TrialStartHerePath
           examSlug={examSlug}
           boardName={boardName}

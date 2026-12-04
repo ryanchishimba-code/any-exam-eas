@@ -53,6 +53,22 @@ export function buildTrialStatusBarModel(input: {
   };
 }
 
+/**
+ * Light cue under the day-one practice button.
+ * "0 of 100 questions · 5 days left"
+ */
+export function trialDayOneCue(input: {
+  questionsUsed: number;
+  questionLimit: number;
+  daysRemaining: number;
+}): string {
+  const used = Math.max(0, Math.floor(input.questionsUsed));
+  const limit = Math.max(0, Math.floor(input.questionLimit));
+  const days = Math.max(0, Math.floor(input.daysRemaining));
+  const dayLabel = days === 1 ? "1 day left" : days === 0 ? "Last day" : `${days} days left`;
+  return `${used} of ${limit} questions · ${dayLabel}`;
+}
+
 export function trialStatusBarMessage(model: TrialStatusBarModel): string {
   if (model.urgent) {
     return `Your trial ends ${formatTrialEndWeekday(model.trialEndsAt)}. Keep your progress — ${model.monthlyLabel}/mo.`;
