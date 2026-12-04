@@ -6,8 +6,13 @@
 import { orderByAttemptRecency } from "@/lib/assessment/case-rotation";
 import { examClientNeedsCategory } from "@/lib/exam-prep/nclex-client-needs-quota";
 import type { BankItem } from "@/lib/question-bank";
-import { sequentialSetId } from "@/lib/exam-prep/sitting-clusters";
+import { sequentialSetId, sequentialStepIndex } from "@/lib/exam-prep/sitting-clusters";
 import { completeSequentialGroups } from "@/lib/full-exam/ngn-format-mix";
+
+/** Whole six-item cases in this sitting. A partial case does not count. */
+export function countWholeSixItemCases(items: readonly BankItem[]): number {
+  return completeSequentialGroups(items).filter((group) => group.length === NCLEX_CASE_LENGTH).length;
+}
 
 export const NCLEX_MINIMUM_ITEMS = 85;
 export const NCLEX_CASE_COUNT = 3;
@@ -342,8 +347,8 @@ export function isLivePublishedCaseItem(item: BankItem): boolean {
 }
 
 function stepOf(item: BankItem): number | undefined {
-  const step = payloadRecord(item).stepIndex;
-  return typeof step === "number" && Number.isFinite(step) ? step : undefined;
+  const step = sequentialStepIndex(item);
+  return step == null ? undefined : step;
 }
 
 function toShape(item: BankItem, role: NclexShapeRole): NclexShapeItem {

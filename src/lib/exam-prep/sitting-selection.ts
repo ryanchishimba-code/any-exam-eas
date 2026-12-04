@@ -9,9 +9,11 @@ import { assembleAanpFnpSitting } from "@/lib/exam-prep/aanp-fnp/domain-mix";
 import { assemblePanceSitting } from "@/lib/exam-prep/pance/sitting";
 import { replaceRepeatedScenarios } from "@/lib/exam-prep/clinical-case-dedupe";
 import type { BankItem } from "@/lib/question-bank";
+import { conflictsWithServedStems } from "@/lib/exam-prep/serve-stem-dedupe";
 import {
   assignSittingClusters,
   sequentialSetId,
+  sequentialStepIndex,
 } from "@/lib/exam-prep/sitting-clusters";
 import {
   narrowTopicKeyFromBankItem,
@@ -28,7 +30,13 @@ import {
 
 export { isPharmacyCalculationItem, pharmacyCalculationQuota };
 import { selectWithNgnFormatMix } from "@/lib/full-exam/ngn-format-mix";
-import { restoreNclexExamOrder, shapeNclexBankSitting } from "@/lib/full-exam/nclex-exam-shape";
+import {
+  countWholeSixItemCases,
+  NCLEX_CASE_COUNT,
+  NCLEX_MINIMUM_ITEMS,
+  restoreNclexExamOrder,
+  shapeNclexBankSitting,
+} from "@/lib/full-exam/nclex-exam-shape";
 import { composeWithinClientNeeds } from "@/lib/exam-prep/nclex-client-needs-quota";
 import { isPharmacyBlueprintField, rankSittingByBlueprint } from "@/lib/exam-prep/sitting-blueprint";
 
@@ -61,10 +69,7 @@ function shuffleWithSeed<T>(items: T[], seed: number): T[] {
 }
 
 function stepIndex(item: BankItem): number {
-  const payload = item.ngnPayload;
-  if (!payload || typeof payload !== "object") return 0;
-  const step = payload.stepIndex;
-  return typeof step === "number" ? step : 0;
+  return sequentialStepIndex(item) ?? 0;
 }
 
 function isSeen(item: BankItem, seenIds: ReadonlySet<string> | undefined): boolean {
@@ -182,6 +187,9 @@ export function selectSittingItems(params: {
     const representative = pickRepresentative(block, params.seenIds, random);
     if (block.sequential && selected.length + representative.length > limit) continue;
     if (!block.sequential && representative.some((item) => topicBlocked(item))) continue;
+    if (!block.sequential && representative.some((item) => conflictsWithServedStems(item, selected))) {
+      continue;
+    }
     take(representative);
     if (!block.sequential) representative.forEach(noteTopic);
   }
@@ -202,6 +210,7 @@ export function selectSittingItems(params: {
     for (const item of [...shuffleWithSeed(unseenLeft, seed ^ 0x9e37), ...shuffleWithSeed(seenLeft, seed ^ 0x85eb)]) {
       if (selected.length >= limit) break;
       if (topicBlocked(item)) continue;
+      if (conflictsWithServedStems(item, selected)) continue;
       relaxed = true;
       take([item]);
       noteTopic(item);
@@ -469,7 +478,25 @@ export function finalizeAssembledSitting(params: {
           : ordered;
   // When the pool cannot fill the length without a repeat, keep the sitting
   // that already reached the length so the exam still starts.
-  const delivered = uniqueScenarios.length >= limit ? uniqueScenarios.slice(0, limit) : ordered;
+  let delivered = uniqueScenarios.length >= limit ? uniqueScenarios.slice(0, limit) : ordered;
+  if (
+    params.fieldId === "nursing" &&
+    params.nclexExamMode === true &&
+    limit >= NCLEX_MINIMUM_ITEMS &&
+    countWholeSixItemCases(delivered) < NCLEX_CASE_COUNT &&
+    countWholeSixItemCases(params.pool) >= NCLEX_CASE_COUNT
+  ) {
+    const reshaped = shapeNclexBankSitting({
+      pool: params.pool,
+      preferred: delivered,
+      limit,
+      seed,
+      caseLastAttemptedAt,
+    });
+    if (reshaped && countWholeSixItemCases(reshaped) >= NCLEX_CASE_COUNT) {
+      delivered = restoreNclexExamOrder(reshaped, params.pool);
+    }
+  }
   capStats.kept = delivered.length;
   capStats.strict = strict ?? { kept: ordered.length, rejections: { ...capStats.rejections } };
   return { items: delivered, relaxed, excludeSeenApplied, capStats };

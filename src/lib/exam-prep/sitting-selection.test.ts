@@ -228,9 +228,9 @@ describe("selectSittingItems", () => {
     expect(strict.relaxed).toBe(false);
 
     const filled = selectSittingItems({ pool, limit: 4, seed: 1, relax: true });
-    expect(filled.items).toHaveLength(4);
-    expect(filled.relaxed).toBe(true);
-    expect(new Set(filled.items.map((row) => row.id)).size).toBe(4);
+    expect(filled.items).toHaveLength(1);
+    expect(filled.relaxed).toBe(false);
+    expect(new Set(filled.items.map((row) => row.question)).size).toBe(1);
   });
 
   it("yields a repeated stored form when most rows were already seen", () => {

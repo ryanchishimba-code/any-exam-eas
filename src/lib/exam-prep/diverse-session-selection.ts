@@ -1,6 +1,8 @@
 import type { BankItem } from "@/lib/question-bank";
 import { dedupeBankItemsById } from "@/lib/question-bank-db";
 import { clinicalCaseKey, sessionDedupeKey } from "@/lib/exam-prep/clinical-case-dedupe";
+import { conflictsWithServedStems } from "@/lib/exam-prep/serve-stem-dedupe";
+import { sequentialSetId } from "@/lib/exam-prep/sequential-case";
 import {
   candidateViolatesExamRules,
   primaryTestedConceptKey,
@@ -45,8 +47,7 @@ function shuffleWithSeed<T>(items: T[], seed: number): T[] {
 }
 
 export function isSequentialBlock(item: BankItem): boolean {
-  const payload = item.ngnPayload as { kind?: string; setId?: string } | undefined;
-  return payload?.kind === "sequential" && Boolean(payload.setId?.trim());
+  return sequentialSetId(item) != null;
 }
 
 export function sessionDomainFor(item: BankItem): string {
@@ -144,15 +145,16 @@ function roundRobinByDomain(
   const usedCases = new Set<string>();
   const usedConcepts = new Set<string>();
 
-  const canTake = (candidate: BankItem, allowStemReuse: boolean) => {
+  const canTake = (candidate: BankItem) => {
     if (acceptCandidate && !acceptCandidate(candidate, selected)) return false;
     if (candidateViolatesExamRules(candidate, selected, policy)) return false;
     const caseKey = sessionDedupeKey(candidate);
     if (usedCases.has(caseKey)) return false;
     const conceptKey = primaryTestedConceptKey(candidate);
     if (policy.maxPerConcept <= 1 && usedConcepts.has(conceptKey)) return false;
+    if (conflictsWithServedStems(candidate, selected)) return false;
     const stem = normalizeStem(candidate.question);
-    if (!allowStemReuse && usedStems.has(stem)) return false;
+    if (usedStems.has(stem)) return false;
     return true;
   };
 
@@ -172,27 +174,7 @@ function roundRobinByDomain(
       let idx = 0;
       while (idx < bucket.length) {
         const candidate = bucket[idx]!;
-        if (!canTake(candidate, false)) {
-          idx += 1;
-          continue;
-        }
-        bucket.splice(idx, 1);
-        take(candidate);
-        picked = true;
-        break;
-      }
-      if (selected.length >= limit) break;
-    }
-    if (picked) continue;
-
-    // Pool exhausted for unique stems — allow stem reuse, but never repeat the same clinical case.
-    for (const domain of domains) {
-      const bucket = byDomain.get(domain);
-      if (!bucket?.length) continue;
-      let idx = 0;
-      while (idx < bucket.length) {
-        const candidate = bucket[idx]!;
-        if (!canTake(candidate, true)) {
+        if (!canTake(candidate)) {
           idx += 1;
           continue;
         }
@@ -223,6 +205,7 @@ function fillSessionToLimit(
     if (out.length >= cap) break;
     if (candidateViolatesExamRules(item, out, policy)) continue;
     if (acceptCandidate && !acceptCandidate(item, out)) continue;
+    if (conflictsWithServedStems(item, out)) continue;
     out.push(item);
   }
   return out.slice(0, cap);

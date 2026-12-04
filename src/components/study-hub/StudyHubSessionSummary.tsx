@@ -15,6 +15,8 @@ import {
   receiptQueryKeys,
   type ActivitySessionSummary,
 } from "@/lib/client/exam-session-summary";
+import { TrialNextStepCard } from "@/components/trial/TrialNextStepCard";
+import type { TrialNextStepModel } from "@/lib/trial/trial-next-step";
 
 function formatTime(seconds: number): string {
   const mins = Math.floor(seconds / 60);
@@ -29,7 +31,11 @@ function endedEarlyCopy(summary: ActivitySessionSummary): string {
     : "You ended the activity early. ";
 }
 
-export function StudyHubSessionSummary() {
+export function StudyHubSessionSummary({
+  trialNext = null,
+}: {
+  trialNext?: TrialNextStepModel | null;
+}) {
   const searchParams = useSearchParams();
   const [summary, setSummary] = useState<ActivitySessionSummary | null>(() =>
     activitySummaryFromSearchParams(searchParams)
@@ -85,6 +91,8 @@ export function StudyHubSessionSummary() {
   const statValue =
     "mt-1.5 text-[22px] font-semibold tracking-[-0.03em] tabular-nums text-[var(--color-ink)]";
 
+  const showTrialNext = Boolean(trialNext) && summary.activityType === "practice";
+
   const weakLine =
     summary.weakTopicLabels && summary.weakTopicLabels.length > 0
       ? `Weak topics touched: ${summary.weakTopicLabels.join(", ")}`
@@ -129,18 +137,27 @@ export function StudyHubSessionSummary() {
               </>
             )}
           </p>
+          {showTrialNext && trialNext ? (
+            <div className="mt-4">
+              <TrialNextStepCard model={trialNext} />
+            </div>
+          ) : null}
           {summary.reviewIncorrectHref || summary.analyticsHref ? (
             <div className="mt-3 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center">
               {summary.reviewIncorrectHref ? (
                 <Link
                   href={summary.reviewIncorrectHref}
-                  data-session-primary="true"
-                  className={`${dbUi.primaryBtn} min-h-11 w-full sm:w-auto`}
+                  data-session-primary={showTrialNext ? undefined : "true"}
+                  className={
+                    showTrialNext
+                      ? "inline-flex min-h-11 items-center text-[14px] font-semibold text-[var(--color-ink)] hover:underline"
+                      : `${dbUi.primaryBtn} min-h-11 w-full sm:w-auto`
+                  }
                 >
                   Review incorrect
                 </Link>
               ) : null}
-              {summary.analyticsHref ? (
+              {summary.analyticsHref && !showTrialNext ? (
                 <Link
                   href={summary.analyticsHref}
                   className={`${dbUi.ghostBtn} min-h-11 w-full sm:w-auto`}

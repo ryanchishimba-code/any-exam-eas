@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { StudentAnalyticsDashboard } from "@/components/analytics/StudentAnalyticsDashboard";
 import { ReadinessProofPanel } from "@/components/dashboard/ReadinessProofPanel";
+import { TrialNextStepCard } from "@/components/trial/TrialNextStepCard";
+import { buildTrialNextStepModel } from "@/lib/trial/trial-next-step";
 import { buildExamDayPlan } from "@/lib/learning/exam-day-plan";
 import { emptyFormatPracticeStats } from "@/lib/study/practice-format";
 
@@ -74,6 +76,15 @@ export default function PracticeGoalsPreviewPage() {
 
   return (
     <main id="main-content" className="mx-auto max-w-lg space-y-8 px-4 py-6">
+      <TrialNextStepCard
+        model={buildTrialNextStepModel({
+          examSlug: "nclex",
+          fieldId: "nursing",
+          questionsUsed: 12,
+          trialEndsAt: new Date("2026-12-09T12:00:00.000Z"),
+          now: new Date("2026-12-04T12:00:00.000Z"),
+        })}
+      />
       <section id="dashboard-practice-goals" aria-label="Dashboard">
         <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--color-ink-muted)]">
           Dashboard

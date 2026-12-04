@@ -8,8 +8,11 @@
  */
 import type { BankItem } from "@/lib/question-bank";
 import { normalizeClinicalCaseText } from "@/lib/exam-prep/clinical-case-dedupe";
+import { sequentialSetId, sequentialStepIndex } from "@/lib/exam-prep/sequential-case";
 import { templateGroupKeys } from "@/lib/exam-prep/template-groups";
 import { optionChoiceSimilarity, optionsFingerprint } from "@/lib/questions/session-quality";
+
+export { sequentialSetId, sequentialStepIndex };
 
 const FAMILY_META_KEYS = [
   "templateId",
@@ -97,25 +100,15 @@ export function templateFamilyId(item: BankItem): string | null {
   const fromCuration = readMetaId(item.curationMeta);
   if (fromCuration) return `family:${fromCuration}`;
 
+  const setId = sequentialSetId(item);
+  if (setId) return `seq:${setId}`;
+
   const payload = item.ngnPayload;
   if (payload && typeof payload === "object") {
-    const setId = payload.setId;
-    if (payload.kind === "sequential" && typeof setId === "string" && setId.trim()) {
-      return `seq:${setId.trim()}`;
-    }
     const fromPayload = readMetaId(payload);
     if (fromPayload) return `family:${fromPayload}`;
   }
 
-  return null;
-}
-
-export function sequentialSetId(item: BankItem): string | null {
-  const payload = item.ngnPayload;
-  if (!payload || typeof payload !== "object") return null;
-  const setId = payload.setId;
-  if (typeof setId !== "string" || !setId.trim()) return null;
-  if (payload.kind === "sequential" || typeof payload.stepIndex === "number") return setId.trim();
   return null;
 }
 

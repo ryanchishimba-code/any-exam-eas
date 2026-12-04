@@ -1,4 +1,5 @@
 import { calcTemplateAsk } from "@/lib/exam-prep/entity-cap";
+import { sequentialSetId } from "@/lib/exam-prep/sequential-case";
 import type { BankItem } from "@/lib/question-bank";
 import { stripEncounterBoilerplate } from "@/lib/engine/polish/usmle-polish";
 import { splitUsmleBankItem } from "@/lib/exam-prep/usmle-bank-split";
@@ -70,15 +71,7 @@ export function resolveClinicalVignetteText(item: BankItem): string {
 }
 
 function isSequentialBlock(item: BankItem): boolean {
-  const payload = item.ngnPayload as
-    | { kind?: string; setId?: string; stepIndex?: number }
-    | undefined;
-  if (!payload || typeof payload !== "object") return false;
-  const setId = payload.setId;
-  if (typeof setId !== "string" || !setId.trim()) return false;
-  // Same rule as sequentialSetId. A step index marks an unfolding case even
-  // when kind is omitted, so scenario dedupe does not collapse the steps.
-  return payload.kind === "sequential" || typeof payload.stepIndex === "number";
+  return sequentialSetId(item) != null;
 }
 
 function textField(value: unknown): string {
@@ -101,7 +94,7 @@ function sessionDomainFor(item: BankItem): string {
  * collapses to one key.
  */
 export function examScenarioKey(item: BankItem): string {
-  if (isSequentialBlock(item)) return `seq-item:${item.id}`;
+  if (isSequentialBlock(item)) return `seq-item:${item.id ?? sequentialSetId(item)}`;
   const calc = calcTemplateAsk(item.question);
   if (calc) return `calc:${calc}`;
   return clinicalCaseKey(item);
@@ -149,9 +142,8 @@ export function replaceRepeatedScenarios(
 
 /** Stable key for one clinical scenario — collapses same vignette, different stems. */
 export function clinicalCaseKey(item: BankItem): string {
-  if (isSequentialBlock(item)) {
-    return `seq:${(item.ngnPayload as { setId: string }).setId}`;
-  }
+  const setId = sequentialSetId(item);
+  if (setId) return `seq:${setId}`;
   const topic = sessionDomainFor(item);
   const vignette = normalizeClinicalCaseText(resolveClinicalVignetteText(item));
   if (vignette.length >= 40) {
@@ -166,9 +158,8 @@ export function clinicalCaseKey(item: BankItem): string {
  * as the same question even when the vignette differs (CJMM polish clones).
  */
 export function sessionDedupeKey(item: BankItem): string {
-  if (isSequentialBlock(item)) {
-    return `seq:${(item.ngnPayload as { setId: string }).setId}`;
-  }
+  const setId = sequentialSetId(item);
+  if (setId) return `seq:${setId}`;
 
   const topic = sessionDomainFor(item);
   const stem = normalizeStem(item.question);

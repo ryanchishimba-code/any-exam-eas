@@ -346,8 +346,13 @@ export async function assembleTimedExamSessionItems(
   ): Promise<AssembleTimedExamSessionResult | null> => {
     if (!result) return null;
     let items = result.items;
-    if (!expired() && fieldId === "nursing" && (nclexExamMode || nclexCatNgnEnabled())) {
-      items = mergeBankItems(items, await withinBudget(publishedNgnPool(fieldId, limit), []));
+    if (fieldId === "nursing" && (nclexExamMode || nclexCatNgnEnabled())) {
+      // A full simulation has to wait for the published cases. A sprint can
+      // skip them when the assemble budget is already gone.
+      const catalog = nclexExamMode
+        ? await publishedNgnPool(fieldId, limit)
+        : await withinBudget(publishedNgnPool(fieldId, limit), []);
+      items = mergeBankItems(items, catalog);
     }
     if (!expired() && fieldId === "pharmacy") {
       try {

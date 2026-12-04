@@ -1800,6 +1800,43 @@
   color: var(--bl-teal);
 }
 
+.bl-review {
+  padding-top: 0.25rem;
+  padding-bottom: 0.5rem;
+}
+
+.bl-review h2 {
+  font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.bl-review__list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bl-review__list li {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(10, 37, 64, 0.08);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--bl-ink);
+  font-size: 0.975rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 720px) {
+  .bl-review__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
 .bl-testimonials--hero {
   padding-top: 0.75rem;
 }

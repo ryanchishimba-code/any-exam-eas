@@ -38,7 +38,9 @@ import type { ExamSlug, StudyHubQuickStats } from "@/types/edtech";
 import { isTodayEngineNaplexEnabled, isTodayEngineUsmleEnabled } from "@/lib/engine/mastery/feature-flag";
 import { FirstLoginTour } from "@/components/onboarding/FirstLoginTour";
 import { TrialDayOneStart } from "@/components/trial/TrialDayOneStart";
+import { TrialReadinessNext } from "@/components/trial/TrialReadinessNext";
 import { TrialStartHerePath } from "@/components/trial/TrialStartHerePath";
+import type { TrialNextStepModel } from "@/lib/trial/trial-next-step";
 import type { TrialStartHereRecord } from "@/lib/trial/trial-start-here";
 import { ReadinessDashboardCard } from "@/components/readiness/ReadinessDashboardCard";
 import { ReadinessProofPanel } from "@/components/dashboard/ReadinessProofPanel";
@@ -90,6 +92,7 @@ export function DashboardPageContent({
   deferTodayMix = false,
   trialDayOne = null,
   trialStartHere = null,
+  trialNext = null,
   studyCompletion = null,
   belowToday = null,
   accuracyTrend = [],
@@ -130,6 +133,7 @@ export function DashboardPageContent({
     step: 1 | 2 | 3;
     show: boolean;
   } | null;
+  trialNext?: TrialNextStepModel | null;
   studyCompletion?: StudyCompletionResult | null;
   /** Streamed after the today block. Study progress uses this so the block does not wait on it. */
   belowToday?: ReactNode;
@@ -247,6 +251,10 @@ export function DashboardPageContent({
         ) : null}
       </div>
 
+      {examSlug === "nclex" && examDayPlan?.readiness.scoreReleased ? (
+        <TrialReadinessNext model={trialNext ?? null} scoreReleased />
+      ) : null}
+
       {examDayPlan ? (
         <ReadinessProofPanel
           readiness={examDayPlan.readiness}
@@ -289,6 +297,8 @@ export function DashboardPageContent({
           examSlug={examSlug}
           examName={boardName}
           readinessScore={examDayPlan?.readiness.score ?? 0}
+          showScore={!(examSlug === "nclex" && examDayPlan?.readiness.scoreReleased === false)}
+          measureLine={examSlug === "nclex" ? examDayPlan?.readiness.measureLine : null}
           readinessSummary={readinessSummary}
           categoriesLabel={categoriesLabel}
           dueCount={spacedReview.dueCount}
