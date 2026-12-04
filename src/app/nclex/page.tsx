@@ -10,6 +10,11 @@ import {
 import { buildNclexLandingMetadata, buildNclexLandingModel } from "@/lib/marketing/board-landing/model";
 import { nclexBoardLandingRenderModel } from "@/lib/marketing/board-landing/render-payload";
 import { loadBoardPageQuestionUnits } from "@/lib/marketing/live-board-counts";
+import {
+  applyNclexLandingCounts,
+  loadNclexLandingCounts,
+  nclexUnitsFromLandingCounts,
+} from "@/lib/marketing/nclex-landing-counts";
 import { loadPublicQuestionCounts } from "@/lib/marketing/public-question-count";
 import { servedQuestionCount } from "@/lib/counts";
 import { getCachedNclexTrustAudienceCount } from "@/lib/marketing/student-trust-count";
@@ -35,7 +40,15 @@ export default async function NclexHubPage() {
       getCachedNclexTrustAudienceCount(),
     ]);
   const snapshotUnits = !display.degraded ? (bundle.snapshot.boards?.nclex ?? null) : null;
-  const units = await loadBoardPageQuestionUnits("nclex", snapshotUnits);
+  const [snapshotPageUnits, landingCounts] = await Promise.all([
+    loadBoardPageQuestionUnits("nclex", snapshotUnits),
+    loadNclexLandingCounts(),
+  ]);
+  const units = landingCounts
+    ? snapshotPageUnits
+      ? applyNclexLandingCounts(snapshotPageUnits, landingCounts)
+      : nclexUnitsFromLandingCounts(landingCounts)
+    : snapshotPageUnits;
   const live = units != null && servedQuestionCount(units) > 0;
   const full = buildNclexLandingModel({
     degraded: !live,
