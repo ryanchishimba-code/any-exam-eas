@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { BankItem } from "@/lib/question-bank";
-import { sequentialSetId } from "@/lib/exam-prep/sitting-clusters";
+import { sequentialSetId, sequentialStepIndex } from "@/lib/exam-prep/sitting-clusters";
 import { finalizeAssembledSitting } from "@/lib/exam-prep/sitting-selection";
 import { NCLEX_2026_CLIENT_NEEDS } from "@/lib/exam-prep/nclex/blueprint-topics-2026";
 import { clientNeedsTargets, clientNeedsWithinRanges } from "@/lib/exam-prep/nclex-client-needs-quota";
@@ -91,9 +91,7 @@ function assertWholeCases(items: readonly BankItem[], length: number, expectedCa
     for (let step = 1; step < positions.length; step += 1) {
       expect(positions[step]).toBe(positions[step - 1]! + 1);
     }
-    const steps = positions.map(
-      (position) => (items[position]?.ngnPayload as { stepIndex?: number } | undefined)?.stepIndex
-    );
+    const steps = positions.map((position) => sequentialStepIndex(items[position]!));
     expect(steps).toEqual([1, 2, 3, 4, 5, 6]);
   });
   const earlyClinical = items.flatMap((item, index) => {
@@ -238,5 +236,29 @@ describe("NCLEX case shape for every sitting length", () => {
       expect(third).toBeTruthy();
       expect(positions[positions.length - 1]).toBeLessThan(third!.end);
     }
+  });
+
+  it("places three six-item cases stored as caseGroupId and caseStep on a full exam", () => {
+    const limit = 85;
+    const bankCase = (groupId: string): BankItem[] =>
+      CATEGORIES.slice(0, NCLEX_CASE_LENGTH).map((category, index) =>
+        bank(`${groupId}-${index + 1}`, "case_study", category, {
+          tags: ["published-ngn-catalog"],
+          ngnPayload: { caseGroupId: groupId, caseStep: index + 1 },
+        })
+      );
+    const pool = [
+      ...["exam-case-1", "exam-case-2", "exam-case-3"].flatMap(bankCase),
+      ...knowledgePool(limit),
+      ...clinicalPool(limit),
+    ];
+    const sitting = finalizeAssembledSitting({
+      pool,
+      limit,
+      fieldId: "nursing",
+      seed: 85,
+      nclexExamMode: true,
+    });
+    assertWholeCases(sitting.items, limit, NCLEX_CASE_COUNT);
   });
 });

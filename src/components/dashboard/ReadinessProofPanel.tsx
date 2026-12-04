@@ -108,6 +108,8 @@ export function ReadinessProofPanel({
         surface="proof"
         headline={readiness.headline}
         score={readiness.score ?? 0}
+        showScore={readiness.scoreReleased}
+        measureLine={readiness.measureLine}
         disclaimer={readiness.disclaimer}
         criteria={scoredCriteria}
         trend={trend}

@@ -7,12 +7,14 @@ export function ReadinessRing({
   label = PRACTICE_PROGRESS_LABEL,
   ariaLabel,
 }: {
-  score: number;
+  /** Null hides the percent. A short sample is not a score. */
+  score: number | null;
   size?: number;
   label?: string;
   ariaLabel?: string;
 }) {
-  const clamped = Math.max(0, Math.min(100, Math.round(score)));
+  const released = score != null && Number.isFinite(score);
+  const clamped = released ? Math.max(0, Math.min(100, Math.round(score))) : 0;
   const stroke = Math.max(8, Math.round(size * 0.09));
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -26,7 +28,7 @@ export function ReadinessRing({
       className="relative shrink-0"
       style={{ width: size, height: size }}
       role="img"
-      aria-label={ariaLabel ?? `Practice progress ${clamped} percent`}
+      aria-label={ariaLabel ?? (released ? `Practice progress ${clamped} percent` : "Practice score is not shown yet")}
     >
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
         <circle
@@ -55,13 +57,15 @@ export function ReadinessRing({
           className="font-bold leading-none tabular-nums tracking-[-0.045em] text-[var(--color-ink)]"
           style={{ fontSize: scoreSize }}
         >
-          {clamped}
+          {released ? clamped : "—"}
+          {released ? (
           <span
             className="font-semibold text-[var(--color-ink-muted)]"
             style={{ fontSize: suffixSize }}
           >
             %
           </span>
+          ) : null}
         </span>
         {label ? (
           <span

@@ -17,7 +17,7 @@ import {
 } from "@/components/dashboard/PracticeGoalsCharts";
 import { cn } from "@/lib/utils";
 
-function MiniRing({ met, total, score }: { met: number; total: number; score: number }) {
+function MiniRing({ met, total }: { met: number; total: number }) {
   const size = 36;
   const stroke = 3.5;
   const radius = (size - stroke) / 2;
@@ -53,7 +53,6 @@ function MiniRing({ met, total, score }: { met: number; total: number; score: nu
       <span className="absolute text-[10px] font-semibold tabular-nums tracking-[-0.03em] text-[var(--color-ink)]">
         {met}/{total}
       </span>
-      <span className="sr-only">{score}</span>
     </span>
   );
 }
@@ -66,6 +65,8 @@ export function PracticeGoalsMenu({
   surface,
   headline,
   score,
+  showScore = true,
+  measureLine = null,
   disclaimer,
   criteria,
   trend = [],
@@ -76,6 +77,10 @@ export function PracticeGoalsMenu({
   surface: "proof" | "analytics";
   headline: string;
   score: number;
+  /** False until the answer minimum. The percent stays off this row. */
+  showScore?: boolean;
+  /** One line for what the score measures. NCLEX only. */
+  measureLine?: string | null;
   disclaimer: string;
   criteria: ReadinessCriterion[];
   trend?: GoalTrendPoint[];
@@ -93,7 +98,7 @@ export function PracticeGoalsMenu({
     <div
       data-practice-goals={surface}
       data-practice-headline={headline}
-      data-practice-score={score}
+      data-practice-score={showScore ? score : undefined}
       data-practice-open={open ? "true" : "false"}
     >
       <button
@@ -101,7 +106,7 @@ export function PracticeGoalsMenu({
         className="flex w-full cursor-pointer items-center gap-2.5 rounded-2xl text-left outline-none ring-[var(--color-accent)] focus-visible:ring-2"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={`${headline}. ${disclaimer}. ${open ? "Hide" : "Show"} practice goals`}
+        aria-label={`${headline}. ${measureLine ? `${measureLine} ` : ""}${disclaimer}. ${open ? "Hide" : "Show"} practice goals`}
         onClick={() => setOpen((value) => !value)}
         onKeyDown={(event) => {
           if (event.key === "Escape" && open) {
@@ -110,13 +115,14 @@ export function PracticeGoalsMenu({
           }
         }}
       >
-        <MiniRing met={met} total={Math.max(goals.length, 3)} score={score} />
+        <MiniRing met={met} total={Math.max(goals.length, 3)} />
         <span className="min-w-0 flex-1">
           <span className="block text-[15px] font-semibold leading-tight tracking-[-0.02em] text-[var(--color-ink)]">
             {headline}
           </span>
           <span className="mt-0.5 block text-[13px] leading-snug text-[var(--color-ink-muted)]">
-            Outline {COVERAGE_GOAL_PCT}% · accuracy {ACCURACY_GOAL_PCT}% · reviewed misses {REMEDIATION_GOAL_PCT}% with at most {REMEDIATION_MAX_OPEN} open
+            {measureLine ??
+              `Outline ${COVERAGE_GOAL_PCT}% · accuracy ${ACCURACY_GOAL_PCT}% · reviewed misses ${REMEDIATION_GOAL_PCT}% with at most ${REMEDIATION_MAX_OPEN} open`}
           </span>
         </span>
         <ChevronDown

@@ -27,6 +27,8 @@ import { loadCoverageInventory } from "@/lib/learning/load-coverage-heatmap";
 import { getCachedPracticeBankStats } from "@/lib/learning/served-bank-stats-cache";
 import { ROUTES } from "@/lib/routes";
 import { StudyHubSessionSummary } from "@/components/study-hub/StudyHubSessionSummary";
+import { buildTrialNextStepModel } from "@/lib/trial/trial-next-step";
+import type { TrialNextStepModel } from "@/lib/trial/trial-next-step";
 import { DashboardUpgradeRedirect } from "@/app/(app)/dashboard/upgrade-redirect";
 import { getStudentDashboardData } from "@/lib/learning/student-dashboard";
 import { enrichWeakTopicsWithStudyLinks } from "@/lib/learning/enrich-weak-topics";
@@ -183,6 +185,51 @@ async function startDashboardRead(userId: string, examSlug: ExamSlug) {
   };
 }
 
+function trialNextForAccess(input: {
+  access: UserAccess;
+  examSlug: ExamSlug;
+  fieldId: string;
+  questionsUsed: number;
+}): TrialNextStepModel | null {
+  if (input.access.role !== "trial" || !input.access.subscription.trialEndsAt) return null;
+  return buildTrialNextStepModel({
+    examSlug: input.examSlug,
+    fieldId: input.fieldId,
+    questionsUsed: input.questionsUsed,
+    trialEndsAt: input.access.subscription.trialEndsAt,
+  });
+}
+
+async function TrialPracticeReceipt({
+  access,
+  examSlug,
+}: {
+  access: UserAccess;
+  examSlug: ExamSlug;
+}) {
+  if (access.role !== "trial" || !access.subscription.trialEndsAt) {
+    return <StudyHubSessionSummary />;
+  }
+  const [usage, metadata] = await Promise.all([
+    settled(getStudyUsageSnapshot(access), null, "trial receipt usage"),
+    settled(getUserEdtechMetadata(access.userId), {}, "trial receipt metadata"),
+  ]);
+  const fieldId =
+    examSlug === "usmle"
+      ? canonicalPracticeFieldId("usmle", metadata.usmleFieldId)
+      : fieldIdForExamSlug(examSlug);
+  return (
+    <StudyHubSessionSummary
+      trialNext={trialNextForAccess({
+        access,
+        examSlug,
+        fieldId,
+        questionsUsed: usage?.usedTrialTotal ?? 0,
+      })}
+    />
+  );
+}
+
 async function DashboardContent({
   userId,
   userName,
@@ -309,6 +356,12 @@ async function DashboardContent({
       accountAttemptCount={accountAttemptCount}
       deferTodayMix
       trialDayOne={trialDayOne}
+      trialNext={trialNextForAccess({
+        access,
+        examSlug,
+        fieldId,
+        questionsUsed: usage?.usedTrialTotal ?? 0,
+      })}
       trialStartHere={
         showStartHere && !trialDayOne
           ? {
@@ -350,7 +403,7 @@ export default async function DashboardPage() {
       <Suspense fallback={null}>
         <DashboardUpgradeRedirect />
         <div className="mx-auto w-full min-w-0 max-w-5xl">
-          <StudyHubSessionSummary />
+          <TrialPracticeReceipt access={access} examSlug={pref.examSlug} />
         </div>
       </Suspense>
       <Suspense fallback={<DashboardSkeleton />}>

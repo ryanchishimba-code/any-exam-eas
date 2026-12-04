@@ -125,6 +125,8 @@ export function DashboardGraphicHero({
   bandLabel: bandLabelOverride,
   practiceHeadline,
   ringScore,
+  showScore = true,
+  measureLine = null,
   disclosure,
 }: {
   examSlug: ExamSlug;
@@ -146,6 +148,9 @@ export function DashboardGraphicHero({
   /** Same headline the proof and analytics show. */
   practiceHeadline?: string;
   ringScore?: number;
+  /** NCLEX hides the percent until the answer minimum. */
+  showScore?: boolean;
+  measureLine?: string | null;
   /** Replaces the older Ready / Almost footnote when Today's block owns the band. */
   disclosure?: { summary: string; lines: string[]; disclaimer: string } | null;
 }) {
@@ -181,17 +186,19 @@ export function DashboardGraphicHero({
       className={dbUi.heroSurface}
       data-practice-goals="ring"
       data-practice-headline={practiceHeadline ?? bandLabel}
-      data-practice-score={ringValue}
+      data-practice-score={showScore ? ringValue : undefined}
     >
       <div className={dbUi.heroLayout}>
         <ReadinessRing
-          score={ringValue}
+          score={showScore ? ringValue : null}
           size={158}
           label={bandLabel}
           ariaLabel={
-            disclosure
+            showScore
               ? `${bandLabel} ${ringValue} percent. Not a pass prediction.`
-              : undefined
+              : measureLine
+                ? `${measureLine} Not a pass prediction.`
+                : "Practice score is not shown yet. Not a pass prediction."
           }
         />
 
@@ -203,6 +210,9 @@ export function DashboardGraphicHero({
           >
             {action.status}
           </h2>
+          {measureLine ? (
+            <p className="mt-1 text-[13px] leading-snug text-[var(--color-ink-muted)]">{measureLine}</p>
+          ) : null}
 
           <div className="mt-5 flex flex-col items-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
             {showPrimaryAction ? (

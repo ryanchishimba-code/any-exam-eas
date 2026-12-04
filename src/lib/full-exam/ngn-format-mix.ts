@@ -4,7 +4,7 @@
  */
 import { orderByAttemptRecency } from "@/lib/assessment/case-rotation";
 import type { BankItem } from "@/lib/question-bank";
-import { sequentialSetId } from "@/lib/exam-prep/sitting-clusters";
+import { sequentialSetId, sequentialStepIndex } from "@/lib/exam-prep/sitting-clusters";
 import { getExamBlueprint, type ExamBlueprint } from "@/lib/engine/blueprints";
 import { isPlainSingleAnswerReclass, isRealHighlight } from "@/lib/exam-prep/effective-type";
 import { parseSelectAllCorrectAnswers } from "@/lib/question-format";
@@ -114,10 +114,7 @@ function itemMatchesFormat(item: BankItem, format: string): boolean {
 }
 
 function stepIndexOf(item: BankItem): number | null {
-  const payload = item.ngnPayload;
-  if (!payload || typeof payload !== "object") return null;
-  const step = (payload as { stepIndex?: unknown }).stepIndex;
-  return typeof step === "number" && Number.isFinite(step) ? step : null;
+  return sequentialStepIndex(item);
 }
 
 /**

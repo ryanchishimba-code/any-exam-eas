@@ -101,6 +101,8 @@ describe("buildExamDayPlan", () => {
     expect(plan.readiness.headline).toBe("0 of 3 practice goals met");
     expect(plan.readiness.sampleDetail).toMatch(/Need 40 more answers/);
     expect(plan.readiness.score).toBe(0);
+    expect(plan.readiness.scoreReleased).toBe(false);
+    expect(plan.readiness.measureLine).toBe("Based on your answers so far, by client-need area.");
     expect(plan.readiness.minSample).toBe(READINESS_MIN_SAMPLE);
     expect(plan.readiness.formula).toBe(READINESS_FORMULA);
     expect(plan.weekPlan.active).toBe(true);

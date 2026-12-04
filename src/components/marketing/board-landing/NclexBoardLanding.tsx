@@ -5,6 +5,7 @@ import { BoardPainIcons } from "@/components/marketing/board-landing/BoardPainIc
 import { BoardStatStrip } from "@/components/marketing/board-landing/BoardStatStrip";
 import { NclexLandingCompareChart } from "@/components/marketing/board-landing/NclexLandingCompareChart";
 import { NclexNgnTypeChart } from "@/components/marketing/board-landing/NclexNgnTypeChart";
+import { NclexReviewStrip } from "@/components/marketing/board-landing/NclexReviewStrip";
 import { NclexStudentTrustBadge } from "@/components/marketing/board-landing/NclexStudentTrustBadge";
 import { NclexToolkitDonutSection } from "@/components/marketing/board-landing/NclexToolkitDonutSection";
 import { PracticeReviewPassFlow } from "@/components/marketing/board-landing/PracticeReviewPassFlow";
@@ -47,6 +48,7 @@ export function NclexBoardLanding({ model }: { model: NclexBoardLandingRenderMod
       </div>
 
       <div className="bl-band bl-band--alt">
+        <NclexReviewStrip />
         {stories.length > 0 ? (
           <BoardLandingTestimonials stories={stories} prominent heading={model.testimonialsHeading} />
         ) : null}
