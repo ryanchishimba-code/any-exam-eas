@@ -14,10 +14,15 @@ describe("NCLEX landing counts", () => {
       path.join(process.cwd(), "src/lib/marketing/nclex-landing-counts.ts"),
       "utf8"
     );
-    expect(source).toContain(' "fieldId" = \'nursing\'');
-    expect(source).toContain("active = true");
-    expect(source).toContain('"qaPassed" = true');
-    expect(source).toContain("studentEligibleAndSql()");
+    expect(source).toContain('countActiveQuestions("nursing")');
+    expect(source).not.toContain("ActiveInventoryCount");
+    const practice = readFileSync(
+      path.join(process.cwd(), "src/lib/question-bank-db.ts"),
+      "utf8"
+    );
+    const countFn = practice.slice(practice.indexOf("export async function countActiveQuestions"));
+    expect(countFn.slice(0, 700)).toContain("studentEligibleAndSql()");
+    expect(countFn.slice(0, 700)).toContain('"qaPassed" = true');
     expect(source).toContain("loadClinicalExtrasOverHttp");
     expect(NCLEX_LANDING_COUNT_REVALIDATE_SECONDS).toBe(300);
     const page = readFileSync(path.join(process.cwd(), "src/app/nclex/page.tsx"), "utf8");

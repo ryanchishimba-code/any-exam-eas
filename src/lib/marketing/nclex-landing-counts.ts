@@ -1,26 +1,21 @@
 /**
  * Numbers on /nclex.
  *
- * The question total is the student serve gate: active, qaPassed, and
- * `studentEligibleAndSql()` (hidden, retired, and flagged-out rows stay out).
- * Published NGN cases and standalones use the same catalog filter students
- * are served. Both reads share a five-minute cache, the same window as the
- * page's ISR, so a new case is not stuck on the hour-long marketing snapshot.
+ * The question total is `countActiveQuestions("nursing")`: the same
+ * active, qaPassed, and student-eligibility query the question bank uses
+ * to serve a practice set. Published NGN stays on the catalog read.
+ * Both share a five-minute cache,
+ * the same window as the page.
  */
 import { unstable_cache } from "next/cache";
-import { studentEligibleAndSql } from "@/lib/exam-prep/student-eligibility-sql";
 import {
   boardQuestionUnits,
   emptyClinicalExtra,
   type BoardQuestionUnits,
   type ClinicalQuestionExtra,
 } from "@/lib/counts";
-import { sqlQuery } from "@/lib/db";
 import { ACTIVE_INVENTORY_CACHE_TAG } from "@/lib/inventory/active-inventory-cache";
-import {
-  applyLiveBankItemCount,
-  LIVE_BOARD_COUNT_QUERY_TIMEOUT_MS,
-} from "@/lib/marketing/live-board-counts";
+import { applyLiveBankItemCount } from "@/lib/marketing/live-board-counts";
 
 /** Matches `revalidate` on /nclex. Next requires that page value to be a literal. */
 export const NCLEX_LANDING_COUNT_REVALIDATE_SECONDS = 300;
@@ -30,15 +25,6 @@ export type NclexLandingCounts = {
   /** Null when the catalog read failed. Callers keep the previous NGN figures. */
   clinical: ClinicalQuestionExtra | null;
 };
-
-type CountRow = { count?: unknown };
-
-function servedCountFromRows(rows: readonly CountRow[]): number {
-  const raw = rows[0]?.count;
-  const count = typeof raw === "number" ? raw : Number(raw);
-  if (!Number.isFinite(count) || count <= 0) return 0;
-  return Math.floor(count);
-}
 
 export function applyNclexLandingCounts(
   units: BoardQuestionUnits,
@@ -69,20 +55,10 @@ export function nclexUnitsFromLandingCounts(counts: NclexLandingCounts): BoardQu
 }
 
 async function readNclexLandingCounts(): Promise<NclexLandingCounts> {
+  const { countActiveQuestions } = await import("@/lib/question-bank-db");
   const { loadClinicalExtrasOverHttp } = await import("@/lib/marketing/clinical-extra-http");
-  const [rows, clinicalResult] = await Promise.all([
-    sqlQuery<CountRow[]>(
-      `
-      SELECT COUNT(*)::int AS count
-      FROM "QuestionBankItem"
-      WHERE "fieldId" = 'nursing'
-        AND active = true
-        AND "qaPassed" = true
-        ${studentEligibleAndSql()}
-      `,
-      [],
-      { timeoutMs: LIVE_BOARD_COUNT_QUERY_TIMEOUT_MS }
-    ),
+  const [servedQuestions, clinicalResult] = await Promise.all([
+    countActiveQuestions("nursing"),
     loadClinicalExtrasOverHttp().then(
       (extras) => extras.nclex ?? null,
       (error: unknown) => {
@@ -91,8 +67,7 @@ async function readNclexLandingCounts(): Promise<NclexLandingCounts> {
       }
     ),
   ]);
-  const servedQuestions = servedCountFromRows(Array.isArray(rows) ? rows : []);
-  if (servedQuestions <= 0) {
+  if (!Number.isFinite(servedQuestions) || servedQuestions <= 0) {
     throw new Error("nclex served count unavailable");
   }
   return { servedQuestions, clinical: clinicalResult };
@@ -100,7 +75,7 @@ async function readNclexLandingCounts(): Promise<NclexLandingCounts> {
 
 const readCachedNclexLandingCounts = unstable_cache(
   readNclexLandingCounts,
-  ["nclex-landing-served-counts-v1"],
+  ["nclex-landing-served-counts-v2"],
   {
     revalidate: NCLEX_LANDING_COUNT_REVALIDATE_SECONDS,
     tags: [ACTIVE_INVENTORY_CACHE_TAG],
