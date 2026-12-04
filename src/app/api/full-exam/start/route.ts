@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createExamInstance } from "@/lib/full-exam/exam-instance";
+import { abandonUnansweredInProgressSessions } from "@/lib/exam-sessions/service";
 import { EXAM_CATALOG, isExamSlug } from "@/lib/edtech/exams";
 import type { ExamSlug } from "@/types/edtech";
 import { getUserExamPreference, touchExamStudied } from "@/lib/edtech/exam-preference";
@@ -439,6 +440,16 @@ export async function POST(req: Request) {
           }
         : {}),
     });
+
+    // An empty sitting from a few seconds ago is a retry, not a second exam.
+    try {
+      await abandonUnansweredInProgressSessions(premium.userId, examSlug, storedSessionId);
+    } catch (error) {
+      console.error(
+        "[full-exam] could not close the previous empty session:",
+        error instanceof Error ? error.message : error
+      );
+    }
 
     void touchExamStudied(premium.userId);
     void recordStudyQuestionsServed(
