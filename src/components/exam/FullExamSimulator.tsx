@@ -530,7 +530,7 @@ export function FullExamSimulator({
 
       if (!cancelled) {
         setLoadError(
-          "Could not load your exam session. Return to the launcher and start again."
+          "Could not load this exam session. Try again."
         );
         setQuestions([]);
       }

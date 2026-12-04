@@ -94,11 +94,33 @@ export function mergeTrialStartHereRecord(
   return { ...current, trialStartHere };
 }
 
+/**
+ * A trial that has not answered a question yet, and has not dismissed the path.
+ * The dashboard uses this for the single first-practice action.
+ */
+export function isBrandNewTrialStart(input: {
+  role: string;
+  hasTrialEnd: boolean;
+  questionsAnswered: number;
+  startHereStatus?: TrialStartHereStatus | null;
+}): boolean {
+  if (input.role !== "trial" || !input.hasTrialEnd) return false;
+  if (input.startHereStatus === "dismissed" || input.startHereStatus === "completed") return false;
+  return input.questionsAnswered <= 0;
+}
+
 export function inferTrialStartHereStep(input: {
   record: TrialStartHereRecord | null;
   accountAttemptCount: number | null;
+  questionsAnswered?: number | null;
 }): 1 | 2 | 3 {
   if (input.record?.status === "practice_done") return 3;
-  if ((input.accountAttemptCount ?? 0) > 0 || input.record?.status === "active") return 2;
+  if (
+    (input.accountAttemptCount ?? 0) > 0 ||
+    (input.questionsAnswered ?? 0) > 0 ||
+    input.record?.status === "active"
+  ) {
+    return 2;
+  }
   return 1;
 }

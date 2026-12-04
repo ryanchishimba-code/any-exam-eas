@@ -34,9 +34,13 @@ import { runPageDb } from "@/lib/page-access-error";
 import type { ExamSlug } from "@/types/edtech";
 import {
   inferTrialStartHereStep,
+  isBrandNewTrialStart,
   readTrialStartHereRecord,
   shouldShowTrialStartHerePath,
+  trialStartHerePracticeHref,
 } from "@/lib/trial/trial-start-here";
+import { TRIAL_LIFETIME_QUESTIONS } from "@/lib/billing-config";
+import { trialDayOneCue, trialDaysRemaining } from "@/lib/trial/trial-status";
 import {
   computeStudyCompletion,
   studyCompletionSupportedForExam,
@@ -244,7 +248,26 @@ async function DashboardContent({
   const startHereStep = inferTrialStartHereStep({
     record: startHereRecord,
     accountAttemptCount,
+    questionsAnswered: stats.questionsAnswered,
   });
+  const trialEndsAt = access.subscription.trialEndsAt;
+  const showDayOne = isBrandNewTrialStart({
+    role: access.role,
+    hasTrialEnd: Boolean(trialEndsAt),
+    questionsAnswered: stats.questionsAnswered,
+    startHereStatus: startHereRecord?.status ?? null,
+  });
+  const trialDayOne =
+    showDayOne && trialEndsAt
+      ? {
+          href: trialStartHerePracticeHref(examSlug, fieldId),
+          cue: trialDayOneCue({
+            questionsUsed: Math.max(0, usage?.usedTrialTotal ?? 0),
+            questionLimit: usage?.limits.trialLifetimeQuestions ?? TRIAL_LIFETIME_QUESTIONS,
+            daysRemaining: trialDaysRemaining(trialEndsAt),
+          }),
+        }
+      : null;
 
   const upgrade = usage ? resolveDashboardUpgradeContext(access, usage) : null;
   // A failed offer lookup keeps the regular Subscribe banner and the rest of the page.
@@ -285,8 +308,9 @@ async function DashboardContent({
       tourSeen={tourSeen}
       accountAttemptCount={accountAttemptCount}
       deferTodayMix
+      trialDayOne={trialDayOne}
       trialStartHere={
-        showStartHere
+        showStartHere && !trialDayOne
           ? {
               record: startHereRecord,
               step: startHereStep,

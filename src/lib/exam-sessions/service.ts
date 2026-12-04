@@ -100,6 +100,33 @@ export async function createExamSession(
   return id;
 }
 
+/**
+ * Close empty in-progress sittings this new exam replaces.
+ * Answered sittings stay resumable. A start from the last few seconds stays
+ * so two overlapping requests cannot abandon each other.
+ */
+export async function abandonUnansweredInProgressSessions(
+  userId: string,
+  examType: string,
+  exceptId: string
+): Promise<void> {
+  await withDrizzle("examSessions.abandonEmpty", () =>
+    requireDb()
+      .update(examSessions)
+      .set({ status: "abandoned", updatedAt: new Date() })
+      .where(
+        and(
+          eq(examSessions.userId, userId),
+          eq(examSessions.examType, examType),
+          eq(examSessions.status, "in_progress"),
+          sql`${examSessions.id} <> ${exceptId}`,
+          sql`${examSessions.startedAt} <= ${new Date(Date.now() - 5_000)}`,
+          sql`jsonb_typeof(${examSessions.answers}) = 'array' AND jsonb_array_length(${examSessions.answers}) = 0`
+        )
+      )
+  );
+}
+
 export async function getExamSession(sessionId: string, userId: string) {
   const [row] = await withDrizzle("examSessions.get", () =>
     requireDb()
