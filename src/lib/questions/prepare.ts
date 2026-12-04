@@ -5,7 +5,11 @@ import {
 } from "@/lib/question-format";
 import { mixShuffleSeed, shuffleDeliveryChoices } from "@/lib/questions/shuffle-delivery";
 import { seededShuffle } from "@/lib/assessment/shuffle";
-import { joinStoredCorrectAnswer, splitStoredCorrectAnswers } from "@/lib/questions/multi-answer";
+import {
+  joinStoredCorrectAnswer,
+  splitMatrixCorrectAnswers,
+  splitStoredCorrectAnswers,
+} from "@/lib/questions/multi-answer";
 import { normalizeStem } from "./stem";
 import { numericValueInSlot, planDualNumericAnswer } from "./dual-numeric-answer";
 import { gradeNumericAnswer } from "./numeric-grade";
@@ -45,8 +49,7 @@ function toCorrectAnswers(type: StudyQuestionType, correct: string, options: str
     return parseSelectAllCorrectAnswers(options, correct);
   }
   if (type === "matrix") {
-    const parts = correct.includes(";;") ? correct.split(";;") : [correct];
-    return parts.map((s) => cleanOptionText(s.trim())).filter(Boolean);
+    return splitMatrixCorrectAnswers(correct, options);
   }
   if (
     type === "ordered_response" ||
