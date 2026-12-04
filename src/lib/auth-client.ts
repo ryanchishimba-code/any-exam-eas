@@ -1,5 +1,33 @@
 import { ACCOUNT_IP_LIMIT_MESSAGE, IP_REQUIRED_MESSAGE } from "@/lib/account-ip-messages";
 
+const WRONG_EMAIL_OR_PASSWORD = "Wrong email or password.";
+const UNEXPECTED_AUTH_MESSAGE = "Something went wrong. Please try again.";
+
+/**
+ * WebKit's JSON and URL parsers throw "The string did not match the expected pattern."
+ * Chrome throws "Unexpected token '<'" or "Invalid URL". next-auth's
+ * `signIn({ redirect: false })` does `res.json()` then `new URL(data.url)`.
+ * A bad password is `error=CredentialsSignin&code=credentials`; when that
+ * callback is an HTML redirect (or a relative url), the client throws here
+ * instead of returning the credentials result.
+ */
+function isCredentialsCallbackParseError(text: string): boolean {
+  return (
+    /did not match the expected pattern/i.test(text) ||
+    /unexpected token\s*</i.test(text) ||
+    /(?:^|\s)invalid url/i.test(text) ||
+    /failed to construct ['"]url['"]/i.test(text)
+  );
+}
+
+function isInternalAuthDetail(text: string): boolean {
+  return /NEXTAUTH_SECRET|DATABASE_URL|AUTH_SECRET|unexpected response/i.test(text);
+}
+
+function logAuthError(err: unknown): void {
+  console.error("Auth error", err);
+}
+
 /** Map NextAuth client errors to user-friendly copy (avoids cryptic browser/parse messages). */
 export function messageForSignInError(
   error?: string | null,
@@ -26,7 +54,7 @@ export function messageForSignInError(
     return "Sign-in is unavailable because the server is missing auth or database configuration.";
   }
   if (reason === "CredentialsSignin" || reason === "credentials") {
-    return "Invalid email or password. Check the email you signed up with, or use Forgot Password to set a new one.";
+    return WRONG_EMAIL_OR_PASSWORD;
   }
   if (reason === "OAuthAccountNotLinked") {
     return "This email is registered with a password. Log in with email and password, or use Google/Apple above.";
@@ -56,13 +84,28 @@ export async function fetchAuthHealthWarning(): Promise<string | null> {
   }
 }
 
+/**
+ * Thrown `signIn("credentials")` failure, before a session exists.
+ * A callback parse error is the CredentialsSignin result the client dropped.
+ */
+export function messageFromCredentialsSignInThrow(err: unknown): string {
+  const text = err instanceof Error ? err.message : String(err);
+  if (isCredentialsCallbackParseError(text)) {
+    logAuthError(err);
+    return WRONG_EMAIL_OR_PASSWORD;
+  }
+  return messageFromUnknownAuthError(err);
+}
+
+/** Unexpected auth failures. Never surfaces env var names or parser internals. */
 export function messageFromUnknownAuthError(err: unknown): string {
   const text = err instanceof Error ? err.message : String(err);
-  if (/did not match the expected pattern/i.test(text)) {
-    return "Sign-in failed because the auth service returned an unexpected response (usually missing NEXTAUTH_SECRET or DATABASE_URL on Vercel).";
-  }
   if (/fetch|network|failed to load/i.test(text)) {
     return "Could not reach the sign-in service. Check your connection and try again.";
+  }
+  if (isCredentialsCallbackParseError(text) || isInternalAuthDetail(text)) {
+    logAuthError(err);
+    return UNEXPECTED_AUTH_MESSAGE;
   }
   return text || "Could not log in.";
 }
