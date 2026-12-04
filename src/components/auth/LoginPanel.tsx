@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Lock, Loader2 } from "lucide-react";
 import {
   fetchAuthHealthWarning,
+  messageFromCredentialsSignInThrow,
   messageFromUnknownAuthError,
   resolveSignInFailure
 } from "@/lib/auth-client";
@@ -103,6 +104,7 @@ export function LoginPanel({
       return;
     }
 
+    let acceptedCredentials = false;
     try {
       stampBoardIntentFromLocation();
       const res = await signIn("credentials", {
@@ -122,6 +124,7 @@ export function LoginPanel({
         return;
       }
 
+      acceptedCredentials = true;
       // Flip to redirecting immediately so the button stops waiting on routing APIs.
       setRedirecting(true);
       setRedirectMessage("Welcome back! Opening your Study Hub…");
@@ -141,7 +144,11 @@ export function LoginPanel({
     } catch (err) {
       setRedirecting(false);
       setRedirectMessage(null);
-      setError(messageFromUnknownAuthError(err));
+      setError(
+        acceptedCredentials
+          ? messageFromUnknownAuthError(err)
+          : messageFromCredentialsSignInThrow(err)
+      );
       setLoading(false);
     }
   }
