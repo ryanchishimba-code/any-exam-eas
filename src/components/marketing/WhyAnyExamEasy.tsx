@@ -4,8 +4,8 @@ import "@/styles/why-anyexameasy.css";
 
 const FACTS = [
   {
-    title: "Six boards",
-    body: "NCLEX, USMLE, NAPLEX, PANCE, AANP FNP, and NPTE-PT.",
+    title: "Seven exams",
+    body: "NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT.",
   },
   {
     title: "A rationale",
@@ -26,7 +26,10 @@ const FACTS = [
 ] as const;
 
 function quotesForBoard(board?: string) {
-  const rows = CONSENTED_TESTIMONIAL_SEEDS.filter((row) => row.quote.trim().length > 0);
+  const allowed = new Set(["Nathan C.", "Priscilla J.", "N., PA"]);
+  const rows = CONSENTED_TESTIMONIAL_SEEDS.filter(
+    (row) => row.quote.trim().length > 0 && allowed.has(row.name)
+  );
   if (!board) return rows.filter((row) => row.showOnHome !== false).slice(0, 2);
   const needle = board.toLowerCase();
   const matched = rows.filter((row) => row.exam.toLowerCase().includes(needle) || (needle === "aanp-fnp" && row.exam.toLowerCase().includes("fnp")));
@@ -47,8 +50,8 @@ export function WhyAnyExamEasy({
   home?: boolean;
 }) {
   const quotes = quotesForBoard(board);
-  const homeTitles = new Set(["Six boards", "A rationale", "A roadmap"]);
-  const facts = (board === "naplex" ? FACTS.filter((fact) => fact.title !== "NGN case studies") : FACTS).filter(
+  const homeTitles = new Set(["Seven exams", "A rationale", "A roadmap"]);
+  const facts = FACTS.filter((fact) => fact.title !== "NGN case studies" || board === "nclex").filter(
     (fact) => !home || homeTitles.has(fact.title)
   );
 

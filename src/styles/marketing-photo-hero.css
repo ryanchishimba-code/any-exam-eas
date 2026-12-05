@@ -554,10 +554,19 @@
 
 .home-visual > .mkt-photo-hero + .home-features,
 .home-visual > .mkt-photo-hero + .why-aee,
-.board-landing > .mkt-photo-hero + .bl-band {
+.board-landing > .mkt-photo-hero + .bl-band,
+.board-landing > .bl-board-utility {
+  position: relative;
+  z-index: 2;
   background: #f7fbfa;
-  padding-top: 2.75rem;
-  padding-bottom: 2.75rem;
+  color: #0f172a;
+  padding-top: 1rem;
+  padding-bottom: 0.75rem;
+  scroll-margin-top: 4.5rem;
+}
+
+.board-landing > .bl-board-utility a {
+  color: #0f766e;
 }
 
 .home-visual .home-feature-wheel h2 {

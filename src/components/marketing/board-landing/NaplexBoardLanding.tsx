@@ -12,13 +12,16 @@ import { BoardCrosswordPromo } from "@/components/marketing/board-landing/BoardC
 import { BoardPublicLinks } from "@/components/marketing/board-landing/BoardPublicLinks";
 import { FreePracticeLink } from "@/components/marketing/free-practice/FreePracticeLink";
 import { BoardFreeQuizLazy } from "@/components/marketing/free-quiz/BoardFreeQuizLazy";
+import { BoardTryQuestion } from "@/components/marketing/board-landing/BoardTryQuestion";
 import { boardHeroProofFacts, storiesBelowHero } from "@/lib/marketing/board-landing/board-hero-marketing";
 import { SessionAwareTrialCta } from "@/components/marketing/SessionAwareTrialCta";
 import { BOARD_PHOTO_HERO_TRIAL_LABEL } from "@/lib/marketing/home-cta";
+import { formatPublicTrialOfferLine } from "@/lib/site";
 
 export function NaplexBoardLanding({ model }: { model: NaplexBoardLandingRenderModel }) {
   const donut = model.naplexDonut;
   const stories = storiesBelowHero(model.stories, model.heroTestimonial?.quote);
+  const offerLine = formatPublicTrialOfferLine();
 
   return (
     <div className={`board-landing board-landing--tesla board-landing--board-flow ${model.themeClass}`}>
@@ -33,8 +36,10 @@ export function NaplexBoardLanding({ model }: { model: NaplexBoardLandingRenderM
         proofFacts={boardHeroProofFacts(model.heroOffer)}
         boardName={model.boardName}
         trialLabel={BOARD_PHOTO_HERO_TRIAL_LABEL}
+        trialMicrocopy={offerLine}
         trail={
           <>
+      <BoardTryQuestion exam="naplex" trialHref={model.trialHref} ctaName="naplex_sample_trial" />
       <BoardPublicLinks exam="naplex" />
       <div className="bl-band">
         <FreePracticeLink board="naplex" prominent />
@@ -104,9 +109,11 @@ export function NaplexBoardLanding({ model }: { model: NaplexBoardLandingRenderM
         <h2 id="final-heading">{model.finalHeading}</h2>
         <SessionAwareTrialCta
           trialHref={model.trialHref}
+          trialLabel={BOARD_PHOTO_HERO_TRIAL_LABEL}
           signedOutCtaName={model.finalCtaName}
           location={model.finalCtaLocation}
         />
+        <p className="bl-offer-line">{offerLine}</p>
       </section>
 
       <div className="bl-band bl-band--alt bl-band--faq">

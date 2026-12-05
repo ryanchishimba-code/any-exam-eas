@@ -19,6 +19,27 @@ export const BOARD_LANDING_HERO_QUIZ_HREF = "#quiz";
 /** Large line under the NCLEX h1. The h1 stays the SEO eyebrow. */
 export const NCLEX_HERO_DISPLAY_LINE = "Walk into your NCLEX ready.";
 
+/**
+ * Temporary display lines. Each names the exam and makes no pass promise.
+ * Board-specific lines replace these next.
+ */
+export const BOARD_HERO_DISPLAY_PLACEHOLDER: Record<BoardSlug, string> = {
+  nclex: NCLEX_HERO_DISPLAY_LINE,
+  naplex: "NAPLEX practice, with a rationale for every choice.",
+  usmle: "USMLE practice, with a rationale for every choice.",
+  pance: "PANCE practice, with a rationale for every choice.",
+  "aanp-fnp": "FNP practice, with a rationale for every choice.",
+  "npte-pt": "NPTE-PT practice, with a rationale for every choice.",
+};
+
+/** Temporary value line under the hero. Not a wage claim and not a pass promise. */
+export const BOARD_VALUE_PLACEHOLDER =
+  "Practice on this exam's outline. A rationale for every choice.";
+
+/** Public PANCE quote. Shorter than the consented seed; the seed text stays in the database. */
+export const PANCE_PUBLIC_QUOTE =
+  "A question bank and videos for PANCE. I would recommend it to future PAs.";
+
 export type BoardHeroTestimonial = {
   name: string;
   quote: string;
@@ -45,11 +66,7 @@ const BOARD_HERO_MARKETING: Record<BoardSlug, BoardHeroMarketingCopy> = {
   naplex: {
     headline: "NAPLEX questions for the calculations and the drugs.",
     subline: "Calculations, drug vignettes, and the work behind each answer.",
-    testimonial: {
-      name: "Frank C.",
-      quote: "The drug cards were a game changer.",
-      board: "NAPLEX",
-    },
+    testimonial: null,
   },
   usmle: {
     headline: "USMLE vignettes for Step 1, Step 2 CK, and Step 3.",
@@ -59,18 +76,14 @@ const BOARD_HERO_MARKETING: Record<BoardSlug, BoardHeroMarketingCopy> = {
   "aanp-fnp": {
     headline: "AANP FNP vignettes across the lifespan, explained.",
     subline: "Lifespan vignettes, with a rationale for every choice.",
-    testimonial: {
-      name: "Mag B.",
-      quote: "I couldn't believe the price for everything I got.",
-      board: "AANP FNP",
-    },
+    testimonial: null,
   },
   pance: {
     headline: "PANCE vignettes that show where the reasoning slips.",
     subline: "Organ-system vignettes, with a rationale for every choice.",
     testimonial: {
       name: panceHeroTestimonialSeed.name,
-      quote: panceHeroTestimonialSeed.quote,
+      quote: PANCE_PUBLIC_QUOTE,
       board: "PANCE",
     },
   },
@@ -80,6 +93,13 @@ const BOARD_HERO_MARKETING: Record<BoardSlug, BoardHeroMarketingCopy> = {
     testimonial: null,
   },
 };
+
+export function boardHeroDisplayLine(id: string): string | undefined {
+  if (id in BOARD_HERO_DISPLAY_PLACEHOLDER) {
+    return BOARD_HERO_DISPLAY_PLACEHOLDER[id as BoardSlug];
+  }
+  return undefined;
+}
 
 export function boardHeroMarketingCopy(slug: BoardSlug): BoardHeroMarketingCopy {
   return BOARD_HERO_MARKETING[slug];

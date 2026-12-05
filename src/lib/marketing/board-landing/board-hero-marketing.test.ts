@@ -23,12 +23,13 @@ describe("boardHeroMarketingCopy", () => {
     expect(boardHeroMarketingCopy("aanp-fnp").headline).toMatch(/AANP FNP/);
     expect(boardHeroMarketingCopy("npte-pt").headline).toMatch(/^NPTE-PT /);
     expect(boardHeroMarketingCopy("usmle").testimonial).toBeNull();
+    expect(boardHeroMarketingCopy("naplex").testimonial).toBeNull();
+    expect(boardHeroMarketingCopy("aanp-fnp").testimonial).toBeNull();
     expect(boardHeroMarketingCopy("npte-pt").testimonial).toBeNull();
     expect(BOARD_LANDING_HERO_QUIZ_LABEL).toBe("Try the free quiz");
     expect(boardHeroMarketingCopy("pance").testimonial).toEqual({
       name: "N., PA",
-      quote:
-        "Great website to study for PANCE, with a question bank as well as videos for learning. I would recommend anyexameasy.com to all future PAs, and current PAs can use it to study for PANRE.",
+      quote: "A question bank and videos for PANCE. I would recommend it to future PAs.",
       board: "PANCE",
     });
   });

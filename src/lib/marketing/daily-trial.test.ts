@@ -23,18 +23,21 @@ describe("dailyTrialHref", () => {
 describe("dailyTrialQuote", () => {
   it("uses one consented quote for the boards that have one", () => {
     expect(dailyTrialQuote("nclex")?.name).toBe("Nathan C.");
-    expect(dailyTrialQuote("naplex")?.name).toBe("Frank C.");
-    expect(dailyTrialQuote("pance")?.name).toBe("Nick B.");
-    expect(dailyTrialQuote("aanp-fnp")?.name).toBe("Mag B.");
+    expect(dailyTrialQuote("pance")?.name).toBe("N., PA");
+    expect(dailyTrialQuote("pance")?.quote).toBe(
+      "A question bank and videos for PANCE. I would recommend it to future PAs."
+    );
   });
 
-  it("omits a quote when that board has no consented line", () => {
+  it("omits a quote when that board has no consented public line", () => {
     expect(dailyTrialQuote("usmle")).toBeNull();
     expect(dailyTrialQuote("npte-pt")).toBeNull();
+    expect(dailyTrialQuote("naplex")).toBeNull();
+    expect(dailyTrialQuote("aanp-fnp")).toBeNull();
   });
 
   it("does not promise a pass", () => {
-    for (const slug of ["nclex", "naplex", "pance", "aanp-fnp"]) {
+    for (const slug of ["nclex", "pance"]) {
       const quote = dailyTrialQuote(slug);
       expect(quote?.quote.toLowerCase()).not.toMatch(/you will pass|guaranteed/);
     }

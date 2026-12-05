@@ -24,7 +24,7 @@ test.describe("Landing page", () => {
     await expect(page.getByText(/no payment method required/i).first()).toBeVisible();
     await expect(page.getByText("100 questions, 5 days, no card. Then $27.99/month, cancel anytime.").first()).toBeVisible();
     await expect(page.locator("footer").getByText(/\$\d/)).toHaveCount(0);
-    await expect(page.getByText("Six boards", { exact: true })).toBeVisible();
+    await expect(page.getByText("Seven exams", { exact: true })).toBeVisible();
     await expect(page.getByText("A rationale", { exact: true })).toBeVisible();
     await expect(page.getByText("A roadmap", { exact: true })).toBeVisible();
     await expect(page.getByText("One full-length exam is included in the trial.")).toHaveCount(0);

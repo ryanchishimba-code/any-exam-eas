@@ -18,9 +18,12 @@
   color: #0f766e;
 }
 
-.why-aee h2 {
+.why-aee h2,
+:root[data-theme="dark"] .why-aee h2,
+[data-theme="dark"] .why-aee h2 {
   margin: 0.45rem 0 0;
   max-width: 18ch;
+  color: #0f172a;
   font-size: clamp(1.7rem, 4vw, 2.4rem);
   font-weight: 750;
   letter-spacing: -0.03em;

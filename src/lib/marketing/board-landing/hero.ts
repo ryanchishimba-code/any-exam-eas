@@ -1,6 +1,7 @@
 import { TRIAL_DAYS } from "@/lib/billing-config";
 import {
   formatExactQuestionCount,
+  formatRoundedDownQuestionCount,
   servedQuestionCount,
   type BoardQuestionUnits,
 } from "@/lib/counts";
@@ -29,12 +30,13 @@ export function boardLandingTrustPills(): string[] {
 export function boardHeroOffer(
   _examKey: ExamSeoKey,
   units: BoardQuestionUnits | null,
-  options?: { questionNoun?: string }
+  options?: { questionNoun?: string; rounded?: boolean }
 ): NonNullable<BoardLandingModel["heroOffer"]> {
   const price = formatMonthlyPrice("pro");
   const noun = options?.questionNoun ?? "questions";
+  const formatCount = options?.rounded ? formatRoundedDownQuestionCount : formatExactQuestionCount;
   return {
-    liveQuestions: units ? formatExactQuestionCount(servedQuestionCount(units)) : null,
+    liveQuestions: units ? formatCount(servedQuestionCount(units)) : null,
     proPrice: `${price}/mo`,
     questionNoun: noun,
     trialLine: formatLandingHeroTrialLine(),

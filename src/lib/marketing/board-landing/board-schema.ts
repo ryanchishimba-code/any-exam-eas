@@ -24,6 +24,8 @@ export function boardLandingBaseGraph(input: {
   trialHref: string;
   faqs: { question: string; answer: string }[];
   pageName: string;
+  /** Board share card, when one exists. Falls back to the site image. */
+  courseImagePath?: string;
 }): GraphNode[] {
   const site = getSiteUrl();
   const pageUrl = absoluteUrl(input.pagePath);
@@ -47,7 +49,7 @@ export function boardLandingBaseGraph(input: {
       description: input.productDescription,
       url: pageUrl,
       providerUrl: site,
-      image: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
+      image: absoluteUrl(input.courseImagePath ?? DEFAULT_OG_IMAGE_PATH),
       offers: {
         price: TIER_MONTHLY_USD.pro.toFixed(2),
         priceCurrency: "USD",

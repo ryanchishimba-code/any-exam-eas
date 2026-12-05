@@ -1,11 +1,8 @@
 import type { LandingSuccessStory } from "@/lib/landing/content";
 import { testimonialsForBoard } from "@/lib/marketing/why-trust-it";
 import type { ExamSeoKey } from "@/lib/seo/exam-config";
-import {
-  CONSENTED_TESTIMONIAL_SEEDS,
-  FOUNDER_NOTE,
-  PANCE_LANDING_HIDDEN_TESTIMONIAL_NAMES,
-} from "@/lib/testimonials/consented-seed";
+import { PANCE_PUBLIC_QUOTE } from "@/lib/marketing/board-landing/board-hero-marketing";
+import { CONSENTED_TESTIMONIAL_SEEDS, FOUNDER_NOTE } from "@/lib/testimonials/consented-seed";
 function initialsFor(name: string): string {
   return name
     .split(/\s+/)
@@ -72,12 +69,11 @@ export function landingTestimonialStories(
   const merged = mergeBoardTestimonials(published);
   let pool =
     examKey && examKey.length > 0 ? testimonialsForBoard(merged, examKey) : merged;
-  const hidden = new Set(
-    examKey === "pance"
-      ? PANCE_LANDING_HIDDEN_TESTIMONIAL_NAMES.map((name) => name.trim().toLowerCase())
-      : []
-  );
-  hidden.add("steven");
-  pool = pool.filter((story) => !hidden.has(story.name.trim().toLowerCase()));
-  return pool.slice(0, 3).map(toCard);
+  const allowed = new Set(["nathan c.", "priscilla j.", "n., pa"]);
+  pool = pool.filter((story) => allowed.has(story.name.trim().toLowerCase()));
+  return pool.slice(0, 3).map((story) => {
+    const card = toCard(story);
+    if (card.name === "N., PA") return { ...card, quote: PANCE_PUBLIC_QUOTE };
+    return card;
+  });
 }

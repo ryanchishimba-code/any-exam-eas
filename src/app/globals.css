@@ -2075,6 +2075,11 @@ body {
   -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
+.aee-nav.apple-glass:not(.aee-nav--over-photo) {
+  background: #ffffff;
+  background-color: #ffffff;
+}
+
 .aee-mobile-nav-panel {
   background-color: #ffffff;
   color: #0f172a;
@@ -2174,6 +2179,11 @@ body {
 [data-theme="dark"] .aee-nav.aee-nav--on-hero {
   background: rgba(7, 26, 44, 0.96);
   border-bottom-color: rgba(226, 232, 240, 0.18);
+}
+
+[data-theme="dark"] .aee-nav.apple-glass:not(.aee-nav--over-photo) {
+  background: #071a2c;
+  background-color: #071a2c;
 }
 
 [data-theme="dark"] .aee-nav-link {

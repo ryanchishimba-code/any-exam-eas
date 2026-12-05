@@ -112,7 +112,7 @@ export function boardPainPoints(slug: BoardSlug): BoardPainPoint[] {
           id: "cost",
           shortLabel: "Short QBank cost",
           worry: "Short-access QBanks are pricey",
-          fix: "One AnyExamEasy plan covers NAPLEX and five other boards.",
+          fix: "One AnyExamEasy plan covers NAPLEX and six other exams, including MPJE.",
         },
       ];
     case "usmle":
@@ -154,7 +154,7 @@ export function boardPainPoints(slug: BoardSlug): BoardPainPoint[] {
           id: "cost",
           shortLabel: "Another subscription",
           worry: "Another single-exam subscription",
-          fix: "FNP prep shares one AnyExamEasy plan with five other boards.",
+          fix: "FNP prep shares one AnyExamEasy plan with six other exams, including MPJE.",
         },
       ];
     case "pance":

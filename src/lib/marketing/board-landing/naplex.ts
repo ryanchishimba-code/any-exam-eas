@@ -3,6 +3,7 @@ import { TRIAL_DAYS, TRIAL_LIFETIME_QUESTIONS } from "@/lib/billing-config";
 import {
   formatBoardQuestionSentence,
   formatExactQuestionCount,
+  formatRoundedDownQuestionCount,
   servedQuestionCount,
   type BoardQuestionUnits,
 } from "@/lib/counts";
@@ -98,7 +99,6 @@ export function buildNaplexLandingMetadata(): Metadata {
       "NAPLEX qbank",
       "NAPLEX calculations",
       "pharmacy practice questions",
-      "how to pass NAPLEX first try",
       "free NAPLEX practice question",
       "NAPLEX question bank",
     ]),
@@ -149,7 +149,7 @@ function naplexFaqs(units: BoardQuestionUnits | null): { question: string; answe
     },
     {
       question: "How much does NAPLEX prep cost?",
-      answer: `AnyExamEasy Pro is ${price} a month and includes NAPLEX with five other boards after your ${TRIAL_DAYS}-day free trial.`,
+      answer: `AnyExamEasy Pro is ${price} a month and includes NAPLEX and six other exams, including MPJE, after your ${TRIAL_DAYS}-day free trial.`,
     },
     {
       question: "Can I try a free NAPLEX practice question before I pay?",
@@ -167,7 +167,7 @@ function naplexStats(
   bankTypes: Record<string, number>
 ): { value: string; label: string }[] {
   if (!units) return [];
-  const stats = [{ value: formatExactQuestionCount(servedQuestionCount(units)), label: "Questions" }];
+  const stats = [{ value: formatRoundedDownQuestionCount(servedQuestionCount(units)), label: "Questions" }];
   const vignettes = bankTypes.vignette ?? 0;
   if (vignettes > 0) {
     stats.push({ value: formatExactQuestionCount(vignettes), label: "Patient vignettes" });
@@ -193,7 +193,10 @@ export function buildNaplexLandingModel(input: {
     bankTypes: input.bankTypes,
     quickBite,
   });
-  const heroOffer = boardHeroOffer("naplex", units, { questionNoun: "NAPLEX questions" });
+  const heroOffer = boardHeroOffer("naplex", units, {
+    questionNoun: "NAPLEX questions",
+    rounded: true,
+  });
   const heroChips = boardHeroChips(
     heroOffer,
     "Calculation walkthroughs and distractor reasons on scored pharmacy items.",
@@ -216,9 +219,10 @@ export function buildNaplexLandingModel(input: {
     pagePath: "/naplex",
     breadcrumbName: "NAPLEX",
     pageName: naplexMetaTitle(),
-    productDescription: `NAPLEX practice questions, pharmacy calculations, and five other boards on one plan at ${price}/mo.`,
+    productDescription: `NAPLEX practice questions, pharmacy calculations, and six other exams, including MPJE, on one plan at ${price}/mo.`,
     trialHref,
     faqs,
+    courseImagePath: "/images/og/naplex.jpg",
   });
   if (video) graph.push(video);
   const visuals = buildBoardVisuals({
@@ -243,13 +247,13 @@ export function buildNaplexLandingModel(input: {
     stats: naplexStats(units, input.degraded ? {} : input.bankTypes),
     countLine: null,
     priceHeading: "Simple pricing.",
-    priceLede: `Pro is ${price} a month for NAPLEX and five other boards after your ${TRIAL_DAYS}-day trial.`,
+    priceLede: `Pro is ${price} a month for NAPLEX and six other exams, including MPJE, after your ${TRIAL_DAYS}-day trial.`,
     prices: [
       {
         id: "ours",
         label: "AnyExamEasy Pro",
         amount: `${price}/mo`,
-        detail: `${TRIAL_DAYS}-day free trial · six boards · cancel anytime`,
+        detail: `${TRIAL_DAYS}-day free trial · seven exams, including MPJE · cancel anytime`,
         featured: true,
       },
     ],
