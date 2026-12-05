@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getFieldSubject } from "@/lib/field-subjects";
 import { withDbRetry } from "@/lib/db";
+import { nulQueryResponse, searchParamsContainNul } from "@/lib/http/reject-nul-query";
 import {
   countActiveQuestions,
   countBlueprintAreaQuestions,
@@ -60,6 +61,7 @@ export async function GET(req: Request) {
   const userAccess = premium.access;
 
   const { searchParams } = new URL(req.url);
+  if (searchParamsContainNul(searchParams)) return nulQueryResponse();
   const field = searchParams.get("field");
   const subjectId = searchParams.get("subjectId");
   const mode = searchParams.get("mode");

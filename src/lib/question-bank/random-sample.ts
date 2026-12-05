@@ -9,17 +9,43 @@ type BankRow = Parameters<
 const LARGE_POOL_THRESHOLD = 1500;
 const MAX_OFFSET_SCAN = 400;
 
-/** Pseudo-random CUID between bounds for indexed `id >= probe` seeks. */
-function randomIdBetween(minId: string, maxId: string): string {
+/**
+ * Character code at `index`, or null when that side of the id is shorter.
+ * `charCodeAt` past the end is NaN, and `NaN ?? 0` stays NaN. `String.fromCharCode(NaN)`
+ * is a NUL byte. Postgres then rejects the probe with 22021.
+ */
+function codeAt(id: string, index: number): number | null {
+  if (index < 0 || index >= id.length) return null;
+  const code = id.charCodeAt(index);
+  if (!Number.isFinite(code) || code <= 0) return null;
+  return code;
+}
+
+/**
+ * Sortable id between two real ids, for an indexed `id >= probe` seek.
+ * The result never contains a NUL, even when the ids have different lengths.
+ */
+export function idProbeBetween(minId: string, maxId: string): string {
   const len = Math.max(minId.length, maxId.length);
   let out = "";
   for (let i = 0; i < len; i++) {
-    const a = minId.charCodeAt(i) ?? 0;
-    const b = maxId.charCodeAt(i) ?? 0;
+    const a = codeAt(minId, i);
+    const b = codeAt(maxId, i);
+    if (a == null && b == null) break;
+    if (a == null) {
+      out += maxId[i]!;
+      continue;
+    }
+    if (b == null) {
+      out += minId[i]!;
+      continue;
+    }
     const lo = Math.min(a, b);
     const hi = Math.max(a, b);
-    out += String.fromCharCode(lo + Math.floor(Math.random() * Math.max(1, hi - lo + 1)));
+    const code = lo + Math.floor(Math.random() * (hi - lo + 1));
+    out += String.fromCharCode(code > 0 ? code : lo);
   }
+  if (!out || out.includes("\u0000")) return minId;
   return out;
 }
 
@@ -69,7 +95,7 @@ export async function pickRandomStartId(
   if (!maxId || minId === maxId) return minId;
 
   for (let attempt = 0; attempt < 5; attempt++) {
-    const probe = randomIdBetween(minId, maxId);
+    const probe = idProbeBetween(minId, maxId);
     const hit = await prisma.questionBankItem.findFirst({
       where: { AND: [where, { id: { gte: probe } }] },
       select: { id: true },
@@ -140,7 +166,7 @@ async function scatterStartIds(
 
   const starts: string[] = [];
   for (let attempt = 0; attempt < windows; attempt++) {
-    const probe = randomIdBetween(minId, maxId);
+    const probe = idProbeBetween(minId, maxId);
     const hit = await prisma.questionBankItem.findFirst({
       where: { AND: [where, { id: { gte: probe } }] },
       select: { id: true },
