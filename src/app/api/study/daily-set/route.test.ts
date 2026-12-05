@@ -5,6 +5,7 @@ import { getFieldMetaById } from "@/lib/fields";
 import { applyRevealedAnswer } from "@/lib/questions/apply-revealed-answer";
 import { createStudySession } from "@/lib/questions/session-engine";
 import { examQuestionToStudy, isAnswerCorrect } from "@/lib/questions/prepare";
+import { servedQuestionToRaw } from "@/lib/questions/served-question";
 import type { BankItem } from "@/lib/question-bank";
 import type { RawQuestionInput } from "@/lib/questions/types";
 
@@ -71,6 +72,7 @@ const NORMAL: BankItem = {
   explanation: "Cultures come before antibiotics.",
   subjectId: "safety",
   itemType: "mcq",
+  references: [{ label: "Surviving Sepsis Campaign" }],
 };
 
 const LOCKED: BankItem = {
@@ -188,19 +190,13 @@ describe("POST /api/study/daily-set option shuffle", () => {
     expect(pinned?.options).toEqual(seeded(PINNED, 2).options);
     for (const question of first.questions) expect(question.correctAnswer).toBe("");
 
-    const raw: RawQuestionInput[] = first.questions.map((question, index) => ({
-      id: index + 1,
-      question: question.question || question.stem || "",
-      options: question.options ?? [],
-      correctAnswer: question.correctAnswer || (question.correctAnswers ?? []).join(", "),
-      explanation: question.explanation ?? "",
-      field: FIELD_LABEL,
-      subjectId: question.subjectId ?? MIXED_SUBJECT_ID,
-      bankItemId: question.bankItemId ?? first.bankItemIds[index] ?? question.id,
-      type: (question.type as RawQuestionInput["type"]) ?? "multiple_choice",
-      vignette: question.vignette,
-      tags: question.tags,
-    }));
+    const raw: RawQuestionInput[] = first.questions.map((question, index) =>
+      servedQuestionToRaw(question, index, {
+        field: FIELD_LABEL,
+        subjectId: question.subjectId ?? MIXED_SUBJECT_ID,
+        bankItemId: question.bankItemId ?? first.bankItemIds[index] ?? question.id,
+      })
+    );
     const session = createStudySession({
       questions: raw,
       field: FIELD_LABEL,
@@ -211,6 +207,9 @@ describe("POST /api/study/daily-set option shuffle", () => {
 
     for (const item of ITEMS) {
       const played = session.questions.find((question) => question.bankItemId === item.id);
+      if (item.id === NORMAL.id) {
+        expect(played?.sourceLabel).toBe("Surviving Sepsis Campaign");
+      }
       expect(played?.options).toEqual(expect.arrayContaining(item.options));
       expect(played?.options).toHaveLength(item.options.length);
       const reveal = await postReveal(

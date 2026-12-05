@@ -2,6 +2,27 @@ import type { StudyQuestion, StudySessionState } from "./types";
 
 const PREFIX = "aee-study-v1";
 
+/** Question-bank query key for the in-progress sitting. Back restores this id. */
+export const STUDY_SESSION_QUERY = "session";
+
+/**
+ * Put the sitting id on the question-bank URL without a navigation.
+ * The page can reload the local copy after a same-tab link and Back.
+ */
+export function pinStudySessionInUrl(sessionId: string): void {
+  if (typeof window === "undefined" || !sessionId) return;
+  try {
+    const url = new URL(window.location.href);
+    if (url.pathname !== "/question-bank") return;
+    if (url.searchParams.get(STUDY_SESSION_QUERY) === sessionId) return;
+    url.searchParams.set(STUDY_SESSION_QUERY, sessionId);
+    const next = `${url.pathname}${url.search}${url.hash}`;
+    window.history.replaceState(window.history.state, "", next);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function persistSessionLocally(
   session: StudySessionState,
   questions: StudyQuestion[]
@@ -32,6 +53,24 @@ export function loadSessionLocally(
     return parsed;
   } catch {
     return null;
+  }
+}
+
+/** Drop the pinned sitting so an explicit exit stays on the setup screen. */
+export function clearPinnedStudySession(sessionId?: string | null): void {
+  if (typeof window === "undefined") return;
+  try {
+    const url = new URL(window.location.href);
+    const pinned = url.searchParams.get(STUDY_SESSION_QUERY);
+    const id = sessionId || pinned;
+    if (id) clearSessionLocally(id);
+    if (pinned && pinned !== id) clearSessionLocally(pinned);
+    if (url.pathname === "/question-bank" && pinned) {
+      url.searchParams.delete(STUDY_SESSION_QUERY);
+      window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+    }
+  } catch {
+    /* ignore */
   }
 }
 

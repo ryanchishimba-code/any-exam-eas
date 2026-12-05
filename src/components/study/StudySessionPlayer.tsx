@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { GeneratedExam } from "@/lib/ai";
 import {
   advanceSession,
@@ -35,7 +35,7 @@ import {
   parseMatrixKey,
   toggleBowTieSelection,
 } from "@/lib/questions/ngn-structures";
-import { persistSessionLocally } from "@/lib/questions/storage";
+import { persistSessionLocally, pinStudySessionInUrl } from "@/lib/questions/storage";
 import {
   persistCompletedStudySession,
   saveStudySessionRemote,
@@ -127,6 +127,8 @@ type Props = {
   reviewQueue?: boolean;
   /** NGN or case deliberate practice. Persisted onto each saved attempt. */
   practiceFormat?: "ngn" | "case";
+  /** Local copy restored after the student leaves and comes back. */
+  resume?: { session: StudySessionState; questions: StudyQuestion[] } | null;
 };
 
 function liveQuestionTopic(question: {
@@ -152,9 +154,13 @@ export function StudySessionPlayer({
   returnTo,
   reviewQueue = false,
   practiceFormat,
+  resume = null,
 }: Props) {
   useHoldPracticeSession();
   const initial = useMemo(() => {
+    if (resume && resume.questions.length > 0) {
+      return { session: resume.session, questions: resume.questions };
+    }
     try {
       const created = createStudySession({
         questions: rawQuestions,
@@ -195,10 +201,16 @@ export function StudySessionPlayer({
         questions: [] as StudyQuestion[],
       };
     }
-  }, [rawQuestions, field, subjectId, sourceType, sourceId, mode, adaptiveMeta, timedSessionSeconds, practiceFormat]);
+  }, [rawQuestions, field, subjectId, sourceType, sourceId, mode, adaptiveMeta, timedSessionSeconds, practiceFormat, resume]);
 
   const [sessionState, setSessionState] = useState<StudySessionState>(initial.session);
   const [questionList, setQuestionList] = useState<StudyQuestion[]>(initial.questions);
+
+  useLayoutEffect(() => {
+    if (questionList.length === 0) return;
+    persistSessionLocally(sessionState, questionList);
+    pinStudySessionInUrl(sessionState.sessionId);
+  }, [sessionState, questionList]);
   const [scoreError, setScoreError] = useState<string | null>(null);
 
   const [selected, setSelected] = useState<string[]>([]);

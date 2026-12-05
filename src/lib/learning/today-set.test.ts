@@ -6,6 +6,7 @@ import {
   TODAY_SET_DEFAULT_SIZE,
   applyQuestionAllowance,
   calendarDateKey,
+  startOfCalendarDay,
   composeTodaySet,
   computeDailyHabitStreak,
   dailyGoalProgress,
@@ -26,6 +27,19 @@ import {
   todayUnseenNeeded,
   weakestTopicFromOutcomes,
 } from "@/lib/learning/today-set";
+
+describe("startOfCalendarDay", () => {
+  it("starts at local midnight, including after UTC has moved to the next date", () => {
+    const evening = new Date("2026-09-26T03:00:00.000Z");
+    const start = startOfCalendarDay(evening, "America/Chicago");
+    expect(calendarDateKey(evening, "America/Chicago")).toBe("2026-09-25");
+    expect(calendarDateKey(start, "America/Chicago")).toBe("2026-09-25");
+    expect(start.getTime()).toBeLessThanOrEqual(evening.getTime());
+    expect(calendarDateKey(new Date(start.getTime() - 1000), "America/Chicago")).toBe("2026-09-24");
+    const morning = new Date("2026-09-25T15:00:00.000Z");
+    expect(morning.getTime()).toBeGreaterThanOrEqual(start.getTime());
+  });
+});
 
 describe("resolveTodaySetSize", () => {
   it("defaults to 25 when no goal is stored", () => {

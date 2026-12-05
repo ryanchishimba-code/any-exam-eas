@@ -36,6 +36,7 @@ import {
   recountTodayMix,
   resolveStudyTimeZone,
   resolveTodaySetSize,
+  startOfCalendarDay,
   todaySetAnsweredCount,
   todaySetRandom,
   todayUnseenNeeded,
@@ -615,7 +616,15 @@ export async function loadTodaySetPreview(params: {
   void params.questionsDone;
   const target = resolveTodaySetSize(params.goals);
   const allowance = questionAllowanceFromUsage(usage);
-  const size = applyQuestionAllowance(target, allowance);
+  const capped = applyQuestionAllowance(target, allowance);
+  // The first preview stores today's ids. Serving that sitting spends allowance,
+  // and a later preview must not refit the same set down to whatever is left.
+  // That refit is what cleared the mix line and left the ring at 0 of 25.
+  const storedToday = habitReadable
+    ? readStoredTodaySetForDate(metadata, params.fieldId, today)
+    : null;
+  const assignedSize = storedToday && storedToday.requestedSize > 0 ? storedToday.requestedSize : 0;
+  const size = assignedSize > 0 ? Math.max(capped, Math.min(target, assignedSize)) : capped;
 
   if (size <= 0) {
     const streakDays = habitReadable
@@ -648,21 +657,26 @@ export async function loadTodaySetPreview(params: {
     now,
     timeZone: params.timeZone,
   });
-  const todayStart = new Date(now);
-  todayStart.setUTCHours(0, 0, 0, 0);
-  const attemptRows = await prisma.questionAttempt.findMany({
-    where: {
-      userId: params.userId,
-      fieldId: params.fieldId,
-      bankItemId: { in: served.mix.ids },
-      createdAt: { gte: todayStart },
-    },
-    select: { bankItemId: true },
-    distinct: ["bankItemId"],
-  });
+  const todayStart = startOfCalendarDay(now, params.timeZone);
+  const fieldIds = reviewFieldIdsForQuery(params.fieldId);
+  const setIds = served.mix.ids;
+  const attemptRows =
+    setIds.length === 0 || fieldIds.length === 0
+      ? []
+      : await prisma.questionAttempt.findMany({
+          where: {
+            userId: params.userId,
+            fieldId: { in: fieldIds },
+            createdAt: { gte: todayStart },
+            OR: [{ bankItemId: { in: setIds } }, { questionKey: { in: setIds } }],
+          },
+          select: { bankItemId: true, questionKey: true },
+        });
   const questionsDone = todaySetAnsweredCount(
-    served.mix.ids,
-    attemptRows.map((row) => row.bankItemId).filter((id): id is string => Boolean(id))
+    setIds,
+    attemptRows.flatMap((row) =>
+      [row.bankItemId, row.questionKey].filter((id): id is string => Boolean(id))
+    )
   );
   const servedSize = served.mix.ids.length;
   const targetMet = servedSize > 0 && questionsDone >= servedSize;

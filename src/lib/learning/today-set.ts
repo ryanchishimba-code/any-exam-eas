@@ -566,6 +566,24 @@ export function resolveStudyTimeZone(input?: string | null): string {
   }
 }
 
+/**
+ * UTC instant when the study-timezone calendar day containing `now` began.
+ * Attempt counts use this, not UTC midnight, so a morning answer in Chicago
+ * still belongs to that local day after UTC has rolled over.
+ */
+export function startOfCalendarDay(now: Date, timeZone?: string | null): Date {
+  const zone = resolveStudyTimeZone(timeZone);
+  const today = calendarDateKey(now, zone);
+  let lo = now.getTime() - 48 * 60 * 60 * 1000;
+  let hi = now.getTime();
+  while (hi - lo > 1) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (calendarDateKey(new Date(mid), zone) === today) hi = mid;
+    else lo = mid;
+  }
+  return new Date(hi);
+}
+
 /** YYYY-MM-DD in the study timezone. Invalid zones use America/Chicago. */
 export function calendarDateKey(now: Date, timeZone?: string | null): string {
   const zone = resolveStudyTimeZone(timeZone);

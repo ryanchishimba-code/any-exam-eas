@@ -52,6 +52,8 @@ export async function GET(req: Request) {
       {
         fieldId: preview.fieldId,
         target: preview.target,
+        size: preview.size,
+        questionsDone: preview.questionsDone,
         mixLine: preview.mixLine,
         reviewCount: preview.reviewCount,
         newCount: preview.newCount,
