@@ -6,6 +6,7 @@ import {
   formatHomeHeroSubline,
   HOME_FOUNDER_ATTRIBUTION,
   HOME_FOUNDER_QUOTE,
+  HOME_HERO_DISPLAY,
   HOME_PRACTICE_HEADLINE,
   HOME_READINESS_HEADING,
   HOME_READINESS_LINE,
@@ -104,13 +105,14 @@ describe("legal copy", () => {
 describe("home legal copy", () => {
   it("keeps the home headline and practice estimate in the shared module", () => {
     expect(HOME_PRACTICE_HEADLINE).toBe(
-      "Built for your exam, from the first question to test day."
+      "Practice questions for NCLEX, NAPLEX, USMLE, PANCE, FNP, and NPTE-PT"
     );
+    expect(HOME_HERO_DISPLAY).toBe("Walk into test day ready.");
     expect(HOME_FOUNDER_QUOTE).toBe("Studying for boards is hard enough.");
     expect(HOME_FOUNDER_ATTRIBUTION).toBe("— Founder");
     expect(HOME_FOUNDER_ATTRIBUTION).not.toMatch(/Chishimba|Ryan/i);
     expect(formatHomeHeroSubline("43,300+")).toBe(
-      "NCLEX, NAPLEX, USMLE, PANCE, FNP, and NPTE questions."
+      "Board-style questions with a rationale for every choice."
     );
     expect(HOME_READINESS_HEADING).toMatch(/practice estimate/i);
     expect(HOME_READINESS_LINE).toMatch(/questions you answer/i);

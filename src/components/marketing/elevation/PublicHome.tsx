@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { HomeFeatureCarousel } from "@/components/marketing/elevation/HomeFeatureCarousel";
 import { MarketingHeroActions } from "@/components/marketing/MarketingHeroActions";
-import type { BoardFeatureCard } from "@/lib/marketing/board-landing/board-features";
 import { HomeQuickBites } from "@/components/marketing/elevation/HomeQuickBites";
 import { HomeFreeQuizSection } from "@/components/marketing/free-quiz/HomeFreeQuizSection";
 import { HomeStickyCta } from "@/components/marketing/elevation/HomeStickyCta";
@@ -21,18 +19,14 @@ import {
   formatHomeHeroSubline,
   HOME_FOUNDER_ATTRIBUTION,
   HOME_FOUNDER_QUOTE,
+  HOME_HERO_DISPLAY,
+  HOME_PRACTICE_HEADLINE,
 } from "@/lib/marketing/legal-copy";
 import { examMarketingPath, type ExamSeoKey } from "@/lib/seo/exam-config";
 import { ROUTES } from "@/lib/routes";
 import { LandingCta } from "@/components/landing/LandingCta";
 import { WhyAnyExamEasy } from "@/components/marketing/WhyAnyExamEasy";
 import { MarketingPhotoHero, MarketingPhotoHeroCopy } from "@/components/marketing/MarketingPhotoHero";
-
-/** First-screen board tiles. Labels match the hero; hrefs are the public board pages. */
-const HOME_HERO_EYEBROW =
-  "Practice questions for NCLEX, NAPLEX, USMLE, PANCE, FNP, and NPTE-PT";
-
-const HOME_HERO_DISPLAY = "Walk into test day ready.";
 
 const HOME_PROOF_NAMES = ["Nathan C.", "Priscilla J.", "N., PA"] as const;
 
@@ -46,14 +40,12 @@ const HERO_BOARD_TILES: { slug: ExamSeoKey; label: string }[] = [
 ];
 
 export function PublicHome({
-  proof,
-  featureCards = [],
+  proof: _proof,
   heroQuestionCountLabel = null,
 }: {
   proof?: ReactNode;
   ngnCaseStudies?: boolean;
   heroBand?: unknown;
-  featureCards?: BoardFeatureCard[];
   /** Floored live total — same label family as homepage metadata. */
   heroQuestionCountLabel?: string | null;
 }) {
@@ -70,11 +62,11 @@ export function PublicHome({
         heroId="home"
         className="home-hero"
         ariaLabelledBy="hero-heading"
-        trail={proof}
+        trail={null}
       >
         <MarketingPhotoHeroCopy
           headingId="hero-heading"
-          title={HOME_HERO_EYEBROW}
+          title={HOME_PRACTICE_HEADLINE}
           displayLine={HOME_HERO_DISPLAY}
           subline={heroSubline}
           extra={
@@ -132,17 +124,7 @@ export function PublicHome({
         </section>
       ) : null}
 
-      <WhyAnyExamEasy trialHref={LANDING_TRIAL_HREF} showQuotes={false} />
-
-      {featureCards.length > 0 ? (
-        <div className="home-features board-landing">
-          <HomeFeatureCarousel
-            cards={featureCards.filter((card) =>
-              ["six-boards", "explained", "how-to-pass"].includes(card.id)
-            )}
-          />
-        </div>
-      ) : null}
+      <WhyAnyExamEasy trialHref={LANDING_TRIAL_HREF} showQuotes={false} home />
 
       <HomeQuickBites />
 

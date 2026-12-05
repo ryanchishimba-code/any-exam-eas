@@ -1302,12 +1302,19 @@
   color: #ffffff;
 }
 
+.home-offer-line,
+.home-visual .bl-hero-micro,
+.home-visual .home-hero__founder p {
+  letter-spacing: 0;
+}
+
 .home-offer-line {
   margin: 0.35rem 0 0;
-  max-width: 28rem;
+  max-width: 36rem;
   color: #e2e8f0;
-  font-size: 0.85rem;
-  line-height: 1.4;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  letter-spacing: 0;
 }
 
 .home-close .home-offer-line,
@@ -1316,13 +1323,27 @@
   text-align: center;
 }
 
-.home-hero-proof {
+.home-hero-proof.home-hero__proof {
   display: grid;
-  gap: 0.85rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
   width: 100%;
+  max-width: none;
   margin: 0;
-  padding: 44px max(1rem, calc((100% - 1120px) / 2)) 1.25rem;
+  padding: 44px max(1.25rem, calc((100% - 1120px) / 2)) 2rem;
   background: rgb(247, 251, 250);
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #0f172a;
+}
+
+@media (min-width: 900px) {
+  .home-hero-proof.home-hero__proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: start;
+  }
 }
 
 .home-hero-proof figure {
