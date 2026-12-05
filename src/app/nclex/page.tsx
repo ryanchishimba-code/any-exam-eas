@@ -16,7 +16,7 @@ import {
   nclexUnitsFromLandingCounts,
 } from "@/lib/marketing/nclex-landing-counts";
 import { loadPublicQuestionCounts } from "@/lib/marketing/public-question-count";
-import { servedQuestionCount } from "@/lib/counts";
+import { formatRoundedDownQuestionCount, servedQuestionCount } from "@/lib/counts";
 import { getCachedNclexTrustAudienceCount } from "@/lib/marketing/student-trust-count";
 import { getCachedPublishedTestimonials } from "@/lib/testimonials/published";
 
@@ -85,7 +85,14 @@ export default async function NclexHubPage() {
   return (
     <>
       <JsonLdScript data={full.jsonLd} />
-      <NclexBoardLanding model={render} />
+      <NclexBoardLanding
+        model={render}
+        questionCountLabel={
+          units && servedQuestionCount(units) > 0
+            ? formatRoundedDownQuestionCount(servedQuestionCount(units))
+            : null
+        }
+      />
     </>
   );
 }

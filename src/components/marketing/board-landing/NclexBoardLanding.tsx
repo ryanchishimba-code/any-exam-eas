@@ -2,7 +2,8 @@ import { BoardFeatureGrid } from "@/components/marketing/board-landing/BoardFeat
 import { BoardLandingHero } from "@/components/marketing/board-landing/BoardLandingHero";
 import { BoardLandingTestimonials } from "@/components/marketing/board-landing/BoardLandingTestimonials";
 import { BoardPainIcons } from "@/components/marketing/board-landing/BoardPainIcons";
-import { BoardStatStrip } from "@/components/marketing/board-landing/BoardStatStrip";
+import { NclexHeroStats } from "@/components/marketing/board-landing/NclexHeroStats";
+import { NclexWageChart } from "@/components/marketing/board-landing/NclexWageChart";
 import { NclexNgnTypeChart } from "@/components/marketing/board-landing/NclexNgnTypeChart";
 import { NclexReviewStrip } from "@/components/marketing/board-landing/NclexReviewStrip";
 import { NclexStudentTrustBadge } from "@/components/marketing/board-landing/NclexStudentTrustBadge";
@@ -22,7 +23,13 @@ import { SessionAwareTrialCta } from "@/components/marketing/SessionAwareTrialCt
 import { BOARD_PHOTO_HERO_TRIAL_LABEL } from "@/lib/marketing/home-cta";
 import { formatNclexHeroOfferLine } from "@/lib/site";
 
-export function NclexBoardLanding({ model }: { model: NclexBoardLandingRenderModel }) {
+export function NclexBoardLanding({
+  model,
+  questionCountLabel,
+}: {
+  model: NclexBoardLandingRenderModel;
+  questionCountLabel: string | null;
+}) {
   const stories = storiesBelowHero(model.stories, model.heroTestimonial?.quote);
 
   return (
@@ -39,6 +46,8 @@ export function NclexBoardLanding({ model }: { model: NclexBoardLandingRenderMod
         boardName={model.boardName}
         trialLabel={BOARD_PHOTO_HERO_TRIAL_LABEL}
         trialMicrocopy={formatNclexHeroOfferLine()}
+        companion={<NclexWageChart />}
+        afterHero={<NclexHeroStats questionLabel={questionCountLabel} />}
         trail={
           <>
       <NclexHeroSample trialHref={model.trialHref} />
@@ -46,10 +55,6 @@ export function NclexBoardLanding({ model }: { model: NclexBoardLandingRenderMod
       <div className="bl-band">
         <FreePracticeLink board="nclex" tone="text" />
       </div>
-      <div className="bl-band bl-band--stats">
-        <BoardStatStrip stats={model.stats} label={model.statsLabel} />
-      </div>
-
       <div className="bl-band bl-band--alt">
         <NclexReviewStrip />
         {stories.length > 0 ? (

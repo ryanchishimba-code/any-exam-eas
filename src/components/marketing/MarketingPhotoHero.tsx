@@ -21,6 +21,8 @@ type MarketingPhotoHeroProps = {
   foot?: ReactNode;
   /** Content after the hero copy that should still sit on the photo. */
   trail?: ReactNode;
+  /** Beside the copy on a wide screen, under it on a phone. */
+  companion?: ReactNode;
   /** Extra classes on the outer section (home keeps home-hero for existing hooks). */
   className?: string;
   ariaLabelledBy?: string;
@@ -71,6 +73,7 @@ export function MarketingPhotoHero({
   children,
   foot,
   trail,
+  companion,
   className = "",
   ariaLabelledBy,
 }: MarketingPhotoHeroProps) {
@@ -148,7 +151,10 @@ export function MarketingPhotoHero({
       <div className="mkt-photo-hero__photo" aria-hidden="true" />
       {deferPhoto ? <DeferredHeroPhoto heroId={heroId} /> : null}
       <div className="mkt-photo-hero__scrim" aria-hidden="true" />
-      <div className="mkt-photo-hero__inner">{children}</div>
+      <div className={`mkt-photo-hero__inner${companion ? " mkt-photo-hero__inner--split" : ""}`}>
+        {children}
+        {companion}
+      </div>
       {foot}
       {trail ? <div className="mkt-photo-hero__trail">{trail}</div> : null}
     </section>

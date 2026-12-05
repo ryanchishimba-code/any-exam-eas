@@ -29,6 +29,10 @@ export type BoardLandingHeroProps = {
   trialLabel?: string;
   /** One line under the trial button. */
   trialMicrocopy?: string;
+  /** Right side of the photo on desktop, under the button on a phone. */
+  companion?: ReactNode;
+  /** First band after the photo. */
+  afterHero?: ReactNode;
 };
 
 export function BoardLandingHero({
@@ -45,12 +49,16 @@ export function BoardLandingHero({
   signedIn = false,
   trialLabel,
   trialMicrocopy,
+  companion,
+  afterHero,
 }: BoardLandingHeroProps) {
   return (
     <>
       <MarketingPhotoHero
         heroId={photoHeroId}
+        className={companion ? "mkt-photo-hero--with-companion" : ""}
         ariaLabelledBy="board-hero-heading"
+        companion={companion}
         foot={
           <BoardHeroFoot
             testimonial={testimonial}
@@ -83,6 +91,7 @@ export function BoardLandingHero({
           }
         />
       </MarketingPhotoHero>
+      {afterHero}
       <nav className="bl-band bl-band--stats" aria-label="AnyExamEasy">
         <Link href="/about">About AnyExamEasy</Link>
         <span aria-hidden> · </span>
