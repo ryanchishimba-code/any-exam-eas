@@ -4,7 +4,8 @@ import { cn } from "@/lib/utils";
 import { PRACTICE_PROGRESS_LABEL } from "@/lib/site";
 
 type Props = {
-  score: number;
+  /** Null hides the percent. A short sample is not a score. */
+  score: number | null;
   size?: number;
   stroke?: number;
   label?: string;
@@ -18,9 +19,10 @@ export function ReadinessRing({
   label = PRACTICE_PROGRESS_LABEL,
   className,
 }: Props) {
+  const released = score != null && Number.isFinite(score);
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
-  const pct = Math.min(100, Math.max(0, score));
+  const pct = released ? Math.min(100, Math.max(0, score)) : 0;
   const offset = c - (pct / 100) * c;
 
   return (
@@ -49,7 +51,9 @@ export function ReadinessRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-xl font-semibold tabular-nums text-[var(--color-ink)]">{pct}%</span>
+        <span className="text-xl font-semibold tabular-nums text-[var(--color-ink)]">
+          {released ? `${Math.round(pct)}%` : "—"}
+        </span>
       </div>
       <span className="mt-1 text-[10px] font-medium uppercase tracking-wide text-[var(--color-ink-muted)]">
         {label}

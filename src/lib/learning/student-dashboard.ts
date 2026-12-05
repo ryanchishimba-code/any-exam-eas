@@ -671,6 +671,8 @@ export async function getStudentDashboardData(
 
 export type LibraryHubStats = {
   readinessScore: number;
+  /** Saved answers on this board. The percent stays hidden below the shared minimum. */
+  answerCount: number;
   studyStreakDays: number;
   overallAccuracy: number | null;
   motivationalMessage: string;
@@ -683,7 +685,7 @@ export async function getLibraryHubStats(
 ): Promise<LibraryHubStats> {
   const scopeKey = fieldIds?.length ? fieldIds.join(",") : "all";
   return cacheGetOrSet(
-    cacheKey(["library-hub-stats", userId, scopeKey]),
+    cacheKey(["library-hub-stats-v2", userId, scopeKey]),
     CACHE_TTL.learningDashboard,
     async () => {
       const scoped = Boolean(fieldIds && fieldIds.length > 0);
@@ -712,6 +714,7 @@ export async function getLibraryHubStats(
 
       return {
         readinessScore,
+        answerCount: totalAttempts,
         studyStreakDays: profile.studyStreakDays,
         overallAccuracy,
         motivationalMessage: buildMotivationalMessage(

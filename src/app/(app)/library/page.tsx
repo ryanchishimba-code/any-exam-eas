@@ -66,6 +66,7 @@ async function LibraryContent({
   const weakTopicsSlice = weakTopics.slice(0, 6);
   const hubStats: LibraryHubStats = {
     readinessScore: hubStatsRaw.readinessScore,
+    answerCount: hubStatsRaw.answerCount,
     studyStreakDays: hubStatsRaw.studyStreakDays,
     overallAccuracy: hubStatsRaw.overallAccuracy,
     motivationalMessage: hubStatsRaw.motivationalMessage,

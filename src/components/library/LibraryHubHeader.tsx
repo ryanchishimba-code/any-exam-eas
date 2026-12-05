@@ -5,10 +5,12 @@ import { EXAM_CATALOG } from "@/lib/edtech/exams";
 import { EXAM_SELECTION_THEMES } from "@/lib/edtech/exam-selection-theme";
 import { libUi } from "@/lib/library/library-ui";
 import type { ExamSlug } from "@/types/edtech";
+import { formatPracticeProgress } from "@/lib/learning/practice-measure";
 import { cn } from "@/lib/utils";
 
 export type LibraryHubStats = {
   readinessScore: number;
+  answerCount?: number;
   studyStreakDays: number;
   overallAccuracy: number | null;
   motivationalMessage: string;
@@ -44,7 +46,11 @@ export function LibraryHubHeader({
       </div>
 
       <div className={cn(libUi.chipRow, "w-full sm:w-auto sm:flex-wrap")}>
-        <StatPill icon={Target} label="Practice" value={`${stats.readinessScore}%`} />
+        <StatPill
+          icon={Target}
+          label="Practice"
+          value={formatPracticeProgress(stats.readinessScore, stats.answerCount ?? 0)}
+        />
         <StatPill icon={Flame} label="Streak" value={`${stats.studyStreakDays}d`} />
         {stats.overallAccuracy != null ? (
           <StatPill icon={TrendingUp} label="Accuracy" value={`${stats.overallAccuracy}%`} />

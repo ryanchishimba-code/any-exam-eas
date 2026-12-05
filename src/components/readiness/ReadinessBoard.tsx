@@ -53,6 +53,11 @@ export type ReadinessPracticeProof = {
   /** Same "n of 3 practice goals met" line as the dashboard. */
   headline: string;
   score: number;
+  scoreReleased?: boolean;
+  measureLine?: string | null;
+  estimateLabel?: string | null;
+  rangeLabel?: string | null;
+  nextLine?: string | null;
   disclaimer: string;
   criteria: ReadinessCriterion[];
   accuracyPct: number | null;
@@ -225,6 +230,11 @@ export function ReadinessBoard({
             surface="proof"
             headline={practiceProof.headline}
             score={practiceProof.score}
+            showScore={practiceProof.scoreReleased === true}
+            measureLine={practiceProof.measureLine}
+            estimateLabel={practiceProof.estimateLabel}
+            rangeLabel={practiceProof.rangeLabel}
+            nextLine={practiceProof.nextLine}
             disclaimer={practiceProof.disclaimer}
             criteria={practiceProof.criteria}
             trend={practiceProof.trend}

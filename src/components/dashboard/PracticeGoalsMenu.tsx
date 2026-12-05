@@ -67,6 +67,9 @@ export function PracticeGoalsMenu({
   score,
   showScore = true,
   measureLine = null,
+  estimateLabel = null,
+  rangeLabel = null,
+  nextLine = null,
   disclaimer,
   criteria,
   trend = [],
@@ -79,8 +82,12 @@ export function PracticeGoalsMenu({
   score: number;
   /** False until the answer minimum. The percent stays off this row. */
   showScore?: boolean;
-  /** One line for what the score measures. NCLEX only. */
+  /** One line for what the score measures. */
   measureLine?: string | null;
+  estimateLabel?: string | null;
+  /** Inclusive bounds, such as "68–79". */
+  rangeLabel?: string | null;
+  nextLine?: string | null;
   disclaimer: string;
   criteria: ReadinessCriterion[];
   trend?: GoalTrendPoint[];
@@ -121,9 +128,16 @@ export function PracticeGoalsMenu({
             {headline}
           </span>
           <span className="mt-0.5 block text-[13px] leading-snug text-[var(--color-ink-muted)]">
-            {measureLine ??
-              `Outline ${COVERAGE_GOAL_PCT}% · accuracy ${ACCURACY_GOAL_PCT}% · reviewed misses ${REMEDIATION_GOAL_PCT}% with at most ${REMEDIATION_MAX_OPEN} open`}
+            {showScore
+              ? measureLine ??
+                `Outline ${COVERAGE_GOAL_PCT}% · accuracy ${ACCURACY_GOAL_PCT}% · reviewed misses ${REMEDIATION_GOAL_PCT}% with at most ${REMEDIATION_MAX_OPEN} open`
+              : estimateLabel ?? "Building your estimate"}
           </span>
+          {showScore && (rangeLabel || nextLine) ? (
+            <span className="mt-0.5 block text-[13px] leading-snug text-[var(--color-ink)]">
+              {[rangeLabel ? `Range ${rangeLabel}` : null, nextLine].filter(Boolean).join(" · ")}
+            </span>
+          ) : null}
         </span>
         <ChevronDown
           className={cn(

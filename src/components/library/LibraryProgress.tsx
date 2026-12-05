@@ -9,6 +9,7 @@ import { libUi } from "@/lib/library/library-ui";
 import { filterStudentFacingWeakTopics } from "@/lib/learning/concept-labels";
 import type { WeakTopicRow } from "@/lib/learning/student-dashboard";
 import type { ExamSlug } from "@/types/edtech";
+import { formatPracticeProgress } from "@/lib/learning/practice-measure";
 import { PRACTICE_PROGRESS_LABEL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +22,7 @@ type Props = {
 export function LibraryProgress({ examSlug, weakTopics, stats }: Props) {
   const [open, setOpen] = useState(false);
   const facingWeak = filterStudentFacingWeakTopics(weakTopics);
+  const progress = formatPracticeProgress(stats.readinessScore, stats.answerCount ?? 0);
 
   return (
     <section aria-labelledby="library-progress-heading" className={cn(libUi.surface, "overflow-hidden")}>
@@ -35,7 +37,9 @@ export function LibraryProgress({ examSlug, weakTopics, stats }: Props) {
             Progress
           </p>
           <p className={cn(libUi.sectionHint, "mt-0.5")}>
-            {stats.readinessScore}% {PRACTICE_PROGRESS_LABEL.toLowerCase()}
+            {progress === "Building your estimate"
+              ? progress
+              : `${progress} ${PRACTICE_PROGRESS_LABEL.toLowerCase()}`}
             {stats.overallAccuracy != null ? ` · ${stats.overallAccuracy}% accuracy` : ""}
             {stats.studyStreakDays > 0 ? ` · ${stats.studyStreakDays}d streak` : ""}
           </p>

@@ -110,6 +110,15 @@ export function ReadinessProofPanel({
         score={readiness.score ?? 0}
         showScore={readiness.scoreReleased}
         measureLine={readiness.measureLine}
+        estimateLabel={readiness.estimateLabel}
+        rangeLabel={
+          readiness.scoreReleased &&
+          readiness.confidenceLow != null &&
+          readiness.confidenceHigh != null
+            ? `${readiness.confidenceLow}–${readiness.confidenceHigh}`
+            : null
+        }
+        nextLine={readiness.nextLine}
         disclaimer={readiness.disclaimer}
         criteria={scoredCriteria}
         trend={trend}

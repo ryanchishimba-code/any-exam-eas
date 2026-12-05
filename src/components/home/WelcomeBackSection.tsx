@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { AppleLink } from "@/components/ui/AppleLink";
 import { LoginModalTrigger } from "@/components/auth/LoginModalTrigger";
 import { LoginPromoGraphic } from "@/components/LoginPromoGraphic";
+import { formatPracticeProgress } from "@/lib/learning/practice-measure";
 import { formatTrialEntryPrice, formatTrialLabel, PRACTICE_PROGRESS_LABEL } from "@/lib/site";
 import { LANDING_TRIAL_HREF } from "@/lib/landing/content";
 import {
@@ -123,7 +124,11 @@ export function WelcomeBackSection() {
           <p className="apple-subhead mx-auto mt-4 max-w-md lg:mx-0">
             {session?.user && welcome?.hasAccess && welcome.headline ? (
               <>
-                {PRACTICE_PROGRESS_LABEL} {welcome.headline.readinessScore}% (in-app only) ·{" "}
+                {formatPracticeProgress(welcome.headline.readinessScore, welcome.headline.totalAttempts) ===
+                "Building your estimate"
+                  ? "Building your estimate"
+                  : `${PRACTICE_PROGRESS_LABEL} ${formatPracticeProgress(welcome.headline.readinessScore, welcome.headline.totalAttempts)} (in-app only)`}{" "}
+                ·{" "}
                 {welcome.headline.studyStreakDays > 0
                   ? `${welcome.headline.studyStreakDays}-day streak`
                   : `${welcome.headline.totalAttempts} questions answered`}
@@ -135,9 +140,6 @@ export function WelcomeBackSection() {
             ) : hint ? (
               <>
                 Log in as <span className="font-medium text-[var(--color-ink)]">{maskEmail(hint.email)}</span>
-                {hint.readinessScore != null && (
-                  <> · last {PRACTICE_PROGRESS_LABEL.toLowerCase()} {hint.readinessScore}%</>
-                )}
               </>
             ) : (
               <>Secure sign-in. Your exams, streaks, and analytics sync across devices.</>

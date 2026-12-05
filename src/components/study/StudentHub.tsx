@@ -12,6 +12,7 @@ import { StreakBadge } from "@/components/ui/StreakBadge";
 import { Button } from "@/components/ui/Button";
 import { AppleLink } from "@/components/ui/AppleLink";
 import { ProgressMetricsNotice } from "@/components/legal/ProgressMetricsNotice";
+import { PRACTICE_MIN_ANSWERS } from "@/lib/learning/practice-measure";
 import { formatTrialEntryPrice, formatTrialLabel } from "@/lib/site";
 import { displayFirstName } from "@/lib/display-name";
 import { ROUTES } from "@/lib/routes";
@@ -86,7 +87,16 @@ export function StudentHub({ suppressHero = false }: { suppressHero?: boolean })
 
         {session?.user && !loading && headline && (
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:gap-10">
-            <ReadinessRing score={headline.readinessScore} />
+            <ReadinessRing
+              score={
+                headline.totalAttempts >= PRACTICE_MIN_ANSWERS ? headline.readinessScore : null
+              }
+              label={
+                headline.totalAttempts >= PRACTICE_MIN_ANSWERS
+                  ? undefined
+                  : "Building your estimate"
+              }
+            />
             <div className="space-y-3">
               <dl className="space-y-3 text-sm">
               <StatRow

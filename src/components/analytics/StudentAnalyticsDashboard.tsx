@@ -137,6 +137,11 @@ export function StudentAnalyticsDashboard({
   const primaryField = EXAM_CATALOG[examSlug].fieldId;
   const practiceHeadline = practice?.headline ?? "0 of 3 practice goals met";
   const practiceScore = practice?.score ?? 0;
+  const scoreReleased = practice?.scoreReleased === true;
+  const rangeLabel =
+    scoreReleased && practice?.confidenceLow != null && practice.confidenceHigh != null
+      ? `${practice.confidenceLow}–${practice.confidenceHigh}`
+      : null;
   const practiceEstimate =
     practiceRead?.estimate ??
     (practice
@@ -206,7 +211,7 @@ export function StudentAnalyticsDashboard({
         />
       ) : null}
 
-      {practiceEstimate ? (
+      {!practice && practiceEstimate ? (
         <section className={cn(studyUi.panel, "px-3.5 py-3")} data-practice-estimate={practiceEstimate.level}>
           <p className={studyUi.eyebrow}>Estimated performance</p>
           <p className="mt-1 text-[17px] font-semibold text-[var(--color-ink)]">{practiceEstimate.levelLabel}</p>
@@ -228,6 +233,11 @@ export function StudentAnalyticsDashboard({
           surface="analytics"
           headline={practiceHeadline}
           score={practiceScore}
+          showScore={scoreReleased}
+          measureLine={practice?.measureLine}
+          estimateLabel={practice?.estimateLabel}
+          rangeLabel={rangeLabel}
+          nextLine={practice?.nextLine}
           disclaimer={PRACTICE_MEASURE_DISCLAIMER}
           criteria={practice?.criteria ?? []}
           trend={dashboard.accuracyTrend}
@@ -275,8 +285,12 @@ export function StudentAnalyticsDashboard({
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricCard
           label="Practice score"
-          value={`${practiceScore} of 100`}
-          hint={`${practiceHeadline}. Outline coverage, accuracy, and reviewed misses. The score runs from 0 to 100.`}
+          value={scoreReleased ? `${practiceScore} of 100` : "Building your estimate"}
+          hint={
+            scoreReleased
+              ? `${rangeLabel ? `Range ${rangeLabel}. ` : ""}${PRACTICE_MEASURE_DISCLAIMER}`
+              : `${practice?.estimateLabel ?? "Building your estimate"}. ${practice?.sampleDetail ?? "Answer more questions across the outline."} ${PRACTICE_MEASURE_DISCLAIMER}`
+          }
         />
         <MetricCard
           label="Accuracy"
