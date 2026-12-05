@@ -4,9 +4,9 @@ import { boardHeroMarketingCopy, BOARD_LANDING_HERO_QUIZ_LABEL } from "@/lib/mar
 describe("boardHeroMarketingCopy", () => {
   it("matches approved hero headlines and sublines", () => {
     expect(boardHeroMarketingCopy("nclex").headline).toBe(
-      "NCLEX-RN questions that match the current test plan."
+      "NCLEX-RN practice questions with a rationale for every choice"
     );
-    expect(boardHeroMarketingCopy("nclex").subline).toMatch(/Next Generation cases/i);
+    expect(boardHeroMarketingCopy("nclex").subline).toMatch(/Next Gen case studies/i);
     expect(boardHeroMarketingCopy("nclex").subline).not.toMatch(/\bpass\b/i);
     expect(boardHeroMarketingCopy("usmle").subline).not.toMatch(/flashcard|NGN|case stud/i);
     expect(boardHeroMarketingCopy("npte-pt").subline).not.toMatch(/flashcard|NGN/i);

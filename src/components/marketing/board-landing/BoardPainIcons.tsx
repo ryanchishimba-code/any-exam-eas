@@ -56,7 +56,7 @@ export function BoardPainIcons({ points }: { points: BoardPainPoint[] }) {
   if (points.length === 0) return null;
   return (
     <section className="bl-pain-icons" aria-labelledby="bl-pain-icons-heading">
-      <h2 id="bl-pain-icons-heading" className="sr-only">Common prep worries</h2>
+      <h2 id="bl-pain-icons-heading" className="bl-pain-icons__heading">Common prep worries</h2>
       <ul className="bl-pain-icons__grid" role="list">
         {points.map((point) => (
           <li key={point.id}>
@@ -64,7 +64,7 @@ export function BoardPainIcons({ points }: { points: BoardPainPoint[] }) {
               <PainIcon id={point.id} />
             </span>
             <span className="bl-pain-icons__label">{point.shortLabel}</span>
-            <span className="sr-only">{point.fix}</span>
+            <p className="bl-pain-icons__fix">{point.fix}</p>
           </li>
         ))}
       </ul>

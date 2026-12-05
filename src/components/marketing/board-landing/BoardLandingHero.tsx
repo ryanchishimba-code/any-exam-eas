@@ -27,6 +27,8 @@ export type BoardLandingHeroProps = {
   signedIn?: boolean;
   /** Signed-out hero label. Defaults to the sitewide trial label. */
   trialLabel?: string;
+  /** One line under the trial button. */
+  trialMicrocopy?: string;
 };
 
 export function BoardLandingHero({
@@ -42,6 +44,7 @@ export function BoardLandingHero({
   trail,
   signedIn = false,
   trialLabel,
+  trialMicrocopy,
 }: BoardLandingHeroProps) {
   return (
     <>
@@ -60,6 +63,11 @@ export function BoardLandingHero({
           headingId="board-hero-heading"
           title={headline}
           subline={subline}
+          extra={
+            photoHeroId === "nclex" ? (
+              <p className="mkt-photo-hero__identity">Practice the calls you will make once you earn your RN.</p>
+            ) : null
+          }
           actions={
             <MarketingHeroActions
               trialHref={trialHref}
@@ -70,6 +78,7 @@ export function BoardLandingHero({
               className="mkt-photo-hero__actions"
               signedIn={signedIn}
               trialLabel={trialLabel}
+              trialMicrocopy={trialMicrocopy}
             />
           }
         />

@@ -130,6 +130,15 @@ export function formatTrialLimitsLine(): string {
   return `${TRIAL_DAYS}-day free trial, no card: ${TRIAL_LIFETIME_QUESTIONS} questions, one full-length exam, and the first ${flashcards} of 200 flashcards on the NCLEX, NAPLEX, PANCE, and AANP FNP feeds.`;
 }
 
+/** NCLEX signup and hero. One price, no other-board flashcard list. */
+export function formatNclexSignupOfferLine(): string {
+  return `${TRIAL_DAYS}-day free trial, no card. ${TRIAL_LIFETIME_QUESTIONS} questions, then ${formatMonthlyPrice("pro")}/month. Cancel anytime.`;
+}
+
+export function formatNclexHeroOfferLine(): string {
+  return `${TRIAL_LIFETIME_QUESTIONS} questions, ${TRIAL_DAYS} days, no card. Then ${formatMonthlyPrice("pro")}/month, cancel anytime.`;
+}
+
 /** After-trial price. Use on pricing, FAQ, and checkout only. */
 export function formatAfterTrialPriceLine(): string {
   return `${formatMonthlyPrice("pro")}/month, all six boards, cancel anytime`;

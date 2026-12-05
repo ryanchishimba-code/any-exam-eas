@@ -800,9 +800,12 @@
   margin-top: 1.25rem;
 }
 
-.fp-promo--quiet a {
+.fp-promo--quiet a,
+.fp-text-link {
   color: var(--color-accent);
   font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 @media (max-width: 479px) {

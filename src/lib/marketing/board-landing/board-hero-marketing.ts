@@ -31,8 +31,8 @@ export type BoardHeroMarketingCopy = {
 
 const BOARD_HERO_MARKETING: Record<BoardSlug, BoardHeroMarketingCopy> = {
   nclex: {
-    headline: "NCLEX-RN questions that match the current test plan.",
-    subline: "Next Generation cases. A rationale for every choice.",
+    headline: "NCLEX-RN practice questions with a rationale for every choice",
+    subline: "Next Gen case studies and CAT-style practice tests, built on the current test plan.",
     testimonial: {
       name: "Nathan C.",
       quote: "The best questions I've found for NCLEX prep.",

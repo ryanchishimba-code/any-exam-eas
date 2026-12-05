@@ -4,10 +4,37 @@ import { getSignupConsentSummaryLines } from "@/lib/legal/consent-attestations";
 export function LegalCheckbox({
   checked,
   onChange,
+  variant = "full",
 }: {
   checked: boolean;
   onChange: (v: boolean) => void;
+  /** One short line beside the box. Used on the NCLEX signup screen. */
+  variant?: "full" | "short";
 }) {
+  if (variant === "short") {
+    return (
+      <label className="aee-legal-short">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+          className="mt-0.5 shrink-0 accent-[var(--color-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+          required
+        />
+        <span>
+          I&apos;m 18+ and agree to the{" "}
+          <a href="/legal/terms" target="_blank" rel="noopener noreferrer">
+            Terms
+          </a>{" "}
+          and{" "}
+          <a href="/legal/privacy" target="_blank" rel="noopener noreferrer">
+            Privacy Policy
+          </a>
+        </span>
+      </label>
+    );
+  }
+
   const summaryLine = getSignupConsentSummaryLines()[0];
 
   return (

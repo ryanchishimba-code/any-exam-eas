@@ -3,7 +3,6 @@ import { BoardLandingHero } from "@/components/marketing/board-landing/BoardLand
 import { BoardLandingTestimonials } from "@/components/marketing/board-landing/BoardLandingTestimonials";
 import { BoardPainIcons } from "@/components/marketing/board-landing/BoardPainIcons";
 import { BoardStatStrip } from "@/components/marketing/board-landing/BoardStatStrip";
-import { NclexLandingCompareChart } from "@/components/marketing/board-landing/NclexLandingCompareChart";
 import { NclexNgnTypeChart } from "@/components/marketing/board-landing/NclexNgnTypeChart";
 import { NclexReviewStrip } from "@/components/marketing/board-landing/NclexReviewStrip";
 import { NclexStudentTrustBadge } from "@/components/marketing/board-landing/NclexStudentTrustBadge";
@@ -13,19 +12,21 @@ import { HomeSamplePlayer } from "@/components/marketing/elevation/HomeSamplePla
 import type { NclexBoardLandingRenderModel } from "@/lib/marketing/board-landing/render-payload";
 import { BoardCrosswordPromo } from "@/components/marketing/board-landing/BoardCrosswordPromo";
 import { BoardPublicLinks } from "@/components/marketing/board-landing/BoardPublicLinks";
+import { NclexHeroSample } from "@/components/marketing/board-landing/NclexHeroSample";
+import { NclexStickyTrialBar } from "@/components/marketing/board-landing/NclexStickyTrialBar";
 import { FreePracticeLink } from "@/components/marketing/free-practice/FreePracticeLink";
 import { BoardFreeQuizLazy } from "@/components/marketing/free-quiz/BoardFreeQuizLazy";
-import { boardHeroProofFacts, storiesBelowHero } from "@/lib/marketing/board-landing/board-hero-marketing";
+import { storiesBelowHero } from "@/lib/marketing/board-landing/board-hero-marketing";
 import { WhyAnyExamEasy } from "@/components/marketing/WhyAnyExamEasy";
 import { SessionAwareTrialCta } from "@/components/marketing/SessionAwareTrialCta";
 import { BOARD_PHOTO_HERO_TRIAL_LABEL } from "@/lib/marketing/home-cta";
+import { formatNclexHeroOfferLine } from "@/lib/site";
 
 export function NclexBoardLanding({ model }: { model: NclexBoardLandingRenderModel }) {
-  const depthChart = model.nclexCompare;
   const stories = storiesBelowHero(model.stories, model.heroTestimonial?.quote);
 
   return (
-    <div className={`board-landing board-landing--tesla board-landing--board-flow ${model.themeClass}`}>
+    <div className={`board-landing board-landing--tesla board-landing--board-flow board-landing--nclex-offer ${model.themeClass}`}>
       <BoardLandingHero
         photoHeroId="nclex"
         headline={model.h1Lead}
@@ -34,14 +35,16 @@ export function NclexBoardLanding({ model }: { model: NclexBoardLandingRenderMod
         heroCtaName={model.heroCtaName}
         heroCtaLocation={model.heroCtaLocation}
         testimonial={model.heroTestimonial}
-        proofFacts={boardHeroProofFacts(model.heroOffer)}
+        proofFacts={[]}
         boardName={model.boardName}
         trialLabel={BOARD_PHOTO_HERO_TRIAL_LABEL}
+        trialMicrocopy={formatNclexHeroOfferLine()}
         trail={
           <>
+      <NclexHeroSample trialHref={model.trialHref} />
       <BoardPublicLinks exam="nclex" />
       <div className="bl-band">
-        <FreePracticeLink board="nclex" prominent />
+        <FreePracticeLink board="nclex" tone="text" />
       </div>
       <div className="bl-band bl-band--stats">
         <BoardStatStrip stats={model.stats} label={model.statsLabel} />
@@ -58,7 +61,6 @@ export function NclexBoardLanding({ model }: { model: NclexBoardLandingRenderMod
       <div className="bl-band bl-charts">
         <NclexToolkitDonutSection {...model.nclexDonut} />
         <NclexNgnTypeChart rows={model.ngnTypeRows} altText={model.ngnTypeChartAlt} />
-        {depthChart ? <NclexLandingCompareChart data={depthChart} /> : null}
         <PracticeReviewPassFlow />
       </div>
 
@@ -125,8 +127,9 @@ export function NclexBoardLanding({ model }: { model: NclexBoardLandingRenderMod
         </section>
       </div>
       <div className="bl-band">
-        <BoardCrosswordPromo board="nclex" />
+        <BoardCrosswordPromo board="nclex" tone="text" />
       </div>
+      <NclexStickyTrialBar href={model.trialHref} />
     </div>
   );
 }
