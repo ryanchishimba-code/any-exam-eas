@@ -25,16 +25,45 @@ export const NCLEX_HERO_DISPLAY_LINE = "Walk into your NCLEX ready.";
  */
 export const BOARD_HERO_DISPLAY_PLACEHOLDER: Record<BoardSlug, string> = {
   nclex: NCLEX_HERO_DISPLAY_LINE,
-  naplex: "NAPLEX practice, with a rationale for every choice.",
-  usmle: "USMLE practice, with a rationale for every choice.",
-  pance: "PANCE practice, with a rationale for every choice.",
-  "aanp-fnp": "FNP practice, with a rationale for every choice.",
-  "npte-pt": "NPTE-PT practice, with a rationale for every choice.",
+  naplex: "Master the math. Know the drugs.",
+  usmle: "Study in the time you actually have.",
+  pance: "Ready for all five hours.",
+  "aanp-fnp": "Study between shifts.",
+  "npte-pt": "Keep every system sharp.",
 };
 
-/** Temporary value line under the hero. Not a wage claim and not a pass promise. */
-export const BOARD_VALUE_PLACEHOLDER =
-  "Practice on this exam's outline. A rationale for every choice.";
+export const BOARD_VALUE_POINTS: Record<BoardSlug, readonly string[]> = {
+  nclex: [
+    "Next Gen case studies in the same bank as the multiple choice.",
+    "A rationale for every choice.",
+    "Month to month. Stop when you are done.",
+  ],
+  naplex: [
+    "Every calculation walked through from the amounts to the final volume.",
+    "Drug vignettes on the current NABP outline.",
+    "Month to month. Stop after the exam. No big prepaid course.",
+  ],
+  usmle: [
+    "Step 1 mechanisms, in short sessions.",
+    "Step 2 CK reasoning you can do on a rotation.",
+    "Step 3 questions around residency. One plan covers all three.",
+  ],
+  pance: [
+    "Timed blocks on the current NCCPA blueprint.",
+    "A rationale for every choice.",
+    "The same plan from rotations through test day.",
+  ],
+  "aanp-fnp": [
+    "Short primary-care sessions across the lifespan.",
+    "Written for the AANP FNP exam, not ANCC.",
+    "Built for nurses who study after a shift.",
+  ],
+  "npte-pt": [
+    "Clinical scenarios beyond musculoskeletal.",
+    "Anatomy Explorer next to special tests and gait.",
+    "Sessions that fit around clinicals.",
+  ],
+};
 
 /** Public PANCE quote. Shorter than the consented seed; the seed text stays in the database. */
 export const PANCE_PUBLIC_QUOTE =
@@ -64,23 +93,24 @@ const BOARD_HERO_MARKETING: Record<BoardSlug, BoardHeroMarketingCopy> = {
     },
   },
   naplex: {
-    headline: "NAPLEX questions for the calculations and the drugs.",
-    subline: "Calculations, drug vignettes, and the work behind each answer.",
+    headline: "NAPLEX practice questions with rationales",
+    subline:
+      "Every calculation walked through step by step, from a pharmacist who failed his first NAPLEX.",
     testimonial: null,
   },
   usmle: {
-    headline: "USMLE vignettes for Step 1, Step 2 CK, and Step 3.",
-    subline: "Step 1, Step 2 CK, and Step 3. A rationale for every choice.",
+    headline: "USMLE practice questions with rationales",
+    subline: "Short sessions for Step 1, Step 2 CK and Step 3 that fit class, rotations or call.",
     testimonial: null,
   },
   "aanp-fnp": {
-    headline: "AANP FNP vignettes across the lifespan, explained.",
-    subline: "Lifespan vignettes, with a rationale for every choice.",
+    headline: "AANP FNP practice questions with rationales",
+    subline: "Short primary-care sessions across the lifespan, built for working nurses.",
     testimonial: null,
   },
   pance: {
-    headline: "PANCE vignettes that show where the reasoning slips.",
-    subline: "Organ-system vignettes, with a rationale for every choice.",
+    headline: "PANCE practice questions with rationales",
+    subline: "Timed blocks on the current NCCPA blueprint, from rotations to test day.",
     testimonial: {
       name: panceHeroTestimonialSeed.name,
       quote: PANCE_PUBLIC_QUOTE,
@@ -88,8 +118,8 @@ const BOARD_HERO_MARKETING: Record<BoardSlug, BoardHeroMarketingCopy> = {
     },
   },
   "npte-pt": {
-    headline: "NPTE-PT questions that explain the clinical why.",
-    subline: "Clinical scenarios, with a rationale for every choice.",
+    headline: "NPTE-PT practice questions with rationales",
+    subline: "Clinical scenarios beyond musculoskeletal, made to fit around clinicals.",
     testimonial: null,
   },
 };

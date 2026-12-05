@@ -17,7 +17,9 @@ import type { PublicStudyGuideId } from "@/lib/study-guides/public-catalog";
 import { FreePracticeLink } from "@/components/marketing/free-practice/FreePracticeLink";
 import { BoardFreeQuizLazy } from "@/components/marketing/free-quiz/BoardFreeQuizLazy";
 import type { FreeQuizBoardSlug } from "@/lib/marketing/free-quiz";
+import { BoardAtAGlance, BoardValuePoints } from "@/components/marketing/board-landing/BoardAtAGlance";
 import { BoardTryQuestion } from "@/components/marketing/board-landing/BoardTryQuestion";
+import { NclexStickyTrialBar } from "@/components/marketing/board-landing/NclexStickyTrialBar";
 import { boardHeroProofFacts, storiesBelowHero } from "@/lib/marketing/board-landing/board-hero-marketing";
 import { SessionAwareTrialCta } from "@/components/marketing/SessionAwareTrialCta";
 import { BOARD_PHOTO_HERO_TRIAL_LABEL } from "@/lib/marketing/home-cta";
@@ -56,18 +58,13 @@ export function HubBoardLanding({
         trail={
           <>
       <BoardTryQuestion exam={freeQuizBoard} trialHref={model.trialHref} ctaName={`${freeQuizBoard}_sample_trial`} />
-      <BoardPublicLinks exam={model.layout as PublicStudyGuideId} />
-      <div className="bl-band">
-        <FreePracticeLink board={freeQuizBoard} prominent />
-      </div>
-      {crosswordLate ? null : (
-        <div className="bl-band">
-          <BoardCrosswordPromo board={freeQuizBoard} />
-        </div>
-      )}
-      <div className="bl-band bl-band--stats">
-        <BoardStatStrip stats={model.stats} label={model.statsLabel} />
-      </div>
+      <BoardValuePoints board={freeQuizBoard} />
+      <BoardAtAGlance board={freeQuizBoard} />
+      {model.layout === "npte-pt" ? (
+        <p className="bl-founder">
+          Anatomy Explorer sits with questions on special tests and gait. This does not replace FSBPT retired forms.
+        </p>
+      ) : null}
       {model.layout === "pance" ? (
         <section className="bl-band" aria-labelledby="pance-blueprint-heading">
           <h2 id="pance-blueprint-heading">PANCE blueprint for 2026</h2>
@@ -86,7 +83,36 @@ export function HubBoardLanding({
           </p>
         </section>
       ) : null}
-
+      {model.quickBite ? (
+        <div className="bl-band bl-band--alt" id="quick-bites">
+          <section className="bl-section bl-section--tight" aria-labelledby="quick-bites-heading">
+            <h2 id="quick-bites-heading">Quick Bites</h2>
+            <article className="bl-card bl-card--media">
+              <h3 className="sr-only">{model.quickBite.title}</h3>
+              <HomeSamplePlayer
+                title={model.quickBite.title}
+                webp={model.quickBite.webp}
+                jpg={model.quickBite.jpg}
+                mediaUrl={model.quickBite.mediaUrl}
+                captions={model.quickBite.captions}
+                imageAlt={model.quickBite.imageAlt}
+              />
+            </article>
+          </section>
+        </div>
+      ) : null}
+      <BoardPublicLinks exam={model.layout as PublicStudyGuideId} />
+      <div className="bl-band">
+        <FreePracticeLink board={freeQuizBoard} prominent />
+      </div>
+      {crosswordLate ? null : (
+        <div className="bl-band">
+          <BoardCrosswordPromo board={freeQuizBoard} />
+        </div>
+      )}
+      <div className="bl-band bl-band--stats">
+        <BoardStatStrip stats={model.stats} label={model.statsLabel} />
+      </div>
       {stories.length > 0 ? (
         <div className="bl-band bl-band--alt">
           <BoardLandingTestimonials stories={stories} prominent heading={model.testimonialsHeading} />
@@ -122,25 +148,6 @@ export function HubBoardLanding({
         </div>
       ) : null}
 
-      {model.quickBite ? (
-        <div className="bl-band bl-band--alt" id="quick-bites">
-          <section className="bl-section bl-section--tight" aria-labelledby="quick-bites-heading">
-            <h2 id="quick-bites-heading">Quick Bites</h2>
-            <article className="bl-card bl-card--media">
-              <h3 className="sr-only">{model.quickBite.title}</h3>
-              <HomeSamplePlayer
-                title={model.quickBite.title}
-                webp={model.quickBite.webp}
-                jpg={model.quickBite.jpg}
-                mediaUrl={model.quickBite.mediaUrl}
-                captions={model.quickBite.captions}
-                imageAlt={model.quickBite.imageAlt}
-              />
-            </article>
-          </section>
-        </div>
-      ) : null}
-
       <section className="bl-final bl-band bl-band--final" aria-labelledby="final-heading">
         <h2 id="final-heading">{model.finalHeading}</h2>
         <SessionAwareTrialCta
@@ -172,6 +179,7 @@ export function HubBoardLanding({
           <BoardCrosswordPromo board={freeQuizBoard} />
         </div>
       ) : null}
+      <NclexStickyTrialBar href={model.trialHref} board={freeQuizBoard} />
     </div>
   );
 }

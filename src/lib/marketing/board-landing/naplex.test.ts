@@ -69,7 +69,7 @@ describe("NAPLEX landing model", () => {
     expect(serialized).not.toMatch(BANNED);
     expect(serialized).not.toMatch(/aggregateRating|reviewCount|Ileen/);
     expect(serialized).not.toMatch(/\b\d+ lessons\b/);
-    expect(model.h1Lead).toBe("NAPLEX questions for the calculations and the drugs.");
+    expect(model.h1Lead).toBe("NAPLEX practice questions with rationales");
     expect(model.h1Accent).toBe("");
     expect(model.heroTestimonial).toBeNull();
     expect(model.prices.map((price) => price.amount)).toEqual(["$27.99/mo"]);

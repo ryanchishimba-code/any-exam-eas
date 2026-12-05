@@ -16,9 +16,9 @@ describe("boardHeroMarketingCopy", () => {
     expect(boardHeroMarketingCopy("usmle").subline).not.toMatch(/flashcard|NGN|case stud/i);
     expect(boardHeroMarketingCopy("npte-pt").subline).not.toMatch(/flashcard|NGN/i);
     expect(boardHeroMarketingCopy("naplex").headline).toBe(
-      "NAPLEX questions for the calculations and the drugs."
+      "NAPLEX practice questions with rationales"
     );
-    expect(boardHeroMarketingCopy("naplex").subline).toMatch(/calculations/i);
+    expect(boardHeroMarketingCopy("naplex").subline).toMatch(/calculation/i);
     expect(boardHeroMarketingCopy("pance").headline).toMatch(/^PANCE /);
     expect(boardHeroMarketingCopy("aanp-fnp").headline).toMatch(/AANP FNP/);
     expect(boardHeroMarketingCopy("npte-pt").headline).toMatch(/^NPTE-PT /);

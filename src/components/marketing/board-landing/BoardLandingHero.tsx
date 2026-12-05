@@ -8,7 +8,6 @@ import {
 import {
   BOARD_LANDING_HERO_QUIZ_HREF,
   boardHeroDisplayLine,
-  BOARD_VALUE_PLACEHOLDER,
   type BoardHeroTestimonial,
 } from "@/lib/marketing/board-landing/board-hero-marketing";
 import type { MarketingPhotoHeroId } from "@/lib/marketing/marketing-photo-heroes";
@@ -75,11 +74,11 @@ export function BoardLandingHero({
           displayLine={boardHeroDisplayLine(photoHeroId)}
           subline={subline}
           extra={
-            <p className="mkt-photo-hero__identity">
-              {photoHeroId === "nclex"
-                ? "Practice the calls you will make once you earn your RN."
-                : BOARD_VALUE_PLACEHOLDER}
-            </p>
+            photoHeroId === "nclex" ? (
+              <p className="mkt-photo-hero__identity">
+                Practice the calls you will make once you earn your RN.
+              </p>
+            ) : null
           }
           actions={
             <MarketingHeroActions

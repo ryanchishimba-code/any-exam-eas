@@ -12,7 +12,9 @@ import { BoardCrosswordPromo } from "@/components/marketing/board-landing/BoardC
 import { BoardPublicLinks } from "@/components/marketing/board-landing/BoardPublicLinks";
 import { FreePracticeLink } from "@/components/marketing/free-practice/FreePracticeLink";
 import { BoardFreeQuizLazy } from "@/components/marketing/free-quiz/BoardFreeQuizLazy";
+import { BoardAtAGlance, BoardValuePoints } from "@/components/marketing/board-landing/BoardAtAGlance";
 import { BoardTryQuestion } from "@/components/marketing/board-landing/BoardTryQuestion";
+import { NclexStickyTrialBar } from "@/components/marketing/board-landing/NclexStickyTrialBar";
 import { boardHeroProofFacts, storiesBelowHero } from "@/lib/marketing/board-landing/board-hero-marketing";
 import { SessionAwareTrialCta } from "@/components/marketing/SessionAwareTrialCta";
 import { BOARD_PHOTO_HERO_TRIAL_LABEL } from "@/lib/marketing/home-cta";
@@ -40,6 +42,32 @@ export function NaplexBoardLanding({ model }: { model: NaplexBoardLandingRenderM
         trail={
           <>
       <BoardTryQuestion exam="naplex" trialHref={model.trialHref} ctaName="naplex_sample_trial" />
+      <BoardValuePoints board="naplex" />
+      <BoardAtAGlance board="naplex" />
+      <p className="bl-founder">
+        From the founder: “I failed my first NAPLEX attempt, then borrowed money to buy another course and retake it. Practice is what got me through.”
+      </p>
+      {model.quickBite ? (
+        <div className="bl-band bl-band--alt" id="quick-bites">
+          <section className="bl-section bl-section--tight" aria-labelledby="quick-bites-heading">
+            <h2 id="quick-bites-heading">Quick Bites</h2>
+            <article className="bl-card bl-card--media">
+              <h3>
+                {model.quickBite.title}
+                <span className="bl-duration"> · {model.quickBite.duration}</span>
+              </h3>
+              <HomeSamplePlayer
+                title={model.quickBite.title}
+                webp={model.quickBite.webp}
+                jpg={model.quickBite.jpg}
+                mediaUrl={model.quickBite.mediaUrl}
+                captions={model.quickBite.captions}
+                imageAlt={model.quickBite.imageAlt}
+              />
+            </article>
+          </section>
+        </div>
+      ) : null}
       <BoardPublicLinks exam="naplex" />
       <div className="bl-band">
         <FreePracticeLink board="naplex" prominent />
@@ -79,28 +107,6 @@ export function NaplexBoardLanding({ model }: { model: NaplexBoardLandingRenderM
         </div>
       ) : null}
 
-      {model.quickBite ? (
-        <div className="bl-band bl-band--alt" id="quick-bites">
-          <section className="bl-section bl-section--tight" aria-labelledby="quick-bites-heading">
-            <h2 id="quick-bites-heading">Quick Bites</h2>
-            <article className="bl-card bl-card--media">
-              <h3>
-                {model.quickBite.title}
-                <span className="bl-duration"> · {model.quickBite.duration}</span>
-              </h3>
-              <HomeSamplePlayer
-                title={model.quickBite.title}
-                webp={model.quickBite.webp}
-                jpg={model.quickBite.jpg}
-                mediaUrl={model.quickBite.mediaUrl}
-                captions={model.quickBite.captions}
-                imageAlt={model.quickBite.imageAlt}
-              />
-            </article>
-          </section>
-        </div>
-      ) : null}
-
       <div className="bl-band">
         <PracticeReviewPassFlow />
       </div>
@@ -134,6 +140,7 @@ export function NaplexBoardLanding({ model }: { model: NaplexBoardLandingRenderM
       <div className="bl-band">
         <BoardCrosswordPromo board="naplex" />
       </div>
+      <NclexStickyTrialBar href={model.trialHref} board="naplex" />
     </div>
   );
 }

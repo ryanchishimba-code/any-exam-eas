@@ -33,6 +33,31 @@ test.describe("Signup → trial → dashboard", () => {
     expect(page.url()).not.toContain("/checkout");
   });
 
+  test("PANCE landing signup is one screen and the dashboard shows PANCE", async ({ page }) => {
+    const uniqueEmail = `e2e-pance-${Date.now()}@example.com`;
+
+    await page.goto("/pance", { waitUntil: "domcontentloaded" });
+    await page.getByRole("link", { name: /start 5-day free trial/i }).first().click();
+    await expect(page).toHaveURL(/exam=pance/);
+    await expect(page.getByText(/100 questions, 5 days, no card/i)).toBeVisible();
+    await expect(page.getByText("Preparing for PANCE")).toBeVisible();
+    await expect(page.getByText("Step 1 of 2")).toHaveCount(0);
+    await expect(page.locator(".aee-auth-visual")).not.toContainText("NCLEX");
+    await expect(page.getByRole("button", { name: "Start free trial, no card required" })).toBeVisible();
+
+    await fillControlledInput(page.getByLabel("Email"), uniqueEmail);
+    await fillControlledInput(page.getByRole("textbox", { name: "Password", exact: true }), "E2eTrialPass1!");
+    await page.getByLabel("First name").fill("E2E");
+    await page.getByLabel("Last name").fill("Pance");
+    await acceptSignupTerms(page);
+    await page.getByRole("button", { name: "Start free trial, no card required" }).click();
+
+    await expect
+      .poll(async () => /\/dashboard/.test(page.url()), { timeout: 120_000 })
+      .toBe(true);
+    await expect(page.getByText(/PANCE/i).first()).toBeVisible({ timeout: 30_000 });
+  });
+
   test("a signed-out trial checkout opens the signup form, not a charge due today", async ({ page }) => {
     await page.goto("/checkout?plan=trial&interval=monthly&tier=pro", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveURL(/\/signup\?/);

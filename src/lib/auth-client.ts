@@ -21,7 +21,9 @@ function isCredentialsCallbackParseError(text: string): boolean {
 }
 
 function isInternalAuthDetail(text: string): boolean {
-  return /NEXTAUTH_SECRET|DATABASE_URL|AUTH_SECRET|unexpected response/i.test(text);
+  return /NEXTAUTH_SECRET|DATABASE_URL|AUTH_SECRET|unexpected response|prisma|ECONNREFUSED|postgres|stack trace|at \//i.test(
+    text
+  );
 }
 
 function logAuthError(err: unknown): void {

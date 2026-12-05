@@ -95,7 +95,20 @@ export function signupSubscribeCheckoutPath(
   return `/checkout?plan=subscribe&interval=${intent.interval}&tier=${intent.tier}${promo}`;
 }
 
-/** Trial path after account creation. An exam goes straight to the dashboard. */
+/** Boards that arrive from their own landing page lock the exam on the trial form. */
+const LOCKED_SIGNUP_EXAMS = new Set<string>([
+  "nclex",
+  "naplex",
+  "usmle",
+  "pance",
+  "aanp-fnp",
+  "npte-pt",
+]);
+
+export function signupExamIsLocked(exam: string): boolean {
+  return LOCKED_SIGNUP_EXAMS.has(exam);
+}
+
 export function signupTrialDestination(exam: ExamSlug | ""): string {
   return exam ? "/dashboard?welcome=trial" : "/select-exam?welcome=trial";
 }

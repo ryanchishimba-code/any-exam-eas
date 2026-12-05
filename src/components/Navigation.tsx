@@ -187,7 +187,7 @@ export function Navigation() {
   // The homepage hero already carries the trial button. On a phone the nav
   // copy crowds the logo, Log in, and menu.
   const hideMobileNavTrialCta = false;
-  const phoneTrialNav = pathname === "/" || pathname === "/nclex";
+  const phoneTrialNav = pathname === "/" || marketingExamKeyFromPath(pathname) !== null;
   // Members on the homepage get the study hub instead of the photo hero.
   // A transparent bar would put white type on that light page.
   const subscriberHome =

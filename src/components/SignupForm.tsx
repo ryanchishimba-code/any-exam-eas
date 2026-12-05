@@ -10,12 +10,15 @@ import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { SocialLoginButton } from "@/components/social/SocialLoginButton";
 import { AuthLoadingOverlay } from "@/components/ui/AuthLoadingOverlay";
 import {
+  signupExamIsLocked,
   signupStepStatus,
   signupSubscribeCheckoutPath,
   signupTrialDestination,
 } from "@/lib/auth/signup-intent";
 import { passCodeHelp, isFacultyAccessCode } from "@/lib/promo/faculty-access";
 import { CONSENTED_TESTIMONIAL_SEEDS } from "@/lib/testimonials/consented-seed";
+import { PANCE_PUBLIC_QUOTE } from "@/lib/marketing/board-landing/board-hero-marketing";
+import { TRIAL_CTA_LABEL } from "@/lib/site";
 import { TRIAL_DAYS } from "@/lib/billing-config";
 import type { BillingInterval } from "@/lib/billing-config";
 import type { SignupPlan } from "@/lib/validators/auth";
@@ -52,6 +55,18 @@ import { mergeFirstTouch } from "@/lib/marketing/first-touch";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function signupProofForExam(exam: ExamSlug | ""): { name: string; exam: string; quote: string }[] {
+  if (exam === "nclex") {
+    return CONSENTED_TESTIMONIAL_SEEDS.filter(
+      (row) => row.name === "Nathan C." || row.name === "Priscilla J."
+    ).map((row) => ({ name: row.name, exam: row.exam, quote: row.quote }));
+  }
+  if (exam === "pance") {
+    return [{ name: "N., PA", exam: "PANCE", quote: PANCE_PUBLIC_QUOTE }];
+  }
+  return [];
+}
+
 export function SignupForm({
   plan,
   onPlanChange,
@@ -77,7 +92,7 @@ export function SignupForm({
   };
   termsNotice?: string;
 }) {
-  const examLocked = initialExam === "nclex";
+  const examLocked = signupExamIsLocked(initialExam);
   const emailErrorId = useId();
   const passwordErrorId = useId();
   const [step, setStep] = useState<1 | 2>(1);
@@ -119,7 +134,7 @@ export function SignupForm({
 
   const passwordChecks = checkPassword(password);
   const passwordValid = isPasswordValid(password);
-  const nclexTrial = initialExam === "nclex" && plan === "trial";
+  const boardTrial = examLocked && plan === "trial";
   const trialOneScreen = plan === "trial";
 
   useEffect(() => {
@@ -204,7 +219,10 @@ export function SignupForm({
         utmMedium: attribution?.utmMedium,
         utmCampaign: attribution?.utmCampaign,
       });
-      const funnelProps = funnelPropsFromAttribution(touch);
+      const funnelProps = {
+        ...funnelPropsFromAttribution(touch),
+        ...(examSlug ? { exam_slug: examSlug } : {}),
+      };
       trackVercelFunnel(VERCEL_FUNNEL_EVENTS.SIGNUP_SUBMIT, { plan, ...funnelProps });
       const res = await fetch("/api/register", {
         method: "POST",
@@ -300,7 +318,7 @@ export function SignupForm({
       noValidate
       className="relative"
       data-signup-plan={plan}
-      data-signup-step={nclexTrial ? "nclex" : trialOneScreen ? "trial" : step}
+      data-signup-step={boardTrial ? initialExam : trialOneScreen ? "trial" : step}
       data-checkout-path={subscribeCheckoutPath}
     >
       <AuthLoadingOverlay show={loading} message="Creating your account…" className="rounded-2xl" />
@@ -707,22 +725,20 @@ export function SignupForm({
         </p>
       ) : null}
 
-      {nclexTrial ? (
+      {boardTrial && signupProofForExam(initialExam).length > 0 ? (
         <>
           <p className="aee-auth-pace">Takes 30 seconds</p>
           <div className="aee-auth-proof aee-auth-proof--inline">
-            {CONSENTED_TESTIMONIAL_SEEDS.filter((row) => row.name === "Nathan C." || row.name === "Priscilla J.").map(
-              (row) => (
-                <figure key={row.id}>
-                  <blockquote>
-                    <p>{row.quote}</p>
-                  </blockquote>
-                  <figcaption>
-                    {row.name} · {row.exam}
-                  </figcaption>
-                </figure>
-              )
-            )}
+            {signupProofForExam(initialExam).map((row) => (
+              <figure key={row.name}>
+                <blockquote>
+                  <p>{row.quote}</p>
+                </blockquote>
+                <figcaption>
+                  {row.name} · {row.exam}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </>
       ) : null}
@@ -739,6 +755,8 @@ export function SignupForm({
           "Create account — 30 days free, no card"
         ) : passCode.trim() ? (
           "Create account"
+        ) : boardTrial ? (
+          TRIAL_CTA_LABEL
         ) : trialOneScreen ? (
           "Start my free trial"
         ) : (
