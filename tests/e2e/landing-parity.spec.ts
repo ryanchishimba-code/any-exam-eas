@@ -3,14 +3,12 @@ import { expect, test, type Page } from "@playwright/test";
 const TRIAL = "/signup?plan=trial&interval=monthly&tier=pro";
 /** Hero primary label. Same string as HERO_TRIAL_CTA_LABEL. */
 const HERO_TRIAL_LABEL = "Start free trial, no card required";
-/** NCLEX, NAPLEX, PANCE, and AANP-FNP heroes. Same string as BOARD_PHOTO_HERO_TRIAL_LABEL. */
+/** Every board hero. Same string as BOARD_PHOTO_HERO_TRIAL_LABEL. Home stays on the shorter label. */
 const BOARD_PHOTO_HERO_TRIAL_LABEL = "Start 5-day free trial, no card required";
 
 function heroTrialLabel(path: string): string {
-  if (path === "/nclex" || path === "/naplex" || path === "/pance" || path === "/aanp-fnp") {
-    return BOARD_PHOTO_HERO_TRIAL_LABEL;
-  }
-  return HERO_TRIAL_LABEL;
+  if (path === "/") return HERO_TRIAL_LABEL;
+  return BOARD_PHOTO_HERO_TRIAL_LABEL;
 }
 
 const PAGES = [

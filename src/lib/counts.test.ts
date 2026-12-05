@@ -46,6 +46,9 @@ describe("scored question counts", () => {
     expect(formatBoardQuestionSentence(NCLEX_UNITS)).toBe("5,425 questions");
     expect(formatRoundedDownQuestionCount(5495)).toBe("5,400+");
     expect(formatRoundedDownQuestionCount(3810)).toBe("3,800+");
+    expect(formatRoundedDownQuestionCount(2995)).toBe("2,900+");
+    expect(formatRoundedDownQuestionCount(10826)).toBe("10,800+");
+    expect(formatRoundedDownQuestionCount(17099)).toBe("17,000+");
     expect(formatRoundedDownQuestionCount(99)).toBe("99");
     expect(formatRoundedDownQuestionCount(100)).toBe("100+");
   });

@@ -549,7 +549,7 @@
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.011em;
+  letter-spacing: 0;
 }
 
 .home-visual > .mkt-photo-hero + .home-features,

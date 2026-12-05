@@ -17,7 +17,8 @@ import type { PublicStudyGuideId } from "@/lib/study-guides/public-catalog";
 import { FreePracticeLink } from "@/components/marketing/free-practice/FreePracticeLink";
 import { BoardFreeQuizLazy } from "@/components/marketing/free-quiz/BoardFreeQuizLazy";
 import type { FreeQuizBoardSlug } from "@/lib/marketing/free-quiz";
-import { BoardAtAGlance, BoardValuePoints } from "@/components/marketing/board-landing/BoardAtAGlance";
+import { BoardAtAGlance } from "@/components/marketing/board-landing/BoardAtAGlance";
+import { BoardHowItWorks, BoardTrialTimeline, BoardValueRow } from "@/components/marketing/board-landing/BoardExplainers";
 import { BoardTryQuestion } from "@/components/marketing/board-landing/BoardTryQuestion";
 import { NclexStickyTrialBar } from "@/components/marketing/board-landing/NclexStickyTrialBar";
 import { boardHeroProofFacts, storiesBelowHero } from "@/lib/marketing/board-landing/board-hero-marketing";
@@ -58,8 +59,10 @@ export function HubBoardLanding({
         trail={
           <>
       <BoardTryQuestion exam={freeQuizBoard} trialHref={model.trialHref} ctaName={`${freeQuizBoard}_sample_trial`} />
-      <BoardValuePoints board={freeQuizBoard} />
+      <BoardValueRow board={freeQuizBoard} />
+      <BoardTrialTimeline />
       <BoardAtAGlance board={freeQuizBoard} />
+      <BoardHowItWorks />
       {model.layout === "npte-pt" ? (
         <p className="bl-founder">
           Anatomy Explorer sits with questions on special tests and gait. This does not replace FSBPT retired forms.
@@ -69,9 +72,7 @@ export function HubBoardLanding({
         <section className="bl-band" aria-labelledby="pance-blueprint-heading">
           <h2 id="pance-blueprint-heading">PANCE blueprint for 2026</h2>
           <p>
-            This bank follows the NCCPA blueprint in effect since January 2025. The exam is 300 questions
-            in five blocks of 60. Cardiovascular is 11% and pulmonary is 9%. Scores run from 200 to 800.
-            This page is independent of NCCPA and does not predict a result.
+            300 questions in five blocks of 60. This page is independent of NCCPA and does not predict a result.
           </p>
           <p className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
             <Link href="/pance-study-guide" className="font-semibold text-[#0f766e] underline-offset-2 hover:underline">

@@ -725,23 +725,7 @@ export function SignupForm({
         </p>
       ) : null}
 
-      {boardTrial && signupProofForExam(initialExam).length > 0 ? (
-        <>
-          <p className="aee-auth-pace">Takes 30 seconds</p>
-          <div className="aee-auth-proof aee-auth-proof--inline">
-            {signupProofForExam(initialExam).map((row) => (
-              <figure key={row.name}>
-                <blockquote>
-                  <p>{row.quote}</p>
-                </blockquote>
-                <figcaption>
-                  {row.name} · {row.exam}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </>
-      ) : null}
+      {boardTrial ? <p className="aee-auth-pace">Takes 30 seconds</p> : null}
 
       <button type="submit" className="aee-auth-submit" disabled={loading || !ready}>
         {loading ? (
@@ -763,6 +747,21 @@ export function SignupForm({
           "Create account & subscribe"
         )}
       </button>
+
+      {boardTrial && signupProofForExam(initialExam).length > 0 ? (
+        <div className="aee-auth-proof aee-auth-proof--inline">
+          {signupProofForExam(initialExam).map((row) => (
+            <figure key={row.name}>
+              <blockquote>
+                <p>{row.quote}</p>
+              </blockquote>
+              <figcaption>
+                {row.name} · {row.exam}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : null}
 
       <p className="mt-3 text-center text-sm text-[#334155]">
         {!trialOneScreen && step === 2 ? (

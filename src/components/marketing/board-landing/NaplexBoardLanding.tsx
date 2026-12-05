@@ -12,7 +12,8 @@ import { BoardCrosswordPromo } from "@/components/marketing/board-landing/BoardC
 import { BoardPublicLinks } from "@/components/marketing/board-landing/BoardPublicLinks";
 import { FreePracticeLink } from "@/components/marketing/free-practice/FreePracticeLink";
 import { BoardFreeQuizLazy } from "@/components/marketing/free-quiz/BoardFreeQuizLazy";
-import { BoardAtAGlance, BoardValuePoints } from "@/components/marketing/board-landing/BoardAtAGlance";
+import { BoardAtAGlance } from "@/components/marketing/board-landing/BoardAtAGlance";
+import { BoardHowItWorks, BoardTrialTimeline, BoardValueRow } from "@/components/marketing/board-landing/BoardExplainers";
 import { BoardTryQuestion } from "@/components/marketing/board-landing/BoardTryQuestion";
 import { NclexStickyTrialBar } from "@/components/marketing/board-landing/NclexStickyTrialBar";
 import { boardHeroProofFacts, storiesBelowHero } from "@/lib/marketing/board-landing/board-hero-marketing";
@@ -42,8 +43,10 @@ export function NaplexBoardLanding({ model }: { model: NaplexBoardLandingRenderM
         trail={
           <>
       <BoardTryQuestion exam="naplex" trialHref={model.trialHref} ctaName="naplex_sample_trial" />
-      <BoardValuePoints board="naplex" />
+      <BoardValueRow board="naplex" />
+      <BoardTrialTimeline />
       <BoardAtAGlance board="naplex" />
+      <BoardHowItWorks />
       <p className="bl-founder">
         From the founder: “I failed my first NAPLEX attempt, then borrowed money to buy another course and retake it. Practice is what got me through.”
       </p>
