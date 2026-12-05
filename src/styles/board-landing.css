@@ -2726,8 +2726,8 @@
 
 @media (max-width: 767px) {
   .aee-nav--nclex .aee-nav-login {
-    min-height: 0;
-    padding: 0.2rem 0.15rem;
+    min-height: 2.75rem;
+    padding: 0 0.35rem;
     border: 0;
     background: transparent;
     box-shadow: none;
@@ -2738,8 +2738,7 @@
   }
 
   .aee-nav--nclex .aee-nav-cta {
-    font-size: 0.78rem;
-    padding-inline: 0.7rem;
+    padding-inline: 0.65rem;
   }
 }
 

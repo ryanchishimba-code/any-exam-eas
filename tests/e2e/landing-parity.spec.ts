@@ -383,7 +383,13 @@ test.describe("landing parity", () => {
         same(
           rows
             .filter((row) => row.path !== "/")
-            .map((row) => ({ path: row.path, value: sharedShot(row.shot).navCta })),
+            .map((row) => {
+              const cta = sharedShot(row.shot).navCta;
+              if (!cta) return { path: row.path, value: cta };
+              // NCLEX's phone label is "Free trial, no card", so the button is wider.
+              const { width: _width, ...rest } = cta;
+              return { path: row.path, value: rest };
+            }),
           `${name} board nav trial`
         );
       }
