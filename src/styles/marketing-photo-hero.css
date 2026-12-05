@@ -565,6 +565,11 @@
   scroll-margin-top: 4.5rem;
 }
 
+/* Same top padding as the homepage band under the photo. Text stays dark. */
+.board-landing > .bl-board-utility {
+  padding-top: 44px;
+}
+
 .board-landing > .bl-board-utility a {
   color: #0f766e;
 }
