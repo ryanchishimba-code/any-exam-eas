@@ -195,22 +195,27 @@ async function seedServeReadyQuestions() {
     const fieldRows = catalog.filter((row) => row.fieldId === board.fieldId);
     const preferred = fieldRows.filter((row) => row.subjectId === board.subjectId);
     const others = fieldRows.filter((row) => row.subjectId !== board.subjectId);
-    let ready = [
+    const catalogReady = [
       ...serveReadyPool(filterBankItemsForServe, preferred, board.fieldId),
       ...serveReadyPool(filterBankItemsForServe, others, board.fieldId),
     ];
-    if (board.fieldId === "nursing" && ready.length < MIXED_SESSION_SIZE) {
-      ready = [
-        ...ready,
-        ...filterBankItemsForServe("nursing", smokeNclexFixtureItems(MIXED_SESSION_SIZE)),
-      ];
-    }
+    // The NCLEX format=all step launches 25 questions in pharmacology-nursing
+    // itself, so those fixtures come first and are not crowded out by the
+    // one serve-ready catalog item in another nursing subject.
+    const ready =
+      board.fieldId === "nursing"
+        ? [
+            ...filterBankItemsForServe("nursing", smokeNclexFixtureItems(MIXED_SESSION_SIZE)),
+            ...catalogReady,
+          ]
+        : catalogReady;
     const optional = (process.env.SMOKE_SKIP_SESSION ?? "")
       .split(",")
       .map((slug) => slug.trim())
       .includes(board.slug);
+    const subjectMinimum = board.fieldId === "nursing" ? MIXED_SESSION_SIZE : TOPIC_SESSION_SIZE;
     const onSubject = ready.filter((item) => item.subjectId === board.subjectId).length;
-    if (ready.length < MIXED_SESSION_SIZE || onSubject < TOPIC_SESSION_SIZE) {
+    if (ready.length < MIXED_SESSION_SIZE || onSubject < subjectMinimum) {
       if (optional) {
         console.log(
           `Smoke questions skipped for ${board.slug}: ${ready.length} serve-ready ${board.fieldId} items, ${onSubject} in ${board.subjectId}.`
