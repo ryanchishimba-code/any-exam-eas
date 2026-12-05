@@ -63,9 +63,10 @@ import {
   PRACTICE_GOALS_TOTAL,
   practiceGoalsHeadline,
   type PracticeAnswer,
+  type PracticeNextArea,
 } from "@/lib/learning/practice-measure";
 import type { ServedBankStats } from "@/lib/learning/served-bank-stats";
-import { NCLEX_READINESS_MEASURE_LINE } from "@/lib/learning/nclex-readiness-line";
+import { readinessMeasureLine } from "@/lib/learning/nclex-readiness-line";
 import { ROUTES } from "@/lib/routes";
 import type { ExamSlug } from "@/types/edtech";
 
@@ -207,10 +208,18 @@ export type ExamDayReadiness = {
   headline: string;
   /** Null while the band is hidden. Product of the three factors when shown. */
   score: number | null;
-  /** False until the answer minimum. The number stays off the screen. */
+  /** False until every blueprint area has enough answers. The number stays off the screen. */
   scoreReleased: boolean;
-  /** One line for what an NCLEX score measures. Other boards leave this empty. */
-  measureLine: string | null;
+  /** Set while the percent stays hidden. */
+  estimateLabel: string | null;
+  /** Inclusive bounds once the estimate is shown. */
+  confidenceLow: number | null;
+  confidenceHigh: number | null;
+  /** One line for what this board's score measures. */
+  measureLine: string;
+  /** Weakest blueprint areas to practice next. */
+  nextAreas: PracticeNextArea[];
+  nextLine: string | null;
   coveragePct: number;
   recentAccuracyPct: number;
   recentWindowAttempts: number;
@@ -876,8 +885,13 @@ export function buildExamDayPlan(input: ExamDayPlanInput): ExamDayPlan {
     label: null,
     headline: measure.headline,
     score: measure.score,
-    scoreReleased: measure.sampleCount >= READINESS_MIN_SAMPLE,
-    measureLine: input.examSlug === "nclex" ? NCLEX_READINESS_MEASURE_LINE : null,
+    scoreReleased: measure.scoreReleased,
+    estimateLabel: measure.estimateLabel,
+    confidenceLow: measure.confidenceLow,
+    confidenceHigh: measure.confidenceHigh,
+    measureLine: readinessMeasureLine(input.examSlug, input.fieldId),
+    nextAreas: measure.nextAreas,
+    nextLine: measure.nextLine,
     coveragePct,
     recentAccuracyPct: measure.accuracyPct,
     recentWindowAttempts,

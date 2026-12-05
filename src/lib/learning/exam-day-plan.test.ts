@@ -270,6 +270,11 @@ describe("buildExamDayPlan", () => {
       topics,
     });
     expect(shown.readiness.visible).toBe(true);
+    expect(shown.readiness.scoreReleased).toBe(true);
+    expect(shown.readiness.measureLine).toBe("Based on your answers so far, by PANCE content category.");
+    expect(shown.readiness.estimateLabel).toBeNull();
+    expect(hidden.readiness.scoreReleased).toBe(false);
+    expect(hidden.readiness.estimateLabel).toBe("Building your estimate");
     expect(shown.readiness.coveragePct).toBe(100);
     expect(shown.readiness.remediationPct).toBe(100);
     expect(shown.readiness.score).not.toBe(readinessScoreFromFactors(100, 80, 100));

@@ -261,11 +261,11 @@ const PANCE: ExamBlueprint = {
   })),
 };
 
-/** NPCB FNP Content Outline (2024+ blueprint). */
+/** AANPCB FNP Content Outline (2024+ blueprint). */
 const AANP_FNP: ExamBlueprint = {
   fieldId: "aanp-fnp",
   examName: "AANP FNP-C",
-  sourceNote: "NPCB FNP Content Outline (2024+ blueprint) — Assess, Diagnose, Plan, Evaluate",
+  sourceNote: "AANPCB FNP Content Outline — Assess, Diagnose, Plan, Evaluate",
   vignetteMinRatio: 0.85,
   categories: [
     {

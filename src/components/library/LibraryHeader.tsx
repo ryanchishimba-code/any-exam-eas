@@ -6,6 +6,7 @@ import { firstName } from "@/lib/client/returning-user";
 import { useSessionTone } from "@/lib/library/session-tone";
 import { libUi } from "@/lib/library/library-ui";
 import { ROUTES } from "@/lib/routes";
+import { formatPracticeProgress } from "@/lib/learning/practice-measure";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -14,6 +15,7 @@ type Props = {
   userName?: string | null;
   streakDays: number;
   readinessScore: number;
+  answerCount?: number;
   cardCount: number;
   primaryHref: string;
 };
@@ -25,11 +27,13 @@ export function LibraryHeader({
   userName,
   streakDays,
   readinessScore,
+  answerCount = 0,
   cardCount,
   primaryHref,
 }: Props) {
   const { copy } = useSessionTone();
   const name = firstName(userName);
+  const progress = formatPracticeProgress(readinessScore, answerCount);
 
   return (
     <header className="space-y-4 px-0.5">
@@ -68,7 +72,9 @@ export function LibraryHeader({
           <h1 className={cn(libUi.title, "text-balance")}>{name ? `${name}` : title}</h1>
           <div className="flex flex-wrap gap-1.5 pt-0.5">
             <span className={libUi.statPill}>{cardCount} cards</span>
-            <span className={libUi.statPill}>{readinessScore}% practice</span>
+            <span className={libUi.statPill}>
+              {progress === "Building your estimate" ? progress : `${progress} practice`}
+            </span>
           </div>
         </div>
 

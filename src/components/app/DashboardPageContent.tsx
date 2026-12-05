@@ -297,8 +297,18 @@ export function DashboardPageContent({
           examSlug={examSlug}
           examName={boardName}
           readinessScore={examDayPlan?.readiness.score ?? 0}
-          showScore={!(examSlug === "nclex" && examDayPlan?.readiness.scoreReleased === false)}
-          measureLine={examSlug === "nclex" ? examDayPlan?.readiness.measureLine : null}
+          showScore={examDayPlan?.readiness.scoreReleased === true}
+          measureLine={examDayPlan?.readiness.measureLine ?? null}
+          estimateLabel={examDayPlan?.readiness.estimateLabel ?? "Building your estimate"}
+          rangeLabel={
+            examDayPlan?.readiness.scoreReleased &&
+            examDayPlan.readiness.confidenceLow != null &&
+            examDayPlan.readiness.confidenceHigh != null
+              ? `${examDayPlan.readiness.confidenceLow}–${examDayPlan.readiness.confidenceHigh}`
+              : null
+          }
+          nextLine={examDayPlan?.readiness.nextLine ?? null}
+          sampleDetail={examDayPlan?.readiness.sampleDetail ?? null}
           readinessSummary={readinessSummary}
           categoriesLabel={categoriesLabel}
           dueCount={spacedReview.dueCount}

@@ -18,6 +18,7 @@ export type BankPracticeFact = {
   active: boolean;
   difficulty: number | null;
   itemType: string | null;
+  reviewStatus?: string | null;
 };
 
 const SPECIFIC_FORMAT = /sata|select[_-]?all|bow[_-]?tie|matrix|highlight|ordered|unfolding|ngn|grid/i;
@@ -44,6 +45,8 @@ export function practiceAnswersFromRows(input: {
     const difficulty =
       row.difficultyAtAttempt?.trim() ||
       (bank?.difficulty != null ? String(bank.difficulty) : undefined);
+    const reviewStatus = bank?.reviewStatus?.trim().toLowerCase() ?? "";
+    const flagged = reviewStatus === "flagged" || reviewStatus === "rejected";
     return {
       questionId,
       boardId: input.boardId,
@@ -54,7 +57,8 @@ export function practiceAnswersFromRows(input: {
       difficulty,
       format: specificFormat(row.questionType, bank?.itemType),
       deleted: Boolean(questionId && looked && !bank),
-      active: bank ? bank.active : undefined,
+      flagged,
+      active: bank ? bank.active && !flagged : undefined,
       hidden: bank ? bank.active === false : false,
     };
   });

@@ -127,6 +127,10 @@ export function DashboardGraphicHero({
   ringScore,
   showScore = true,
   measureLine = null,
+  estimateLabel = null,
+  rangeLabel = null,
+  nextLine = null,
+  sampleDetail = null,
   disclosure,
 }: {
   examSlug: ExamSlug;
@@ -148,9 +152,16 @@ export function DashboardGraphicHero({
   /** Same headline the proof and analytics show. */
   practiceHeadline?: string;
   ringScore?: number;
-  /** NCLEX hides the percent until the answer minimum. */
+  /** Hides the percent until every blueprint area has enough answers. */
   showScore?: boolean;
   measureLine?: string | null;
+  /** Shown in place of the percent while the estimate is still building. */
+  estimateLabel?: string | null;
+  /** Inclusive practice-score bounds, such as "68–79". */
+  rangeLabel?: string | null;
+  /** Weakest blueprint areas to practice next. */
+  nextLine?: string | null;
+  sampleDetail?: string | null;
   /** Replaces the older Ready / Almost footnote when Today's block owns the band. */
   disclosure?: { summary: string; lines: string[]; disclaimer: string } | null;
 }) {
@@ -192,13 +203,11 @@ export function DashboardGraphicHero({
         <ReadinessRing
           score={showScore ? ringValue : null}
           size={158}
-          label={bandLabel}
+          label={showScore ? bandLabel : ""}
           ariaLabel={
             showScore
-              ? `${bandLabel} ${ringValue} percent. Not a pass prediction.`
-              : measureLine
-                ? `${measureLine} Not a pass prediction.`
-                : "Practice score is not shown yet. Not a pass prediction."
+              ? `${bandLabel} ${ringValue} percent${rangeLabel ? `, range ${rangeLabel}` : ""}. Not a pass prediction.`
+              : `${estimateLabel ?? "Building your estimate"}. ${measureLine ? `${measureLine} ` : ""}Not a pass prediction.`
           }
         />
 
@@ -208,10 +217,19 @@ export function DashboardGraphicHero({
             id="dashboard-hero-heading"
             className="mt-1 text-[22px] font-semibold tracking-[-0.03em] text-[var(--color-ink)] sm:text-[26px]"
           >
-            {action.status}
+            {showScore ? action.status : estimateLabel ?? "Building your estimate"}
           </h2>
           {measureLine ? (
             <p className="mt-1 text-[13px] leading-snug text-[var(--color-ink-muted)]">{measureLine}</p>
+          ) : null}
+          {showScore && rangeLabel ? (
+            <p className="mt-1 text-[13px] leading-snug text-[var(--color-ink-muted)]">Range {rangeLabel}</p>
+          ) : null}
+          {!showScore && sampleDetail ? (
+            <p className="mt-1 text-[13px] leading-snug text-[var(--color-ink-muted)]">{sampleDetail}</p>
+          ) : null}
+          {nextLine ? (
+            <p className="mt-1 text-[15px] font-medium leading-snug text-[var(--color-ink)]">{nextLine}</p>
           ) : null}
 
           <div className="mt-5 flex flex-col items-center gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">

@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProgressMetricsNotice } from "@/components/legal/ProgressMetricsNotice";
+import { formatPracticeProgress } from "@/lib/learning/practice-measure";
 import { PRACTICE_PROGRESS_LABEL } from "@/lib/site";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -103,7 +104,7 @@ export function StudentDashboard() {
             <div className="mt-5 flex flex-wrap gap-4 text-sm">
               <StatPill
                 label={PRACTICE_PROGRESS_LABEL}
-                value={`${headline.readinessScore}%`}
+                value={formatPracticeProgress(headline.readinessScore, headline.totalAttempts)}
                 icon={Target}
               />
               <StatPill

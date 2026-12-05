@@ -134,6 +134,7 @@ export function LibraryHubClient({
           userName={userName}
           streakDays={hubStats.studyStreakDays}
           readinessScore={hubStats.readinessScore}
+          answerCount={hubStats.answerCount}
           cardCount={cards.length}
           primaryHref={primaryHref}
         />

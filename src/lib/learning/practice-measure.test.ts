@@ -94,6 +94,7 @@ describe("practice measure", () => {
         answer({ questionId: "gone", deleted: true, correct: true }),
         answer({ questionId: "hidden", hidden: true, correct: true }),
         answer({ questionId: "retired", active: false, correct: true }),
+        answer({ questionId: "flagged", flagged: true, correct: true }),
         answer({ questionId: "kept", correct: true }),
       ],
     });
@@ -173,6 +174,10 @@ describe("practice measure", () => {
     expect(coverage?.met).toBe(false);
     expect(coverage?.nextStep).toMatch(/Pharm/);
     expect(coverage?.nextStep).toMatch(/Answer/);
+    expect(result.scoreReleased).toBe(false);
+    expect(result.estimateLabel).toBe("Building your estimate");
+    expect(result.confidenceLow).toBeNull();
+    expect(result.nextLine).toMatch(/Pharm/);
   });
 });
 

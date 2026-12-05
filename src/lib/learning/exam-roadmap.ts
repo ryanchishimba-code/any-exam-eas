@@ -553,7 +553,7 @@ async function loadExamRoadmapData(
     const bankRows = ids.length
       ? await prisma.questionBankItem.findMany({
           where: { id: { in: ids } },
-          select: { id: true, active: true, difficulty: true, itemType: true },
+          select: { id: true, active: true, difficulty: true, itemType: true, reviewStatus: true },
         })
       : [];
     practiceAnswers = practiceAnswersFromRows({
@@ -563,7 +563,12 @@ async function loadExamRoadmapData(
       bank: new Map(
         bankRows.map((row) => [
           row.id,
-          { active: row.active, difficulty: row.difficulty, itemType: row.itemType },
+          {
+            active: row.active,
+            difficulty: row.difficulty,
+            itemType: row.itemType,
+            reviewStatus: row.reviewStatus,
+          },
         ])
       ),
       lookedUp: new Set(ids),

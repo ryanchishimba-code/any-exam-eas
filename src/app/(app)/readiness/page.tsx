@@ -99,6 +99,16 @@ async function ReadinessContent({ userId }: { userId: string }) {
           return {
             headline: plan.readiness.headline,
             score: plan.readiness.score ?? 0,
+            scoreReleased: plan.readiness.scoreReleased,
+            measureLine: plan.readiness.measureLine,
+            estimateLabel: plan.readiness.estimateLabel,
+            rangeLabel:
+              plan.readiness.scoreReleased &&
+              plan.readiness.confidenceLow != null &&
+              plan.readiness.confidenceHigh != null
+                ? `${plan.readiness.confidenceLow}–${plan.readiness.confidenceHigh}`
+                : null,
+            nextLine: plan.readiness.nextLine,
             disclaimer: plan.readiness.disclaimer,
             criteria: plan.readiness.criteria,
             accuracyPct: practiceRead?.accuracyPct ?? null,

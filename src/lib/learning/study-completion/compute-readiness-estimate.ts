@@ -168,17 +168,20 @@ export async function computeReadinessEstimate(
     latestCheck,
   ] = await Promise.all([
     prisma.$queryRaw<{ count: bigint }[]>`
-      SELECT COUNT(DISTINCT "bankItemId")::bigint AS count
-      FROM "QuestionAttempt"
-      WHERE "userId" = ${userId}
-        AND "fieldId" = ${fieldId}
-        AND "bankItemId" IS NOT NULL
+      SELECT COUNT(DISTINCT qa."bankItemId")::bigint AS count
+      FROM "QuestionAttempt" qa
+      JOIN "QuestionBankItem" qbi ON qbi.id = qa."bankItemId"
+      WHERE qa."userId" = ${userId}
+        AND qa."fieldId" = ${fieldId}
+        AND qa."bankItemId" IS NOT NULL
+        AND qbi.active = true
+        AND (qbi."reviewStatus" IS NULL OR qbi."reviewStatus" NOT IN ('flagged', 'rejected'))
         AND (
-          ("durationMs" IS NOT NULL AND "durationMs" >= ${minDurationMs})
+          (qa."durationMs" IS NOT NULL AND qa."durationMs" >= ${minDurationMs})
           OR EXISTS (
             SELECT 1 FROM "exam_sessions" es
-            WHERE es.id = "QuestionAttempt"."sessionId"
-              AND es."userId" = "QuestionAttempt"."userId"
+            WHERE es.id = qa."sessionId"
+              AND es."userId" = qa."userId"
               AND es.status = 'completed'
           )
         )
@@ -210,7 +213,9 @@ export async function computeReadinessEstimate(
         ORDER BY "createdAt" DESC
         LIMIT ${attemptLimit}
       ) qa
-      LEFT JOIN "QuestionBankItem" qbi ON qbi.id = qa."bankItemId"
+      JOIN "QuestionBankItem" qbi ON qbi.id = qa."bankItemId"
+        AND qbi.active = true
+        AND (qbi."reviewStatus" IS NULL OR qbi."reviewStatus" NOT IN ('flagged', 'rejected'))
     `,
     prisma.examSession.findMany({
       where: {
