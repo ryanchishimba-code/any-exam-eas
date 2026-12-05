@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getCachedSession } from "@/lib/auth/session";
 import { requireAppPage } from "@/lib/require-premium-page";
+import { TrialCapScreen } from "@/components/trial/TrialCapScreen";
 import { TrialUpgradeScreen, type TrialUpgradeOfferView } from "@/components/trial/TrialUpgradeScreen";
 import { OFFER_PUBLIC_MESSAGE } from "@/lib/billing/trial-upgrade-offer";
 import { readTrialUpgradeOffer } from "@/lib/billing/trial-upgrade-offer-db";
@@ -63,17 +64,17 @@ export default async function UpgradePage({
   const capReached = sp.reason === "trial_total";
   const offerToken = typeof sp.offer === "string" ? sp.offer.trim() : "";
 
-  const [access, pref] = await runPageDb(() =>
-    Promise.all([
-      requireAppPage(ROUTES.upgrade),
-      getUserExamPreference(session.user.id),
-    ])
-  );
+  const access = await runPageDb(() => requireAppPage(ROUTES.upgrade));
 
   if (!shouldShowUpgrade(access)) {
     redirect(returnPath);
   }
 
+  if (capReached && access.role === "trial") {
+    return <TrialCapScreen />;
+  }
+
+  const pref = await runPageDb(() => getUserExamPreference(session.user.id));
   if (!pref) redirect(ROUTES.selectExam);
 
   const fieldId = fieldIdForExamSlug(pref.examSlug);

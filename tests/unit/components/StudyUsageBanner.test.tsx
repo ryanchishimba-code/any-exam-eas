@@ -35,6 +35,10 @@ describe("StudyUsageBanner trial copy", () => {
     expect(
       await screen.findByText(/Trial: 40 of 100 questions left · 5 days left/)
     ).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Subscribe for unlimited access" })).toHaveAttribute(
+      "href",
+      "/checkout?plan=subscribe&tier=pro&interval=monthly&return=%2Fdashboard"
+    );
     expect(screen.queryByText(/questions left today/)).toBeNull();
     expect(screen.queryByText(/per session/)).toBeNull();
     expect(screen.queryByText(/Today:/)).toBeNull();
@@ -113,5 +117,9 @@ describe("StudyUsageBanner trial copy", () => {
     expect(screen.getByText(/max\s+10 per session/)).toBeTruthy();
     expect(screen.getByText(/short timed drills only/)).toBeTruthy();
     expect(screen.getByText("Today: 2/10")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Upgrade to Pro" })).toHaveAttribute(
+      "href",
+      "/pricing?upgrade=subscribe&reason=study_limits"
+    );
   });
 });

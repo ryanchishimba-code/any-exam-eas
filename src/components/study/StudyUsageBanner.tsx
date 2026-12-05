@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AlertTriangle, Sparkles, Zap } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { trialUpgradeCheckoutHref } from "@/lib/dashboard/upgrade-banner";
 import {
   trialUsageCompactLine,
   trialUsageFullLine,
@@ -50,8 +51,10 @@ export function StudyUsageBanner({ className, compact }: StudyUsageBannerProps) 
 
   if (!usage || (usage.plan !== "trial" && usage.plan !== "free")) return null;
 
-  const upgradeHref = "/pricing?upgrade=subscribe&reason=study_limits";
   const isFree = usage.plan === "free";
+  const upgradeHref = isFree
+    ? "/pricing?upgrade=subscribe&reason=study_limits"
+    : trialUpgradeCheckoutHref("/dashboard");
   const trialDays = usage.trialDaysRemaining ?? 0;
   const runningLow = isFree
     ? (usage.remainingToday ?? 99) <= 5

@@ -178,6 +178,16 @@ export function buildRootMetadata(): Metadata {
   };
 }
 
+const HOME_EXAM_LIST = "NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT";
+
+/** Homepage JSON-LD pitch. Counts MPJE with the other six exams. */
+function homeJsonLdPlatformLine(totalQuestionsLabel?: string): string {
+  return seoPlatformPitch(totalQuestionsLabel).replace(
+    "six boards on one Pro plan.",
+    `seven exams on one Pro plan: ${HOME_EXAM_LIST}.`
+  );
+}
+
 /** JSON-LD for homepage — Organization + WebSite with search action. */
 export function buildHomeJsonLd(totalQuestionsLabel?: string) {
   const url = getSiteUrl();
@@ -215,11 +225,11 @@ export function buildHomeJsonLd(totalQuestionsLabel?: string) {
           description: `100 questions, 5 days, no card. Then Pro at ${formatMonthlyPrice("pro")}/mo, cancel anytime.`,
           url: absoluteUrl("/pricing"),
         },
-        description: seoPlatformPitch(totalQuestionsLabel),
+        description: homeJsonLdPlatformLine(totalQuestionsLabel),
       },
       buildCourseJsonLd({
         name: `${SCHEMA_BRAND_NAME} Pro — Multi-Exam Board Prep`,
-        description: seoPlatformPitch(totalQuestionsLabel),
+        description: homeJsonLdPlatformLine(totalQuestionsLabel),
         url,
         providerUrl: url,
         image: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
@@ -242,7 +252,7 @@ export function buildHomeJsonLd(totalQuestionsLabel?: string) {
             "@type": "HowToStep",
             position: 1,
             name: "Choose your exam",
-            text: "Select NCLEX, USMLE, NAPLEX, PANCE, AANP FNP, or NPTE-PT — all six share one subscription.",
+            text: "Select NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT — all seven share one subscription.",
           },
           {
             "@type": "HowToStep",

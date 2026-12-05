@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { TRIAL_DAYS } from "@/lib/billing-config";
+import { trialUpgradeCheckoutHref } from "@/lib/dashboard/upgrade-banner";
 import type { UserAccess } from "@/lib/access-control";
 import { prisma } from "@/lib/prisma";
 import { logActivity } from "@/lib/analytics/events";
@@ -335,7 +336,13 @@ export type StudyUsageCheckResult =
   | { ok: false; response: NextResponse };
 
 function upgradeUrl(plan: StudyUsagePlan, reason: string): string {
-  if (plan === "trial" || plan === "free") {
+  if (plan === "trial" && reason === "trial_total") {
+    return "/upgrade?reason=trial_total";
+  }
+  if (plan === "trial") {
+    return trialUpgradeCheckoutHref("/dashboard");
+  }
+  if (plan === "free") {
     const params = new URLSearchParams({ reason });
     return `/upgrade?${params.toString()}`;
   }

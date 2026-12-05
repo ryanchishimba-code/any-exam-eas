@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { SAMPLE_QUESTION_PREVIEWS } from "@/lib/landing/content";
 import { HOME_FAQ } from "@/lib/marketing/home-faq";
+import { buildHomeJsonLd } from "@/lib/seo";
 import { HOME_EXPLAINED_SAMPLE } from "@/lib/marketing/home-explained";
 import { HOME_PRACTICE_HEADLINE } from "@/lib/marketing/legal-copy";
 
@@ -24,6 +25,16 @@ describe("homepage faq and price placement", () => {
     const joined = HOME_FAQ.map((item) => `${item.q} ${item.a}`).join(" ");
     expect(joined).not.toMatch(/24\/7|support hours|\d+,\d+\+?\s*questions/i);
     expect(joined).toContain("100 questions, 5 days, no card");
+    expect(joined).toContain(
+      "All seven are on one subscription: NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT."
+    );
+    expect(joined).not.toMatch(/\ball six\b/i);
+    const json = JSON.stringify(buildHomeJsonLd());
+    expect(json).toContain(
+      "Select NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT — all seven share one subscription."
+    );
+    expect(json).toContain("seven exams on one Pro plan: NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT.");
+    expect(json).not.toContain("all six share");
     expect(HOME_FAQ.length).toBeLessThanOrEqual(6);
   });
 
