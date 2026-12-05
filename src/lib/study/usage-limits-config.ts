@@ -102,6 +102,7 @@ export function planHasQuestionAccessLimits(plan: StudyUsagePlan): boolean {
  * How a trial or free lifetime cap applies to one requested session.
  * `upgrade` means the learner is already at or past the cap — send them to the
  * upgrade screen. `short` means this session would pass the cap but questions remain.
+ * Trial callers serve that remainder. Free callers still refuse the request.
  */
 export function trialLifetimeCapDecision(
   used: number,
@@ -117,4 +118,30 @@ export function trialLifetimeCapDecision(
   if (usedCount >= cap) return "upgrade";
   if (usedCount + requestedCount > cap) return "short";
   return "allow";
+}
+
+export type TrialLifetimeServe =
+  | { action: "allow" }
+  | { action: "trim"; allowedCount: number }
+  | { action: "deny"; remaining: number; status: 429 };
+
+/**
+ * Trial lifetime balance for one request.
+ * A request larger than the balance is served at the remaining count.
+ * Deny with 429 only when nothing is left.
+ */
+export function trialLifetimeServedCount(
+  used: number,
+  requested: number,
+  limit: number
+): TrialLifetimeServe {
+  const decision = trialLifetimeCapDecision(used, requested, limit);
+  if (decision === "allow") return { action: "allow" };
+  const usedCount = Number.isFinite(used) ? Math.max(0, Math.floor(used)) : 0;
+  const cap = Number.isFinite(limit) ? Math.max(0, Math.floor(limit)) : 0;
+  const remaining = Math.max(0, cap - usedCount);
+  if (decision === "short" && remaining > 0) {
+    return { action: "trim", allowedCount: remaining };
+  }
+  return { action: "deny", remaining, status: 429 };
 }

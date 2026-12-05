@@ -26,6 +26,10 @@ export async function GET(req: Request) {
     remainingTrialMocks: snapshot.remainingTrialMocks,
     usedTrialFullAdaptive: snapshot.usedTrialFullAdaptive,
     remainingTrialFullAdaptive: snapshot.remainingTrialFullAdaptive,
+    trialDaysRemaining:
+      snapshot.plan === "trial"
+        ? Math.max(0, premium.access.subscription.daysRemaining ?? 0)
+        : null,
     limits: {
       maxPerSession: snapshot.limits.maxPerSession,
       maxTimedExamLength: snapshot.limits.maxTimedExamLength,

@@ -14,8 +14,11 @@ import {
   readLockedThrough,
 } from "@/lib/full-exam/nclex-answer-lock";
 import { administeredQuestionCount, practiceResultsTotals, practiceScorePercent } from "@/lib/full-exam/administered-score";
-import { mergeExamAnswers } from "@/lib/exam-sessions/scoring";
+import { countScoredExamAnswers, mergeExamAnswers } from "@/lib/exam-sessions/scoring";
+import { analysisIsNclexCat, trialCatAnswerCharge } from "@/lib/full-exam/config";
 import { requirePremiumApi } from "@/lib/api-access";
+import type { UserAccess } from "@/lib/access-control";
+import { recordStudyQuestionsServed, resolveStudyUsagePlan } from "@/lib/study/usage-limits";
 import { examSlugToFieldId } from "@/lib/exams/catalog";
 import type { ExamSlug } from "@/lib/exams/catalog";
 import {
@@ -40,6 +43,32 @@ import type { ExamAnswerRecord } from "@/lib/exam-sessions/service";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
+
+/** Trial CAT bills each newly scored answer. The prefetched pool is not a charge. */
+async function recordTrialCatAnswers(input: {
+  userId: string;
+  access: UserAccess;
+  analysis: unknown;
+  before: unknown;
+  after: unknown;
+}) {
+  const plan = resolveStudyUsagePlan(input.access);
+  const count = trialCatAnswerCharge({
+    plan,
+    nclexCat: analysisIsNclexCat(input.analysis),
+    previouslyAnswered: countScoredExamAnswers(input.before) ?? 0,
+    answeredNow: countScoredExamAnswers(input.after) ?? 0,
+  });
+  if (count <= 0) return;
+  try {
+    await recordStudyQuestionsServed(input.userId, count, "exam_session", plan);
+  } catch (error) {
+    console.error(
+      "[exam-answer] could not record answered questions:",
+      error instanceof Error ? error.message : error
+    );
+  }
+}
 
 export async function PATCH(
   req: Request,
@@ -139,6 +168,13 @@ export async function PATCH(
       analysis,
       endedEarly,
       answers,
+    });
+    await recordTrialCatAnswers({
+      userId: premium.userId,
+      access: premium.access,
+      analysis: session.analysis,
+      before: stored,
+      after: answers,
     });
     // Persist runs first so the rows exist. Invalidate again after the
     // session is completed, which is what the Questions count joins on.
@@ -240,6 +276,14 @@ export async function PATCH(
   if (!answers) {
     return NextResponse.json({ error: "Session not found or already completed" }, { status: 404 });
   }
+
+  await recordTrialCatAnswers({
+    userId: premium.userId,
+    access: premium.access,
+    analysis: session.analysis,
+    before: session.answers,
+    after: answers,
+  });
 
   return NextResponse.json({ answers, ...(examMode ? { lockedThrough: nextLock } : {}) });
   } catch (error) {

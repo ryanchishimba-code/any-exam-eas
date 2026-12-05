@@ -8,7 +8,11 @@ import {
   fullExamSessionHref,
   parseFullExamLengthPreset,
 } from "@/lib/full-exam/hrefs";
-import { CAT_MAX_QUESTIONS, NCLEX_CAT_TIME_LIMIT_SEC } from "@/lib/questions/cat-engine";
+import {
+  CAT_MAX_QUESTIONS,
+  CAT_MIN_QUESTIONS,
+  NCLEX_CAT_TIME_LIMIT_SEC,
+} from "@/lib/questions/cat-engine";
 import type { ExamSlug } from "@/types/edtech";
 import type { FullExamLengthPreset, FullExamSessionConfig } from "@/types/full-exam";
 
@@ -187,6 +191,7 @@ export function buildSessionConfig(
   // Case layout is independent of answer lock, the clock, and exam-mode labels.
   const nclexCaseShape = examSlug === "nclex";
   // Prefetch the full CAT pool so live stop rules (85–150) can fire early.
+  // Trial sittings cap this pool at the remaining balance in the start route.
   if (nclexCat) {
     questionCount = CAT_MAX_QUESTIONS;
   }
@@ -206,6 +211,114 @@ export function buildSessionConfig(
       : {}),
     ...(opts?.focusAreas?.length ? { focusAreas: opts.focusAreas } : {}),
   };
+}
+
+export type ExamServeCount =
+  | { ok: true; questionCount: number; billAnswered: boolean }
+  | {
+      ok: false;
+      status: 403;
+      code: "SESSION_SIZE_CAPPED" | "TRIAL_CAT_MINIMUM";
+      error: string;
+      remainingTrialTotal?: number;
+    };
+
+/**
+ * Trial NCLEX CAT pool. At least 85 questions are required. A larger remaining
+ * balance caps the prefetched pool (never above the 150-question maximum).
+ */
+export function trialNclexCatPool(remaining: number):
+  | { ok: true; questionCount: number }
+  | { ok: false; message: string } {
+  const left = Number.isFinite(remaining) ? Math.max(0, Math.floor(remaining)) : 0;
+  if (left < CAT_MIN_QUESTIONS) {
+    return {
+      ok: false,
+      message: `A full simulation needs at least ${CAT_MIN_QUESTIONS} questions. You have ${left} left.`,
+    };
+  }
+  return { ok: true, questionCount: Math.min(CAT_MAX_QUESTIONS, left) };
+}
+
+/**
+ * How many questions to assemble, and whether to bill the prefetch.
+ * Trial users may sit a shorter exam than they asked for. Trial CAT bills
+ * answers later, not the prefetched pool.
+ */
+export function resolveExamServeCount(input: {
+  plan: string;
+  nclexCat: boolean;
+  requestedCount: number;
+  allowedCount: number;
+  remaining: number | null;
+}): ExamServeCount {
+  if (input.plan === "trial" && input.nclexCat) {
+    const remaining = input.remaining ?? input.allowedCount;
+    const cat = trialNclexCatPool(remaining);
+    if (!cat.ok) {
+      const left = Number.isFinite(remaining) ? Math.max(0, Math.floor(remaining)) : 0;
+      return {
+        ok: false,
+        status: 403,
+        code: "TRIAL_CAT_MINIMUM",
+        error: cat.message,
+        remainingTrialTotal: left,
+      };
+    }
+    return { ok: true, questionCount: cat.questionCount, billAnswered: true };
+  }
+  if (input.allowedCount !== input.requestedCount) {
+    if (input.plan === "trial" && input.allowedCount > 0) {
+      return { ok: true, questionCount: input.allowedCount, billAnswered: false };
+    }
+    return {
+      ok: false,
+      status: 403,
+      code: "SESSION_SIZE_CAPPED",
+      error: `Your plan allows ${input.allowedCount} questions per session. Choose ${input.allowedCount} or fewer, or upgrade for larger sessions.`,
+    };
+  }
+  return { ok: true, questionCount: input.requestedCount, billAnswered: false };
+}
+
+/** Trial CAT charges answers. Every other sitting charges the prefetched pool. */
+export function fullExamUsageCharge(input: {
+  plan: string;
+  nclexCat: boolean;
+  prefetchedCount: number;
+  answeredCount: number;
+}): number {
+  const answered = Number.isFinite(input.answeredCount)
+    ? Math.max(0, Math.floor(input.answeredCount))
+    : 0;
+  const prefetched = Number.isFinite(input.prefetchedCount)
+    ? Math.max(0, Math.floor(input.prefetchedCount))
+    : 0;
+  if (input.plan === "trial" && input.nclexCat) return answered;
+  return prefetched;
+}
+
+/** Newly scored answers on a trial CAT sitting. Updates of the same item are free. */
+export function trialCatAnswerCharge(input: {
+  plan: string;
+  nclexCat: boolean;
+  previouslyAnswered: number;
+  answeredNow: number;
+}): number {
+  if (input.plan !== "trial" || !input.nclexCat) return 0;
+  const before = Number.isFinite(input.previouslyAnswered)
+    ? Math.max(0, Math.floor(input.previouslyAnswered))
+    : 0;
+  const after = Number.isFinite(input.answeredNow)
+    ? Math.max(0, Math.floor(input.answeredNow))
+    : 0;
+  return Math.max(0, after - before);
+}
+
+export function analysisIsNclexCat(analysis: unknown): boolean {
+  if (!analysis || typeof analysis !== "object") return false;
+  const config = (analysis as { sessionConfig?: { nclexCat?: unknown } }).sessionConfig;
+  return config?.nclexCat === true;
 }
 
 /**

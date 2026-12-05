@@ -8,6 +8,8 @@ import {
   buildSessionConfig,
   computeTimeLimitSec,
   fullExamSessionHref,
+  fullExamUsageCharge,
+  resolveExamServeCount,
   resolveStartLengthPreset,
 } from "@/lib/full-exam/config";
 import {
@@ -263,17 +265,40 @@ export async function POST(req: Request) {
     });
     if (!usageCheck.ok) return usageCheck.response;
 
-    const limit = usageCheck.allowedCount;
-    if (limit !== sessionConfig.questionCount) {
+    const serve = resolveExamServeCount({
+      plan: usageCheck.plan,
+      nclexCat: sessionConfig.nclexCat === true,
+      requestedCount: sessionConfig.questionCount,
+      allowedCount: usageCheck.allowedCount,
+      remaining: usageCheck.snapshot.remainingTrialTotal,
+    });
+    if (!serve.ok) {
       return NextResponse.json(
         {
-          error: `Your plan allows ${limit} questions per session. Choose ${limit} or fewer, or upgrade for larger sessions.`,
-          code: "SESSION_SIZE_CAPPED",
-          allowedCount: limit,
+          error: serve.error,
+          code: serve.code,
+          ...(serve.code === "SESSION_SIZE_CAPPED"
+            ? { allowedCount: usageCheck.allowedCount }
+            : {}),
+          ...(serve.remainingTrialTotal != null
+            ? { remainingTrialTotal: serve.remainingTrialTotal }
+            : {}),
         },
-        { status: 403 }
+        { status: serve.status }
       );
     }
+    if (serve.questionCount !== sessionConfig.questionCount) {
+      sessionConfig = {
+        ...sessionConfig,
+        questionCount: serve.questionCount,
+        timeLimitSec: sessionConfig.nclexCat
+          ? sessionConfig.timeLimitSec
+          : sessionConfig.timed
+            ? computeTimeLimitSec(examSlug, serve.questionCount, true, sessionFieldId)
+            : 0,
+      };
+    }
+    const limit = serve.questionCount;
 
     let clientPayload;
     let assembleSource: string | undefined;
@@ -390,12 +415,16 @@ export async function POST(req: Request) {
     const servedQuestions = clientPayload.questions.slice(0, servedCount);
     const servedBankItemIds = clientPayload.bankItemIds.slice(0, servedCount);
     const storedBankItemIds = clientPayload.canonicalBankItemIds.slice(0, servedCount);
-    const storedConfig = syncSessionConfigQuestionCount(
+    const syncedConfig = syncSessionConfigQuestionCount(
       { ...sessionConfig, optionShuffleSeed },
       examSlug,
       servedQuestions.length,
       sessionFieldId
     );
+    const storedConfig =
+      sessionConfig.nclexCat && sessionConfig.timed
+        ? { ...syncedConfig, timeLimitSec: sessionConfig.timeLimitSec }
+        : syncedConfig;
 
     const titleSuffix =
       launchMode === "focus_weak"
@@ -452,12 +481,20 @@ export async function POST(req: Request) {
     }
 
     void touchExamStudied(premium.userId);
-    void recordStudyQuestionsServed(
-      premium.userId,
-      servedQuestions.length,
-      "exam_session",
-      usageCheck.plan
-    );
+    const usageCharge = fullExamUsageCharge({
+      plan: usageCheck.plan,
+      nclexCat: serve.billAnswered,
+      prefetchedCount: servedQuestions.length,
+      answeredCount: 0,
+    });
+    if (usageCharge > 0) {
+      void recordStudyQuestionsServed(
+        premium.userId,
+        usageCharge,
+        "exam_session",
+        usageCheck.plan
+      );
+    }
 
     return NextResponse.json({
       sessionId: storedSessionId,

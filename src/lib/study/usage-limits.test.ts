@@ -6,6 +6,7 @@ import {
   resolveStudyUsagePlan,
   STUDY_USAGE_LIMITS,
   trialLifetimeCapDecision,
+  trialLifetimeServedCount,
 } from "@/lib/study/usage-limits-config";
 
 function mockAccess(partial: Partial<UserAccess>): UserAccess {
@@ -81,6 +82,32 @@ describe("trial limits", () => {
     );
     expect(trialLifetimeCapDecision(90, 20, TRIAL_LIFETIME_QUESTIONS)).toBe("short");
     expect(trialLifetimeCapDecision(20, 10, TRIAL_LIFETIME_QUESTIONS)).toBe("allow");
+  });
+
+  it("serves the remaining balance when a trial request is larger, and 429s only at zero", () => {
+    expect(trialLifetimeServedCount(20, 10, TRIAL_LIFETIME_QUESTIONS)).toEqual({ action: "allow" });
+    expect(trialLifetimeServedCount(0, 150, TRIAL_LIFETIME_QUESTIONS)).toEqual({
+      action: "trim",
+      allowedCount: 100,
+    });
+    expect(trialLifetimeServedCount(90, 20, TRIAL_LIFETIME_QUESTIONS)).toEqual({
+      action: "trim",
+      allowedCount: 10,
+    });
+    expect(trialLifetimeServedCount(99, 5, TRIAL_LIFETIME_QUESTIONS)).toEqual({
+      action: "trim",
+      allowedCount: 1,
+    });
+    expect(trialLifetimeServedCount(TRIAL_LIFETIME_QUESTIONS, 1, TRIAL_LIFETIME_QUESTIONS)).toEqual({
+      action: "deny",
+      remaining: 0,
+      status: 429,
+    });
+    expect(trialLifetimeServedCount(150, 10, TRIAL_LIFETIME_QUESTIONS)).toEqual({
+      action: "deny",
+      remaining: 0,
+      status: 429,
+    });
   });
 
   it("locks post-trial free tier to zero study questions", () => {

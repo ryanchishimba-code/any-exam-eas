@@ -1,12 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import {
+  analysisIsNclexCat,
   buildSessionConfig,
+  fullExamUsageCharge,
   parseFullExamLengthPreset,
   resolveChosenLengthPreset,
+  resolveExamServeCount,
   resolveLengthPresetFromQuestionCount,
   resolveNclexCatEnabled,
   resolveStartLengthPreset,
+  trialCatAnswerCharge,
+  trialNclexCatPool,
 } from "./config";
 import { EXAM_CATALOG, EXAM_SLUGS } from "@/lib/edtech/exams";
 import { CAT_MAX_QUESTIONS, NCLEX_CAT_TIME_LIMIT_SEC } from "@/lib/questions/cat-engine";
@@ -240,5 +245,154 @@ describe("resolveLengthPresetFromQuestionCount", () => {
     expect(resolveLengthPresetFromQuestionCount("nclex", 150, { nclexLength: "maximum" })).toBe(
       "full"
     );
+  });
+});
+
+describe("trial NCLEX CAT pool", () => {
+  it("caps the pool at the remaining balance when at least 85 are left", () => {
+    expect(trialNclexCatPool(100)).toEqual({ ok: true, questionCount: 100 });
+    expect(trialNclexCatPool(85)).toEqual({ ok: true, questionCount: 85 });
+    expect(trialNclexCatPool(150)).toEqual({ ok: true, questionCount: 150 });
+    expect(trialNclexCatPool(200)).toEqual({ ok: true, questionCount: CAT_MAX_QUESTIONS });
+  });
+
+  it("refuses a full simulation below 85 with the remaining count", () => {
+    expect(trialNclexCatPool(84)).toEqual({
+      ok: false,
+      message: "A full simulation needs at least 85 questions. You have 84 left.",
+    });
+    expect(trialNclexCatPool(1)).toEqual({
+      ok: false,
+      message: "A full simulation needs at least 85 questions. You have 1 left.",
+    });
+    expect(trialNclexCatPool(0)).toEqual({
+      ok: false,
+      message: "A full simulation needs at least 85 questions. You have 0 left.",
+    });
+  });
+});
+
+describe("resolveExamServeCount", () => {
+  it("accepts a trimmed trial count and keeps paid mismatches capped", () => {
+    expect(
+      resolveExamServeCount({
+        plan: "trial",
+        nclexCat: false,
+        requestedCount: 50,
+        allowedCount: 30,
+        remaining: 30,
+      })
+    ).toEqual({ ok: true, questionCount: 30, billAnswered: false });
+    expect(
+      resolveExamServeCount({
+        plan: "pro",
+        nclexCat: false,
+        requestedCount: 50,
+        allowedCount: 30,
+        remaining: null,
+      })
+    ).toMatchObject({ ok: false, status: 403, code: "SESSION_SIZE_CAPPED" });
+  });
+
+  it("caps a trial CAT at the remaining balance and bills answers", () => {
+    expect(
+      resolveExamServeCount({
+        plan: "trial",
+        nclexCat: true,
+        requestedCount: 150,
+        allowedCount: 100,
+        remaining: 100,
+      })
+    ).toEqual({ ok: true, questionCount: 100, billAnswered: true });
+    expect(
+      resolveExamServeCount({
+        plan: "trial",
+        nclexCat: true,
+        requestedCount: 150,
+        allowedCount: 84,
+        remaining: 84,
+      })
+    ).toEqual({
+      ok: false,
+      status: 403,
+      code: "TRIAL_CAT_MINIMUM",
+      error: "A full simulation needs at least 85 questions. You have 84 left.",
+      remainingTrialTotal: 84,
+    });
+  });
+});
+
+describe("full exam usage charge", () => {
+  it("counts trial CAT answers instead of the prefetched pool", () => {
+    expect(
+      fullExamUsageCharge({
+        plan: "trial",
+        nclexCat: true,
+        prefetchedCount: 100,
+        answeredCount: 0,
+      })
+    ).toBe(0);
+    expect(
+      fullExamUsageCharge({
+        plan: "trial",
+        nclexCat: true,
+        prefetchedCount: 100,
+        answeredCount: 87,
+      })
+    ).toBe(87);
+    expect(
+      fullExamUsageCharge({
+        plan: "trial",
+        nclexCat: false,
+        prefetchedCount: 40,
+        answeredCount: 10,
+      })
+    ).toBe(40);
+    expect(
+      fullExamUsageCharge({
+        plan: "pro",
+        nclexCat: true,
+        prefetchedCount: 150,
+        answeredCount: 85,
+      })
+    ).toBe(150);
+  });
+
+  it("charges only newly scored trial CAT answers", () => {
+    expect(
+      trialCatAnswerCharge({
+        plan: "trial",
+        nclexCat: true,
+        previouslyAnswered: 10,
+        answeredNow: 11,
+      })
+    ).toBe(1);
+    expect(
+      trialCatAnswerCharge({
+        plan: "trial",
+        nclexCat: true,
+        previouslyAnswered: 10,
+        answeredNow: 10,
+      })
+    ).toBe(0);
+    expect(
+      trialCatAnswerCharge({
+        plan: "pro",
+        nclexCat: true,
+        previouslyAnswered: 0,
+        answeredNow: 85,
+      })
+    ).toBe(0);
+    expect(
+      trialCatAnswerCharge({
+        plan: "trial",
+        nclexCat: false,
+        previouslyAnswered: 0,
+        answeredNow: 40,
+      })
+    ).toBe(0);
+    expect(analysisIsNclexCat({ sessionConfig: { nclexCat: true } })).toBe(true);
+    expect(analysisIsNclexCat({ sessionConfig: { nclexCat: false } })).toBe(false);
+    expect(analysisIsNclexCat(null)).toBe(false);
   });
 });
