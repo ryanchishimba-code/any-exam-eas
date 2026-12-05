@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { TRIAL_DAYS, TRIAL_LIFETIME_QUESTIONS } from "@/lib/billing-config";
 import {
-  formatExactQuestionCount,
   formatRoundedDownQuestionCount,
   servedQuestionCount,
   type BoardQuestionUnits,
@@ -66,7 +65,7 @@ export function naplexFormatCards(bankTypes: Record<string, number>): BoardForma
     cards.push({
       id: group.id,
       title: group.title,
-      detail: `${formatExactQuestionCount(count)} live ${group.title.toLowerCase()} in the NAPLEX question bank.`,
+      detail: `${formatRoundedDownQuestionCount(count)} live ${group.title.toLowerCase()} in the NAPLEX question bank.`,
     });
   }
   return cards;
@@ -169,7 +168,7 @@ function naplexStats(
   const stats = [{ value: formatRoundedDownQuestionCount(servedQuestionCount(units)), label: "Questions" }];
   const vignettes = bankTypes.vignette ?? 0;
   if (vignettes > 0) {
-    stats.push({ value: formatExactQuestionCount(vignettes), label: "Patient vignettes" });
+    stats.push({ value: formatRoundedDownQuestionCount(vignettes), label: "Patient vignettes" });
   }
   stats.push({ value: "5 areas", label: "NABP outline" });
   return stats;

@@ -1,7 +1,7 @@
 import type { ExamSeoKey } from "@/lib/seo/exam-config";
 import { TRIAL_DAYS } from "@/lib/billing-config";
 import { formatMonthlyPrice } from "@/lib/site";
-import { formatExactQuestionCount, servedQuestionCount, type BoardQuestionUnits } from "@/lib/counts";
+import { formatRoundedDownQuestionCount, servedQuestionCount, type BoardQuestionUnits } from "@/lib/counts";
 import type { BoardLandingModel } from "@/lib/marketing/board-landing/model";
 
 export type BoardSlug = "nclex" | "naplex" | "usmle" | "aanp-fnp" | "pance" | "npte-pt";
@@ -248,7 +248,7 @@ export function buildBoardVisuals(input: {
   }
   return {
     proPrice: input.offer.proPrice,
-    liveCount: input.units ? formatExactQuestionCount(servedQuestionCount(input.units)) : input.offer.liveQuestions,
+    liveCount: input.units ? formatRoundedDownQuestionCount(servedQuestionCount(input.units)) : input.offer.liveQuestions,
     steps: [...STEPS],
     questionTypes,
     showPracticeDevice: input.slug === "nclex" || input.slug === "naplex",
