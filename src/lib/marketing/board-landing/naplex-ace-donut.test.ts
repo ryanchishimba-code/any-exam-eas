@@ -18,7 +18,9 @@ describe("buildNaplexAceDonutSegments", () => {
     expect(ids).toContain("quick-bites");
     expect(ids).toContain("study-guide");
     expect(segments.every((s) => s.label && s.detail && s.color)).toBe(true);
-    expect(segments.find((s) => s.id === "question-bank")?.detail).toContain("120");
+    expect(segments.find((s) => s.id === "question-bank")?.detail).toBe(
+      "100+ live scored questions."
+    );
     expect(segments.find((s) => s.id === "top-500")?.detail).toContain(String(TOP_500_DRUGS_COUNT));
     expect(JSON.stringify(segments)).not.toMatch(/%|percent/i);
   });
