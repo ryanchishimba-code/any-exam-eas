@@ -32,6 +32,8 @@ type MarketingPhotoHeroCopyProps = {
   headingId: string;
   title: ReactNode;
   subline: string;
+  /** Big line under a small h1. Not a heading. */
+  displayLine?: string;
   /** Optional block between the subline and the actions. Home uses board chips. */
   extra?: ReactNode;
   actions: ReactNode;
@@ -44,13 +46,17 @@ export function MarketingPhotoHeroCopy({
   headingId,
   title,
   subline,
+  displayLine,
   extra,
   actions,
   after,
 }: MarketingPhotoHeroCopyProps) {
   return (
     <div className="mkt-photo-hero__copy">
-      <h1 id={headingId}>{title}</h1>
+      <h1 id={headingId} className={displayLine ? "mkt-photo-hero__eyebrow" : undefined}>
+        {title}
+      </h1>
+      {displayLine ? <p className="mkt-photo-hero__display">{displayLine}</p> : null}
       <p className="mkt-photo-hero__sub">{subline}</p>
       {extra}
       {actions}
@@ -136,6 +142,8 @@ export function MarketingPhotoHero({
       <style href="mkt-photo-hero-critical" precedence="default">{`
         .mkt-photo-hero{box-sizing:border-box;height:100svh;min-height:100svh;overflow:hidden;color:#f8fafc;background:#071422;font-family:var(--font-display),var(--font-body),Arial,sans-serif;font-synthesis:none}
         .mkt-photo-hero h1{margin:0;color:#fff;font-weight:800;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;letter-spacing:-0.035em}
+        .mkt-photo-hero h1.mkt-photo-hero__eyebrow{color:#f8fafc;font-weight:700;font-size:0.95rem;line-height:1.35;letter-spacing:0.01em}
+        .mkt-photo-hero .mkt-photo-hero__display{margin:0;color:#fff;font-weight:800;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;letter-spacing:-0.035em}
         .mkt-photo-hero .mkt-photo-hero__sub{margin:0;color:#e2e8f0;font-weight:600;font-size:1.0625rem;line-height:1.45;letter-spacing:-0.011em}
         .mkt-hero-foot{position:absolute;z-index:3;left:0;right:0;bottom:1rem;height:9.75rem}
         .mkt-hero-foot__slot{width:min(1120px,calc(100% - 2rem));height:100%;margin-inline:auto}

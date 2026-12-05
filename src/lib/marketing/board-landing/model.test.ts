@@ -105,7 +105,7 @@ describe("NCLEX landing model", () => {
     expect(model.stories.length).toBeGreaterThan(0);
     expect(model.stories.some((story) => story.name === "Nathan C.")).toBe(true);
     expect(model.h1Lead).toBe(
-      "NCLEX-RN practice questions with a rationale for every choice"
+      "NCLEX-RN practice questions with rationales"
     );
     expect(model.h1Accent).toBe("");
     expect(model.heroTestimonial?.name).toBe("Nathan C.");

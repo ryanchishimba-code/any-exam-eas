@@ -16,6 +16,9 @@ export const BOARD_LANDING_HERO_QUIZ_LABEL = "Try the free quiz";
 
 export const BOARD_LANDING_HERO_QUIZ_HREF = "#quiz";
 
+/** Large line under the NCLEX h1. The h1 stays the SEO eyebrow. */
+export const NCLEX_HERO_DISPLAY_LINE = "Walk into your NCLEX ready.";
+
 export type BoardHeroTestimonial = {
   name: string;
   quote: string;
@@ -31,7 +34,7 @@ export type BoardHeroMarketingCopy = {
 
 const BOARD_HERO_MARKETING: Record<BoardSlug, BoardHeroMarketingCopy> = {
   nclex: {
-    headline: "NCLEX-RN practice questions with a rationale for every choice",
+    headline: "NCLEX-RN practice questions with rationales",
     subline: "Next Gen case studies and CAT-style practice tests, built on the current test plan.",
     testimonial: {
       name: "Nathan C.",

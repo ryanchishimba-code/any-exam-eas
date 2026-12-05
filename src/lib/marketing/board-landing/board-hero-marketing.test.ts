@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { boardHeroMarketingCopy, BOARD_LANDING_HERO_QUIZ_LABEL } from "@/lib/marketing/board-landing/board-hero-marketing";
+import {
+  boardHeroMarketingCopy,
+  BOARD_LANDING_HERO_QUIZ_LABEL,
+  NCLEX_HERO_DISPLAY_LINE,
+} from "@/lib/marketing/board-landing/board-hero-marketing";
 
 describe("boardHeroMarketingCopy", () => {
   it("matches approved hero headlines and sublines", () => {
     expect(boardHeroMarketingCopy("nclex").headline).toBe(
-      "NCLEX-RN practice questions with a rationale for every choice"
+      "NCLEX-RN practice questions with rationales"
     );
+    expect(NCLEX_HERO_DISPLAY_LINE).toBe("Walk into your NCLEX ready.");
     expect(boardHeroMarketingCopy("nclex").subline).toMatch(/Next Gen case studies/i);
     expect(boardHeroMarketingCopy("nclex").subline).not.toMatch(/\bpass\b/i);
     expect(boardHeroMarketingCopy("usmle").subline).not.toMatch(/flashcard|NGN|case stud/i);

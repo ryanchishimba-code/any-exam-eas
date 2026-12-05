@@ -7,6 +7,7 @@ import {
 } from "@/components/marketing/MarketingPhotoHero";
 import {
   BOARD_LANDING_HERO_QUIZ_HREF,
+  NCLEX_HERO_DISPLAY_LINE,
   type BoardHeroTestimonial,
 } from "@/lib/marketing/board-landing/board-hero-marketing";
 import type { MarketingPhotoHeroId } from "@/lib/marketing/marketing-photo-heroes";
@@ -70,6 +71,7 @@ export function BoardLandingHero({
         <MarketingPhotoHeroCopy
           headingId="board-hero-heading"
           title={headline}
+          displayLine={photoHeroId === "nclex" ? NCLEX_HERO_DISPLAY_LINE : undefined}
           subline={subline}
           extra={
             photoHeroId === "nclex" ? (
