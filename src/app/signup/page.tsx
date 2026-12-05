@@ -11,7 +11,7 @@ import { formatTrialSource } from "@/lib/billing/trial-alert-content";
 import { assignBoardIfUnset } from "@/lib/edtech/exam-preference";
 import { getSubscriptionAccess } from "@/lib/subscription-access";
 import { hasConsumedTrial } from "@/lib/trial-eligibility";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, formatNclexSignupOfferLine } from "@/lib/site";
 
 const SIGNUP_TITLE = `Sign Up — ${SITE_NAME}`;
 const SIGNUP_DESCRIPTION =
@@ -130,6 +130,7 @@ export default async function SignupPage({
       initialInterval={intent.interval}
       initialTier={intent.tier}
       initialExam={intent.exam}
+      nclexOfferLine={intent.exam === "nclex" ? formatNclexSignupOfferLine() : ""}
       arrivedFromDaily={isDailySignupArrival(params.utm_source)}
       utmSource={params.utm_source}
       utmMedium={params.utm_medium}

@@ -11,7 +11,7 @@ import { mergeFirstTouch } from "@/lib/marketing/first-touch";
 import { readClientFirstTouch } from "@/lib/marketing/first-touch-client";
 import { AuthFocusLayout } from "@/components/auth/AuthFocusLayout";
 import { SignupForm } from "@/components/SignupForm";
-import { formatNclexSignupOfferLine, formatTrialLimitsLine } from "@/lib/site";
+import { formatTrialLimitsLine } from "@/lib/site";
 import type { BillingInterval } from "@/lib/billing-config";
 import type { SignupPlan } from "@/lib/validators/auth";
 import type { SubscriptionTier } from "@/lib/subscription-tiers";
@@ -29,6 +29,7 @@ export function SignupScreen({
   utmMedium,
   utmCampaign,
   termsNotice = "",
+  nclexOfferLine = "",
 }: {
   initialPlan: SignupPlan | "";
   initialPromo: string;
@@ -41,6 +42,8 @@ export function SignupScreen({
   utmMedium?: string;
   utmCampaign?: string;
   termsNotice?: string;
+  /** Server-rendered so the live question cap does not fall back to 100 in the browser. */
+  nclexOfferLine?: string;
 }) {
   const [plan, setPlan] = useState<SignupPlan>(initialPlan === "subscribe" ? "subscribe" : "trial");
   const trial = plan === "trial";
@@ -75,7 +78,7 @@ export function SignupScreen({
       detail={
         trial
           ? initialExam === "nclex"
-            ? formatNclexSignupOfferLine()
+            ? nclexOfferLine
             : formatTrialLimitsLine()
           : "Create your account, then pay securely at checkout to unlock Pro."
       }
