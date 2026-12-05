@@ -1,7 +1,12 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { TRIAL_DAYS, TRIAL_LIFETIME_QUESTIONS } from "@/lib/billing-config";
+import {
+  readTrialQuestionCap,
+  TRIAL_DAYS,
+  TRIAL_ENFORCED_QUESTION_CAP,
+  TRIAL_LIFETIME_QUESTIONS,
+} from "@/lib/billing-config";
 import { BILLING_GUARANTEE_POINTS, BILLING_TRIAL_DISCLOSURE } from "@/lib/billing-plans";
 import { naplexPost } from "@/lib/blog/upgrades/posts/okay";
 import { subscriptionPost } from "@/lib/blog/upgrades/posts/subscription";
@@ -28,6 +33,8 @@ import {
   formatLandingTrialScopeSentence,
   formatSignupTrialScope,
   formatTrialPlanDetail,
+  formatNclexHeroOfferLine,
+  formatNclexSignupOfferLine,
   formatTrialQuestionLimit,
   NO_PAYMENT_TRIAL_SUBLINE,
   SIGNUP_PAYMENT_REQUIRED_NOTE,
@@ -91,7 +98,15 @@ describe("trial question cap", () => {
   it("enforces 100 questions for 5 days", () => {
     expect(TRIAL_DAYS).toBe(5);
     expect(TRIAL_LIFETIME_QUESTIONS).toBe(100);
-    expect(STUDY_USAGE_LIMITS.trial.trialLifetimeQuestions).toBe(TRIAL_LIFETIME_QUESTIONS);
+    expect(readTrialQuestionCap(undefined)).toBe(100);
+    expect(readTrialQuestionCap("")).toBe(100);
+    expect(readTrialQuestionCap("5" + "00")).toBe(500);
+    expect(STUDY_USAGE_LIMITS.trial.trialLifetimeQuestions).toBe(TRIAL_ENFORCED_QUESTION_CAP);
+    expect(formatNclexHeroOfferLine()).toBe(
+      "100 questions, 5 days, no card. Then $27.99/month, cancel anytime."
+    );
+    expect(formatNclexSignupOfferLine()).toContain("100 questions, then $27.99/month");
+    expect(formatNclexHeroOfferLine()).not.toContain("5" + "00");
   });
 
   it("keeps public trial copy on the same cap as enforcement", () => {

@@ -114,7 +114,7 @@ export function formatLandingTrialFaqAnswer(): string {
 
 /**
  * Signup trial scope. The liability pass uses this same sentence.
- * Count comes from TRIAL_LIFETIME_QUESTIONS (100 unless overridden).
+ * Count is the confirmed 100-question trial, not an environment override.
  */
 export function formatSignupTrialScope(): string {
   return `Your trial includes ${TRIAL_LIFETIME_QUESTIONS} practice questions across all six boards, plus Roadmap and Deep Dives.`;

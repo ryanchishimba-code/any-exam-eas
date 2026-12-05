@@ -70,7 +70,11 @@ export function StudyUsageBanner({ className, compact }: StudyUsageBannerProps) 
           </>
         ) : (
           <>
-            {trialUsageCompactLine(usage.remainingTrialTotal ?? 0, trialDays)}
+            {trialUsageCompactLine(
+              usage.remainingTrialTotal ?? 0,
+              trialDays,
+              usage.trialLimit ?? undefined
+            )}
             .{" "}
           </>
         )}
@@ -109,7 +113,11 @@ export function StudyUsageBanner({ className, compact }: StudyUsageBannerProps) 
                 Pro for unlimited questions and advanced tools.
               </>
             ) : (
-              trialUsageFullLine(usage.usedTrialTotal ?? 0, trialDays)
+              trialUsageFullLine(
+                usage.usedTrialTotal ?? 0,
+                trialDays,
+                usage.trialLimit ?? undefined
+              )
             )}
           </p>
           {isFree ? (

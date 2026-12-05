@@ -1,5 +1,5 @@
 import type { UserAccess } from "@/lib/access-control";
-import { FREE_TIER_LIFETIME_QUESTIONS, TRIAL_LIFETIME_QUESTIONS } from "@/lib/billing-config";
+import { FREE_TIER_LIFETIME_QUESTIONS, TRIAL_ENFORCED_QUESTION_CAP } from "@/lib/billing-config";
 
 export type StudyUsagePlan = "trial" | "free" | "pro" | "staff";
 
@@ -24,7 +24,7 @@ export type StudyUsageLimits = {
 export const STUDY_USAGE_LIMITS: Record<StudyUsagePlan, StudyUsageLimits> = {
   trial: {
     dailyQuestions: null,
-    trialLifetimeQuestions: TRIAL_LIFETIME_QUESTIONS,
+    trialLifetimeQuestions: TRIAL_ENFORCED_QUESTION_CAP,
     maxPerSession: null,
     maxTimedExamLength: null,
     allowPresetExams: true,

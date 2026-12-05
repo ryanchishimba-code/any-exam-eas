@@ -15,15 +15,23 @@ export function trialDayPhrase(days: number): string {
  * Compact trial banner.
  * "questions" agrees with the 100-question balance. The day count uses "1 day" or "N days".
  */
-export function trialUsageCompactLine(remaining: number, days: number): string {
+export function trialUsageCompactLine(
+  remaining: number,
+  days: number,
+  limit = TRIAL_LIFETIME_QUESTIONS
+): string {
   const left = whole(remaining);
-  return `Trial: ${left} of ${TRIAL_LIFETIME_QUESTIONS} questions left · ${trialDayPhrase(days)} left`;
+  return `Trial: ${left} of ${whole(limit)} questions left · ${trialDayPhrase(days)} left`;
 }
 
 /** Full trial banner. "{used}/100 used · {days} day/days left". */
-export function trialUsageFullLine(used: number, days: number): string {
+export function trialUsageFullLine(
+  used: number,
+  days: number,
+  limit = TRIAL_LIFETIME_QUESTIONS
+): string {
   const usedCount = whole(used);
-  return `${usedCount}/${TRIAL_LIFETIME_QUESTIONS} used · ${trialDayPhrase(days)} left`;
+  return `${usedCount}/${whole(limit)} used · ${trialDayPhrase(days)} left`;
 }
 
 /** Trial running-low state. Missing balance is not low. */
