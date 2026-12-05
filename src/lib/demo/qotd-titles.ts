@@ -35,8 +35,20 @@ export function qotdExamTitle(boardName: string): string {
   return `${boardName} Question of the Day | ${SITE_NAME}`;
 }
 
+const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
+
+/** "Nov 2, 2026" — a SERP date people can read. Falls back to the ISO string. */
+export function qotdTitleDate(isoDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (!match) return isoDate;
+  const month = SHORT_MONTHS[Number(match[2]) - 1];
+  const day = Number(match[3]);
+  if (!month || !day) return isoDate;
+  return `${month} ${day}, ${match[1]}`;
+}
+
 export function qotdDatedTitle(boardName: string, isoDate: string): string {
-  return `${boardName} Question of the Day — ${isoDate} | ${SITE_NAME}`;
+  return `${boardName} Question of the Day — ${qotdTitleDate(isoDate)} | ${SITE_NAME}`;
 }
 
 /** Dated and per-exam descriptions stay inside 140–160. Stems are cut on a word boundary. */

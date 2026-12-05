@@ -13,7 +13,7 @@ import {
 import { EXAM_CATALOG, EXAM_SLUGS } from "@/lib/edtech/exams";
 import { qotdExamMetaDescription, qotdExamTitle } from "@/lib/demo/qotd-titles";
 import { getSiteUrl } from "@/lib/seo";
-import { publicWebPageJsonLd } from "@/lib/seo/public-schema";
+import { publicLearningResourceJsonLd, publicWebPageJsonLd } from "@/lib/seo/public-schema";
 import { qotdPath } from "@/lib/demo/qotd";
 
 type Props = { params: Promise<{ exam: string }> };
@@ -89,6 +89,14 @@ export default async function DailyExamTodayPage({ params }: Props) {
             { name: "Daily", path: "/daily" },
             { name, path },
           ],
+        })}
+      />
+      <JsonLdScript
+        data={publicLearningResourceJsonLd({
+          name: `${name} question of the day`,
+          description,
+          path,
+          learningResourceType: "Practice problem",
         })}
       />
       <div className="aee-qotd-page__inner">

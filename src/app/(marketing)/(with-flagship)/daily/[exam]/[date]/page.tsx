@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DailyTrialSticky } from "@/components/marketing/DailyTrialCta";
 import { QotdPractice } from "@/components/marketing/QotdPractice";
+import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import {
   getQotdForExam,
   isQotdExamSlug,
@@ -12,9 +13,11 @@ import {
   todayIsoCentral,
   toPublicQotd,
 } from "@/lib/demo/qotd";
+import { qotdPracticePath, qotdStudyGuidePath } from "@/lib/demo/qotd-public";
 import { EXAM_CATALOG, EXAM_SLUGS } from "@/lib/edtech/exams";
-import { qotdDatedTitle, qotdMetaDescription } from "@/lib/demo/qotd-titles";
+import { qotdDatedTitle, qotdMetaDescription, qotdTitleDate } from "@/lib/demo/qotd-titles";
 import { getSiteUrl } from "@/lib/seo";
+import { publicLearningResourceJsonLd, publicWebPageJsonLd } from "@/lib/seo/public-schema";
 
 type Props = { params: Promise<{ exam: string; date: string }> };
 
@@ -83,14 +86,49 @@ export default async function DailyExamDatedPage({ params }: Props) {
   }
   const name = EXAM_CATALOG[exam].shortName;
   const absoluteShareUrl = qotdAbsoluteUrl(exam, date);
+  const path = qotdPath(exam, date);
+  const title = qotdDatedTitle(name, date);
+  const description = qotdMetaDescription(name, item.stem);
+  const practicePath = qotdPracticePath(exam);
+  const guidePath = qotdStudyGuidePath(exam);
 
   return (
     <div className="aee-qotd-page">
+      <JsonLdScript
+        data={publicWebPageJsonLd({
+          name: title,
+          description,
+          path,
+          crumbs: [
+            { name: "Daily", path: "/daily" },
+            { name: `${name} question of the day`, path: qotdPath(exam) },
+            { name: qotdTitleDate(date), path },
+          ],
+        })}
+      />
+      <JsonLdScript
+        data={publicLearningResourceJsonLd({
+          name: title,
+          description,
+          path,
+          learningResourceType: "Practice problem",
+        })}
+      />
       <div className="aee-qotd-page__inner">
-        <p className="mb-4 text-sm">
+        <p className="mb-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
           <Link href={qotdPath(exam)} className="font-semibold text-[var(--color-accent)]">
-            {name} Question of the Day
+            {name} question of the day
           </Link>
+          {practicePath ? (
+            <Link href={practicePath} className="font-semibold text-[var(--color-accent)]">
+              {name} practice questions
+            </Link>
+          ) : null}
+          {guidePath ? (
+            <Link href={guidePath} className="font-semibold text-[var(--color-accent)]">
+              {name} study guide
+            </Link>
+          ) : null}
         </p>
         <QotdPractice
           item={toPublicQotd(item)}

@@ -356,7 +356,7 @@ export function StudentAnalyticsDashboard({
                 <Link href="/study/drugs300" className="text-[var(--color-accent)] hover:underline">
                   Top 500 drugs
                 </Link>
-                <Link href="/naplex/study-guide" className="text-[var(--color-accent)] hover:underline">
+                <Link href="/naplex-study-guide" className="text-[var(--color-accent)] hover:underline">
                   Study guide
                 </Link>
                 <Link href="/naplex/quick-bites" className="text-[var(--color-accent)] hover:underline">

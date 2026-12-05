@@ -27,16 +27,13 @@ import { hasClinicalStudyTools } from "@/lib/edtech/exam-content-scope";
 import { anatomyHref, questionBankHref } from "@/lib/edtech/practice-links-core";
 import { STUDY_NAV_COLOR } from "@/lib/layout/nav-motion";
 import { isExamPracticeLockedRoute } from "@/lib/navigation/app-shell";
-import {
-  STUDY_GUIDE_EXAMS,
-  USMLE_STUDY_GUIDE,
-  getStudyGuideConfig,
-} from "@/lib/nclex-study-guide/guide-registry";
+import { STUDY_GUIDE_EXAMS } from "@/lib/nclex-study-guide/guide-registry";
 import { isUsmleStudyGuidePublic } from "@/lib/nclex-study-guide/usmle-guide-flags";
 import { QUICK_BITE_BOARDS, QUICK_BITE_EXAMS } from "@/lib/quick-bites/boards";
 import { isUsmleQuickBitesPublic, USMLE_QUICK_BITES_PATH } from "@/lib/quick-bites/usmle-flags";
 import { isUsmleVideoQuickBitesPublic } from "@/lib/quick-bites/usmle-video-flags";
 import { ROUTES, fullExamHref } from "@/lib/routes";
+import { publicGuidePathForExam } from "@/lib/study-guides/public-catalog";
 import { STUDY_FEEDS } from "@/lib/study-feed/catalog";
 import { isUsmleStudyFeedPublic, USMLE_FEED_PATH } from "@/lib/study-feed/usmle-feed";
 import type { ExamSlug } from "@/types/edtech";
@@ -98,7 +95,7 @@ const NAV_SECTIONS: NavSection[] = [
         ? [
             {
               id: "usmle-study-guide",
-              href: USMLE_STUDY_GUIDE.hubHref,
+              href: "/usmle-study-guide",
               label: "Study Guide",
               icon: BookMarked,
               exams: ["usmle" as const],
@@ -234,8 +231,7 @@ function resolveHref(item: NavItem, examSlug: ExamSlug | null | undefined): stri
     return examSlug ? anatomyHref(examSlug) : ROUTES.anatomy;
   }
   if (item.href === "__study_guide__") {
-    const config = examSlug ? getStudyGuideConfig(examSlug) : undefined;
-    return config?.routeBase ?? ROUTES.nclexStudyGuide;
+    return (examSlug && publicGuidePathForExam(examSlug)) || publicGuidePathForExam("nclex")!;
   }
   return item.href;
 }

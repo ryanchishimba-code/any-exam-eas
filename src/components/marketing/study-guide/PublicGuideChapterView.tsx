@@ -3,6 +3,8 @@ import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import "@/components/nclex-study-guide/study-guide-reader.css";
 import { absoluteUrl, getSiteUrl } from "@/lib/seo";
 import { organizationRef } from "@/lib/seo/brand-entity";
+import { publicLearningResourceNode } from "@/lib/seo/public-schema";
+import { publicBoardLink } from "@/lib/seo/public-board-links";
 import { presentGuideHtml } from "@/lib/study-guides/present-html";
 import type { PublicGuideChapter, PublicGuideOutline } from "@/lib/study-guides/load-public-guide";
 import {
@@ -38,6 +40,12 @@ function chapterJsonLd(input: {
         author: organizationRef(),
         publisher: organizationRef(),
       },
+      publicLearningResourceNode({
+        name: input.title,
+        description: input.description,
+        path: input.path,
+        learningResourceType: "Study guide",
+      }),
     ],
   };
 }
@@ -62,6 +70,7 @@ export function PublicGuideChapterView({
   next: PublicGuideOutline | null;
 }) {
   const body = presentGuideHtml(chapter.html, query);
+  const board = publicBoardLink(guide.id);
   const prevHref = prev ? `${guidePath}/${prev.slug}` : null;
   const nextHref = next ? `${guidePath}/${next.slug}` : null;
   const pager = (
@@ -84,6 +93,13 @@ export function PublicGuideChapterView({
         })}
       />
       <div className="psg-chapter">
+        <nav className="psg-crumbs" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span aria-hidden="true"> / </span>
+          <Link href={guidePath}>{guideName}</Link>
+          <span aria-hidden="true"> / </span>
+          <span>{chapter.title}</span>
+        </nav>
         <p className="psg-chapter-kicker">
           <Link href={guidePath}>{guideName}</Link>
         </p>
@@ -101,6 +117,12 @@ export function PublicGuideChapterView({
           <Link className="aee-flagship-cta aee-flagship-cta--primary" href={guide.trialHref}>
             {PUBLIC_STUDY_GUIDE_TRIAL_LABEL}
           </Link>
+          <p className="psg-related">
+            <Link href={board.practiceHref}>{board.practiceLabel}</Link>
+            <Link href={board.dailyHref}>{board.dailyLabel}</Link>
+            {prevHref ? <Link href={prevHref}>Previous: {prev?.title}</Link> : null}
+            {nextHref ? <Link href={nextHref}>Next: {next?.title}</Link> : null}
+          </p>
         </aside>
       </div>
     </article>

@@ -46,7 +46,7 @@ const PAGES: { path: string; title: string; description: string }[] = [
   },
   {
     path: "/usmle",
-    title: "USMLE Question Bank for Steps 1, 2 CK, 3 | AnyExamEasy",
+    title: "USMLE Practice Questions: Steps 1, 2 CK, 3 | AnyExamEasy",
     description:
       "USMLE practice questions for Step 1, Step 2 CK and Step 3: step-style vignettes, explanations for every choice and timed practice exams in one qbank.",
   },
@@ -58,15 +58,15 @@ const PAGES: { path: string; title: string; description: string }[] = [
   },
   {
     path: "/pance",
-    title: "PANCE Question Bank & 2026 Blueprint | AnyExamEasy",
+    title: "PANCE Practice Questions with Rationales | AnyExamEasy",
     description:
-      "PANCE question bank for the NCCPA blueprint used in 2026: vignettes, flashcards, a study guide, and timed exams. Cardiovascular is 11%. Try free.",
+      "PANCE practice questions with a rationale for every choice, written to the 2026 blueprint. Vignettes, a free study guide, and timed exams. Try free questions.",
   },
   {
     path: "/aanp-fnp",
     title: "AANP FNP Practice Questions & Exam Prep | AnyExamEasy",
     description:
-      "AANP FNP practice questions across the lifespan: family nurse practitioner vignettes, flashcards, a study guide and timed exams. Start with free questions.",
+      "AANP FNP practice questions with a rationale for every choice, across the lifespan. Vignettes, a free study guide, and timed exams. Start with free questions.",
   },
   {
     path: "/npte-pt",
@@ -160,6 +160,8 @@ describe("rewritten public titles and descriptions", () => {
       const name = EXAM_CATALOG[slug].shortName;
       titles.push(qotdExamTitle(name));
       titles.push(qotdDatedTitle(name, "2026-11-28"));
+      expect(qotdDatedTitle(name, "2026-11-28")).toContain("Nov 28, 2026");
+      expect(qotdDatedTitle(name, "2026-11-28")).not.toContain("2026-11-28");
     }
     expect(new Set(titles).size).toBe(titles.length);
     for (const items of Object.values(QOTD_BY_EXAM)) {

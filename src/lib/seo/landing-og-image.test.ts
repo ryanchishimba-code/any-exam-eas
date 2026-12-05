@@ -43,8 +43,8 @@ describe("landing share images", () => {
       "NCLEX, NAPLEX, PANCE & USMLE Practice Questions",
       "NCLEX-RN Practice Questions with Rationales | AnyExamEasy",
       "NAPLEX Practice Questions & Calculations | AnyExamEasy",
-      "USMLE Question Bank for Steps 1, 2 CK, 3 | AnyExamEasy",
-      "PANCE Question Bank & 2026 Blueprint | AnyExamEasy",
+      "USMLE Practice Questions: Steps 1, 2 CK, 3 | AnyExamEasy",
+      "PANCE Practice Questions with Rationales | AnyExamEasy",
       "AANP FNP Practice Questions & Exam Prep | AnyExamEasy",
       "NPTE-PT Practice Questions with Explanations | AnyExamEasy",
     ];

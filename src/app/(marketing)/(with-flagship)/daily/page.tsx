@@ -89,11 +89,11 @@ export default function DailyHubPage() {
           <p className="aee-qotd-hub__featured-stem">{featuredItem.stem}</p>
           <div className="aee-qotd-hub__featured-actions">
             <Link
-              href={qotdPath(featured, today)}
+              href={qotdPath(featured)}
               prefetch={false}
               className="aee-flagship-cta aee-flagship-cta--primary aee-flagship-cta--hero group inline-flex items-center gap-2"
             >
-              Answer today&apos;s {featuredName} question
+              {featuredName} question of the day
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <DailyTrialLink
@@ -117,7 +117,7 @@ export default function DailyHubPage() {
               return (
                 <li key={slug}>
                   <Link
-                    href={qotdPath(slug, today)}
+                    href={qotdPath(slug)}
                     prefetch={false}
                     className="aee-qotd-hub__card"
                   >
@@ -125,7 +125,7 @@ export default function DailyHubPage() {
                       className="aee-qotd-hub__card-exam"
                       style={{ color: item.examColor }}
                     >
-                      {EXAM_CATALOG[slug].shortName}
+                      {EXAM_CATALOG[slug].shortName} question of the day
                     </span>
                     <span className="aee-qotd-hub__card-stem">{item.stem}</span>
                     <span className="aee-qotd-hub__card-cta">Answer →</span>

@@ -25,6 +25,7 @@ import {
 import { hasClinicalStudyTools } from "@/lib/edtech/exam-content-scope";
 import { libUi } from "@/lib/library/library-ui";
 import { getStudyGuideConfig } from "@/lib/nclex-study-guide/guide-registry";
+import { publicGuidePathForExam } from "@/lib/study-guides/public-catalog";
 import type { ExamSlug } from "@/types/edtech";
 import { cn } from "@/lib/utils";
 
@@ -47,7 +48,9 @@ export function LibraryQuickTools({ examSlug }: { examSlug: ExamSlug }) {
   // Shown for any exam with a book, so NAPLEX is not left out.
   const guide = getStudyGuideConfig(examSlug);
   const tools: Tool[] = [
-    ...(guide ? [{ label: "Study Guide", href: guide.routeBase, icon: BookOpen }] : []),
+    ...(guide
+      ? [{ label: "Study Guide", href: publicGuidePathForExam(examSlug) ?? guide.routeBase, icon: BookOpen }]
+      : []),
     ...(clinical
       ? [
           { label: "Top 500 Drugs", href: top500Href(examSlug), icon: Layers },

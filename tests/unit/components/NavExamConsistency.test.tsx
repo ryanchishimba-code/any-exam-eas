@@ -109,7 +109,7 @@ describe("nav after a cross-board study-guide deep link", () => {
     }
 
     const guide = screen.getByRole("link", { name: /study guide/i });
-    expect(guide).toHaveAttribute("href", "/nclex/study-guide");
+    expect(guide).toHaveAttribute("href", "/nclex-study-guide");
 
     expect(screen.getByRole("status")).toHaveTextContent(
       "You're viewing the NAPLEX guide. Switch to NAPLEX?"

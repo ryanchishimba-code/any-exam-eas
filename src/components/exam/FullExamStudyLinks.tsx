@@ -91,7 +91,7 @@ export function FullExamStudyLinks({
                     <Pill className="h-3.5 w-3.5" aria-hidden />
                     Top 500 drugs
                   </Link>
-                  <Link href="/naplex/study-guide" className={cn(feUi.footerBtn, "px-3 py-1.5 text-xs")}>
+                  <Link href="/naplex-study-guide" className={cn(feUi.footerBtn, "px-3 py-1.5 text-xs")}>
                     Study guide
                   </Link>
                   <Link href="/naplex/quick-bites" className={cn(feUi.footerBtn, "px-3 py-1.5 text-xs")}>

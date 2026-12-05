@@ -14,10 +14,12 @@ describe("study guide offer copy", () => {
     expect(line).not.toMatch(/%/);
   });
 
-  it("sends each book to trial or sign-in, not the manuscript", () => {
+  it("links each book to the public study guide, plus trial or sign-in", () => {
     const cards = studyGuideOfferCards();
     expect(cards.map((card) => card.exam)).toEqual(["nclex", "naplex", "aanp-fnp", "pance"]);
     for (const card of cards) {
+      expect(card.readHref).toBe(`/${card.exam}-study-guide`);
+      expect(card.readLabel.toLowerCase()).toContain("study guide");
       expect(card.trialHref).toContain("/signup?plan=trial");
       expect(card.trialHref).not.toContain("/study-guide");
       expect(card.signInHref).toMatch(/^\/login\?callbackUrl=/);
