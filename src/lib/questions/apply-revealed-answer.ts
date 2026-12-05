@@ -2,7 +2,7 @@
  * Merge a reveal response into the question the player already rendered.
  * Case ids on the delivered payload stay as they are.
  */
-import { splitStoredCorrectAnswers } from "@/lib/questions/multi-answer";
+import { splitMatrixCorrectAnswers, splitStoredCorrectAnswers } from "@/lib/questions/multi-answer";
 import type { RevealedAnswerFields } from "@/lib/questions/reveal-study-answer";
 import type { StudyQuestion } from "@/lib/questions/types";
 
@@ -24,7 +24,7 @@ export function applyRevealedAnswer(question: StudyQuestion, answer: RevealedAns
   const stored = answer.correctAnswer.trim();
   const correctAnswers =
     question.type === "matrix"
-      ? stored.split(";;").map((part) => part.trim()).filter(Boolean)
+      ? splitMatrixCorrectAnswers(stored, question.options)
       : splitStoredCorrectAnswers(stored, question.options);
   return {
     ...question,

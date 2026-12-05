@@ -89,6 +89,32 @@ export function splitStoredCorrectAnswers(stored: string, options: string[] = []
   return commaParts.length > 0 ? commaParts : [cleanOptionText(trimmed)].filter(Boolean);
 }
 
+/**
+ * Matrix cells are `row|||column`. The bank joins them with `;;`, and the
+ * live NCLEX rows join the same cells with commas. A comma inside a row
+ * label (for example `12,000` or `Measles, mumps`) is not a separator:
+ * cells are recovered by matching the item's own row/column labels.
+ * `;;` stays the explicit delimiter and is split first.
+ */
+export function splitMatrixCorrectAnswers(stored: string, cellOptions: string[] = []): string[] {
+  const trimmed = stored.trim();
+  if (!trimmed) return [];
+  if (trimmed.includes(";;")) {
+    return trimmed
+      .split(";;")
+      .map((part) => part.trim())
+      .filter(Boolean);
+  }
+
+  const raw = [...new Set(cellOptions.map((option) => option.trim()).filter(Boolean))];
+  const cells = raw.filter((choice) => choice.includes(MULTI_ANSWER_DELIM));
+  const choices = (cells.length > 0 ? cells : raw).sort((a, b) => b.length - a.length);
+  const consumed = choices.length > 0 ? consumeChoices(trimmed, choices) : null;
+  if (consumed && consumed.length > 0) return consumed;
+
+  return [trimmed];
+}
+
 /** Exam-scoped review keeps bank misses and catalog NGN misses in one queue. */
 export function reviewQueueKind(ids: readonly string[]): "clinical" | "mixed" | "bank" {
   const ngn = ids.some((id) => id.startsWith("ngn:"));
