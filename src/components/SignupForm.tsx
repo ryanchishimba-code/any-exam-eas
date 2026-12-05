@@ -15,7 +15,6 @@ import {
   signupTrialDestination,
 } from "@/lib/auth/signup-intent";
 import { passCodeHelp, isFacultyAccessCode } from "@/lib/promo/faculty-access";
-import { TRIAL_CTA_LABEL } from "@/lib/site";
 import { CONSENTED_TESTIMONIAL_SEEDS } from "@/lib/testimonials/consented-seed";
 import { TRIAL_DAYS } from "@/lib/billing-config";
 import type { BillingInterval } from "@/lib/billing-config";
@@ -742,8 +741,6 @@ export function SignupForm({
           "Create account"
         ) : trialOneScreen ? (
           "Start my free trial"
-        ) : plan === "trial" ? (
-          TRIAL_CTA_LABEL
         ) : (
           "Create account & subscribe"
         )}

@@ -212,7 +212,7 @@ export function buildHomeJsonLd(totalQuestionsLabel?: string) {
           "@type": "Offer",
           price: MONTHLY_PRICE_USD,
           priceCurrency: "USD",
-          description: `100 questions, 5 days, no card. Then ${formatMonthlyPrice("pro")}/month, cancel anytime.`,
+          description: `100 questions, 5 days, no card. Then Pro at ${formatMonthlyPrice("pro")}/mo, cancel anytime.`,
           url: absoluteUrl("/pricing"),
         },
         description: seoPlatformPitch(totalQuestionsLabel),

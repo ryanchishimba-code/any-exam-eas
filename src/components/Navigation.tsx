@@ -37,6 +37,11 @@ const AvatarDropdown = dynamic(
 
 type NavLink = { href: string; label: string };
 
+const freePracticeLink: NavLink = {
+  href: "/free-practice-questions",
+  label: "Free practice questions",
+};
+
 const guestLinks: NavLink[] = [
   { href: ROUTES.pricing, label: "Pricing" },
   { href: ROUTES.faq, label: "FAQ" },
@@ -318,8 +323,8 @@ export function Navigation() {
                 <ul className="board-picker-menu-list">
                 <BoardPickerMenuListItem>
                   <BoardPickerMenuLink
-                    href="/free-practice-questions"
-                    label="Free practice questions"
+                    href={freePracticeLink.href}
+                    label={freePracticeLink.label}
                     layout="mobile"
                     onNavigate={closeMobile}
                   />
