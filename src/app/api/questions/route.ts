@@ -10,6 +10,12 @@ import {
   sampleQuestionBankItemsForField,
 } from "@/lib/question-bank-db";
 import {
+  loadSeenNclexFamilies,
+  seenNclexFamilyKeySet,
+  type SeenNclexFamilies,
+} from "@/lib/exam-prep/nclex/question-family-history";
+import { takeQuestionsByFamily } from "@/lib/exam-prep/nclex/question-family";
+import {
   blueprintAreaLabel,
   isBlueprintAreaId,
 } from "@/lib/inventory/blueprint-domain-pool";
@@ -333,6 +339,9 @@ export async function GET(req: Request) {
     if (sessionModulesFailed) throw sessionModulesFailed;
   }
 
+  const nclexSeen: SeenNclexFamilies | null =
+    fieldId === "nursing" && !timedExam ? await loadSeenNclexFamilies(userId, fieldId) : null;
+
   const sampled = await withDbRetry(async () => {
     if (blueprintAreaId && questionBank && !timedExam && !formatBucket) {
       return {
@@ -341,6 +350,7 @@ export async function GET(req: Request) {
           fieldId,
           blueprintAreaId,
           count: presetSampleCount,
+          seenFamilies: nclexSeen ?? undefined,
         }),
         preAssembledTimed: false,
       };
@@ -354,6 +364,7 @@ export async function GET(req: Request) {
           subjectId: mixed ? null : subjectId,
           count: Math.min(400, Math.max(limit * 4, limit)),
           formatBucket,
+          seenFamilies: nclexSeen ?? undefined,
         }),
         preAssembledTimed: false,
       };
@@ -388,6 +399,7 @@ export async function GET(req: Request) {
           fieldId,
           count: presetSampleCount,
           taskCategory,
+          seenFamilies: nclexSeen ?? undefined,
         }),
         preAssembledTimed: false,
       };
@@ -406,12 +418,14 @@ export async function GET(req: Request) {
               subjectId,
               blueprintTopics,
               limit,
+              seenFamilies: nclexSeen ?? undefined,
             })
           : await sampleQuestionBankItemsByBlueprintTopics({
               fieldId,
               blueprintTopics,
               count: limit,
               requireStemMatch: fieldId.startsWith("usmle-"),
+              seenFamilies: nclexSeen ?? undefined,
             }),
         preAssembledTimed: false,
       };
@@ -427,6 +441,7 @@ export async function GET(req: Request) {
           subjectId: subjectId ?? "",
           blueprintTopics,
           limit,
+          seenFamilies: nclexSeen ?? undefined,
         }),
         preAssembledTimed: false,
       };
@@ -448,6 +463,7 @@ export async function GET(req: Request) {
           panceTopic,
           aanpFnpTopic,
           nptePtTopic,
+          seenFamilies: nclexSeen ?? undefined,
         }),
         preAssembledTimed: false,
       };
@@ -460,6 +476,7 @@ export async function GET(req: Request) {
         subjectId: subjectId!,
         count: presetSampleCount,
         taskCategory,
+        seenFamilies: nclexSeen ?? undefined,
       }),
       preAssembledTimed: false,
     };
@@ -510,11 +527,13 @@ export async function GET(req: Request) {
       limit,
       poolLimit: items.length,
       topicPractice,
+      seenFamilies: nclexSeen ? seenNclexFamilyKeySet(nclexSeen) : undefined,
     });
   }
 
   if (formatBucket && questionBank) {
-    items = retainItemsForPracticeFormat(items, formatBucket).slice(0, limit);
+    const formatted = retainItemsForPracticeFormat(items, formatBucket);
+    items = fieldId === "nursing" ? formatted : formatted.slice(0, limit);
   } else if (fieldId === "nursing" && bankPractice && (nclexPresetConfig || blueprintTopics?.length)) {
     const { filterItemsForNclexTopicPractice } = await import(
       "@/lib/exam-prep/nclex/topic-practice-filter"
@@ -529,7 +548,7 @@ export async function GET(req: Request) {
         },
         { strict: true }
       )
-    ).slice(0, limit);
+    );
   } else if (fieldId === "aanp-fnp" && bankPractice && aanpFnpPresetConfig) {
     const { filterItemsForAanpFnpPreset, shuffleBankItems } = await import(
       "@/lib/exam-prep/aanp-fnp/session-preset-filters"
@@ -618,7 +637,7 @@ export async function GET(req: Request) {
     const pool = filterItemsForNclexPreset(items, nclexPresetConfig, { strict: bankPractice });
     const minPool = Math.min(5, limit);
     const source = bankPractice ? pool : pool.length >= minPool ? pool : items;
-    items = shuffleBankItems(source).slice(0, limit);
+    items = shuffleBankItems(source);
   } else if (fieldId === "nursing" && blueprintTopics?.length) {
     const { filterItemsForNclexBlueprintTopics } = await import(
       "@/lib/exam-prep/nclex/topic-blueprint-match"
@@ -630,7 +649,7 @@ export async function GET(req: Request) {
     });
     const minPool = Math.min(5, limit);
     if (bankPractice || pool.length >= minPool) {
-      items = shuffleBankItems(pool).slice(0, limit);
+      items = shuffleBankItems(pool);
     }
   } else if (fieldId === "pharmacy" && blueprintTopics?.length) {
     const { filterItemsForNaplexBlueprintTopics } = await import(
@@ -707,7 +726,7 @@ export async function GET(req: Request) {
     const tier = difficultyTier as "foundation" | "exam" | "trap";
     const pool = items.filter((item) => matchesNclexDifficultyTier(item, tier));
     if (pool.length >= 5) {
-      items = shuffleBankItems(pool).slice(0, limit);
+      items = shuffleBankItems(pool);
     }
   }
 
@@ -775,6 +794,16 @@ export async function GET(req: Request) {
       : blueprintSubject
         ? blueprintSubject.replace(/-/g, " ")
         : getFieldSubject(field, subjectId!)!.label;
+
+  if (fieldId === "nursing" && !preAssembledTimed) {
+    const familyPicked = takeQuestionsByFamily(
+      items,
+      sessionLimit,
+      seenNclexFamilyKeySet(nclexSeen),
+      items.length
+    );
+    if (familyPicked.length > 0) items = familyPicked;
+  }
 
   const raw: ExamQuestion[] = items.map((item, i) =>
     bankItemToSessionRaw(fieldId, field, item.subjectId ?? resolvedSubjectId, item, i)

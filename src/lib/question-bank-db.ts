@@ -47,6 +47,13 @@ import {
   curatedSampleTarget as nptePtCuratedSampleTarget,
 } from "@/lib/question-bank/npte-pt-curated";
 import { sampleQuestionBankRows } from "@/lib/question-bank/random-sample";
+import {
+  hasSeenNclexFamilies,
+  loadSeenNclexFamilies,
+  unseenNclexFamilyWhere,
+  type SeenNclexFamilies,
+} from "@/lib/exam-prep/nclex/question-family-history";
+import { takeQuestionsByFamily } from "@/lib/exam-prep/nclex/question-family";
 import { formatBucketItemTypeWhere } from "@/lib/inventory/question-format";
 import {
   activeBlueprintAreaWhere,
@@ -92,10 +99,12 @@ function curatedFieldSampleTarget(want: number, curatedAvailable: number): numbe
 async function sampleCuratedFieldItems(params: {
   fieldId: string;
   want: number;
-  curatedWhere: ReturnType<typeof activeFieldWhere> & Record<string, unknown>;
+  curatedWhere: Prisma.QuestionBankItemWhereInput;
   total: number;
   curatedPullMultiplier?: number;
   generalPullMultiplier?: number;
+  /** Per-student family filters must not overwrite the shared curated count. */
+  skipCuratedCache?: boolean;
 }): Promise<BankItem[]> {
   const {
     fieldId,
@@ -104,9 +113,15 @@ async function sampleCuratedFieldItems(params: {
     total,
     curatedPullMultiplier = 3,
     generalPullMultiplier = 2,
+    skipCuratedCache = false,
   } = params;
 
-  const curatedTotal = await getCachedCuratedTotal(`${fieldId}:curated`, curatedWhere);
+  const curatedTotal = skipCuratedCache
+    ? await prisma.questionBankItem.count({ where: curatedWhere })
+    : await getCachedCuratedTotal(
+        `${fieldId}:curated`,
+        curatedWhere as ReturnType<typeof activeFieldWhere> & Record<string, unknown>
+      );
   const curatedWant = curatedFieldSampleTarget(want, curatedTotal);
   let collected: BankItem[] = [];
 
@@ -344,6 +359,8 @@ export async function sampleQuestionBankItems(params: {
   blueprintTopics?: string[];
   /** NAPLEX calc sessions: prefer constructed_response rows. */
   itemType?: string | null;
+  /** NCLEX only. Unseen families are pulled before a seen family can repeat. */
+  seenFamilies?: SeenNclexFamilies;
 }): Promise<BankItem[]> {
   await ensureBankAvailable(params.fieldId, params.subjectId);
 
@@ -414,7 +431,14 @@ export async function sampleQuestionBankItems(params: {
   }
 
   if (isNursingFieldId(params.fieldId)) {
-    return sampleNclexSubjectItems(params.fieldId, params.subjectId, want, where, total);
+    return sampleNclexSubjectItems(
+      params.fieldId,
+      params.subjectId,
+      want,
+      where,
+      total,
+      params.seenFamilies
+    );
   }
 
   if (isPanceFieldId(params.fieldId)) {
@@ -596,9 +620,33 @@ async function sampleNclexSubjectItems(
   fieldId: string,
   subjectId: string,
   want: number,
-  baseWhere: ReturnType<typeof activeSubjectWhere>,
-  total: number
+  baseWhere: Prisma.QuestionBankItemWhereInput,
+  total: number,
+  seenFamilies?: SeenNclexFamilies
 ): Promise<BankItem[]> {
+  if (hasSeenNclexFamilies(seenFamilies)) {
+    const filteredWhere = { AND: [baseWhere, unseenNclexFamilyWhere(seenFamilies)] };
+    const filteredTotal = await prisma.questionBankItem.count({ where: filteredWhere });
+    if (filteredTotal > 0) {
+      const unseen = await sampleNclexSubjectItems(
+        fieldId,
+        subjectId,
+        want,
+        filteredWhere,
+        filteredTotal
+      );
+      if (unseen.length >= want) return unseen.slice(0, want);
+      const more = await sampleNclexSubjectItems(
+        fieldId,
+        subjectId,
+        want - unseen.length,
+        baseWhere,
+        total
+      );
+      return dedupeSamplePool([...unseen, ...more]).slice(0, want);
+    }
+  }
+
   const curatedWhere = { ...baseWhere, ...curatedNclexWhereClause() };
   const curatedTotal = await prisma.questionBankItem.count({ where: curatedWhere });
   const curatedWant = nclexCuratedSampleTarget(want, curatedTotal);
@@ -636,7 +684,7 @@ async function sampleNclexSubjectItems(
 
 async function sampleSubjectItemsRandom(
   want: number,
-  where: ReturnType<typeof activeSubjectWhere>,
+  where: Prisma.QuestionBankItemWhereInput,
   total: number,
   poolMultiplier?: number
 ): Promise<BankItem[]> {
@@ -812,6 +860,8 @@ export async function sampleQuestionBankItemsForField(params: {
   skipEnsure?: boolean;
   /** PANCE: optional NCCPA task-area filter. */
   taskCategory?: string | null;
+  /** NCLEX only. Unseen families are pulled before a seen family can repeat. */
+  seenFamilies?: SeenNclexFamilies;
 }): Promise<BankItem[]> {
   if (!params.skipEnsure) {
     await ensureBankAvailable(params.fieldId);
@@ -842,10 +892,23 @@ export async function sampleQuestionBankItemsForField(params: {
   }
 
   if (isNursingFieldId(params.fieldId)) {
+    const curatedWhere = { ...where, ...curatedNclexWhereClause() };
+    const seenFamilies = params.seenFamilies;
+    if (hasSeenNclexFamilies(seenFamilies)) {
+      return sampleCuratedFieldItems({
+        fieldId: params.fieldId,
+        want,
+        curatedWhere: { AND: [curatedWhere, unseenNclexFamilyWhere(seenFamilies)] },
+        total,
+        curatedPullMultiplier: 2.5,
+        generalPullMultiplier: 2,
+        skipCuratedCache: true,
+      });
+    }
     return sampleCuratedFieldItems({
       fieldId: params.fieldId,
       want,
-      curatedWhere: { ...where, ...curatedNclexWhereClause() },
+      curatedWhere,
       total,
       curatedPullMultiplier: 2.5,
       generalPullMultiplier: 2,
@@ -922,6 +985,44 @@ export async function sampleQuestionBankItemsForField(params: {
 }
 
 /**
+ * Unseen NCLEX families first. Null when this board is not NCLEX, the student
+ * has no answered history, or every family in `where` is already answered
+ * (the caller then keeps its normal sample, which may repeat families).
+ */
+async function samplePreferringUnseenNclexFamilies(params: {
+  fieldId: string;
+  where: Prisma.QuestionBankItemWhereInput;
+  want: number;
+  seenFamilies?: SeenNclexFamilies;
+  pullMultiplier?: number;
+}): Promise<BankItem[] | null> {
+  if (!isNursingFieldId(params.fieldId) || !hasSeenNclexFamilies(params.seenFamilies)) return null;
+  const filtered = { AND: [params.where, unseenNclexFamilyWhere(params.seenFamilies)] };
+  const filteredTotal = await prisma.questionBankItem.count({ where: filtered });
+  if (filteredTotal <= 0) return null;
+
+  const want = Math.max(1, params.want);
+  const pull = Math.min(
+    QUESTION_BANK_SAMPLE_MAX_PULL,
+    Math.max(want * (params.pullMultiplier ?? 4), want + 20)
+  );
+  const unseenRows =
+    filteredTotal <= want
+      ? await prisma.questionBankItem.findMany({ where: filtered })
+      : await sampleQuestionBankRows({ where: filtered, pull, total: filteredTotal });
+  const unseen = dedupeSamplePool(shuffleBankItems(unseenRows.map(rowToBankItem))).slice(0, want);
+  if (unseen.length >= want) return unseen;
+
+  const total = await prisma.questionBankItem.count({ where: params.where });
+  if (total <= 0) return unseen;
+  const moreRows =
+    total <= want
+      ? await prisma.questionBankItem.findMany({ where: params.where })
+      : await sampleQuestionBankRows({ where: params.where, pull, total });
+  return dedupeSamplePool([...unseen, ...shuffleBankItems(moreRows.map(rowToBankItem))]).slice(0, want);
+}
+
+/**
  * Prisma filter for one deliberate format.
  * Mixed and a blank subject omit subjectId so the sample is the whole field.
  * Ineligible ids are excluded with the same SQL rule the inventory count uses.
@@ -964,6 +1065,8 @@ export async function sampleActiveItemsByFormat(params: {
   count: number;
   formatBucket: "ngn" | "case";
   taskCategory?: string | null;
+  /** NCLEX only. Ignored for every other board. */
+  seenFamilies?: SeenNclexFamilies;
 }): Promise<BankItem[]> {
   const { reclassifiedMcqIds } = await import("@/lib/exam-prep/effective-type");
   const [, blocked, reclassified] = await Promise.all([
@@ -977,6 +1080,14 @@ export async function sampleActiveItemsByFormat(params: {
     reclassifiedIds: reclassified,
   });
   const want = Math.max(1, params.count);
+  const preferred = await samplePreferringUnseenNclexFamilies({
+    fieldId: params.fieldId,
+    where,
+    want,
+    seenFamilies: params.seenFamilies,
+    pullMultiplier: 4,
+  });
+  if (preferred) return preferred;
   const total = await prisma.questionBankItem.count({ where });
   if (total === 0) return [];
 
@@ -1003,6 +1114,8 @@ export async function sampleQuestionBankItemsForBlueprintArea(params: {
   excludeIds?: string[];
   /** Extra gate, ANDed with the area filter. Readiness uses this for open QA flags. */
   extraWhere?: Prisma.QuestionBankItemWhereInput;
+  /** NCLEX only. Ignored for every other board. */
+  seenFamilies?: SeenNclexFamilies;
 }): Promise<BankItem[]> {
   if (!isBlueprintAreaId(params.fieldId, params.blueprintAreaId)) return [];
   const want = Math.max(1, params.count);
@@ -1021,6 +1134,13 @@ export async function sampleQuestionBankItemsForBlueprintArea(params: {
         ...usmleStepSeparationWhere(params.fieldId),
         ...(exclude.length ? { id: { notIn: exclude } } : {}),
       };
+  const preferred = await samplePreferringUnseenNclexFamilies({
+    fieldId: params.fieldId,
+    where,
+    want,
+    seenFamilies: params.seenFamilies,
+  });
+  if (preferred) return preferred;
   const total = await prisma.questionBankItem.count({ where });
   if (total === 0) return [];
   if (total <= want) {
@@ -1059,6 +1179,8 @@ export async function sampleQuestionBankItemsByBlueprintTopics(params: {
   count: number;
   /** USMLE weak areas: stored tag plus a stem that is actually about that topic. */
   requireStemMatch?: boolean;
+  /** NCLEX only. Ignored for every other board. */
+  seenFamilies?: SeenNclexFamilies;
 }): Promise<BankItem[]> {
   const topics = params.blueprintTopics.map((t) => t.trim()).filter(Boolean);
   if (topics.length === 0) return [];
@@ -1070,7 +1192,11 @@ export async function sampleQuestionBankItemsByBlueprintTopics(params: {
       subjectId: topics[0]!,
       blueprintTopics: topics,
     });
-    return shuffleBankItems(items).slice(0, want);
+    const shuffled = shuffleBankItems(items);
+    if (isNursingFieldId(params.fieldId) && params.seenFamilies) {
+      return takeQuestionsByFamily(shuffled, want, params.seenFamilies.keys);
+    }
+    return shuffled.slice(0, want);
   }
   const where = {
     fieldId: params.fieldId,
@@ -1079,6 +1205,15 @@ export async function sampleQuestionBankItemsByBlueprintTopics(params: {
     blueprintTopic: { in: topics },
     ...usmleStepSeparationWhere(params.fieldId),
   };
+
+  const preferred = await samplePreferringUnseenNclexFamilies({
+    fieldId: params.fieldId,
+    where,
+    want,
+    seenFamilies: params.seenFamilies,
+    pullMultiplier: 4,
+  });
+  if (preferred) return preferred;
 
   const total = await prisma.questionBankItem.count({ where });
   if (total === 0) return [];
@@ -1148,6 +1283,8 @@ export async function sampleWeakAreaItems(params: {
   subjectId: string;
   blueprintTopics?: string[];
   limit: number;
+  /** NCLEX only. Loaded from attempts when omitted. */
+  seenFamilies?: SeenNclexFamilies;
 }): Promise<BankItem[]> {
   const { pickWrongOrUnseen } = await import("@/lib/learning/weak-areas-from-attempts");
   const { items } = await loadOnTopicWeakAreaItems({
@@ -1170,7 +1307,12 @@ export async function sampleWeakAreaItems(params: {
     attemptRows.push({ id, correct: row.correct });
   }
   const want = Math.max(1, params.limit);
-  return pickWrongOrUnseen(shuffleBankItems(items), attemptRows, want);
+  const ranked = pickWrongOrUnseen(shuffleBankItems(items), attemptRows, items.length);
+  if (!isNursingFieldId(params.fieldId)) return ranked.slice(0, want);
+  const seenFamilies =
+    params.seenFamilies ??
+    (await loadSeenNclexFamilies(params.userId, params.fieldId));
+  return takeQuestionsByFamily(ranked, want, seenFamilies.keys);
 }
 
 /** Serve-ready rows tagged with any of the blueprint topic matchers (tag-only). */

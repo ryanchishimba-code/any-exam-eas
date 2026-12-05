@@ -88,6 +88,8 @@ export function prepareBankItemsForSession(params: {
   skipRuntimeGate?: boolean;
   /** Single-topic question bank (not mixed / not timed) — lighter dedupe, no exam diversity rules. */
   topicPractice?: boolean;
+  /** NCLEX only. Answered family keys. Other boards ignore this. */
+  seenFamilies?: ReadonlySet<string>;
 }): BankItem[] {
   const { fieldId, field, items, limit } = params;
   const cap = Math.max(limit, params.poolLimit ?? limit);
@@ -102,7 +104,12 @@ export function prepareBankItemsForSession(params: {
   }
 
   if (fieldId === "nursing") {
-    return prepareNclexItemsForSession({ items, field, limit: cap });
+    return prepareNclexItemsForSession({
+      items,
+      field,
+      limit: cap,
+      seenFamilies: params.seenFamilies,
+    });
   }
   if (fieldId === "pharmacy") {
     return prepareNaplexItemsForSession({ items, fieldId, field, limit: cap });

@@ -4,6 +4,7 @@ import {
   dedupeNclexItemsByClinicalCase,
   selectNclexSessionBankItems,
 } from "./session-selection";
+import { questionFamilyKey } from "@/lib/exam-prep/nclex/question-family";
 import { hasAdjacentSimilarSpread, spreadGroupKeyFromBankItem } from "@/lib/questions/spread-session-order";
 
 function item(
@@ -107,5 +108,34 @@ describe("selectNclexSessionBankItems", () => {
       /delegate|UAP/i.test(`${row.vignette ?? ""} ${row.question}`)
     ).length;
     expect(delegationCount).toBeLessThanOrEqual(1);
+  });
+
+  it("keeps one question per family until every family in the pool is used", () => {
+    const pool = [
+      item("a1", "med-surg", "First sepsis action?", "Sepsis vignette one with enough detail."),
+      item("a2", "pharmacology-nursing", "Second sepsis action?", "Sepsis vignette two with enough detail."),
+      item("b1", "psychosocial", "Stroke priority?", "Stroke vignette with enough clinical detail."),
+      item("c1", "reduction-risk", "Fall risk?", "Falls vignette with enough clinical detail."),
+    ].map((row, index) => ({
+      ...row,
+      curationMeta: { family: index === 1 ? "sepsis" : index === 0 ? "sepsis" : index === 2 ? "stroke" : "falls" },
+    }));
+
+    const selected = selectNclexSessionBankItems(pool, 3, 7);
+    expect(selected).toHaveLength(3);
+    expect(new Set(selected.map((row) => questionFamilyKey(row))).size).toBe(3);
+    expect(selected.filter((row) => questionFamilyKey(row) === "sepsis")).toHaveLength(1);
+  });
+
+  it("repeats a family after the student has already seen every family available", () => {
+    const pool = ["a1", "a2", "b1", "b2"].map((id, index) => ({
+      ...item(id, index % 2 === 0 ? "med-surg" : "psychosocial", `Ask ${id}?`, `Case ${id} with enough detail.`),
+      curationMeta: { family: id.startsWith("a") ? "sepsis" : "stroke" },
+    }));
+
+    const selected = selectNclexSessionBankItems(pool, 4, 11, new Set(["sepsis", "stroke"]));
+    expect(selected).toHaveLength(4);
+    const families = selected.map((row) => questionFamilyKey(row));
+    expect(families.filter((family) => family === "sepsis").length).toBeGreaterThan(1);
   });
 });
