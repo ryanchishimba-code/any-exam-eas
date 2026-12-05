@@ -2637,33 +2637,35 @@
 }
 
 @media (max-width: 767px) {
-  .mkt-photo-hero--with-companion {
-    height: auto;
-    min-height: 0;
-    overflow: visible;
+  .board-landing--nclex-offer .mkt-photo-hero--with-companion .mkt-hero-foot {
+    display: none;
   }
 
   .board-landing--nclex-offer .mkt-photo-hero--with-companion:has(.mkt-hero-foot) .mkt-photo-hero__inner {
-    padding-bottom: calc(9.75rem + 13.5rem);
-  }
-
-  .board-landing--nclex-offer .mkt-photo-hero--with-companion .mkt-hero-foot {
-    bottom: 5.4rem;
+    padding-bottom: 0.75rem;
   }
 
   .nclex-wage {
     width: 100%;
-    margin-top: 0.35rem;
-    padding: 0.75rem 0.8rem 0.65rem;
+    margin-top: 0.15rem;
+    padding: 0.5rem 0.7rem 0.4rem;
   }
 
   .nclex-wage__track {
-    height: 4.6rem;
+    height: 2.35rem;
   }
 
   .nclex-wage__eyebrow {
-    margin-bottom: 0.5rem;
-    font-size: 0.92rem;
+    margin-bottom: 0.3rem;
+    font-size: 0.88rem;
+  }
+
+  .nclex-wage__role {
+    margin-top: 0.3rem;
+  }
+
+  .nclex-wage__source {
+    margin-top: 0.35rem;
   }
 
   .nclex-hero-stats ul {

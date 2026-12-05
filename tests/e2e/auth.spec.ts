@@ -53,7 +53,6 @@ test.describe("Authentication", () => {
     await page.goto("/signup?plan=trial&exam=nclex");
     await page.getByLabel("Email").fill(`qa-${Date.now()}@example.com`);
     await page.getByRole("textbox", { name: "Password", exact: true }).fill("TestPassword1!");
-    await page.getByRole("button", { name: "Continue" }).click();
     await page.getByLabel("First name").fill("QA");
     await page.getByLabel("Last name").fill("Tester");
 

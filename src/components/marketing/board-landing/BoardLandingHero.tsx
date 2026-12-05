@@ -91,12 +91,12 @@ export function BoardLandingHero({
           }
         />
       </MarketingPhotoHero>
-      {afterHero}
       <nav className="bl-band bl-band--stats" aria-label="AnyExamEasy">
         <Link href="/about">About AnyExamEasy</Link>
         <span aria-hidden> · </span>
         <Link href="/daily">Free daily practice question</Link>
       </nav>
+      {afterHero}
       {trail}
     </>
   );
