@@ -8,6 +8,12 @@ import {
 } from "@/lib/edtech/question-bank-scope";
 import { getFieldSubject } from "@/lib/field-subjects";
 import { gatherTopicBankSessionPool } from "@/lib/exam-prep/topic-bank-practice";
+import { shuffleBankItems } from "@/lib/question-bank-db";
+import {
+  loadSeenNclexFamilies,
+  seenNclexFamilyKeySet,
+} from "@/lib/exam-prep/nclex/question-family-history";
+import { takeQuestionsByFamily } from "@/lib/exam-prep/nclex/question-family";
 import { bankItemToSessionRaw } from "@/lib/exam-prep/prepare-bank-session";
 import { runAdaptiveSelection } from "@/lib/core/prisma-adapter";
 import {
@@ -165,9 +171,11 @@ export async function POST(req: Request) {
 
     const sessionCount = resolveQuestionBankSessionCount(usageCheck.allowedCount);
     const clientTopicPerformance = body.topicPerformance ?? [];
+    const nclexSeen =
+      fieldId === "nursing" ? await loadSeenNclexFamilies(premium.userId, fieldId) : null;
 
     // Weakness history and bank sampling are independent — run together.
-    const [topicPerformance, items] = await Promise.all([
+    const [topicPerformance, gathered] = await Promise.all([
       clientTopicPerformance.length > 0
         ? Promise.resolve(clientTopicPerformance as TopicPerformance[])
         : buildTopicWeakness(premium.userId, fieldId).then(topicPerformanceFromWeakness),
@@ -177,8 +185,18 @@ export async function POST(req: Request) {
         sessionLimit: sessionCount,
         taskCategory: body.taskCategory,
         poolMode: "selection",
+        seenFamilies: nclexSeen ?? undefined,
       }),
     ]);
+    const items =
+      fieldId === "nursing"
+        ? takeQuestionsByFamily(
+            shuffleBankItems(gathered),
+            sessionCount,
+            seenNclexFamilyKeySet(nclexSeen),
+            gathered.length
+          )
+        : gathered;
 
     if (items.length < sessionCount) {
       return NextResponse.json(

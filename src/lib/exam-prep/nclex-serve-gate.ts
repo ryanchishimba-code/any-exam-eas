@@ -29,6 +29,8 @@ type PrepareNclexItemsParams = {
   items: BankItem[];
   field: string;
   limit: number;
+  /** Families this student has already answered. Empty for a first session. */
+  seenFamilies?: ReadonlySet<string>;
 };
 
 /** Fast timed path: block critical audit codes + basic MCQ shape; trust DB qaPassed. */
@@ -83,7 +85,8 @@ export function filterNclexItemsForSession(items: BankItem[]): BankItem[] {
 export function prepareNclexItemsForSession({
   items,
   limit,
+  seenFamilies,
 }: PrepareNclexItemsParams): BankItem[] {
   const vetted = filterNclexItemsForSession(items);
-  return selectNclexSessionBankItems(vetted, limit);
+  return selectNclexSessionBankItems(vetted, limit, undefined, seenFamilies);
 }

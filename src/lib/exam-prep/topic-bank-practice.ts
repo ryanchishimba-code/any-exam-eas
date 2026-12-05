@@ -18,6 +18,7 @@ import { filterItemsForAanpFnpBlueprintTopics } from "@/lib/exam-prep/aanp-fnp/t
 import { filterItemsForNptePtBlueprintTopics } from "@/lib/exam-prep/npte-pt/topic-blueprint-match";
 import { isNaplexCalcTopicSlug, isNaplexCalculationItem } from "@/lib/exam-prep/naplex/naplex-calc-match";
 import { isUsmleFieldId } from "@/lib/exam-prep/usmle/steps";
+import type { SeenNclexFamilies } from "@/lib/exam-prep/nclex/question-family-history";
 
 export {
   resolveTopicBankSampleCount,
@@ -406,6 +407,7 @@ async function gatherNclexBlueprintTopicPool(params: {
   blueprintTopics: string[];
   taskCategory?: string | null;
   stateCode?: string;
+  seenFamilies?: SeenNclexFamilies;
 }): Promise<BankItem[]> {
   const matchers = expandNclexBlueprintTopicMatchers(params.blueprintTopics);
   const seen = new Set<string>();
@@ -434,6 +436,7 @@ async function gatherNclexBlueprintTopicPool(params: {
         fieldId: params.fieldId,
         blueprintTopics: matchers,
         count: params.poolTarget,
+        seenFamilies: params.seenFamilies,
       })
     )
   );
@@ -451,6 +454,7 @@ async function gatherNclexBlueprintTopicPool(params: {
       taskCategory: params.taskCategory,
       stateCode: params.stateCode,
       blueprintTopics: matchers,
+      seenFamilies: params.seenFamilies,
     });
     mergeAligned(align(pull));
     if (merged.length >= params.minVetted) break;
@@ -484,6 +488,8 @@ export async function gatherTopicBankSessionPool(params: {
    * Default `session` keeps exact-count session oversampling.
    */
   poolMode?: "session" | "selection";
+  /** NCLEX answered families. Other boards leave this unset. */
+  seenFamilies?: SeenNclexFamilies;
 }): Promise<BankItem[]> {
   await warmCompleteCaseGroups();
   const poolMode = params.poolMode ?? "session";
@@ -590,6 +596,7 @@ export async function gatherTopicBankSessionPool(params: {
         blueprintTopics,
         taskCategory: params.taskCategory,
         stateCode: params.stateCode,
+        seenFamilies: params.seenFamilies,
       });
     }
 
@@ -602,6 +609,7 @@ export async function gatherTopicBankSessionPool(params: {
         taskCategory: params.taskCategory,
         stateCode: params.stateCode,
         blueprintTopics,
+        seenFamilies: params.seenFamilies,
       });
 
       const vetted = filterBankItemsForSessionPool({
@@ -631,6 +639,7 @@ export async function gatherTopicBankSessionPool(params: {
         poolMultiplier: 3,
         taskCategory: params.taskCategory,
         stateCode: params.stateCode,
+        seenFamilies: params.seenFamilies,
       });
 
       const vetted = filterBankItemsForSessionPool({
@@ -659,6 +668,7 @@ export async function gatherTopicBankSessionPool(params: {
       poolMultiplier: 2,
       taskCategory: params.taskCategory,
       stateCode: params.stateCode,
+      seenFamilies: params.seenFamilies,
     });
 
     const vetted = filterBankItemsForSessionPool({

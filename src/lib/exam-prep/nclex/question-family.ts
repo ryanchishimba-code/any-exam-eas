@@ -1,0 +1,96 @@
+/**
+ * NCLEX near-duplicate families.
+ *
+ * `curation_meta.family` is a string id shared by questions that are the same
+ * scenario with light edits. A missing, blank, or non-string value does not
+ * group the row with anything else: that question is its own family, keyed by
+ * its id. Other boards never read this key.
+ */
+
+export const QUESTION_FAMILY_META_KEY = "family";
+
+export function readStoredQuestionFamily(curationMeta: unknown): string | null {
+  if (!curationMeta || typeof curationMeta !== "object" || Array.isArray(curationMeta)) {
+    return null;
+  }
+  const value = (curationMeta as Record<string, unknown>)[QUESTION_FAMILY_META_KEY];
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+/** Family id used for selection. Null stored family falls back to the question id. */
+export function questionFamilyKey(item: {
+  id?: string | null;
+  curationMeta?: unknown;
+}): string | null {
+  const stored = readStoredQuestionFamily(item.curationMeta);
+  if (stored) return stored;
+  const id = item.id?.trim() ?? "";
+  return id.length > 0 ? id : null;
+}
+
+/**
+ * One question per family until every family in `pool` is already in
+ * `seenFamilies` or in the pick. After that, later questions from a family
+ * already represented may fill the remaining slots up to `limit`.
+ *
+ * `headroom` keeps extra unseen families so a later quality pass can drop a
+ * few without reaching for a family the student has already seen. Repeats are
+ * not added just to fill that headroom.
+ *
+ * Input order is kept, so the caller shuffles when the session should vary.
+ */
+export function takeQuestionsByFamily<T extends { id?: string | null; curationMeta?: unknown }>(
+  pool: readonly T[],
+  limit: number,
+  seenFamilies: ReadonlySet<string>,
+  headroom?: number
+): T[] {
+  const sessionLimit = Math.max(0, Math.floor(limit));
+  const cap = Math.max(sessionLimit, Math.floor(headroom ?? sessionLimit));
+  if (sessionLimit === 0 || pool.length === 0) return [];
+
+  const fresh: T[] = [];
+  const repeats: T[] = [];
+  const seenInFresh = new Set<string>();
+  const usedIds = new Set<string>();
+
+  for (const item of pool) {
+    const id = item.id?.trim() ?? "";
+    if (id && usedIds.has(id)) continue;
+    const family = questionFamilyKey(item);
+    if (!family) continue;
+    if (id) usedIds.add(id);
+    if (seenFamilies.has(family) || seenInFresh.has(family)) {
+      repeats.push(item);
+      continue;
+    }
+    seenInFresh.add(family);
+    fresh.push(item);
+  }
+
+  if (fresh.length >= sessionLimit) return fresh.slice(0, Math.min(fresh.length, cap));
+
+  const covered = new Set<string>(seenFamilies);
+  for (const family of seenInFresh) covered.add(family);
+  let exhausted = true;
+  const seenPoolIds = new Set<string>();
+  for (const item of pool) {
+    const id = item.id?.trim() ?? "";
+    if (id && seenPoolIds.has(id)) continue;
+    if (id) seenPoolIds.add(id);
+    const family = questionFamilyKey(item);
+    if (!family || covered.has(family)) continue;
+    exhausted = false;
+    break;
+  }
+  if (!exhausted) return fresh;
+
+  const out = [...fresh];
+  for (const item of repeats) {
+    if (out.length >= sessionLimit) break;
+    out.push(item);
+  }
+  return out;
+}
