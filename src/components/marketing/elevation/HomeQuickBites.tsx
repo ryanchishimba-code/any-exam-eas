@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { HomeSamplePlayer } from "@/components/marketing/elevation/HomeSamplePlayer";
 import { homeQuickBiteSamples } from "@/lib/marketing/home-quick-bites";
-import { ROUTES } from "@/lib/routes";
+import { LANDING_TRIAL_HREF } from "@/lib/landing/content";
 
 /**
  * Two public samples. The video file loads after a click.
@@ -30,13 +30,14 @@ export function HomeQuickBites() {
               jpg={sample.jpg}
               mediaUrl={sample.mediaUrl}
               captions={sample.captions}
+              imageAlt={`${sample.episodeTitle} poster`}
             />
           </article>
         ))}
       </div>
       <p className="home-bites__cta">
-        <Link className="home-bites__link" href={ROUTES.pricing}>
-          Get full access
+        <Link className="home-bites__link" href={LANDING_TRIAL_HREF}>
+          Start my free trial
         </Link>
       </p>
     </section>

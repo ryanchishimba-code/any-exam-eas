@@ -1,6 +1,5 @@
-import { PLATFORM_EXAM_LIST } from "@/lib/landing/content";
 import { HOME_GUIDELINE_LINE } from "@/lib/marketing/home-compare";
-import { formatAfterTrialPriceLine, formatLandingTrialScopeSentence } from "@/lib/site";
+import { formatAfterTrialPriceLine, formatPublicTrialOfferLine } from "@/lib/site";
 
 /**
  * Short homepage FAQ. Longer marketing copy lives here instead of on the page body.
@@ -8,7 +7,7 @@ import { formatAfterTrialPriceLine, formatLandingTrialScopeSentence } from "@/li
 export const HOME_FAQ = [
   {
     q: "Which exams are included?",
-    a: `All six are on one subscription: ${PLATFORM_EXAM_LIST}. USMLE covers Step 1, Step 2 CK, and Step 3.`,
+    a: "All six are on one subscription: NCLEX, NAPLEX, USMLE, PANCE, FNP, and NPTE-PT. USMLE covers Step 1, Step 2 CK, and Step 3.",
   },
   {
     q: "How does AnyExamEasy compare to typical prep sites?",
@@ -16,7 +15,7 @@ export const HOME_FAQ = [
   },
   {
     q: "Do I need a payment method to start?",
-    a: `No. ${formatLandingTrialScopeSentence()}. Cancel in Settings before it ends and you are not charged.`,
+    a: `No. ${formatPublicTrialOfferLine()} Cancel in Settings before it ends and you are not charged.`,
   },
   {
     q: "What does Pro cost after the trial?",

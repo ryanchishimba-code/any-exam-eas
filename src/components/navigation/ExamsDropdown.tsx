@@ -209,6 +209,13 @@ export function ExamsDropdown() {
           onKeyDown={onMenuKeyDown}
           className="absolute left-0 top-full z-[100]"
         >
+          <BoardPickerMenuListItem>
+            <BoardPickerMenuLink
+              href="/free-practice-questions"
+              label="Free practice questions"
+              onNavigate={close}
+            />
+          </BoardPickerMenuListItem>
           {MARKETING_BOARD_LINKS.map((board) => {
             const active = boardActive(pathname, board.href);
             return (

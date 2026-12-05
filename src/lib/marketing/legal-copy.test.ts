@@ -123,7 +123,7 @@ describe("home legal copy", () => {
     expect(joined).toContain("NOT_FOR_PATIENT_CARE_LINE");
     expect(joined).toContain("TRADEMARK_NOTICE");
     expect(joined).toContain("TESTIMONIAL_RESULTS_NOTE");
-    expect(joined).toContain("HOME_PRACTICE_HEADLINE");
+    expect(joined).toContain("HOME_FOUNDER_QUOTE");
     const landing = readFileSync(
       path.join(process.cwd(), "src/components/marketing/ExamMarketingLanding.tsx"),
       "utf8"

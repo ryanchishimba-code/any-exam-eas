@@ -72,11 +72,12 @@ export function landingTestimonialStories(
   const merged = mergeBoardTestimonials(published);
   let pool =
     examKey && examKey.length > 0 ? testimonialsForBoard(merged, examKey) : merged;
-  if (examKey === "pance") {
-    const hidden = new Set(
-      PANCE_LANDING_HIDDEN_TESTIMONIAL_NAMES.map((name) => name.trim().toLowerCase())
-    );
-    pool = pool.filter((story) => !hidden.has(story.name.trim().toLowerCase()));
-  }
+  const hidden = new Set(
+    examKey === "pance"
+      ? PANCE_LANDING_HIDDEN_TESTIMONIAL_NAMES.map((name) => name.trim().toLowerCase())
+      : []
+  );
+  hidden.add("steven");
+  pool = pool.filter((story) => !hidden.has(story.name.trim().toLowerCase()));
   return pool.slice(0, 3).map(toCard);
 }

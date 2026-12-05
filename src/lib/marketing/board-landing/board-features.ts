@@ -358,7 +358,7 @@ export function homeFeatureCards(input: {
     },
     {
       id: "how-to-pass",
-      title: "How to pass in 3 minutes",
+      title: "How to study",
       line: "Short walkthrough of Roadmap, Deep Dive, and mock exams.",
       icon: "adaptive",
     },

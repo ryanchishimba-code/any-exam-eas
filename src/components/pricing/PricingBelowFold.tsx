@@ -14,7 +14,7 @@ import type { LandingExamCountDisplay } from "@/lib/marketing/question-bank-coun
 import { TRIAL_CTA_LABEL, TRIAL_DAYS } from "@/lib/site";
 import { CONSENTED_TESTIMONIAL_SEEDS } from "@/lib/testimonials/consented-seed";
 
-const QUOTE_ORDER = ["Nathan C.", "Priscilla J.", "Frank C.", "Steven", "Nick B.", "Mag B."] as const;
+const QUOTE_ORDER = ["Nathan C.", "Priscilla J.", "Frank C.", "Nick B.", "Mag B."] as const;
 
 type PricingBelowFoldProps = {
   totalLabel: string;

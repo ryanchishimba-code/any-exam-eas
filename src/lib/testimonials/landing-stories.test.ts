@@ -18,11 +18,8 @@ describe("landingTestimonialStories", () => {
 
   it("shows NAPLEX seeds on /naplex only", () => {
     const stories = landingTestimonialStories([], "naplex");
-    expect(stories.map((story) => story.name)).toEqual(["Steven", "Frank C."]);
-    expect(stories.map((story) => story.quote)).toEqual([
-      "Easy to study and amazing prep.",
-      "The drug cards were a game changer.",
-    ]);
+    expect(stories.map((story) => story.name)).toEqual(["Frank C."]);
+    expect(stories.map((story) => story.quote)).toEqual(["The drug cards were a game changer."]);
   });
 
   it("shows AANP FNP seeds on /aanp-fnp only", () => {

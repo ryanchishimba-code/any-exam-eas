@@ -13,7 +13,7 @@ export type HomeProofFact = {
 };
 
 /** Homepage proof line. No sitewide number and no clinician-review claim. */
-export const HOME_QUESTION_PROOF = "Thousands of board-level questions.";
+export const HOME_QUESTION_PROOF = "Rationale for every choice.";
 
 function completeBoards(
   snapshot: QuestionBankCountsSnapshot

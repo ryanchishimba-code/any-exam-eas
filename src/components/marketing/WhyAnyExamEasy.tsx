@@ -37,9 +37,11 @@ function quotesForBoard(board?: string) {
 export function WhyAnyExamEasy({
   board,
   trialHref,
+  showQuotes = true,
 }: {
   board?: string;
   trialHref: string;
+  showQuotes?: boolean;
 }) {
   const quotes = quotesForBoard(board);
   const facts = board === "naplex" ? FACTS.filter((fact) => fact.title !== "NGN case studies") : FACTS;
@@ -57,7 +59,7 @@ export function WhyAnyExamEasy({
             </li>
           ))}
         </ul>
-        {quotes.length > 0 ? (
+        {showQuotes && quotes.length > 0 ? (
           <div className="why-aee__quotes">
             {quotes.map((quote) => (
               <figure key={quote.id}>

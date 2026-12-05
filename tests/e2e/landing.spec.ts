@@ -7,7 +7,7 @@ test.describe("Landing page", () => {
 
     await expect(page.locator(".home-hero")).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: /Built for your exam, from the first question to test day/i })
+      page.getByRole("heading", { name: /Practice questions for NCLEX, NAPLEX, USMLE, PANCE, FNP, and NPTE-PT/i })
     ).toBeVisible();
     await expect(page.getByRole("link", { name: /start free trial, no card required/i }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: /try a free question/i })).toHaveCount(0);
@@ -22,9 +22,9 @@ test.describe("Landing page", () => {
     await expect(page.getByText("Quality exam prep shouldn't be out of reach")).toHaveCount(0);
     await expect(page.getByText(/24\/7|support hours/i)).toHaveCount(0);
     await expect(page.getByText(/no payment method required/i).first()).toBeVisible();
-    await expect(page.getByText("5-day free trial on AnyExamEasy. No payment method required.")).toBeVisible();
+    await expect(page.getByText("100 questions, 5 days, no card. Then $27.99/month, cancel anytime.").first()).toBeVisible();
     await expect(page.locator("footer").getByText(/\$\d/)).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "How to pass in 3 minutes", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "How to study", exact: true })).toBeVisible();
     await expect(page.locator("#faq")).toBeVisible();
     await expect(page.getByRole("button", { name: /share your progress/i })).toHaveCount(0);
     await expect(
@@ -55,7 +55,7 @@ test.describe("Landing page", () => {
     await page.goto("/naplex", { waitUntil: "domcontentloaded" });
     await expect(page.locator('[data-exam-hero="naplex"]')).toBeVisible();
     await expect(page.getByText(/active NAPLEX questions/i)).toBeVisible();
-    await expect(page.getByText("5-day free trial on AnyExamEasy. No payment method required.")).toBeVisible();
+    await expect(page.getByText("100 questions, 5 days, no card. Then $27.99/month, cancel anytime.").first()).toBeVisible();
     await expect(page.getByText(/\$27\.99\/mo plan/)).toHaveCount(0);
     await expect(page.getByText(/\bno[- ]card\b/i)).toHaveCount(0);
   });

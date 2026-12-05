@@ -37,7 +37,7 @@ export function HomeFeatureCarousel({ cards }: { cards: BoardFeatureCard[] }) {
                 <BoardFeatureIcon id={card.icon} />
               </span>
               <h3>{homeFeatureShortTitle(card.title)}</h3>
-              <p className="sr-only">{card.line}</p>
+              <p>{card.line}</p>
             </article>
           </li>
         ))}

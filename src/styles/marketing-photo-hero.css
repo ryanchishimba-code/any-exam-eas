@@ -294,8 +294,9 @@
 
 @media (max-width: 767px) {
   .home-hero__founder p {
-    font-size: 0.875rem;
-    line-height: 1.4;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    letter-spacing: 0;
   }
 }
 

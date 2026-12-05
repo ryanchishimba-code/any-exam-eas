@@ -130,13 +130,23 @@ export function formatTrialLimitsLine(): string {
   return `${TRIAL_DAYS}-day free trial, no card: ${TRIAL_LIFETIME_QUESTIONS} questions, one full-length exam, and the first ${flashcards} of 200 flashcards on the NCLEX, NAPLEX, PANCE, and AANP FNP feeds.`;
 }
 
+/** Public trial sentence. 100 is the confirmed cap, not the env override. */
+export function formatPublicTrialOfferLine(): string {
+  return `100 questions, 5 days, no card. Then ${formatMonthlyPrice("pro")}/month, cancel anytime.`;
+}
+
+/** Signup line when the visitor has not chosen a board yet. */
+export function formatSignupAllBoardsOfferLine(): string {
+  return `For NCLEX, NAPLEX, USMLE, PANCE, FNP, and NPTE-PT. ${formatPublicTrialOfferLine()}`;
+}
+
 /** NCLEX signup and hero. One price, no other-board flashcard list. */
 export function formatNclexSignupOfferLine(): string {
-  return `${TRIAL_DAYS}-day free trial, no card. ${TRIAL_LIFETIME_QUESTIONS} questions, then ${formatMonthlyPrice("pro")}/month. Cancel anytime.`;
+  return `5-day free trial, no card. 100 questions, then ${formatMonthlyPrice("pro")}/month. Cancel anytime.`;
 }
 
 export function formatNclexHeroOfferLine(): string {
-  return `${TRIAL_LIFETIME_QUESTIONS} questions, ${TRIAL_DAYS} days, no card. Then ${formatMonthlyPrice("pro")}/month, cancel anytime.`;
+  return formatPublicTrialOfferLine();
 }
 
 /** After-trial price. Use on pricing, FAQ, and checkout only. */
