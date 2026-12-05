@@ -11,7 +11,11 @@ import { mergeFirstTouch } from "@/lib/marketing/first-touch";
 import { readClientFirstTouch } from "@/lib/marketing/first-touch-client";
 import { AuthFocusLayout } from "@/components/auth/AuthFocusLayout";
 import { SignupForm } from "@/components/SignupForm";
-import { formatTrialLimitsLine } from "@/lib/site";
+import {
+  formatNclexSignupOfferLine,
+  formatPublicTrialOfferLine,
+  formatSignupAllBoardsOfferLine,
+} from "@/lib/site";
 import type { BillingInterval } from "@/lib/billing-config";
 import type { SignupPlan } from "@/lib/validators/auth";
 import type { SubscriptionTier } from "@/lib/subscription-tiers";
@@ -74,12 +78,14 @@ export function SignupScreen({
 
   return (
     <AuthFocusLayout
-      title={trial ? (initialExam === "nclex" ? "Start practicing now." : "Start your free trial.") : "Create your account."}
+      title={trial ? "Start practicing now." : "Create your account."}
       detail={
         trial
           ? initialExam === "nclex"
-            ? nclexOfferLine
-            : formatTrialLimitsLine()
+            ? nclexOfferLine || formatNclexSignupOfferLine()
+            : initialExam
+              ? formatPublicTrialOfferLine()
+              : formatSignupAllBoardsOfferLine()
           : "Create your account, then pay securely at checkout to unlock Pro."
       }
     >

@@ -5,7 +5,7 @@ import { LandingCta } from "@/components/landing/LandingCta";
 import { LANDING_TRIAL_HREF } from "@/lib/landing/content";
 
 /** Mobile-only bar. Hidden while the hero or closing CTA is already on screen. */
-export function HomeStickyCta({ label }: { label: string }) {
+export function HomeStickyCta({ label, offer }: { label: string; offer?: string }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -59,6 +59,7 @@ export function HomeStickyCta({ label }: { label: string }) {
       <LandingCta href={LANDING_TRIAL_HREF} ctaName="home_sticky_trial" location="home_sticky">
         {label}
       </LandingCta>
+      {offer ? <p className="home-offer-line">{offer}</p> : null}
     </div>
   );
 }

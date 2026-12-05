@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { FreePracticeLink } from "@/components/marketing/free-practice/FreePracticeLink";
-import { boardAccentPillClass } from "@/lib/marketing/board-accent";
 import { examMarketingPath, type ExamSeoKey } from "@/lib/seo/exam-config";
 
 const BOARDS: { slug: ExamSeoKey; label: string }[] = [
@@ -20,7 +19,7 @@ export function HomeFreeQuizSection() {
     >
       <h2 id="home-free-quiz-heading">Try a free quiz</h2>
       <p className="home-free-quiz__lede">
-        Open a board page, answer real sample questions, and read the explanations. No sign-up.
+        Open a board page, answer real sample questions, and read the explanations.
       </p>
       <FreePracticeLink />
       <ul className="home-free-quiz__boards">
@@ -28,7 +27,7 @@ export function HomeFreeQuizSection() {
           <li key={board.slug}>
             <Link
               href={`${examMarketingPath(board.slug)}#quiz`}
-              className={boardAccentPillClass(board.slug)}
+              className="home-free-quiz__text"
             >
               {board.label}
             </Link>

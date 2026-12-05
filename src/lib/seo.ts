@@ -7,7 +7,7 @@ import {
 } from "@/lib/site";
 import { BRAND_DESCRIPTION, organizationJsonLdNode, organizationRef } from "@/lib/seo/brand-entity";
 import { LEGAL_ENTITY } from "@/lib/legal";
-import { TRIAL_DAYS, TRIAL_LIFETIME_QUESTIONS, MONTHLY_PRICE_USD } from "@/lib/billing-config";
+import { MONTHLY_PRICE_USD } from "@/lib/billing-config";
 import {
   enforceMetaDescription,
   enforceMetaTitle,
@@ -212,7 +212,7 @@ export function buildHomeJsonLd(totalQuestionsLabel?: string) {
           "@type": "Offer",
           price: MONTHLY_PRICE_USD,
           priceCurrency: "USD",
-          description: `${TRIAL_DAYS}-day free trial · ${TRIAL_LIFETIME_QUESTIONS} practice questions · no payment required · Pro at ${formatMonthlyPrice("pro")}/mo`,
+          description: `100 questions, 5 days, no card. Then Pro at ${formatMonthlyPrice("pro")}/mo, cancel anytime.`,
           url: absoluteUrl("/pricing"),
         },
         description: seoPlatformPitch(totalQuestionsLabel),

@@ -37,12 +37,20 @@ function quotesForBoard(board?: string) {
 export function WhyAnyExamEasy({
   board,
   trialHref,
+  showQuotes = true,
+  home = false,
 }: {
   board?: string;
   trialHref: string;
+  showQuotes?: boolean;
+  /** Homepage shows three facts. Board pages keep the longer list. */
+  home?: boolean;
 }) {
   const quotes = quotesForBoard(board);
-  const facts = board === "naplex" ? FACTS.filter((fact) => fact.title !== "NGN case studies") : FACTS;
+  const homeTitles = new Set(["Six boards", "A rationale", "A roadmap"]);
+  const facts = (board === "naplex" ? FACTS.filter((fact) => fact.title !== "NGN case studies") : FACTS).filter(
+    (fact) => !home || homeTitles.has(fact.title)
+  );
 
   return (
     <section className="why-aee" aria-labelledby="why-aee-heading">
@@ -57,7 +65,7 @@ export function WhyAnyExamEasy({
             </li>
           ))}
         </ul>
-        {quotes.length > 0 ? (
+        {showQuotes && quotes.length > 0 ? (
           <div className="why-aee__quotes">
             {quotes.map((quote) => (
               <figure key={quote.id}>

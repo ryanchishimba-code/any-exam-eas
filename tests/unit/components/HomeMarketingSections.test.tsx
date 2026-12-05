@@ -6,7 +6,6 @@ import { HomeQuickBites } from "@/components/marketing/elevation/HomeQuickBites"
 import { PublicHome } from "@/components/marketing/elevation/PublicHome";
 import { homeCompareRows } from "@/lib/marketing/home-compare";
 import { homeQuickBiteSamples } from "@/lib/marketing/home-quick-bites";
-import { ROUTES } from "@/lib/routes";
 import { formatHomeHeroSubline } from "@/lib/marketing/legal-copy";
 
 const MEDIA_FILE = /\.mp4|\.vtt|blob\.vercel-storage/i;
@@ -55,7 +54,10 @@ describe("homepage marketing sections", () => {
 
     expect(screen.getByRole("heading", { name: "Quick Bites" })).toBeInTheDocument();
     expect(screen.getByText("Watch a sample.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Get full access" })).toHaveAttribute("href", ROUTES.pricing);
+    expect(screen.getByRole("link", { name: "Start my free trial" })).toHaveAttribute(
+      "href",
+      "/signup?plan=trial&interval=monthly&tier=pro"
+    );
     expect(screen.queryByText(/lessons/i)).toBeNull();
     expect(container.querySelector(".aee-flagship-cta")).toBeNull();
     expect(container.querySelector("video")).toBeNull();
@@ -117,7 +119,7 @@ describe("homepage marketing sections", () => {
 
   it("links each first-screen board tile to that board page", () => {
     render(<PublicHome />);
-    const tiles = within(screen.getByRole("navigation", { name: "Board exams" }));
+    const tiles = within(screen.getByRole("navigation", { name: "I'm studying for" }));
     const expected: [string, string][] = [
       ["NCLEX", "/nclex"],
       ["NAPLEX", "/naplex"],

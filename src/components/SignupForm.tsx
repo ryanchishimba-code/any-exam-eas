@@ -15,7 +15,6 @@ import {
   signupTrialDestination,
 } from "@/lib/auth/signup-intent";
 import { passCodeHelp, isFacultyAccessCode } from "@/lib/promo/faculty-access";
-import { TRIAL_CTA_LABEL } from "@/lib/site";
 import { CONSENTED_TESTIMONIAL_SEEDS } from "@/lib/testimonials/consented-seed";
 import { TRIAL_DAYS } from "@/lib/billing-config";
 import type { BillingInterval } from "@/lib/billing-config";
@@ -78,7 +77,7 @@ export function SignupForm({
   };
   termsNotice?: string;
 }) {
-  const examLocked = Boolean(initialExam);
+  const examLocked = initialExam === "nclex";
   const emailErrorId = useId();
   const passwordErrorId = useId();
   const [step, setStep] = useState<1 | 2>(1);
@@ -121,6 +120,7 @@ export function SignupForm({
   const passwordChecks = checkPassword(password);
   const passwordValid = isPasswordValid(password);
   const nclexTrial = initialExam === "nclex" && plan === "trial";
+  const trialOneScreen = plan === "trial";
 
   useEffect(() => {
     setReady(true);
@@ -178,7 +178,7 @@ export function SignupForm({
     e.preventDefault();
     setError("");
 
-    if (!nclexTrial && step === 1) {
+    if (!trialOneScreen && step === 1) {
       if (!validateAccount()) return;
       setStep(2);
       window.requestAnimationFrame(() => {
@@ -188,7 +188,7 @@ export function SignupForm({
     }
 
     if (!validateAccount() || !validateProfile()) {
-      if (!nclexTrial && (!passwordValid || emailProblem(email))) setStep(1);
+      if (!trialOneScreen && (!passwordValid || emailProblem(email))) setStep(1);
       return;
     }
 
@@ -300,12 +300,12 @@ export function SignupForm({
       noValidate
       className="relative"
       data-signup-plan={plan}
-      data-signup-step={nclexTrial ? "nclex" : step}
+      data-signup-step={nclexTrial ? "nclex" : trialOneScreen ? "trial" : step}
       data-checkout-path={subscribeCheckoutPath}
     >
       <AuthLoadingOverlay show={loading} message="Creating your account…" className="rounded-2xl" />
 
-      {nclexTrial ? null : (
+      {trialOneScreen ? null : (
         <>
           <div className="aee-auth-progress" aria-hidden="true">
             <span data-on="true" />
@@ -325,14 +325,14 @@ export function SignupForm({
         </p>
       ) : null}
 
-      {nclexTrial || step === 1 ? (
+      {trialOneScreen || step === 1 ? (
         <div className="aee-auth-step" data-testid="signup-step-account">
           {termsNotice ? (
             <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950" role="alert">
               {termsNotice}
             </p>
           ) : null}
-          {nclexTrial ? null : (
+          {trialOneScreen ? null : (
             <LegalCheckbox
               checked={accepted}
               onChange={(value) => {
@@ -527,7 +527,7 @@ export function SignupForm({
           </div>
         </div>
       ) : null}
-      {nclexTrial || step === 2 ? (
+      {trialOneScreen || step === 2 ? (
         <div className="aee-auth-step" data-testid="signup-step-profile">
           <div className="aee-auth-fields">
             <div className="aee-auth-names">
@@ -680,9 +680,9 @@ export function SignupForm({
               </div>
             ) : null}
 
-            {nclexTrial ? null : <p className="text-sm text-[#334155]">You must be 18 or older.</p>}
+            {trialOneScreen ? null : <p className="text-sm text-[#334155]">You must be 18 or older.</p>}
             <LegalCheckbox
-              variant={nclexTrial ? "short" : "full"}
+              variant={trialOneScreen ? "short" : "full"}
               checked={accepted}
               onChange={(value) => {
                 setAccepted(value);
@@ -733,23 +733,21 @@ export function SignupForm({
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
             Creating your account…
           </>
-        ) : !nclexTrial && step === 1 ? (
+        ) : !trialOneScreen && step === 1 ? (
           "Continue"
         ) : passCode.trim() && isFacultyAccessCode(passCode) ? (
           "Create account — 30 days free, no card"
         ) : passCode.trim() ? (
           "Create account"
-        ) : nclexTrial ? (
+        ) : trialOneScreen ? (
           "Start my free trial"
-        ) : plan === "trial" ? (
-          TRIAL_CTA_LABEL
         ) : (
           "Create account & subscribe"
         )}
       </button>
 
       <p className="mt-3 text-center text-sm text-[#334155]">
-        {!nclexTrial && step === 2 ? (
+        {!trialOneScreen && step === 2 ? (
           <button type="button" className="aee-auth-text-btn" onClick={() => setStep(1)}>
             Back
           </button>

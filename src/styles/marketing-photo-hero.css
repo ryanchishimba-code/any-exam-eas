@@ -279,8 +279,8 @@
   color: #e2e8f0;
   font-size: 0.9375rem;
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.011em;
+  line-height: 1.45;
+  letter-spacing: 0;
   text-wrap: pretty;
 }
 
@@ -294,8 +294,9 @@
 
 @media (max-width: 767px) {
   .home-hero__founder p {
-    font-size: 0.875rem;
-    line-height: 1.4;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    letter-spacing: 0;
   }
 }
 
@@ -313,7 +314,8 @@
 
 .mkt-photo-hero .bl-hero-price,
 .mkt-photo-hero .bl-hero-micro {
-  color: #cbd5e1;
+  color: #e2e8f0;
+  letter-spacing: 0;
 }
 
 .mkt-photo-hero .aee-flagship-cta--primary {
@@ -433,11 +435,11 @@
 .mkt-photo-hero .bl-hero-micro {
   margin: 0.5rem 0 0;
   font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.95rem;
   font-weight: 600;
   font-style: normal;
-  line-height: 1.35;
-  letter-spacing: -0.011em;
+  line-height: 1.45;
+  letter-spacing: 0;
 }
 
 .mkt-photo-hero h2,

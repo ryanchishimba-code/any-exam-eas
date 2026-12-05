@@ -61,10 +61,10 @@ describe("homepage proof facts", () => {
     expect(questions?.text).not.toMatch(/\d/);
   });
 
-  it("names live questions and NGN, and keeps the price out of the strip", () => {
+  it("names the rationale line and keeps the price and NCLEX-only case line out of the strip", () => {
     const facts = buildHomeProofFacts(siteQuestionCounts(FIXTURE));
-    expect(facts.map((fact) => fact.id)).toEqual(["questions", "ngn"]);
-    expect(facts.map((fact) => fact.text)).toContain("Next Generation NCLEX case studies included");
+    expect(facts.map((fact) => fact.id)).toEqual(["questions"]);
+    expect(facts.map((fact) => fact.text)).not.toContain("Next Generation NCLEX case studies included");
     const joined = facts.map((fact) => fact.text).join(" ");
     expect(joined).not.toMatch(/\$|\/mo|pass rate|% passed|stars|users|24\/7/i);
   });
