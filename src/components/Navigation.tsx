@@ -183,6 +183,7 @@ export function Navigation() {
   // The homepage hero already carries the trial button. On a phone the nav
   // copy crowds the logo, Log in, and menu.
   const hideMobileNavTrialCta = landingMinimal && pathname === "/";
+  const nclexMobile = pathname === "/nclex";
   // Members on the homepage get the study hub instead of the photo hero.
   // A transparent bar would put white type on that light page.
   const subscriberHome =
@@ -195,7 +196,7 @@ export function Navigation() {
   return (
     <header
       ref={headerRef}
-      className={`aee-nav apple-glass fixed top-0 z-50 w-full${landingMinimal ? " aee-nav--landing-minimal" : ""}${crosswordNav ? " aee-nav--tool" : ""}${hideMobileNavTrialCta ? " aee-nav--hide-mobile-trial-cta" : ""}${overPhoto ? " aee-nav--over-photo" : ""}`}
+      className={`aee-nav apple-glass fixed top-0 z-50 w-full${landingMinimal ? " aee-nav--landing-minimal" : ""}${crosswordNav ? " aee-nav--tool" : ""}${hideMobileNavTrialCta ? " aee-nav--hide-mobile-trial-cta" : ""}${nclexMobile ? " aee-nav--nclex" : ""}${overPhoto ? " aee-nav--over-photo" : ""}`}
     >
       <nav className="aee-nav-inner mx-auto max-w-[1140px] px-5 sm:px-6" aria-label="Main navigation">
         <BrandLogo
@@ -267,6 +268,11 @@ export function Navigation() {
                   <>
                     <span className="min-[1400px]:hidden">Free trial</span>
                     <span className="hidden min-[1400px]:inline">{formatTrialCtaLabel()}</span>
+                  </>
+                ) : landingMinimal && nclexMobile ? (
+                  <>
+                    <span className="md:hidden">Free trial, no card</span>
+                    <span className="hidden md:inline">{HERO_TRIAL_CTA_LABEL}</span>
                   </>
                 ) : landingMinimal ? (
                   <>

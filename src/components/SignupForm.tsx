@@ -16,6 +16,7 @@ import {
 } from "@/lib/auth/signup-intent";
 import { passCodeHelp, isFacultyAccessCode } from "@/lib/promo/faculty-access";
 import { TRIAL_CTA_LABEL } from "@/lib/site";
+import { CONSENTED_TESTIMONIAL_SEEDS } from "@/lib/testimonials/consented-seed";
 import { TRIAL_DAYS } from "@/lib/billing-config";
 import type { BillingInterval } from "@/lib/billing-config";
 import type { SignupPlan } from "@/lib/validators/auth";
@@ -119,6 +120,7 @@ export function SignupForm({
 
   const passwordChecks = checkPassword(password);
   const passwordValid = isPasswordValid(password);
+  const nclexTrial = initialExam === "nclex" && plan === "trial";
 
   useEffect(() => {
     setReady(true);
@@ -176,7 +178,7 @@ export function SignupForm({
     e.preventDefault();
     setError("");
 
-    if (step === 1) {
+    if (!nclexTrial && step === 1) {
       if (!validateAccount()) return;
       setStep(2);
       window.requestAnimationFrame(() => {
@@ -186,7 +188,7 @@ export function SignupForm({
     }
 
     if (!validateAccount() || !validateProfile()) {
-      if (!passwordValid || emailProblem(email)) setStep(1);
+      if (!nclexTrial && (!passwordValid || emailProblem(email))) setStep(1);
       return;
     }
 
@@ -231,9 +233,7 @@ export function SignupForm({
       try {
         data = text ? JSON.parse(text) : {};
       } catch {
-        throw new Error(
-          "Registration returned an unexpected response (server may be missing DATABASE_URL on Vercel)."
-        );
+        throw new Error("Something went wrong. Please try again.");
       }
       if (!res.ok) {
         const message = data.error ?? "Registration failed";
@@ -300,20 +300,24 @@ export function SignupForm({
       noValidate
       className="relative"
       data-signup-plan={plan}
-      data-signup-step={step}
+      data-signup-step={nclexTrial ? "nclex" : step}
       data-checkout-path={subscribeCheckoutPath}
     >
       <AuthLoadingOverlay show={loading} message="Creating your account…" className="rounded-2xl" />
 
-      <div className="aee-auth-progress" aria-hidden="true">
-        <span data-on="true" />
-        <span data-on={step === 2 ? "true" : "false"} />
-      </div>
-      <p className="aee-auth-step-status" aria-live="polite">
-        <span className="aee-auth-step-count">{stepStatus.count}</span>
-        <span className="aee-auth-step-sep"> · </span>
-        <span className="aee-auth-step-name">{stepStatus.name}</span>
-      </p>
+      {nclexTrial ? null : (
+        <>
+          <div className="aee-auth-progress" aria-hidden="true">
+            <span data-on="true" />
+            <span data-on={step === 2 ? "true" : "false"} />
+          </div>
+          <p className="aee-auth-step-status" aria-live="polite">
+            <span className="aee-auth-step-count">{stepStatus.count}</span>
+            <span className="aee-auth-step-sep"> · </span>
+            <span className="aee-auth-step-name">{stepStatus.name}</span>
+          </p>
+        </>
+      )}
 
       {configWarning ? (
         <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
@@ -321,20 +325,22 @@ export function SignupForm({
         </p>
       ) : null}
 
-      {step === 1 ? (
+      {nclexTrial || step === 1 ? (
         <div className="aee-auth-step" data-testid="signup-step-account">
           {termsNotice ? (
             <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950" role="alert">
               {termsNotice}
             </p>
           ) : null}
-          <LegalCheckbox
-            checked={accepted}
-            onChange={(value) => {
-              setAccepted(value);
-              if (value) setError("");
-            }}
-          />
+          {nclexTrial ? null : (
+            <LegalCheckbox
+              checked={accepted}
+              onChange={(value) => {
+                setAccepted(value);
+                if (value) setError("");
+              }}
+            />
+          )}
           {socialEnabled && !configWarning ? (
             <div className="mb-4 space-y-3">
               {googleEnabled ? (
@@ -520,7 +526,8 @@ export function SignupForm({
             )}
           </div>
         </div>
-      ) : (
+      ) : null}
+      {nclexTrial || step === 2 ? (
         <div className="aee-auth-step" data-testid="signup-step-profile">
           <div className="aee-auth-fields">
             <div className="aee-auth-names">
@@ -673,8 +680,9 @@ export function SignupForm({
               </div>
             ) : null}
 
-            <p className="text-sm text-[#334155]">You must be 18 or older.</p>
+            {nclexTrial ? null : <p className="text-sm text-[#334155]">You must be 18 or older.</p>}
             <LegalCheckbox
+              variant={nclexTrial ? "short" : "full"}
               checked={accepted}
               onChange={(value) => {
                 setAccepted(value);
@@ -683,7 +691,7 @@ export function SignupForm({
             />
           </div>
         </div>
-      )}
+      ) : null}
 
       {error ? (
         <p className="aee-auth-error mt-3" role="alert">
@@ -699,18 +707,40 @@ export function SignupForm({
         </p>
       ) : null}
 
+      {nclexTrial ? (
+        <>
+          <p className="aee-auth-pace">Takes 30 seconds</p>
+          <div className="aee-auth-proof aee-auth-proof--inline">
+            {CONSENTED_TESTIMONIAL_SEEDS.filter((row) => row.name === "Nathan C." || row.name === "Priscilla J.").map(
+              (row) => (
+                <figure key={row.id}>
+                  <blockquote>
+                    <p>{row.quote}</p>
+                  </blockquote>
+                  <figcaption>
+                    {row.name} · {row.exam}
+                  </figcaption>
+                </figure>
+              )
+            )}
+          </div>
+        </>
+      ) : null}
+
       <button type="submit" className="aee-auth-submit" disabled={loading || !ready}>
         {loading ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
             Creating your account…
           </>
-        ) : step === 1 ? (
+        ) : !nclexTrial && step === 1 ? (
           "Continue"
         ) : passCode.trim() && isFacultyAccessCode(passCode) ? (
           "Create account — 30 days free, no card"
         ) : passCode.trim() ? (
           "Create account"
+        ) : nclexTrial ? (
+          "Start my free trial"
         ) : plan === "trial" ? (
           TRIAL_CTA_LABEL
         ) : (
@@ -719,7 +749,7 @@ export function SignupForm({
       </button>
 
       <p className="mt-3 text-center text-sm text-[#334155]">
-        {step === 2 ? (
+        {!nclexTrial && step === 2 ? (
           <button type="button" className="aee-auth-text-btn" onClick={() => setStep(1)}>
             Back
           </button>

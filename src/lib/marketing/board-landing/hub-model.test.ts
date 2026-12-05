@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { boardQuestionUnits } from "@/lib/counts";
 import { OPEN_FNP_QUICK_BITE_SLUG } from "@/lib/quick-bites/fnp-catalog";
 import { OPEN_PANCE_QUICK_BITE_SLUG } from "@/lib/quick-bites/pance-catalog";
+import { TRIAL_DAYS } from "@/lib/billing-config";
+import { formatMonthlyPrice } from "@/lib/site";
 import { boardPainPoints } from "./board-theme";
 import { buildHubLandingModel } from "./hub-model";
 import { SEO_TITLE_MAX } from "@/lib/seo/meta-budget";
@@ -70,11 +72,15 @@ describe("hub board landing model", () => {
   });
 
   it("keeps the monthly price out of board body copy", () => {
-    for (const slug of ["nclex", "naplex", "usmle", "aanp-fnp", "pance", "npte-pt"] as const) {
+    for (const slug of ["naplex", "usmle", "aanp-fnp", "pance", "npte-pt"] as const) {
       const cost = boardPainPoints(slug).find((point) => point.id === "cost");
       expect(cost?.fix).toContain("AnyExamEasy");
       expect(cost?.fix).not.toMatch(/\$/);
     }
+    const nclex = boardPainPoints("nclex").find((point) => point.id === "cost");
+    expect(nclex?.fix).toBe(
+      `${TRIAL_DAYS} days free, no card. Then ${formatMonthlyPrice("pro")}/month. Cancel anytime.`
+    );
   });
 
   it("keeps hub metadata inside SEO budget", () => {

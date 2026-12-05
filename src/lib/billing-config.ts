@@ -5,10 +5,27 @@ import { PRO_MONTHLY_PRICE_USD } from "@/lib/pricing-defaults";
 /** App-native free trial (days) — starts at signup without a payment method. */
 export const TRIAL_DAYS = Number(process.env.TRIAL_DAYS ?? "5");
 
-/** Lifetime question cap during the app-native free trial (100 practice questions, not the full banks). */
-export const TRIAL_LIFETIME_QUESTIONS = Number(
-  process.env.TRIAL_LIFETIME_QUESTIONS ?? "100"
+/**
+ * Trial size in every student-facing sentence. Confirmed at 100 questions.
+ * Do not read the env here: a deployment override was printing 500 on /nclex.
+ */
+export const TRIAL_LIFETIME_QUESTIONS = 100;
+
+/**
+ * Questions the study API will actually serve on a trial.
+ * `TRIAL_LIFETIME_QUESTIONS` in the environment can raise this on a deployment.
+ * Public copy stays on {@link TRIAL_LIFETIME_QUESTIONS}.
+ */
+export const TRIAL_ENFORCED_QUESTION_CAP = readTrialQuestionCap(
+  process.env.TRIAL_LIFETIME_QUESTIONS
 );
+
+export function readTrialQuestionCap(raw: string | undefined): number {
+  if (raw == null || raw.trim() === "") return TRIAL_LIFETIME_QUESTIONS;
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed) || parsed <= 0) return TRIAL_LIFETIME_QUESTIONS;
+  return Math.floor(parsed);
+}
 
 /**
  * Fraction of each board flashcard deck a free-trial account may open.

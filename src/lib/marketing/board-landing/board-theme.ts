@@ -1,5 +1,6 @@
 import type { ExamSeoKey } from "@/lib/seo/exam-config";
 import { TRIAL_DAYS } from "@/lib/billing-config";
+import { formatMonthlyPrice } from "@/lib/site";
 import { formatExactQuestionCount, servedQuestionCount, type BoardQuestionUnits } from "@/lib/counts";
 import type { BoardLandingModel } from "@/lib/marketing/board-landing/model";
 
@@ -76,21 +77,21 @@ export function boardPainPoints(slug: BoardSlug): BoardPainPoint[] {
       return [
         {
           id: "ngn",
-          shortLabel: "NGN feels new",
-          worry: "NGN item types feel unfamiliar",
-          fix: "Practice the live NGN types: case studies, bow-tie items, and trend items.",
+          shortLabel: "Next Gen feels new",
+          worry: "Next Gen item types feel unfamiliar",
+          fix: "Case studies, bow-tie items, and trend items are in the bank. Practice them before test day.",
         },
         {
           id: "cat",
-          shortLabel: "CAT shut-off stress",
+          shortLabel: "The exam can stop early",
           worry: "Unsure when the CAT will shut off",
-          fix: "Run CAT-style adaptive full exams so length and difficulty feel closer to test day.",
+          fix: "A computer-adaptive exam can end before you expect. Timed practice makes that feel ordinary.",
         },
         {
           id: "cost",
           shortLabel: "Prep adds up",
           worry: "30-day prep subscriptions add up",
-          fix: `NCLEX and five other boards share one AnyExamEasy plan after a ${TRIAL_DAYS}-day trial.`,
+          fix: `${TRIAL_DAYS} days free, no card. Then ${formatMonthlyPrice("pro")}/month. Cancel anytime.`,
         },
       ];
     case "naplex":

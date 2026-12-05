@@ -12,18 +12,22 @@ const BOARD = new Map(FREE_PRACTICE_BOARDS.map((board) => [board.slug, board]));
 export function FreePracticeLink({
   board,
   prominent = false,
+  tone = "button",
 }: {
   board?: FreePracticeBoardSlug;
   prominent?: boolean;
+  /** Plain link. The trial button stays the only primary action. */
+  tone?: "button" | "text";
 }) {
   const meta = board ? BOARD.get(board) : undefined;
   const href = freePracticeHref(board);
+  const text = tone === "text";
   return (
-    <div className={prominent ? "fp-promo" : "fp-promo fp-promo--quiet"}>
-      {prominent && meta ? (
+    <div className={prominent && !text ? "fp-promo" : "fp-promo fp-promo--quiet"}>
+      {prominent && meta && !text ? (
         <p className="fp-promo__title">Free {meta.label} practice questions</p>
       ) : null}
-      <Link href={href} className={prominent ? "aee-flagship-cta aee-flagship-cta--primary" : undefined}>
+      <Link href={href} className={text ? "fp-text-link" : prominent ? "aee-flagship-cta aee-flagship-cta--primary" : undefined}>
         Free practice questions
       </Link>
       <p className="fp-promo__note">

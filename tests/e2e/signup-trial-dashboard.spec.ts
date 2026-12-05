@@ -15,7 +15,6 @@ test.describe("Signup → trial → dashboard", () => {
     await expect(page.getByText(/free trial|\$0|no payment method required/i).first()).toBeVisible();
     await fillControlledInput(page.getByLabel("Email"), uniqueEmail);
     await fillControlledInput(page.getByRole("textbox", { name: "Password", exact: true }), "E2eTrialPass1!");
-    await page.getByRole("button", { name: "Continue" }).click();
     await expect(page.getByText(/preparing for nclex/i)).toBeVisible();
     await page.getByLabel("First name").fill("E2E");
     await page.getByLabel("Last name").fill("Trial");

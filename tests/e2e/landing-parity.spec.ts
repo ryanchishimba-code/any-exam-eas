@@ -130,7 +130,8 @@ async function readLanding(page: Page): Promise<Shot> {
     const hero = document.querySelector(".mkt-photo-hero");
     const photo = document.querySelector(".mkt-photo-hero__photo");
     const scrim = document.querySelector(".mkt-photo-hero__scrim");
-    const h1 = hero?.querySelector("h1") ?? null;
+    const h1 =
+      hero?.querySelector(".mkt-photo-hero__display") ?? hero?.querySelector("h1") ?? null;
     const sub = hero?.querySelector(".mkt-photo-hero__sub") ?? null;
     const copy = hero?.querySelector(".mkt-photo-hero__copy") ?? null;
     const primary = hero?.querySelector("a.aee-flagship-cta") ?? null;
@@ -383,7 +384,13 @@ test.describe("landing parity", () => {
         same(
           rows
             .filter((row) => row.path !== "/")
-            .map((row) => ({ path: row.path, value: sharedShot(row.shot).navCta })),
+            .map((row) => {
+              const cta = sharedShot(row.shot).navCta;
+              if (!cta) return { path: row.path, value: cta };
+              // NCLEX's phone label is "Free trial, no card", so the button is wider.
+              const { width: _width, ...rest } = cta;
+              return { path: row.path, value: rest };
+            }),
           `${name} board nav trial`
         );
       }

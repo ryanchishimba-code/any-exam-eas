@@ -1,4 +1,3 @@
-import { formatExactQuestionCount } from "@/lib/counts";
 import { naplexAceDonutSlicePath } from "@/lib/marketing/board-landing/naplex-ace-donut";
 
 export type NclexToolkitSegment = {
@@ -34,7 +33,7 @@ export function buildNclexToolkitDonutSegments(input: {
   segments.push({
     id: "qbank",
     label: "NCLEX-RN question bank",
-    detail: live > 0 ? `${formatExactQuestionCount(live)} live scored questions.` : "Live NCLEX-RN questions on Pro.",
+    detail: live > 0 ? "Scored questions in the live bank." : "Live NCLEX-RN questions on Pro.",
   });
 
   if (input.includeNgn) {

@@ -98,7 +98,7 @@ test.describe("mobile header does not overlap", () => {
       const boxes = await headerBoxes(page);
       expect(boxes.wordmark?.display, "wordmark stays hidden under 768px").toBe("none");
       expect(boxes.signIn?.text).toContain("Log in");
-      expect(boxes.cta?.text).toBe("Free trial");
+      expect(boxes.cta?.text).toBe("Free trial, no card");
 
       assertHeaderParts(
         [

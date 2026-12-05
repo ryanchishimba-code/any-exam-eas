@@ -114,7 +114,7 @@ export function formatLandingTrialFaqAnswer(): string {
 
 /**
  * Signup trial scope. The liability pass uses this same sentence.
- * Count comes from TRIAL_LIFETIME_QUESTIONS (100 unless overridden).
+ * Count is the confirmed 100-question trial, not an environment override.
  */
 export function formatSignupTrialScope(): string {
   return `Your trial includes ${TRIAL_LIFETIME_QUESTIONS} practice questions across all six boards, plus Roadmap and Deep Dives.`;
@@ -128,6 +128,15 @@ export function formatSignupTrialScope(): string {
 export function formatTrialLimitsLine(): string {
   const flashcards = Math.ceil(200 * 0.1);
   return `${TRIAL_DAYS}-day free trial, no card: ${TRIAL_LIFETIME_QUESTIONS} questions, one full-length exam, and the first ${flashcards} of 200 flashcards on the NCLEX, NAPLEX, PANCE, and AANP FNP feeds.`;
+}
+
+/** NCLEX signup and hero. One price, no other-board flashcard list. */
+export function formatNclexSignupOfferLine(): string {
+  return `${TRIAL_DAYS}-day free trial, no card. ${TRIAL_LIFETIME_QUESTIONS} questions, then ${formatMonthlyPrice("pro")}/month. Cancel anytime.`;
+}
+
+export function formatNclexHeroOfferLine(): string {
+  return `${TRIAL_LIFETIME_QUESTIONS} questions, ${TRIAL_DAYS} days, no card. Then ${formatMonthlyPrice("pro")}/month, cancel anytime.`;
 }
 
 /** After-trial price. Use on pricing, FAQ, and checkout only. */

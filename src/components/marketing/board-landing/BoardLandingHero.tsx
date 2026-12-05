@@ -7,6 +7,7 @@ import {
 } from "@/components/marketing/MarketingPhotoHero";
 import {
   BOARD_LANDING_HERO_QUIZ_HREF,
+  NCLEX_HERO_DISPLAY_LINE,
   type BoardHeroTestimonial,
 } from "@/lib/marketing/board-landing/board-hero-marketing";
 import type { MarketingPhotoHeroId } from "@/lib/marketing/marketing-photo-heroes";
@@ -27,6 +28,12 @@ export type BoardLandingHeroProps = {
   signedIn?: boolean;
   /** Signed-out hero label. Defaults to the sitewide trial label. */
   trialLabel?: string;
+  /** One line under the trial button. */
+  trialMicrocopy?: string;
+  /** Right side of the photo on desktop, under the button on a phone. */
+  companion?: ReactNode;
+  /** First band after the photo. */
+  afterHero?: ReactNode;
 };
 
 export function BoardLandingHero({
@@ -42,12 +49,17 @@ export function BoardLandingHero({
   trail,
   signedIn = false,
   trialLabel,
+  trialMicrocopy,
+  companion,
+  afterHero,
 }: BoardLandingHeroProps) {
   return (
     <>
       <MarketingPhotoHero
         heroId={photoHeroId}
+        className={companion ? "mkt-photo-hero--with-companion" : ""}
         ariaLabelledBy="board-hero-heading"
+        companion={companion}
         foot={
           <BoardHeroFoot
             testimonial={testimonial}
@@ -59,7 +71,13 @@ export function BoardLandingHero({
         <MarketingPhotoHeroCopy
           headingId="board-hero-heading"
           title={headline}
+          displayLine={photoHeroId === "nclex" ? NCLEX_HERO_DISPLAY_LINE : undefined}
           subline={subline}
+          extra={
+            photoHeroId === "nclex" ? (
+              <p className="mkt-photo-hero__identity">Practice the calls you will make once you earn your RN.</p>
+            ) : null
+          }
           actions={
             <MarketingHeroActions
               trialHref={trialHref}
@@ -70,6 +88,7 @@ export function BoardLandingHero({
               className="mkt-photo-hero__actions"
               signedIn={signedIn}
               trialLabel={trialLabel}
+              trialMicrocopy={trialMicrocopy}
             />
           }
         />
@@ -79,6 +98,7 @@ export function BoardLandingHero({
         <span aria-hidden> · </span>
         <Link href="/daily">Free daily practice question</Link>
       </nav>
+      {afterHero}
       {trail}
     </>
   );
