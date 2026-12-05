@@ -450,7 +450,7 @@ function nclexFaqs(units: BoardQuestionUnits | null): { question: string; answer
     },
     {
       question: "How much does NCLEX prep cost?",
-      answer: `Pro is ${price}/mo for NCLEX plus five other boards after your ${TRIAL_DAYS}-day free trial.`,
+      answer: `Pro is ${price}/mo for NCLEX and six other exams, including MPJE, after your ${TRIAL_DAYS}-day free trial.`,
     },
     {
       question: "Is there a free trial?",
@@ -550,9 +550,10 @@ export function buildNclexLandingModel(input: {
     pagePath: "/nclex",
     breadcrumbName: nclexLabel,
     pageName: nclexMetaTitle(),
-    productDescription: `NCLEX-RN practice questions, Next Gen NCLEX practice, and five other boards on one plan at ${price}/mo.`,
+    productDescription: `NCLEX-RN practice questions, Next Gen NCLEX practice, and six other exams, including MPJE, on one plan at ${price}/mo.`,
     trialHref,
     faqs,
+    courseImagePath: "/images/og/nclex.jpg",
   });
   if (video) graph.push(video);
   const visuals = buildBoardVisuals({
@@ -578,7 +579,7 @@ export function buildNclexLandingModel(input: {
     stats: nclexStats(units),
     countLine: null,
     priceHeading: "Simple pricing.",
-    priceLede: `${price}/mo for NCLEX and five other boards after your ${TRIAL_DAYS}-day trial.`,
+    priceLede: `${price}/mo for NCLEX and six other exams, including MPJE, after your ${TRIAL_DAYS}-day trial.`,
     prices: [
       {
         id: "ours",

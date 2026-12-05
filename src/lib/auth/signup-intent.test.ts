@@ -4,6 +4,7 @@ import {
   resolveSignupIntent,
   signedInSignupRedirect,
   signupStepStatus,
+  signupExamIsLocked,
   signupSubscribeCheckoutPath,
   signupTrialDestination,
 } from "@/lib/auth/signup-intent";
@@ -51,6 +52,13 @@ describe("signup query intent", () => {
       promo: " SAVE ",
     });
     expect(trial.plan).toBe("trial");
+    expect(signupExamIsLocked("pance")).toBe(true);
+    expect(signupExamIsLocked("naplex")).toBe(true);
+    expect(signupExamIsLocked("usmle")).toBe(true);
+    expect(signupExamIsLocked("aanp-fnp")).toBe(true);
+    expect(signupExamIsLocked("npte-pt")).toBe(true);
+    expect(signupExamIsLocked("nclex")).toBe(true);
+    expect(signupExamIsLocked("")).toBe(false);
     expect(signupTrialDestination("nclex")).toBe("/dashboard?welcome=trial");
     expect(signupTrialDestination("")).toBe("/select-exam?welcome=trial");
     expect(signupSubscribeCheckoutPath(trial)).toBe(

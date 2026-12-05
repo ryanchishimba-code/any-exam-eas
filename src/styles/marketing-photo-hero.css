@@ -549,15 +549,29 @@
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.011em;
+  letter-spacing: 0;
 }
 
 .home-visual > .mkt-photo-hero + .home-features,
 .home-visual > .mkt-photo-hero + .why-aee,
-.board-landing > .mkt-photo-hero + .bl-band {
+.board-landing > .mkt-photo-hero + .bl-band,
+.board-landing > .bl-board-utility {
+  position: relative;
+  z-index: 2;
   background: #f7fbfa;
-  padding-top: 2.75rem;
-  padding-bottom: 2.75rem;
+  color: #0f172a;
+  padding-top: 1rem;
+  padding-bottom: 0.75rem;
+  scroll-margin-top: 4.5rem;
+}
+
+/* Same top padding as the homepage band under the photo. Text stays dark. */
+.board-landing > .mkt-photo-hero + .bl-band.bl-board-utility {
+  padding-top: 44px;
+}
+
+.board-landing > .bl-board-utility a {
+  color: #0f766e;
 }
 
 .home-visual .home-feature-wheel h2 {

@@ -63,7 +63,7 @@ export function BoardPainIcons({ points }: { points: BoardPainPoint[] }) {
             <span className="bl-pain-icons__icon" aria-hidden>
               <PainIcon id={point.id} />
             </span>
-            <span className="bl-pain-icons__label">{point.shortLabel}</span>
+            <span className="bl-pain-icons__label">{point.worry}</span>
             <p className="bl-pain-icons__fix">{point.fix}</p>
           </li>
         ))}

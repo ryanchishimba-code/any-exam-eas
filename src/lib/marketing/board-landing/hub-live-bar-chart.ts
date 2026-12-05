@@ -1,4 +1,4 @@
-import { formatExactQuestionCount } from "@/lib/counts";
+import { formatRoundedDownQuestionCount } from "@/lib/counts";
 import type { HubExamKey } from "@/lib/marketing/board-landing/hub-model";
 
 export type HubLiveBarRow = {
@@ -70,5 +70,5 @@ export function buildHubLiveBarRows(
 }
 
 export function formatHubLiveBarCount(count: number): string {
-  return formatExactQuestionCount(count);
+  return formatRoundedDownQuestionCount(count);
 }

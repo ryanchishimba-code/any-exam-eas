@@ -61,7 +61,7 @@ describe("NAPLEX landing model", () => {
         bankItems: 80,
         formats: { mcq: 80, ngn: 0, case: 0 },
       }),
-      bankTypes: { vignette: 40 },
+      bankTypes: { vignette: 4162 },
       sample: sample(),
       testimonials: [],
     });
@@ -69,9 +69,9 @@ describe("NAPLEX landing model", () => {
     expect(serialized).not.toMatch(BANNED);
     expect(serialized).not.toMatch(/aggregateRating|reviewCount|Ileen/);
     expect(serialized).not.toMatch(/\b\d+ lessons\b/);
-    expect(model.h1Lead).toBe("NAPLEX questions for the calculations and the drugs.");
+    expect(model.h1Lead).toBe("NAPLEX practice questions with rationales");
     expect(model.h1Accent).toBe("");
-    expect(model.heroTestimonial?.name).toBe("Frank C.");
+    expect(model.heroTestimonial).toBeNull();
     expect(model.prices.map((price) => price.amount)).toEqual(["$27.99/mo"]);
     expect(model.prices[0]?.label).toBe("AnyExamEasy Pro");
     expect(serialized).not.toMatch(/\$299 typical|Save \$|typical public NAPLEX/i);
@@ -80,6 +80,7 @@ describe("NAPLEX landing model", () => {
     expect(model.quickBite?.track).toBe("pharmacy");
     expect(model.stats.map((stat) => stat.label)).toEqual(["Questions", "Patient vignettes", "NABP outline"]);
     expect(model.stats[0]?.value).toBe("80");
+    expect(model.stats[1]?.value).toBe("4,100+");
     const types = (model.jsonLd["@graph"] as { "@type": string }[]).map((node) => node["@type"]);
     expect(types).toEqual(expect.arrayContaining(["BreadcrumbList", "Course", "FAQPage"]));
     expect(types).not.toContain("VideoObject");

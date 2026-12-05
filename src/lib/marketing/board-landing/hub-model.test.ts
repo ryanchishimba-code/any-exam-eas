@@ -27,7 +27,7 @@ describe("hub board landing model", () => {
     const serialized = JSON.stringify(model);
     expect(serialized).not.toMatch(BANNED);
     expect(model.heroOffer?.proPrice).toMatch(/\$27\.99\/mo/);
-    expect(model.h1Lead).toBe("USMLE vignettes for Step 1, Step 2 CK, and Step 3.");
+    expect(model.h1Lead).toBe("USMLE practice questions with rationales");
     expect(model.h1Accent).toBe("");
     expect(model.heroTestimonial).toBeNull();
     expect(model.heroChips).toHaveLength(3);
@@ -73,9 +73,10 @@ describe("hub board landing model", () => {
 
   it("keeps the monthly price out of board body copy", () => {
     for (const slug of ["naplex", "usmle", "aanp-fnp", "pance", "npte-pt"] as const) {
-      const cost = boardPainPoints(slug).find((point) => point.id === "cost");
-      expect(cost?.fix).toContain("AnyExamEasy");
-      expect(cost?.fix).not.toMatch(/\$/);
+      const points = boardPainPoints(slug);
+      expect(points).toHaveLength(3);
+      expect(points.some((point) => point.id === "cost")).toBe(false);
+      expect(points.map((point) => point.fix).join(" ")).not.toMatch(/\$|another subscription/i);
     }
     const nclex = boardPainPoints("nclex").find((point) => point.id === "cost");
     expect(nclex?.fix).toBe(

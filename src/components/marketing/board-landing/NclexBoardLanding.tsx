@@ -111,9 +111,11 @@ export function NclexBoardLanding({
         <h2 id="final-heading">{model.finalHeading}</h2>
         <SessionAwareTrialCta
           trialHref={model.trialHref}
+          trialLabel={BOARD_PHOTO_HERO_TRIAL_LABEL}
           signedOutCtaName={model.finalCtaName}
           location={model.finalCtaLocation}
         />
+        <p className="bl-offer-line">{formatNclexHeroOfferLine()}</p>
       </section>
 
       <div className="bl-band bl-band--alt bl-band--faq">

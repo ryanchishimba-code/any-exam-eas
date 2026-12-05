@@ -1,4 +1,4 @@
-import { formatExactQuestionCount, publishedNgnItemCount } from "@/lib/counts";
+import { formatRoundedDownQuestionCount, publishedNgnItemCount } from "@/lib/counts";
 
 export type NclexNgnTypeRow = {
   id: string;
@@ -46,7 +46,7 @@ export function buildNclexNgnTypeChartRows(input: {
 }
 
 export function formatNgnTypeCount(count: number): string {
-  return formatExactQuestionCount(count);
+  return formatRoundedDownQuestionCount(count);
 }
 
 /** Screen-reader summary for the published NGN type chart. */
@@ -59,5 +59,5 @@ export function buildNclexNgnTypeChartAltText(
     return "Published Next Gen NCLEX item counts appear when the bank lookup succeeds.";
   }
   const parts = rows.map((row) => `${row.label} ${formatNgnTypeCount(row.count)}`);
-  return `${formatExactQuestionCount(total)} published NGN items: ${parts.join(", ")}. Select-all-that-apply items in the classic question bank are not included in this total.`;
+  return `${formatRoundedDownQuestionCount(total)} published NGN items: ${parts.join(", ")}. Select-all-that-apply items in the classic question bank are not included in this total.`;
 }

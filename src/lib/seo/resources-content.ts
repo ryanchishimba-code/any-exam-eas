@@ -313,7 +313,7 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
       "First-attempt NAPLEX strategy: calculation speed, therapeutic substitution, and timed mixed practice sets.",
     examTags: ["naplex"],
     primaryExam: "naplex",
-    keywords: ["how to pass NAPLEX first try"],
+    keywords: ["NAPLEX practice questions"],
     sections: [
       {
         heading: "Final-month timed mixed sets",

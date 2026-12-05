@@ -87,7 +87,7 @@ describe("live board question counts", () => {
         includeStudyGuide: false,
         includeAllUsmleSteps: false,
       })[0]?.detail
-    ).toBe("3,276 live scored questions.");
+    ).toBe("3,200+ live scored questions.");
 
     const nclex = applyLiveBankItemCount(
       boardQuestionUnits({

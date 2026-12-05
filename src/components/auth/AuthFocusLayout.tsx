@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/brand/BrandLogo";
 import { AuthProductVisual } from "@/components/auth/AuthProductVisual";
 import { AuthTrustStrip } from "@/components/auth/AuthTrustStrip";
 import { ROUTES } from "@/lib/routes";
+import type { ExamSlug } from "@/types/edtech";
 
 type AuthFocusLayoutProps = {
   title: string;
@@ -13,6 +14,7 @@ type AuthFocusLayoutProps = {
   detail?: string;
   /** Sits after the trust lines so the form stays first on a phone. */
   after?: ReactNode;
+  exam?: ExamSlug | "";
   children: ReactNode;
 };
 
@@ -20,7 +22,7 @@ type AuthFocusLayoutProps = {
  * Distraction-free auth frame: logo, one headline, form.
  * The product panel is desktop-only.
  */
-export function AuthFocusLayout({ title, offer, detail, after, children }: AuthFocusLayoutProps) {
+export function AuthFocusLayout({ title, offer, detail, after, exam, children }: AuthFocusLayoutProps) {
   return (
     <div className="aee-marketing aee-auth-focus">
       <main id="main-content" className="aee-auth-main">
@@ -36,7 +38,7 @@ export function AuthFocusLayout({ title, offer, detail, after, children }: AuthF
           {after}
         </div>
       </main>
-      <AuthProductVisual />
+      <AuthProductVisual exam={exam} />
     </div>
   );
 }

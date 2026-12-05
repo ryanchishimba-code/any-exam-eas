@@ -224,7 +224,6 @@ export const EXAM_SEO_CONFIG: Record<ExamSeoKey, ExamSeoConfig> = {
       "NAPLEX practice questions",
       "NAPLEX study guide",
       "NAPLEX calculations",
-      "how to pass NAPLEX first try",
       "free NAPLEX practice questions",
       "NAPLEX question bank",
       "NAPLEX review 2026",

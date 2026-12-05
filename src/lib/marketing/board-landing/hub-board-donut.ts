@@ -1,4 +1,4 @@
-import { formatExactQuestionCount } from "@/lib/counts";
+import { formatRoundedDownQuestionCount } from "@/lib/counts";
 import { naplexAceDonutSlicePath } from "@/lib/marketing/board-landing/naplex-ace-donut";
 import type { HubExamKey } from "@/lib/marketing/board-landing/hub-model";
 import { getStudyGuideConfig } from "@/lib/nclex-study-guide/guide-registry";
@@ -70,7 +70,7 @@ function liveBankSegment(examKey: HubExamKey, liveTotal: number): Omit<HubBoardD
     label: labels[examKey],
     detail:
       liveTotal > 0
-        ? `${formatExactQuestionCount(liveTotal)} live scored questions.`
+        ? `${formatRoundedDownQuestionCount(liveTotal)} live scored questions.`
         : "Live scored questions on Pro.",
   };
 }

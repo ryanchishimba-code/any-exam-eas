@@ -7,7 +7,7 @@ import {
 } from "@/components/marketing/MarketingPhotoHero";
 import {
   BOARD_LANDING_HERO_QUIZ_HREF,
-  NCLEX_HERO_DISPLAY_LINE,
+  boardHeroDisplayLine,
   type BoardHeroTestimonial,
 } from "@/lib/marketing/board-landing/board-hero-marketing";
 import type { MarketingPhotoHeroId } from "@/lib/marketing/marketing-photo-heroes";
@@ -71,11 +71,13 @@ export function BoardLandingHero({
         <MarketingPhotoHeroCopy
           headingId="board-hero-heading"
           title={headline}
-          displayLine={photoHeroId === "nclex" ? NCLEX_HERO_DISPLAY_LINE : undefined}
+          displayLine={boardHeroDisplayLine(photoHeroId)}
           subline={subline}
           extra={
             photoHeroId === "nclex" ? (
-              <p className="mkt-photo-hero__identity">Practice the calls you will make once you earn your RN.</p>
+              <p className="mkt-photo-hero__identity">
+                Practice the calls you will make once you earn your RN.
+              </p>
             ) : null
           }
           actions={
@@ -93,7 +95,7 @@ export function BoardLandingHero({
           }
         />
       </MarketingPhotoHero>
-      <nav className="bl-band bl-band--stats" aria-label="AnyExamEasy">
+      <nav className="bl-band bl-board-utility" aria-label="AnyExamEasy">
         <Link href="/about">About AnyExamEasy</Link>
         <span aria-hidden> · </span>
         <Link href="/daily">Free daily practice question</Link>

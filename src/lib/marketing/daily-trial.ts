@@ -1,12 +1,11 @@
 import { landingTrialHrefForExam } from "@/lib/landing/trial-href";
+import { PANCE_PUBLIC_QUOTE } from "@/lib/marketing/board-landing/board-hero-marketing";
 import { consentedSeedById } from "@/lib/testimonials/consented-seed";
 
-/** One consented quote per board. USMLE and NPTE have none — the CTA omits the quote. */
+/** Consented public quotes only. Boards without one omit the line. */
 const DAILY_TRIAL_QUOTE_ID: Record<string, string> = {
   nclex: "seed_testimonials_2026_09_27_nathan",
-  naplex: "seed_testimonials_2026_10_24_frank_c",
-  pance: "seed_testimonials_2026_10_24_nick_b",
-  "aanp-fnp": "seed_testimonials_2026_10_24_mag_b",
+  pance: "seed_testimonials_2026_10_28_n_pa",
 };
 
 export type DailyTrialQuote = {
@@ -20,7 +19,11 @@ export function dailyTrialQuote(examSlug: string): DailyTrialQuote | null {
   if (!id) return null;
   const row = consentedSeedById(id);
   if (!row) return null;
-  return { name: row.name, exam: row.exam, quote: row.quote };
+  return {
+    name: row.name,
+    exam: row.exam,
+    quote: row.name === "N., PA" ? PANCE_PUBLIC_QUOTE : row.quote,
+  };
 }
 
 /** Signup prefilled with the board the visitor just practiced. */

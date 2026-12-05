@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
+import { analytics } from "@/lib/analytics";
 
 /** Logged-out mobile bar on /nclex. Hides over the footer and when signed in. */
-export function NclexStickyTrialBar({ href }: { href: string }) {
+export function NclexStickyTrialBar({ href, board = "nclex" }: { href: string; board?: string }) {
   const { status } = useSession();
   const [footerVisible, setFooterVisible] = useState(false);
 
@@ -24,7 +25,10 @@ export function NclexStickyTrialBar({ href }: { href: string }) {
 
   return (
     <div className="nclex-sticky-trial">
-      <Link href={href}>
+      <Link
+        href={href}
+        onClick={() => analytics.ctaClicked("board_sticky_trial", `sticky_${board}`)}
+      >
         Start my free trial — no card
         <span>Cancel anytime</span>
       </Link>

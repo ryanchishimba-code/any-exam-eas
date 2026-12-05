@@ -1,7 +1,7 @@
 import type { ExamSeoKey } from "@/lib/seo/exam-config";
 import { TRIAL_DAYS } from "@/lib/billing-config";
 import { formatMonthlyPrice } from "@/lib/site";
-import { formatExactQuestionCount, servedQuestionCount, type BoardQuestionUnits } from "@/lib/counts";
+import { formatRoundedDownQuestionCount, servedQuestionCount, type BoardQuestionUnits } from "@/lib/counts";
 import type { BoardLandingModel } from "@/lib/marketing/board-landing/model";
 
 export type BoardSlug = "nclex" | "naplex" | "usmle" | "aanp-fnp" | "pance" | "npte-pt";
@@ -98,105 +98,105 @@ export function boardPainPoints(slug: BoardSlug): BoardPainPoint[] {
       return [
         {
           id: "calc",
-          shortLabel: "Calc time sink",
-          worry: "NAPLEX calculations steal time",
-          fix: "Work calculation and alligation items with step-by-step rationales in the bank.",
+          shortLabel: "Math under the clock",
+          worry: "Calculations under time pressure",
+          fix: "Calculation items include the setup, the conversion, and the final volume.",
         },
         {
           id: "volume",
           shortLabel: "Too many drugs",
-          worry: "Too many drugs to recall cold",
-          fix: "Drill pharmacotherapy vignettes mapped to the live NABP outline areas.",
+          worry: "The drug list is huge",
+          fix: "Top 500 drug cards sit next to pharmacotherapy questions on the NABP areas.",
         },
         {
-          id: "cost",
-          shortLabel: "Short QBank cost",
-          worry: "Short-access QBanks are pricey",
-          fix: "One AnyExamEasy plan covers NAPLEX and five other boards.",
+          id: "retake",
+          shortLabel: "A second attempt",
+          worry: "What if this is my second attempt",
+          fix: "The bank is the same either way. Work the items you miss, then sit again when you are ready.",
         },
       ];
     case "usmle":
       return [
         {
           id: "volume",
-          shortLabel: "Three step banks",
-          worry: "Step 1, 2, and 3 each need volume",
-          fix: "Switch step banks without buying separate 30-day passes per exam.",
+          shortLabel: "Mechanisms that fade",
+          worry: "Mechanisms that will not stick",
+          fix: "Short Step 1 sets you can repeat. The rationale stays with the item.",
         },
         {
-          id: "cost",
-          shortLabel: "Per-step cost",
-          worry: "Per-step prep stacks fast",
-          fix: `All three steps stay on one AnyExamEasy plan, with a ${TRIAL_DAYS}-day trial.`,
+          id: "clerkship",
+          shortLabel: "Studying on clerkships",
+          worry: "No long block between patients",
+          fix: "Step 2 CK sets are built as short sessions for rotations.",
         },
         {
-          id: "anatomy",
-          shortLabel: "Anatomy fades",
-          worry: "Anatomy fades between steps",
-          fix: "Orbit structures in Anatomy Explorer, then jump back to step-style questions.",
+          id: "shifts",
+          shortLabel: "Studying around shifts",
+          worry: "Step 3 around call",
+          fix: "Step 3 questions are clinical management for residency. One plan covers all three Steps.",
         },
       ];
     case "aanp-fnp":
       return [
         {
+          id: "shift",
+          shortLabel: "After a 12-hour shift",
+          worry: "Studying after a long shift",
+          fix: "A short set between shifts. No long block required.",
+        },
+        {
           id: "scope",
-          shortLabel: "Wide scope",
-          worry: "Primary-care scope is wide",
-          fix: "Blueprint topic drills plus an included FNP study guide for weak areas.",
+          shortLabel: "Pediatrics to geriatrics",
+          worry: "Primary care across the lifespan",
+          fix: "The AANP FNP bank covers pediatrics, adults, and older adults. This is the AANP exam, not ANCC.",
         },
         {
-          id: "vignettes",
-          shortLabel: "Long vignettes",
-          worry: "Long vignettes drain stamina",
-          fix: "Timed FNP blocks mirror certification pacing with explained answers.",
-        },
-        {
-          id: "cost",
-          shortLabel: "Another subscription",
-          worry: "Another single-exam subscription",
-          fix: "FNP prep shares one AnyExamEasy plan with five other boards.",
+          id: "next",
+          shortLabel: "The best next step",
+          worry: "Several answers look plausible",
+          fix: "Each choice has a rationale, including why the near-misses are not the next step.",
         },
       ];
     case "pance":
       return [
         {
           id: "breadth",
-          shortLabel: "Every system",
-          worry: "Every organ system is fair game",
-          fix: "Blueprint topic drills plus an included PANCE study guide for weak areas.",
+          shortLabel: "Every organ system",
+          worry: "Every organ system is in play",
+          fix: "Practice follows the current NCCPA organ-system weights. Allocations may vary slightly.",
         },
         {
           id: "pace",
           shortLabel: "Five-hour stamina",
-          worry: "Five hours of stems is brutal",
-          fix: "Full-length timed mocks build endurance before the real PANCE.",
+          worry: "Five hours is a long sit",
+          fix: "A full practice exam is 300 questions in 5 blocks of 60, with a break between blocks.",
         },
         {
-          id: "cost",
-          shortLabel: "Extra QBank cost",
-          worry: "Dedicated PA QBanks cost extra",
-          fix: "PANCE stays on the same AnyExamEasy plan as your other boards.",
+          id: "didactic",
+          shortLabel: "Didactic and EORs",
+          worry: "Studying during didactic and EORs",
+          fix: "The same bank works for rotation questions and for the five-hour exam.",
         },
       ];
     case "npte-pt":
       return [
         {
           id: "msk",
-          shortLabel: "MSK feels dense",
-          worry: "MSK and neuro sections feel dense",
-          fix: "Target musculoskeletal and neuromuscular items with anatomy visuals nearby.",
+          shortLabel: "Dense musculoskeletal",
+          worry: "Musculoskeletal content is dense",
+          fix: "MSK items sit next to Anatomy Explorer, special tests, and gait.",
         },
         {
           id: "systems",
-          shortLabel: "Mixed systems",
-          worry: "Non-MSK systems still show up",
-          fix: "Mixed NPTE sets keep cardio, pulmonary, and integument fresh in rotation.",
+          shortLabel: "The other systems",
+          worry: "Cardio, neuro, and skin go quiet",
+          fix: "Mixed sets keep cardiopulmonary, neuromuscular, and integumentary in the rotation.",
         },
         {
-          id: "cost",
-          shortLabel: "Window pricing",
-          worry: "PT prep priced per access window",
-          fix: "NPTE-PT is included on AnyExamEasy. No separate PT pass.",
+          id: "clinicals",
+          shortLabel: "Through clinicals",
+          worry: "Studying through clinicals",
+          fix: "Short sets that fit around a clinical day. This does not replace FSBPT retired forms.",
         },
       ];
     default:
@@ -248,7 +248,7 @@ export function buildBoardVisuals(input: {
   }
   return {
     proPrice: input.offer.proPrice,
-    liveCount: input.units ? formatExactQuestionCount(servedQuestionCount(input.units)) : input.offer.liveQuestions,
+    liveCount: input.units ? formatRoundedDownQuestionCount(servedQuestionCount(input.units)) : input.offer.liveQuestions,
     steps: [...STEPS],
     questionTypes,
     showPracticeDevice: input.slug === "nclex" || input.slug === "naplex",

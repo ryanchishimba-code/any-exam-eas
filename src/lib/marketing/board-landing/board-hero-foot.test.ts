@@ -4,6 +4,7 @@ import { TESTIMONIAL_RESULTS_NOTE } from "@/lib/marketing/legal-copy";
 import {
   boardHeroMarketingCopy,
   boardHeroProofFacts,
+  PANCE_PUBLIC_QUOTE,
   storiesBelowHero,
 } from "@/lib/marketing/board-landing/board-hero-marketing";
 
@@ -17,18 +18,10 @@ describe("board hero foot", () => {
       quote: seedQuote("Nathan C."),
       board: "NCLEX-RN",
     });
-    expect(boardHeroMarketingCopy("naplex").testimonial).toEqual({
-      name: "Frank C.",
-      quote: "The drug cards were a game changer.",
-      board: "NAPLEX",
-    });
+    expect(boardHeroMarketingCopy("naplex").testimonial).toBeNull();
     expect(boardHeroMarketingCopy("pance").testimonial?.name).toBe("N., PA");
-    expect(boardHeroMarketingCopy("pance").testimonial?.quote).toBe(
-      "Great website to study for PANCE, with a question bank as well as videos for learning. I would recommend anyexameasy.com to all future PAs, and current PAs can use it to study for PANRE."
-    );
-    expect(boardHeroMarketingCopy("aanp-fnp").testimonial?.quote).toBe(
-      "I couldn't believe the price for everything I got."
-    );
+    expect(boardHeroMarketingCopy("pance").testimonial?.quote).toBe(PANCE_PUBLIC_QUOTE);
+    expect(boardHeroMarketingCopy("aanp-fnp").testimonial).toBeNull();
     expect(boardHeroMarketingCopy("usmle").testimonial).toBeNull();
     expect(boardHeroMarketingCopy("npte-pt").testimonial).toBeNull();
     expect(TESTIMONIAL_RESULTS_NOTE).toBe("Individual experiences. Results vary.");

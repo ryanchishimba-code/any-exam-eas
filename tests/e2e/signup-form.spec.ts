@@ -216,14 +216,14 @@ test.describe("Signup form", () => {
       waitUntil: "domcontentloaded",
     });
     await expect(page.getByText("Step 1 of 2")).toHaveCount(0);
-    await expect(page.getByText(/5-day free trial, no card\. 100 questions, then \$27\.99\/month/)).toBeVisible();
+    await expect(page.getByText(/100 questions, 5 days, no card\. Then \$27\.99\/month/)).toBeVisible();
     await expect(page.getByText(/flashcards on the NCLEX, NAPLEX/i)).toHaveCount(0);
     await expect(page.getByText(/DATABASE_URL/)).toHaveCount(0);
     await expect(page.getByLabel("Email")).toBeVisible();
     await expect(page.getByLabel("First name")).toBeVisible();
     await expect(page.getByText("Takes 30 seconds")).toBeVisible();
     await expect(page.getByText("The best questions I've found for NCLEX prep.")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Start my free trial" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Start free trial, no card required" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Terms" })).toHaveAttribute("href", "/legal/terms");
     await expect(page.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/legal/privacy");
     await expect(page.getByText("Preparing for NCLEX")).toBeVisible();

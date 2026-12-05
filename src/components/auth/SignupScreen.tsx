@@ -11,11 +11,7 @@ import { mergeFirstTouch } from "@/lib/marketing/first-touch";
 import { readClientFirstTouch } from "@/lib/marketing/first-touch-client";
 import { AuthFocusLayout } from "@/components/auth/AuthFocusLayout";
 import { SignupForm } from "@/components/SignupForm";
-import {
-  formatNclexSignupOfferLine,
-  formatPublicTrialOfferLine,
-  formatSignupAllBoardsOfferLine,
-} from "@/lib/site";
+import { formatPublicTrialOfferLine, formatSignupAllBoardsOfferLine } from "@/lib/site";
 import type { BillingInterval } from "@/lib/billing-config";
 import type { SignupPlan } from "@/lib/validators/auth";
 import type { SubscriptionTier } from "@/lib/subscription-tiers";
@@ -33,7 +29,6 @@ export function SignupScreen({
   utmMedium,
   utmCampaign,
   termsNotice = "",
-  nclexOfferLine = "",
 }: {
   initialPlan: SignupPlan | "";
   initialPromo: string;
@@ -46,8 +41,6 @@ export function SignupScreen({
   utmMedium?: string;
   utmCampaign?: string;
   termsNotice?: string;
-  /** Server-rendered so the live question cap does not fall back to 100 in the browser. */
-  nclexOfferLine?: string;
 }) {
   const [plan, setPlan] = useState<SignupPlan>(initialPlan === "subscribe" ? "subscribe" : "trial");
   const trial = plan === "trial";
@@ -63,9 +56,10 @@ export function SignupScreen({
     });
     trackVercelFunnel(VERCEL_FUNNEL_EVENTS.SIGNUP_VIEW, {
       plan: trial ? "trial" : "subscribe",
+      ...(initialExam ? { exam_slug: initialExam } : {}),
       ...funnelPropsFromAttribution(touch),
     });
-  }, [trial, utmCampaign, utmMedium, utmSource]);
+  }, [initialExam, trial, utmCampaign, utmMedium, utmSource]);
 
   useEffect(() => {
     if (!arrivedFromDaily) return;
@@ -79,13 +73,12 @@ export function SignupScreen({
   return (
     <AuthFocusLayout
       title={trial ? "Start practicing now." : "Create your account."}
+      exam={initialExam}
       detail={
         trial
-          ? initialExam === "nclex"
-            ? nclexOfferLine || formatNclexSignupOfferLine()
-            : initialExam
-              ? formatPublicTrialOfferLine()
-              : formatSignupAllBoardsOfferLine()
+          ? initialExam
+            ? formatPublicTrialOfferLine()
+            : formatSignupAllBoardsOfferLine()
           : "Create your account, then pay securely at checkout to unlock Pro."
       }
     >

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { TRIAL_DAYS } from "@/lib/billing-config";
 import {
-  formatBoardQuestionSentence,
   formatSeparatePublishedCatalog,
-  formatExactQuestionCount,
+  formatRoundedDownQuestionCount,
   servedQuestionCount,
   type BoardQuestionUnits,
 } from "@/lib/counts";
@@ -92,7 +91,7 @@ const HUB_COPY: Record<HubExamKey, HubCopy> = {
   },
   pance: {
     chipMiddle: "Board-style vignettes with teachable rationales and an included study guide.",
-    chipThird: "Timed practice, practice progress, and six boards on one plan.",
+    chipThird: "Timed practice, practice progress, and seven exams on one plan.",
     questionNoun: "PANCE questions",
     metaBoardLabel: HUB_META_LABEL.pance,
     metaDescription:
@@ -122,7 +121,7 @@ const HUB_COPY: Record<HubExamKey, HubCopy> = {
   },
   "npte-pt": {
     chipMiddle: "Physical therapy items with explanations for each answer choice.",
-    chipThird: "Anatomy Explorer, timed sets, and six boards on Pro.",
+    chipThird: "Anatomy Explorer, timed sets, and seven exams on Pro.",
     questionNoun: "NPTE-PT questions",
     metaBoardLabel: HUB_META_LABEL["npte-pt"],
     metaDescription:
@@ -150,7 +149,7 @@ function hubFaqs(
   const boardLabel = boardLandingBreadcrumbName(examKey);
   const price = formatMonthlyPrice("pro");
   const howMany = units
-    ? `The live bank currently serves ${formatBoardQuestionSentence(units)} for ${boardLabel}. ${formatSeparatePublishedCatalog(units)}`.trim()
+    ? `The live ${boardLabel} bank currently serves ${formatRoundedDownQuestionCount(servedQuestionCount(units))} questions. ${formatSeparatePublishedCatalog(units)}`.trim()
     : "We show the live total on this page when the bank lookup succeeds; we do not guess a number.";
   const base = [
     {
@@ -159,7 +158,7 @@ function hubFaqs(
     },
     {
       question: "How much does prep cost?",
-      answer: `Pro is ${price}/mo for ${boardLabel} plus five other boards after your ${TRIAL_DAYS}-day free trial.`,
+      answer: `Pro is ${price}/mo for ${boardLabel} and six other exams, including MPJE, after your ${TRIAL_DAYS}-day free trial.`,
     },
     {
       question: "Is there a free trial?",
@@ -241,7 +240,10 @@ export function buildHubLandingModel(input: {
   const path = examMarketingPath(input.examKey);
   const trialHref = landingTrialHrefForExam(input.examKey);
   const price = formatMonthlyPrice("pro");
-  const heroOffer = boardHeroOffer(input.examKey, units, { questionNoun: copy.questionNoun });
+  const heroOffer = boardHeroOffer(input.examKey, units, {
+    questionNoun: copy.questionNoun,
+    rounded: true,
+  });
   const heroChips = boardHeroChips(heroOffer, copy.chipMiddle, copy.chipThird);
   const quickBite =
     input.examKey === "pance"
@@ -269,7 +271,10 @@ export function buildHubLandingModel(input: {
   ];
   const stats: { value: string; label: string }[] = [];
   if (units) {
-    stats.push({ value: formatExactQuestionCount(servedQuestionCount(units)), label: "Questions" });
+    stats.push({
+      value: formatRoundedDownQuestionCount(servedQuestionCount(units)),
+      label: "Questions",
+    });
   }
   if (input.examKey === "usmle" && input.usmleStepCounts) {
     const stepLabels: { key: "step1" | "step2" | "step3"; label: string }[] = [
@@ -280,7 +285,7 @@ export function buildHubLandingModel(input: {
     for (const step of stepLabels) {
       const count = input.usmleStepCounts[step.key] ?? 0;
       if (count > 0) {
-        stats.push({ value: formatExactQuestionCount(count), label: step.label });
+        stats.push({ value: formatRoundedDownQuestionCount(count), label: step.label });
       }
     }
   }
@@ -288,7 +293,8 @@ export function buildHubLandingModel(input: {
     pagePath: path,
     breadcrumbName: boardLabel,
     pageName: enforceMetaTitle(freeBoardMetaTitle(copy.metaBoardLabel), path),
-    productDescription: `${boardLabel} practice questions and five other boards on one plan at ${price}/mo.`,
+    productDescription: `${boardLabel} practice questions and six other exams, including MPJE, on one plan at ${price}/mo.`,
+    courseImagePath: `/images/og/${input.examKey}.jpg`,
     trialHref,
     faqs,
   });
@@ -314,7 +320,7 @@ export function buildHubLandingModel(input: {
     stats,
     countLine: null,
     priceHeading: "Simple pricing.",
-    priceLede: `${price}/mo for ${boardLabel} and five other boards after your ${TRIAL_DAYS}-day trial.`,
+    priceLede: `${price}/mo for ${boardLabel} and six other exams, including MPJE, after your ${TRIAL_DAYS}-day trial.`,
     prices: [
       {
         id: "ours",

@@ -1,4 +1,4 @@
-import { formatExactQuestionCount } from "@/lib/counts";
+import { formatRoundedDownQuestionCount } from "@/lib/counts";
 import { TOP_500_DRUGS_COUNT } from "@/lib/marketing/bank-stats";
 
 export type NaplexAceDonutSegment = {
@@ -42,7 +42,7 @@ export function buildNaplexAceDonutSegments(input: {
     label: "NAPLEX question bank",
     detail:
       liveTotal > 0
-        ? `${formatExactQuestionCount(liveTotal)} live scored questions.`
+        ? `${formatRoundedDownQuestionCount(liveTotal)} live scored questions.`
         : "Live scored NAPLEX questions on Pro.",
   });
 

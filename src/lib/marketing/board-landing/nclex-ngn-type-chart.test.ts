@@ -17,8 +17,8 @@ describe("buildNclexNgnTypeChartRows", () => {
       ["trend", 30],
     ]);
     const alt = buildNclexNgnTypeChartAltText(rows, { caseItems: 222, standaloneNgn: 57 });
-    expect(alt).toMatch(/279 published NGN items/);
-    expect(alt).toMatch(/Case study items 222/);
+    expect(alt).toMatch(/200\+ published NGN items/);
+    expect(alt).toMatch(/Case study items 200\+/);
     expect(alt).toMatch(/Bow-tie 27/);
     expect(alt).toMatch(/Trend 30/);
     expect(alt).toMatch(/Select-all-that-apply/i);
