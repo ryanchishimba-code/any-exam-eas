@@ -1,5 +1,5 @@
 import { HOME_GUIDELINE_LINE } from "@/lib/marketing/home-compare";
-import { formatAfterTrialPriceLine, formatPublicTrialOfferLine } from "@/lib/site";
+import { formatMonthlyPrice, formatPublicTrialOfferLine } from "@/lib/site";
 
 /**
  * Short homepage FAQ. Longer marketing copy lives here instead of on the page body.
@@ -7,11 +7,11 @@ import { formatAfterTrialPriceLine, formatPublicTrialOfferLine } from "@/lib/sit
 export const HOME_FAQ = [
   {
     q: "Which exams are included?",
-    a: "All six are on one subscription: NCLEX, NAPLEX, USMLE, PANCE, FNP, and NPTE-PT. USMLE covers Step 1, Step 2 CK, and Step 3.",
+    a: "All seven are on one subscription: NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT. USMLE covers Step 1, Step 2 CK, and Step 3.",
   },
   {
     q: "How does AnyExamEasy compare to typical prep sites?",
-    a: `One Pro plan covers all six boards. ${HOME_GUIDELINE_LINE} on scored items, Quick Bites video lessons, NCLEX exam mode, and readiness tools are included—not sold per exam.`,
+    a: `One Pro plan covers all seven exams. ${HOME_GUIDELINE_LINE} on scored items, Quick Bites video lessons, NCLEX exam mode, and readiness tools are included—not sold per exam.`,
   },
   {
     q: "Do I need a payment method to start?",
@@ -19,7 +19,7 @@ export const HOME_FAQ = [
   },
   {
     q: "What does Pro cost after the trial?",
-    a: `After the free trial, Pro is ${formatAfterTrialPriceLine()}.`,
+    a: `After the free trial, Pro is ${formatMonthlyPrice("pro")}/month, all seven exams, cancel anytime.`,
   },
   {
     q: "Can I cancel anytime?",

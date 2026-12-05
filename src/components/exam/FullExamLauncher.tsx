@@ -40,6 +40,7 @@ import {
   mockPresetLockedMessage,
   type MockExamAccess,
 } from "@/lib/study/mock-exam-access";
+import { trialUpgradeCheckoutHref } from "@/lib/dashboard/upgrade-banner";
 import { redirectToUpgradeIfTrialCapReached } from "@/lib/study/usage-limit-messages";
 import { cn } from "@/lib/utils";
 
@@ -326,8 +327,16 @@ export function FullExamLauncher({
               {lockedHint ? (
                 <p className="text-center text-[12px] leading-relaxed text-[var(--color-ink-muted)]">
                   {lockedHint}{" "}
-                  <Link href="/pricing?upgrade=pro&feature=unlimited_mock_exams" prefetch={false} className="font-semibold text-[var(--color-accent)]">
-                    Compare plans
+                  <Link
+                    href={
+                      mockAccess.plan === "trial"
+                        ? trialUpgradeCheckoutHref(`/full-exam/${examSlug}`)
+                        : "/pricing?upgrade=pro&feature=unlimited_mock_exams"
+                    }
+                    prefetch={false}
+                    className="font-semibold text-[var(--color-accent)]"
+                  >
+                    {mockAccess.plan === "trial" ? "Continue to checkout" : "Compare plans"}
                   </Link>
                 </p>
               ) : null}

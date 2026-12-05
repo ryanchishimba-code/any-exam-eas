@@ -118,6 +118,14 @@ test.describe("signed-in student", () => {
 
     await loginViaApi(page.request, baseURL, EMAIL, PASSWORD);
 
+    await test.step("trial cap route stays healthy for this student", async () => {
+      await withServerErrors(page, origin, async () => {
+        await gotoApp(page, "/upgrade?reason=trial_total");
+        const body = await assertHealthy(page, "trial cap route");
+        expect(body).not.toMatch(/hurry|last chance|% off|ends in \d/i);
+      });
+    });
+
     for (const board of BOARDS) {
       await test.step(board.slug, async () => {
         await withServerErrors(page, origin, async () => {

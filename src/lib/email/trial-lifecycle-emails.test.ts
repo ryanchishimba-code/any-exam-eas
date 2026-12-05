@@ -26,10 +26,15 @@ describe("trial lifecycle email URLs", () => {
 });
 
 describe("trial ending continue line", () => {
-  it("does not tell a card-free trial to cancel", () => {
-    expect(trialEndingContinueLine(false)).not.toMatch(/cancel/i);
-    expect(trialEndingContinueLine()).toContain("did not ask for a card");
-    expect(trialEndingContinueLine(true)).toContain("cancel in Settings");
+  it("states the monthly price, how to cancel, and that a card-free trial is not charged", () => {
+    const line = trialEndingContinueLine();
+    expect(line).toContain("Pro is $27.99/month, billed monthly.");
+    expect(line).toContain("Cancel anytime in Settings");
+    expect(line).toContain("/settings");
+    expect(line).toContain("No card is on file, so nothing will be charged automatically.");
+    expect(line).not.toMatch(/hurry|ends soon|last chance|only \d+ left/i);
+    expect(trialEndingContinueLine(true)).toContain("Cancel anytime in Settings");
+    expect(trialEndingContinueLine(true)).not.toContain("nothing will be charged automatically");
   });
 });
 

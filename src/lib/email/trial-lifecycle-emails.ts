@@ -15,6 +15,7 @@ import { buildWelcomeSignupEmail } from "@/lib/email/welcome-signup-email";
 import type { EmailDeliveryResult } from "@/lib/email/config";
 import { displayFirstName } from "@/lib/display-name";
 import { LEGAL_ENTITY } from "@/lib/legal";
+import { formatMonthlyPrice } from "@/lib/site";
 
 type TrialEmailParams = {
   to: string;
@@ -94,11 +95,16 @@ export async function sendWelcomeTrialEmail(
   });
 }
 
+export const TRIAL_ENDING_CHECKOUT_LABEL = "Continue to checkout";
+
+/** Price, cancel path, and the card-free charge rule for the trial-ending note. */
 export function trialEndingContinueLine(legacyStripeTrial?: boolean): string {
+  const price = `${formatMonthlyPrice("pro")}/month, billed monthly`;
+  const cancel = `Cancel anytime in Settings (${appBaseUrl()}/settings).`;
   if (legacyStripeTrial) {
-    return "You can subscribe if you want to continue. You can also cancel in Settings before the trial ends.";
+    return `Pro is ${price}. ${cancel}`;
   }
-  return "You can subscribe if you want to continue. This trial did not ask for a card, so nothing is charged when it ends.";
+  return `Pro is ${price}. ${cancel} No card is on file, so nothing will be charged automatically.`;
 }
 
 export function buildTrialEndingBillingNote(params: {
@@ -232,8 +238,7 @@ export async function sendTrialEndingUpgradeEmail(
     billingNote.text,
     TRIAL_EMAIL_LIABILITY_LINE,
     "",
-    `${exam.startCta}: ${exam.startUrl}`,
-    `Subscribe: ${upgradeUrl}`,
+    `${TRIAL_ENDING_CHECKOUT_LABEL}: ${upgradeUrl}`,
     "",
     `Support: ${LEGAL_ENTITY.supportEmail}`,
     params.unsubscribeUrl ? `Unsubscribe: ${params.unsubscribeUrl}` : "",
@@ -245,8 +250,7 @@ export async function sendTrialEndingUpgradeEmail(
     title: subject,
     preheader: endingLine,
     bodyHtml,
-    primaryCta: { label: exam.startCta, url: exam.startUrl },
-    secondaryCta: { label: "Review subscribe options", url: upgradeUrl },
+    primaryCta: { label: TRIAL_ENDING_CHECKOUT_LABEL, url: upgradeUrl },
     footerNote: params.unsubscribeUrl
       ? `<a href="${params.unsubscribeUrl}" style="color:#64748b;">Unsubscribe</a>`
       : "You are receiving this because your AnyExamEasy trial is ending soon. This is an account notice, not a bill.",

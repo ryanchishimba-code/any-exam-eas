@@ -1,7 +1,5 @@
-import { TRIAL_DAYS, TRIAL_LIFETIME_QUESTIONS } from "@/lib/billing-config";
 import { displayFirstName } from "@/lib/display-name";
 import { LEGAL_ENTITY } from "@/lib/legal";
-import { LEGAL_SUPPORT_PHONE } from "@/lib/legal-phone";
 
 export const WELCOME_SIGNUP_EMAIL_SUBJECT = "Welcome to AnyExamEasy";
 
@@ -61,19 +59,17 @@ function greetingLine(name?: string | null): string {
   return `Hi ${displayFirstName(name)},`;
 }
 
-function thankYouLine(examName?: string | null): string {
-  if (examName) {
-    return `Thank you for joining ${LEGAL_ENTITY.productName}. Your ${examName} trial includes ${TRIAL_LIFETIME_QUESTIONS} practice questions over ${TRIAL_DAYS} days.`;
-  }
-  return `Thank you for joining ${LEGAL_ENTITY.productName}. Your ${TRIAL_DAYS}-day trial includes ${TRIAL_LIFETIME_QUESTIONS} practice questions.`;
+function keepGoingLine(examName?: string | null): string {
+  if (examName) return `Keep going. Your ${examName} practice is waiting.`;
+  return "Keep going. Your practice is waiting.";
 }
 
 function helpLine(): string {
-  return `Whenever you have a question, just reply to this email or call us at ${LEGAL_SUPPORT_PHONE.display}. We're here for you.`;
+  return "Reply to this email if you get stuck.";
 }
 
 function signatureLines(): string[] {
-  return ["Support Team", LEGAL_ENTITY.productName, LEGAL_SUPPORT_PHONE.display];
+  return ["Support Team", LEGAL_ENTITY.productName];
 }
 
 function paragraph(html: string, marginBottom = "18px"): string {
@@ -81,14 +77,10 @@ function paragraph(html: string, marginBottom = "18px"): string {
 }
 
 function welcomeHtml(input: WelcomeSignupEmailInput, greeting: string, subject: string): string {
-  const phoneLink = `<a href="${LEGAL_SUPPORT_PHONE.tel}" style="color:#0f766e;font-weight:600;text-decoration:none;">${escapeHtml(LEGAL_SUPPORT_PHONE.display)}</a>`;
   const start = `<a href="${escapeHtml(input.startUrl)}" style="color:#0f766e;font-weight:600;text-decoration:underline;">${escapeHtml(input.startCta)}</a>`;
-  const thanks = escapeHtml(thankYouLine(input.examName));
-  const help = `Whenever you have a question, just reply to this email or call us at ${phoneLink}. We're here for you.`;
+  const keepGoing = escapeHtml(keepGoingLine(input.examName));
   const unsubscribeHref = escapeHtml(input.unsubscribeUrl);
-  const preheader = input.examName
-    ? `Your ${input.examName} trial is ready. Start with 10 questions.`
-    : "Choose your exam, then start with 10 questions.";
+  const preheader = keepGoingLine(input.examName);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -122,10 +114,10 @@ function welcomeHtml(input: WelcomeSignupEmailInput, greeting: string, subject: 
                   <td class="welcome-card" style="padding:40px 40px 32px;">
                     <p style="margin:0 0 28px;font-family:${FONT};font-size:12px;line-height:1;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#0f766e;">${escapeHtml(LEGAL_ENTITY.productName)}</p>
                     <h1 style="margin:0 0 18px;font-family:${FONT};font-size:26px;line-height:1.25;font-weight:600;color:#0f172a;">${escapeHtml(greeting)}</h1>
-                    ${paragraph(thanks)}
+                    ${paragraph(keepGoing)}
                     ${paragraph(start)}
                     ${paragraph(escapeHtml(WELCOME_NO_PASS_LINE))}
-                    ${paragraph(help, "0")}
+                    ${paragraph(escapeHtml(helpLine()), "0")}
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 22px;">
                       <tr>
                         <td style="border-top:1px solid #e7e5e4;font-size:0;line-height:0;">&nbsp;</td>
@@ -133,7 +125,6 @@ function welcomeHtml(input: WelcomeSignupEmailInput, greeting: string, subject: 
                     </table>
                     <p style="margin:0 0 2px;font-family:${FONT};font-size:15px;line-height:1.5;font-weight:600;color:#0f172a;">Support Team</p>
                     <p style="margin:0 0 2px;font-family:${FONT};font-size:15px;line-height:1.5;color:#57534e;">${escapeHtml(LEGAL_ENTITY.productName)}</p>
-                    <p style="margin:0;font-family:${FONT};font-size:15px;line-height:1.5;">${phoneLink}</p>
                   </td>
                 </tr>
               </table>
@@ -165,7 +156,7 @@ export function buildWelcomeSignupEmail(input: WelcomeSignupEmailInput): Welcome
   const text = [
     greeting,
     "",
-    thankYouLine(input.examName),
+    keepGoingLine(input.examName),
     "",
     `${input.startCta}: ${input.startUrl}`,
     "",

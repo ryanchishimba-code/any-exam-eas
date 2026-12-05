@@ -21,17 +21,16 @@ const sample: WelcomeSignupEmailInput = {
 
 const NAMED_TEXT = `Hi Jordan,
 
-Thank you for joining AnyExamEasy. Your NCLEX trial includes 100 practice questions over 5 days.
+Keep going. Your NCLEX practice is waiting.
 
 Start with 10 NCLEX questions: https://www.anyexameasy.com/question-bank?field=nursing&mode=bank&count=10
 
 AnyExamEasy is a study aid for self-assessment. It does not guarantee a score, a passing result, licensure, or certification.
 
-Whenever you have a question, just reply to this email or call us at (214) 883-6375. We're here for you.
+Reply to this email if you get stuck.
 
 Support Team
 AnyExamEasy
-(214) 883-6375
 
 Unsubscribe: https://www.anyexameasy.com/email/unsubscribe?token=abc`;
 
@@ -47,7 +46,7 @@ describe("welcome signup email copy", () => {
     expect(message.replyTo).toBe("support@anyexameasy.com");
     expect(WELCOME_SIGNUP_EMAIL_REPLY_TO).toBe(message.replyTo);
     expect(message.headers["List-Unsubscribe"]).toBe(`<${sample.unsubscribeUrl}>`);
-    expect(message.text).not.toMatch(/upgrade/i);
+    expect(message.text).not.toMatch(/upgrade|\$\d/i);
     expect(message.text).toContain(WELCOME_NO_PASS_LINE);
   });
 
@@ -69,13 +68,12 @@ describe("welcome signup email copy", () => {
 
     expect(html).toContain('name="viewport" content="width=device-width, initial-scale=1"');
     expect(html).toContain("Hi Jordan,");
-    expect(html).toContain("Your NCLEX trial includes 100 practice questions over 5 days.");
-    expect(html).not.toMatch(/NAPLEX|PANCE|USMLE|Step 2|six boards/i);
+    expect(html).toContain("Keep going. Your NCLEX practice is waiting.");
+    expect(html).not.toMatch(/NAPLEX|PANCE|USMLE|Step 2|six boards|\$\d|upgrade/i);
     expect(html).toContain(">Start with 10 NCLEX questions</a>");
     expect(html).toContain("question-bank?field=nursing&amp;mode=bank&amp;count=10");
-    expect(html).toContain("We're here for you.");
-    expect(html).toContain("(214) 883-6375");
-    expect(html).toContain('href="tel:+12148836375"');
+    expect(html).toContain("Reply to this email if you get stuck.");
+    expect(html).not.toContain("(214) 883-6375");
     expect(html).toContain(">Support Team<");
     expect(html).toContain(`href="${sample.unsubscribeUrl}"`);
     expect(html).toContain(">Unsubscribe</a>");
