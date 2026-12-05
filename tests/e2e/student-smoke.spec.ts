@@ -192,6 +192,39 @@ test.describe("signed-in student", () => {
             });
             await assertHealthy(page, `${board.slug} practice session`);
 
+            const mixedPath =
+              `/question-bank?field=${encodeURIComponent(board.fieldId)}` +
+              "&mode=bank&subjectId=__mixed__&count=25&style=standard&autostart=1";
+            const questionsResponse = page.waitForResponse(
+              (response) => {
+                const url = new URL(response.url());
+                return (
+                  url.pathname === "/api/questions" &&
+                  response.request().method() === "GET" &&
+                  url.searchParams.get("subjectId") === "__mixed__"
+                );
+              },
+              { timeout: 120_000 }
+            );
+            await gotoApp(page, mixedPath);
+            const mixed = await questionsResponse;
+            if (mixed.status() !== 200) {
+              throw new Error(
+                `${board.slug} mixed session /api/questions returned ${mixed.status()} ${(await mixed.text()).slice(0, 240)}`
+              );
+            }
+            await expect(page.getByText(/Question 1 of /).first()).toBeVisible({
+              timeout: 120_000,
+            });
+            await expect(page.getByRole("button", { name: /end activity/i }).first()).toBeVisible();
+            await assertHealthy(page, `${board.slug} mixed untimed session`);
+            if (board.slug === "nclex" && process.env.SMOKE_SCREENSHOTS === "1") {
+              await page.screenshot({
+                path: "/opt/cursor/artifacts/practice-nclex-mixed.png",
+                fullPage: false,
+              });
+            }
+
             if (board.slug === "nclex") {
               // NCLEX_ALL_NGN_MIX is on for this job. A 25-item All-questions
               // session mixes published NGN when the catalog has it, and stays

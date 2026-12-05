@@ -19,7 +19,9 @@ import { isProductionDatabaseHost } from "./prisma-env.mjs";
 
 const CI_PUBLIC_PASSWORD = "ci-smoke-student-password";
 const EMAIL_SUFFIX = "@anyexameasy.test";
-const QUESTIONS_PER_SUBJECT = 8;
+/** Mixed untimed smoke sessions request 25. Each board's seed must fill that. */
+const MIXED_SESSION_SIZE = 25;
+const TOPIC_SESSION_SIZE = 5;
 
 const SMOKE_SUBJECTS = [
   {
@@ -175,35 +177,60 @@ async function upsertStudent() {
   console.log(`Smoke student ready: ${email} (role user)`);
 }
 
+function serveReadyPool(filterBankItemsForServe, rows, fieldId) {
+  return filterBankItemsForServe(
+    fieldId,
+    rows.map((row) => ({ ...row.item, subjectId: row.subjectId }))
+  );
+}
+
 async function seedServeReadyQuestions() {
   const { collectSeedQuestionRows } = await import("../src/lib/question-bank-seed.ts");
   const { filterBankItemsForServe } = await import("../src/lib/exam-prep/prepare-bank-session.ts");
+  const { smokeNclexFixtureItems } = await import("../src/lib/exam-prep/smoke-nclex-fixtures.ts");
   const { rowToCreateData } = await import("../src/lib/sync-question-bank.ts");
 
   const catalog = collectSeedQuestionRows();
   for (const board of SMOKE_SUBJECTS) {
-    const pool = catalog
-      .filter((row) => row.fieldId === board.fieldId && row.subjectId === board.subjectId)
-      .map((row) => ({ ...row.item, subjectId: row.subjectId }));
-    const ready = filterBankItemsForServe(board.fieldId, pool).slice(0, QUESTIONS_PER_SUBJECT);
+    const fieldRows = catalog.filter((row) => row.fieldId === board.fieldId);
+    const preferred = fieldRows.filter((row) => row.subjectId === board.subjectId);
+    const others = fieldRows.filter((row) => row.subjectId !== board.subjectId);
+    const catalogReady = [
+      ...serveReadyPool(filterBankItemsForServe, preferred, board.fieldId),
+      ...serveReadyPool(filterBankItemsForServe, others, board.fieldId),
+    ];
+    // The NCLEX format=all step launches 25 questions in pharmacology-nursing
+    // itself, so those fixtures come first and are not crowded out by the
+    // one serve-ready catalog item in another nursing subject.
+    const ready =
+      board.fieldId === "nursing"
+        ? [
+            ...filterBankItemsForServe("nursing", smokeNclexFixtureItems(MIXED_SESSION_SIZE)),
+            ...catalogReady,
+          ]
+        : catalogReady;
     const optional = (process.env.SMOKE_SKIP_SESSION ?? "")
       .split(",")
       .map((slug) => slug.trim())
       .includes(board.slug);
-    if (ready.length < 5) {
+    const subjectMinimum = board.fieldId === "nursing" ? MIXED_SESSION_SIZE : TOPIC_SESSION_SIZE;
+    const onSubject = ready.filter((item) => item.subjectId === board.subjectId).length;
+    if (ready.length < MIXED_SESSION_SIZE || onSubject < subjectMinimum) {
       if (optional) {
         console.log(
-          `Smoke questions skipped for ${board.slug}: ${ready.length} serve-ready ${board.fieldId}/${board.subjectId} seeds.`
+          `Smoke questions skipped for ${board.slug}: ${ready.length} serve-ready ${board.fieldId} items, ${onSubject} in ${board.subjectId}.`
         );
         continue;
       }
       fail(
-        `Only ${ready.length} serve-ready ${board.fieldId}/${board.subjectId} questions in the repo seeds. The smoke session needs 5.`
+        `Need ${MIXED_SESSION_SIZE} serve-ready ${board.fieldId} items (${onSubject} in ${board.subjectId}) for the mixed smoke session. Found ${ready.length}.`
       );
     }
-    for (const item of ready) {
+    const chosen = ready.slice(0, MIXED_SESSION_SIZE);
+    for (const item of chosen) {
+      const subjectId = item.subjectId || board.subjectId;
       const data = {
-        ...rowToCreateData(board.fieldId, board.subjectId, item, "seed"),
+        ...rowToCreateData(board.fieldId, subjectId, item, "seed"),
         qaPassed: true,
         active: true,
       };
@@ -213,7 +240,9 @@ async function seedServeReadyQuestions() {
         update: data,
       });
     }
-    console.log(`Smoke questions: ${ready.length} ${board.fieldId}/${board.subjectId}`);
+    console.log(
+      `Smoke questions: ${chosen.length} ${board.fieldId} (${chosen.filter((item) => item.subjectId === board.subjectId).length} in ${board.subjectId})`
+    );
   }
 }
 
