@@ -88,12 +88,28 @@ async function withServerErrors(page: Page, origin: string, run: () => Promise<v
 }
 
 async function gotoApp(page: Page, path: string) {
-  const response = await page.goto(path, { waitUntil: "domcontentloaded" });
-  const status = response?.status() ?? 0;
-  if (status >= 500) throw new Error(`${path} returned ${status}`);
-  if (/\/(auth\/)?login/.test(new URL(page.url()).pathname)) {
-    throw new Error(`${path} redirected to login (${page.url()})`);
+  // A server redirect can still be committing when the next goto starts.
+  // Chrome then aborts that navigation. Retry only that abort, then still
+  // require a real page that is not the login screen.
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await page.goto(path, { waitUntil: "domcontentloaded" });
+      const status = response?.status() ?? 0;
+      if (status >= 500) throw new Error(`${path} returned ${status}`);
+      if (/\/(auth\/)?login/.test(new URL(page.url()).pathname)) {
+        throw new Error(`${path} redirected to login (${page.url()})`);
+      }
+      return;
+    } catch (error) {
+      lastError = error;
+      const message = error instanceof Error ? error.message : String(error);
+      const aborted = message.includes("ERR_ABORTED");
+      if (!aborted || attempt === 2) throw error;
+      await page.waitForLoadState("domcontentloaded").catch(() => undefined);
+    }
   }
+  throw lastError;
 }
 
 async function assertHealthy(page: Page, where: string) {
@@ -117,14 +133,6 @@ test.describe("signed-in student", () => {
     }
 
     await loginViaApi(page.request, baseURL, EMAIL, PASSWORD);
-
-    await test.step("trial cap route stays healthy for this student", async () => {
-      await withServerErrors(page, origin, async () => {
-        await gotoApp(page, "/upgrade?reason=trial_total");
-        const body = await assertHealthy(page, "trial cap route");
-        expect(body).not.toMatch(/hurry|last chance|% off|ends in \d/i);
-      });
-    });
 
     for (const board of BOARDS) {
       await test.step(board.slug, async () => {
@@ -221,5 +229,19 @@ test.describe("signed-in student", () => {
         });
       });
     }
+
+    // This student is on Pro, so the trial cap screen must send them back
+    // to the app instead of showing the checkout pitch.
+    await test.step("paid student is not left on the trial cap screen", async () => {
+      await withServerErrors(page, origin, async () => {
+        await gotoApp(page, "/upgrade?reason=trial_total");
+        await expect
+          .poll(() => new URL(page.url()).pathname, { timeout: 20_000 })
+          .not.toBe("/upgrade");
+        const body = await assertHealthy(page, "trial cap route");
+        expect(body).not.toContain("You've used your 100 practice questions.");
+        expect(body).not.toMatch(/hurry|last chance|% off/i);
+      });
+    });
   });
 });

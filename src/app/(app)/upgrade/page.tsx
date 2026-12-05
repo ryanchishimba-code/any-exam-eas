@@ -64,12 +64,7 @@ export default async function UpgradePage({
   const capReached = sp.reason === "trial_total";
   const offerToken = typeof sp.offer === "string" ? sp.offer.trim() : "";
 
-  const [access, pref] = await runPageDb(() =>
-    Promise.all([
-      requireAppPage(ROUTES.upgrade),
-      getUserExamPreference(session.user.id),
-    ])
-  );
+  const access = await runPageDb(() => requireAppPage(ROUTES.upgrade));
 
   if (!shouldShowUpgrade(access)) {
     redirect(returnPath);
@@ -79,6 +74,7 @@ export default async function UpgradePage({
     return <TrialCapScreen />;
   }
 
+  const pref = await runPageDb(() => getUserExamPreference(session.user.id));
   if (!pref) redirect(ROUTES.selectExam);
 
   const fieldId = fieldIdForExamSlug(pref.examSlug);
