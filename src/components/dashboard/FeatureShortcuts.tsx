@@ -17,6 +17,7 @@ import { EXAM_CATALOG } from "@/lib/edtech/exams";
 import { questionBankHref } from "@/lib/edtech/practice-links-core";
 import { getStudyGuideConfig } from "@/lib/nclex-study-guide/guide-registry";
 import { ROUTES } from "@/lib/routes";
+import { publicGuidePathForExam } from "@/lib/study-guides/public-catalog";
 import type { ExamSlug } from "@/types/edtech";
 
 type FeatureItem = {
@@ -79,9 +80,9 @@ function featuresForUser(examSlug: ExamSlug | null, prefLoading: boolean): Featu
     const guide = getStudyGuideConfig(examSlug);
     if (guide) {
       features.splice(1, 0, {
-        href: guide.routeBase,
+        href: publicGuidePathForExam(examSlug) ?? guide.routeBase,
         label: `${guide.legal.examName} Study Guide`,
-        description: "Book reader with highlights & notes",
+        description: "Free study guide",
         icon: BookMarked,
         accent: "#2ec4b6",
       });
@@ -164,7 +165,7 @@ export function FeatureShortcuts({
             aria-disabled="true"
             title="Subscribe to continue studying"
             className="aee-feature-shortcut-card pointer-events-none cursor-not-allowed opacity-45"
-            data-tour={href.includes("/study-guide") ? "study-guide" : undefined}
+            data-tour={href.includes("study-guide") ? "study-guide" : undefined}
             style={{ "--feature-accent": accent } as CSSProperties}
           >
             <span className="aee-feature-shortcut-card-icon" aria-hidden>
@@ -180,7 +181,7 @@ export function FeatureShortcuts({
             key={href}
             href={href}
             className="aee-feature-shortcut-card"
-            data-tour={href.includes("/study-guide") ? "study-guide" : undefined}
+            data-tour={href.includes("study-guide") ? "study-guide" : undefined}
             onClick={onNavigate}
             style={{ "--feature-accent": accent } as CSSProperties}
           >

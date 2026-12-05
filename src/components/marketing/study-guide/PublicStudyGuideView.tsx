@@ -17,6 +17,7 @@ import {
   type PublicStudyGuide,
   type PublicStudyGuideId,
 } from "@/lib/study-guides/public-catalog";
+import { publicBoardLink } from "@/lib/seo/public-board-links";
 import { GUIDE_SEO, STEP_SEO, guideJsonLd, type GuideSeoCopy } from "@/lib/study-guides/seo-copy";
 import "@/styles/public-study-guide.css";
 
@@ -44,6 +45,7 @@ export function PublicStudyGuideView({
   minutesOverride?: number;
 }) {
   const seo = seoFor(guide, stepId);
+  const board = publicBoardLink(guide.id);
   const step = USMLE_PUBLIC_STEPS.find((item) => item.id === stepId);
   const canonicalPath = step?.path ?? guide.path;
   const description = step?.description ?? guide.description;
@@ -132,13 +134,13 @@ export function PublicStudyGuideView({
       <div className="psg-wrap">
         <p className="psg-lede">{seo.lede}</p>
 
-        <section className="psg-try" aria-label="Try a free question">
-          <h2>Try a free question</h2>
+        <section className="psg-try" aria-label={board.dailyLabel}>
+          <h2>{board.dailyLabel}</h2>
           <p>
             One free question for the {guide.boardLabel} is open today. The {seo.query} stays on this page either way.
           </p>
           <Link className="aee-flagship-cta aee-flagship-cta--primary" href={guide.dailyHref}>
-            Try a free question
+            {board.dailyLabel}
           </Link>
         </section>
 
@@ -158,7 +160,10 @@ export function PublicStudyGuideView({
             {PUBLIC_STUDY_GUIDE_TRIAL_LABEL}
           </Link>
           <Link className="psg-text-link" href={guide.dailyHref}>
-            Try a free question
+            {board.dailyLabel}
+          </Link>
+          <Link className="psg-text-link" href={guide.boardHref}>
+            {board.practiceLabel}
           </Link>
         </aside>
 
@@ -227,10 +232,10 @@ export function PublicStudyGuideView({
           <h2>Keep reading</h2>
           <ul>
             <li>
-              <Link href={guide.boardHref}>{guide.boardLabel}</Link>
+              <Link href={guide.boardHref}>{board.practiceLabel}</Link>
             </li>
             <li>
-              <Link href={guide.dailyHref}>Today&apos;s free question</Link>
+              <Link href={guide.dailyHref}>{board.dailyLabel}</Link>
             </li>
             <li>
               <Link href={guide.resourcePath}>{guide.resourceLabel}</Link>

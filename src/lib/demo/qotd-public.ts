@@ -95,6 +95,48 @@ export function qotdPath(exam: ExamSlug, dateIso?: string): string {
   return `/daily/${exam}`;
 }
 
+const STUDY_GUIDE_PATH: Partial<Record<ExamSlug, string>> = {
+  nclex: "/nclex-study-guide",
+  naplex: "/naplex-study-guide",
+  usmle: "/usmle-study-guide",
+  pance: "/pance-study-guide",
+  "aanp-fnp": "/aanp-fnp-study-guide",
+  "npte-pt": "/npte-pt-study-guide",
+};
+
+/** Public study guide for this board, or null when the board has no public book (MPJE). */
+export function qotdStudyGuidePath(exam: ExamSlug): string | null {
+  return STUDY_GUIDE_PATH[exam] ?? null;
+}
+
+/** Board hub for practice-question anchors. MPJE has no hub of its own. */
+export function qotdPracticePath(exam: ExamSlug): string | null {
+  if (exam === "mpje") return null;
+  return `/${exam}`;
+}
+
+function shiftIsoDate(iso: string, deltaDays: number): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  const utc = new Date(Date.UTC(year!, (month ?? 1) - 1, (day ?? 1) + deltaDays));
+  const y = utc.getUTCFullYear();
+  const m = String(utc.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(utc.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+/**
+ * Past question-of-the-day dates, newest first, not including today.
+ * Today is the evergreen /daily/{exam} URL. Listing it again would split that URL.
+ */
+export function recentQotdArchiveDates(days: number, now = new Date()): string[] {
+  const today = todayIsoCentral(now);
+  const dates: string[] = [];
+  for (let offset = 1; offset <= days; offset += 1) {
+    dates.push(shiftIsoDate(today, -offset));
+  }
+  return dates;
+}
+
 export function qotdAbsoluteUrl(exam: ExamSlug, dateIso: string): string {
   return `${getSiteUrl()}${qotdPath(exam, dateIso)}`;
 }

@@ -23,6 +23,7 @@ import {
   HOME_PRACTICE_HEADLINE,
 } from "@/lib/marketing/legal-copy";
 import { examMarketingPath, type ExamSeoKey } from "@/lib/seo/exam-config";
+import { publicBoardLinks } from "@/lib/seo/public-board-links";
 import { ROUTES } from "@/lib/routes";
 import { LandingCta } from "@/components/landing/LandingCta";
 import { WhyAnyExamEasy } from "@/components/marketing/WhyAnyExamEasy";
@@ -123,6 +124,25 @@ export function PublicHome({
           ))}
         </section>
       ) : null}
+
+      <section className="home-guides" aria-labelledby="home-guides-heading">
+        <h2 id="home-guides-heading">Study guides and a question of the day.</h2>
+        <p className="home-guides__lede">
+          Each board has free practice questions, a study guide you can read with no login, and one new question every day.
+        </p>
+        <ul className="home-guides__list">
+          {publicBoardLinks().map((board) => (
+            <li key={board.id} className="home-guides__row">
+              <span className="home-guides__board">{board.practiceLabel.replace(" practice questions", "")}</span>
+              <span className="home-guides__links">
+                <Link href={board.practiceHref}>{board.practiceLabel}</Link>
+                <Link href={board.guideHref}>{board.guideLabel}</Link>
+                <Link href={board.dailyHref}>{board.dailyLabel}</Link>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <WhyAnyExamEasy trialHref={LANDING_TRIAL_HREF} showQuotes={false} home />
 

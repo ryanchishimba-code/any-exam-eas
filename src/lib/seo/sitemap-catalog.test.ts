@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { recentQotdArchiveDates, todayIsoCentral } from "@/lib/demo/qotd-public";
+import { EXAM_SLUGS } from "@/lib/edtech/exams";
 import robots from "@/app/robots";
 import { exactRedirectSources } from "@/lib/seo/canonical-redirects";
 import {
@@ -15,6 +17,7 @@ import { contentUpdatedOn } from "@/lib/study-guides/content-updated";
 import { studyGuideChapterPaths } from "@/lib/study-guides/load-public-guide";
 import { PUBLIC_STUDY_GUIDE_LIST, USMLE_PUBLIC_STEPS } from "@/lib/study-guides/public-catalog";
 import { RESOURCE_ARTICLES } from "@/lib/seo/resources-content";
+import { indexNowPriorityUrls } from "@/lib/seo/indexnow";
 import {
   SITEMAP_IDS,
   allSitemapUrls,
@@ -204,6 +207,25 @@ describe("sitemap catalog", () => {
     expect(robots().host).toBe("https://www.anyexameasy.com");
   });
 
+  it("keeps today's question on /daily/{exam} and archives the previous 30 days", () => {
+    const today = todayIsoCentral(NOW);
+    const archives = recentQotdArchiveDates(30, NOW);
+    expect(archives).toHaveLength(30);
+    expect(archives[0]).not.toBe(today);
+    const paths = built.pages.map((url) => new URL(url.loc).pathname);
+    for (const exam of EXAM_SLUGS) {
+      expect(paths.filter((path) => path === `/daily/${exam}`)).toEqual([`/daily/${exam}`]);
+      expect(paths, exam).not.toContain(`/daily/${exam}/${today}`);
+      expect(paths, exam).toContain(`/daily/${exam}/${archives[0]}`);
+      expect(paths, exam).toContain(`/daily/${exam}/${archives[29]}`);
+      const archived = paths.filter((path) => path.startsWith(`/daily/${exam}/`));
+      for (const path of archived) {
+        const dated = built.pages.find((url) => new URL(url.loc).pathname === path);
+        expect(dated?.lastmod).toBe(path.split("/").at(-1));
+      }
+    }
+  });
+
   it("serves the study-guide sitemap at the .xml URL the index advertises", async () => {
     const { generateStaticParams } = await import("@/app/sitemap/[id]/route");
     const params = generateStaticParams().map((item) => item.id);
@@ -222,5 +244,10 @@ describe("llms.txt and IndexNow key", () => {
     expect(llms).not.toMatch(/uworld|archer|kaplan|rxprep/i);
     const keyFile = readFileSync(`public${INDEXNOW_KEY_PATH}`, "utf8").trim();
     expect(keyFile).toBe(INDEXNOW_KEY);
+    const ping = indexNowPriorityUrls();
+    expect(ping).toContain("https://www.anyexameasy.com/daily/pance");
+    expect(ping).toContain("https://www.anyexameasy.com/pance");
+    expect(ping).toContain("https://www.anyexameasy.com/pance-study-guide");
+    expect(ping.some((url) => url.includes("/nclex/study-guide"))).toBe(false);
   });
 });

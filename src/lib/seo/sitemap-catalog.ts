@@ -8,7 +8,7 @@ import {
   todayIsoCentral,
 } from "@/lib/crossword/schedule";
 import { EXAM_SLUGS } from "@/lib/edtech/exams";
-import { qotdPath } from "@/lib/demo/qotd-public";
+import { qotdPath, recentQotdArchiveDates } from "@/lib/demo/qotd-public";
 import { PANCE_STUDY_GUIDE_PATH, PANCE_STUDY_GUIDE_UPDATED } from "@/lib/pance-study-guide/public-guide";
 import { contentUpdatedOn } from "@/lib/study-guides/content-updated";
 import { studyGuideChapterPaths } from "@/lib/study-guides/load-public-guide";
@@ -89,7 +89,7 @@ export function buildSitemapGroups(input: {
     entry(crosswordHubPath(), today),
     ...EXAM_SLUGS.flatMap((exam) => [
       entry(qotdPath(exam), today),
-      entry(qotdPath(exam, today), today),
+      ...recentQotdArchiveDates(30, now).map((date) => entry(qotdPath(exam, date), date)),
     ]),
     ...CROSSWORD_BOARDS.flatMap((board) => [
       entry(crosswordBoardPath(board), today),

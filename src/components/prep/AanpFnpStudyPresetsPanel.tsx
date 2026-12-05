@@ -60,7 +60,7 @@ export function AanpFnpStudyPresetsPanel({ examSlug, formats = null }: Props) {
         <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
           {intro}{" "}
           <Link
-            href="/aanp-fnp/study-guide"
+            href="/aanp-fnp-study-guide"
             className="font-medium text-[var(--color-accent)] underline-offset-2 hover:underline"
           >
             Open the FNP Study Guide

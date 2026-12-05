@@ -96,7 +96,7 @@ const HUB_COPY: Record<HubExamKey, HubCopy> = {
     questionNoun: "PANCE questions",
     metaBoardLabel: HUB_META_LABEL.pance,
     metaDescription:
-      "PANCE question bank for the NCCPA blueprint used in 2026: vignettes, flashcards, a study guide, and timed exams. Cardiovascular is 11%. Try free.",
+      "PANCE practice questions with a rationale for every choice, written to the 2026 blueprint. Vignettes, a free study guide, and timed exams. Try free questions.",
     keywords: [
       "PANCE practice questions",
       "PANCE qbank",
@@ -111,7 +111,7 @@ const HUB_COPY: Record<HubExamKey, HubCopy> = {
     questionNoun: "AANP FNP questions",
     metaBoardLabel: HUB_META_LABEL["aanp-fnp"],
     metaDescription:
-      "AANP FNP practice questions across the lifespan: family nurse practitioner vignettes, flashcards, a study guide and timed exams. Start with free questions.",
+      "AANP FNP practice questions with a rationale for every choice, across the lifespan. Vignettes, a free study guide, and timed exams. Start with free questions.",
     keywords: [
       "AANP FNP practice questions",
       "FNP certification prep",
@@ -181,13 +181,13 @@ function hubFaqs(
   if (examKey === "aanp-fnp") {
     base.push({
       question: "Is there an FNP study guide?",
-      answer: "Yes. Blueprint-aligned study guide chapters are included with Pro.",
+      answer: "Yes. The FNP study guide is free to read, with no login. Practice questions open on a free trial.",
     });
   }
   if (examKey === "pance") {
     base.push({
       question: "Is there a PANCE study guide?",
-      answer: "Yes. Blueprint-aligned study guide chapters are included with Pro.",
+      answer: "Yes. The PANCE study guide is free to read, with no login. Practice questions open on a free trial.",
     });
   }
   return base.slice(0, 5);

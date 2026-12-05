@@ -543,7 +543,70 @@
   background: var(--home-mist);
 }
 
+.home-guides {
+  padding: 3.5rem 1.25rem 1rem;
+  text-align: center;
+}
+
+.home-guides h2 {
+  max-width: 16em;
+}
+
+.home-guides__lede {
+  margin: 0.85rem auto 0;
+  max-width: 36rem;
+  color: var(--home-muted);
+  line-height: 1.55;
+}
+
+.home-guides__list {
+  list-style: none;
+  margin: 1.5rem auto 0;
+  padding: 0;
+  max-width: 44rem;
+  text-align: left;
+}
+
+.home-guides__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--home-ink) 12%, transparent);
+}
+
+.home-guides__board {
+  flex: 0 0 7.5rem;
+  font-weight: 650;
+  color: var(--home-navy);
+}
+
+.home-guides__links {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+}
+
+.home-guides__links a {
+  color: var(--home-teal);
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+
+.home-guides__links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .home-guides__board {
+    flex-basis: 100%;
+  }
+}
+
 .home-section h2,
+.home-guides h2,
 .home-close h2,
 .home-quote h2 {
   margin: 0 auto;

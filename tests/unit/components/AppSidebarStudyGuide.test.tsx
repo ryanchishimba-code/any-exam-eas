@@ -69,7 +69,7 @@ describe("Study Guide in Study Tools", () => {
     renderFor("naplex");
     const link = studyGuideLink();
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute("href", "/naplex/study-guide");
+    expect(link).toHaveAttribute("href", "/naplex-study-guide");
   });
 
   it("links Video Quick Bites to its own page and hides it for other exams", () => {
@@ -106,21 +106,21 @@ describe("Study Guide in Study Tools", () => {
     renderFor("nclex");
     const link = studyGuideLink();
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute("href", "/nclex/study-guide");
+    expect(link).toHaveAttribute("href", "/nclex-study-guide");
   });
 
   it("shows for an AANP FNP learner and points at the FNP book", () => {
     renderFor("aanp-fnp");
     const link = studyGuideLink();
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute("href", "/aanp-fnp/study-guide");
+    expect(link).toHaveAttribute("href", "/aanp-fnp-study-guide");
   });
 
   it("shows for a PANCE learner and points at the PANCE book", () => {
     renderFor("pance");
     const link = studyGuideLink();
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute("href", "/pance/study-guide");
+    expect(link).toHaveAttribute("href", "/pance-study-guide");
   });
 
   it("stays under the Study Tools heading", () => {

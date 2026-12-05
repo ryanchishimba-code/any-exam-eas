@@ -672,3 +672,27 @@ html:has(.psg) {
     line-height: 1.3;
   }
 }
+
+.psg-crumbs {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.psg-crumbs a {
+  color: #0f766e;
+  font-weight: 650;
+}
+
+.psg-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.psg-related a {
+  color: #0f766e;
+  font-weight: 650;
+}

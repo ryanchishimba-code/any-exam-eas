@@ -68,9 +68,9 @@ export const PUBLIC_STUDY_GUIDES: Record<PublicStudyGuideId, PublicStudyGuide> =
   pance: {
     id: "pance",
     path: "/pance-study-guide",
-    title: "PANCE Study Guide: 2026 NCCPA Blueprint | AnyExamEasy",
+    title: "PANCE Study Guide: Free 2026 Topic List | AnyExamEasy",
     description:
-      "Free PANCE study guide for the NCCPA blueprint: 300 questions in five blocks, a $550 application fee, passing score 350, and study plans. Independent of NCCPA.",
+      "Free PANCE study guide and 2026 blueprint topic list: cardiovascular, pulmonary, and the other content areas. Read it with no login. Independent of NCCPA.",
     boardLabel: "physician assistant boards",
     boardHref: "/pance",
     resourcePath: "/resources/pance-study-guide-nccpa-blueprint",
@@ -140,6 +140,14 @@ export const PUBLIC_STUDY_GUIDE_LIST = Object.values(PUBLIC_STUDY_GUIDES);
 
 export function publicStudyGuide(id: PublicStudyGuideId): PublicStudyGuide {
   return PUBLIC_STUDY_GUIDES[id];
+}
+
+/** Public canonical path for a board that has a free study guide. */
+export function publicGuidePathForExam(exam: string): string | undefined {
+  if (exam in PUBLIC_STUDY_GUIDES) {
+    return PUBLIC_STUDY_GUIDES[exam as PublicStudyGuideId].path;
+  }
+  return undefined;
 }
 
 export const USMLE_PUBLIC_STEPS = [

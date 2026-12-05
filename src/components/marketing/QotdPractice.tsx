@@ -18,7 +18,9 @@ import {
   formatQotdDisplayDate,
   qotdEntityId,
   qotdPath,
+  qotdPracticePath,
   qotdShareCaption,
+  qotdStudyGuidePath,
 } from "@/lib/demo/qotd-public";
 import { revealQotdAnswer } from "@/lib/demo/qotd-reveal";
 import { EXAM_CATALOG, EXAM_SLUGS } from "@/lib/edtech/exams";
@@ -67,6 +69,8 @@ export function QotdPractice({
     }
   }
   const examName = EXAM_CATALOG[item.examSlug]?.shortName ?? item.examLabel;
+  const practicePath = qotdPracticePath(item.examSlug);
+  const guidePath = qotdStudyGuidePath(item.examSlug);
 
   return (
     <div className="aee-qotd">
@@ -83,11 +87,11 @@ export function QotdPractice({
           >
             {item.examLabel}
           </span>{" "}
-          practice question
+          question of the day
         </h1>
         <p className="aee-qotd__date">{formatQotdDisplayDate(dateIso)}</p>
         <p className="aee-qotd__lede">
-          Answer free — no account needed. Then try the full {examName} bank.
+          One free {examName} practice question. No account needed.
         </p>
       </header>
 
@@ -199,13 +203,28 @@ export function QotdPractice({
           <p className="aee-qotd__cta-meta">{formatPricingCheckoutTrialOffer()}</p>
         </div>
       )}
-      <Link
-        href={examMarketingHref(item.examSlug)}
-        prefetch={false}
-        className="aee-qotd__secondary aee-qotd__secondary--block"
-      >
-        Explore {examName} prep →
-      </Link>
+      {practicePath ? (
+        <Link
+          href={practicePath}
+          prefetch={false}
+          className="aee-qotd__secondary aee-qotd__secondary--block"
+        >
+          {examName} practice questions
+        </Link>
+      ) : (
+        <Link
+          href={examMarketingHref(item.examSlug)}
+          prefetch={false}
+          className="aee-qotd__secondary aee-qotd__secondary--block"
+        >
+          Explore {examName} prep →
+        </Link>
+      )}
+      {guidePath ? (
+        <Link href={guidePath} prefetch={false} className="aee-qotd__secondary aee-qotd__secondary--block">
+          {examName} study guide
+        </Link>
+      ) : null}
       {isFreePracticeBoardSlug(item.examSlug) ? <FreePracticeLink board={item.examSlug} /> : null}
 
       <div className="aee-qotd__share">
@@ -224,7 +243,7 @@ export function QotdPractice({
           {EXAM_SLUGS.filter((s) => s !== item.examSlug).map((slug: ExamSlug) => (
             <li key={slug}>
               <Link href={qotdPath(slug)} prefetch={false} className="aee-qotd__more-link">
-                {EXAM_CATALOG[slug].shortName}
+                {EXAM_CATALOG[slug].shortName} question of the day
               </Link>
             </li>
           ))}

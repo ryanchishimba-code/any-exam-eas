@@ -58,7 +58,7 @@ function buildFreeGuidesJsonLd() {
     "@type": "CollectionPage",
     name: "Free board tools and premium reference books",
     url: absoluteUrl(ROUTES.freeGuides),
-    description: `Free toolkit tools and board hubs from ${SITE_NAME}. Reference books are not a free preview.`,
+    description: `Free study guides, drug cards, anatomy, and board hubs from ${SITE_NAME}. Highlights save on a trial.`,
   };
 }
 
@@ -83,8 +83,8 @@ export default async function FreeGuidesPage() {
               Start with the free tools.
             </h1>
             <p className="apple-subhead mx-auto mt-6 max-w-xl text-[var(--color-ink)]">
-              Drug cards, anatomy, and six board hubs are open. Reference books — with
-              bookmarks and highlights — open on a {TRIAL_DAYS}-day free trial, then Pro
+              Drug cards, anatomy, six board hubs, and the study guides are free to read.
+              Bookmarks and highlights save on a {TRIAL_DAYS}-day free trial, then Pro
               at {formatMonthlyPrice("pro")}/mo.
               {questionTotal
                 ? ` ${questionTotal.includes("including") ? questionTotal : `${questionTotal} active questions across six boards`}.`
@@ -115,8 +115,7 @@ export default async function FreeGuidesPage() {
               Reference books
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-[var(--color-ink-muted)]">
-              The study guide is included with the 5-day free trial. Bookmarks and highlights save
-              on the trial or Pro plan.
+              Read each study guide with no login. Bookmarks and highlights save on the trial or Pro plan.
             </p>
             <ul className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4" role="list">
               {studyGuideOfferCards().map((item) => (
@@ -130,8 +129,14 @@ export default async function FreeGuidesPage() {
                     </p>
                     <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
                       <Link
-                        href={item.trialHref}
+                        href={item.readHref}
                         className="text-sm font-semibold text-[var(--color-accent)] hover:underline"
+                      >
+                        {item.readLabel}
+                      </Link>
+                      <Link
+                        href={item.trialHref}
+                        className="text-sm font-semibold text-[var(--color-ink)] hover:underline"
                       >
                         Start {formatTrialLabel()}
                       </Link>
@@ -202,7 +207,7 @@ export default async function FreeGuidesPage() {
                     href={examMarketingPath(key)}
                     className="block rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-6 py-5 text-lg font-bold text-[var(--color-ink)] transition hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)]"
                   >
-                    {label} prep →
+                    {label} practice questions
                   </Link>
                 </li>
               ))}
