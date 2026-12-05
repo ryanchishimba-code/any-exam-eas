@@ -34,8 +34,14 @@ export function QuestionIssueFooter({ onReportIssue, report, tone = "default", h
     <div className="mt-4 flex flex-col gap-3 border-t border-black/[0.06] pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.08]">
       <div className="min-w-0">
         <p className={`text-xs leading-relaxed ${muted}`}>
-          <Link href={ROUTES.howQuestionsAreReviewed} className={`font-semibold ${link}`}>
+          <Link
+            href={ROUTES.howQuestionsAreReviewed}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`font-semibold ${link}`}
+          >
             How questions are reviewed
+            <span className="sr-only"> (opens in a new tab)</span>
           </Link>
           {hasSources ? (
             <>

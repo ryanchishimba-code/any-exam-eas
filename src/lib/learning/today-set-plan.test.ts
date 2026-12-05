@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { prisma } from "@/lib/prisma";
+import { mergeStoredTodaySet } from "@/lib/learning/today-set";
 import {
   invalidateTodayServedCache,
   loadServedTodaySet,
   loadTodaySetPreview,
 } from "@/lib/learning/today-set-plan";
+import type { StudyUsageSnapshot } from "@/lib/study/usage-limits";
 
 const state = vi.hoisted(() => ({
   windowCall: 0,
@@ -99,6 +101,7 @@ describe("dashboard mix line and the served set", () => {
     state.windowCall = 0;
     state.shortWindow = false;
     state.dropFirstNew = false;
+    vi.mocked(prisma.userPreference.findUnique).mockResolvedValue({ metadata: null } as never);
     await invalidateTodayServedCache("student", "nursing", now);
   });
 
@@ -106,6 +109,8 @@ describe("dashboard mix line and the served set", () => {
     const { preview, served } = await dashboardAndServed();
 
     expect(preview.mixLine).toBe("15 to review · 10 new");
+    expect(preview.questionsDone).toBe(15);
+    expect(preview.size).toBe(25);
     expect(preview.mixLine).toBe(served.mix.mixLine);
     expect(preview.reviewCount).toBe(served.mix.reviewCount);
     expect(preview.newCount).toBe(served.mix.newCount);
@@ -166,5 +171,36 @@ describe("dashboard mix line and the served set", () => {
     expect(preview.mixLine).toBe("15 to review · 10 new");
     expect(preview.mixLine).toBe(served.mix.mixLine);
     expect(served.mix.newCount).toBe(10);
+  });
+
+  it("keeps the assigned mix and counts answered set items after the allowance is gone", async () => {
+    const metadata = JSON.stringify(
+      mergeStoredTodaySet(null, "nursing", {
+        date: "2026-09-25",
+        timeZone: "America/Chicago",
+        requestedSize: 25,
+        reviewIncorrectIds: openIds.slice(0, 5),
+        spacedReviewIds: [],
+        newIds: newIds.slice(0, 20),
+      })
+    );
+    vi.mocked(prisma.userPreference.findUnique).mockResolvedValue({ metadata } as never);
+    const preview = await loadTodaySetPreview({
+      userId: "student",
+      examSlug: "nclex",
+      fieldId: "nursing",
+      questionsDone: 64,
+      timeZone: "America/Chicago",
+      now,
+      usage: {
+        remainingToday: null,
+        remainingTrialTotal: 0,
+      } as StudyUsageSnapshot,
+    });
+
+    expect(preview.mixLine).toBe("5 to review · 20 new");
+    expect(preview.size).toBe(25);
+    expect(preview.questionsDone).toBe(5);
+    expect(preview.empty).toBe(false);
   });
 });

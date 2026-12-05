@@ -77,7 +77,9 @@ import {
   type MpjeVariant,
 } from "@/lib/mpje/config";
 import { parseOptionalMpjeStateParam } from "@/lib/mpje/validators";
-import type { AdaptiveSessionMeta, RawQuestionInput } from "@/lib/questions/types";
+import type { AdaptiveSessionMeta, RawQuestionInput, StudyQuestion, StudySessionState } from "@/lib/questions/types";
+import { servedQuestionToRaw, type ServedQuestion } from "@/lib/questions/served-question";
+import { clearPinnedStudySession, loadSessionLocally, STUDY_SESSION_QUERY } from "@/lib/questions/storage";
 import type { ExamQuestion } from "@/lib/ai";
 import { Button } from "@/components/ui/Button";
 import { InlineError } from "@/components/ui/StatusMessage";
@@ -452,6 +454,12 @@ export function StudyBankPractice({
   const [launchBlock, setLaunchBlock] = useState<string | null>(null);
   const [upgradeHref, setUpgradeHref] = useState<string | null>(null);
   const [questions, setQuestions] = useState<RawQuestionInput[] | null>(null);
+  const sessionParam = searchParams.get(STUDY_SESSION_QUERY);
+  const [heldSession, setHeldSession] = useState<{
+    session: StudySessionState;
+    questions: StudyQuestion[];
+  } | null>(null);
+  const [heldChecked, setHeldChecked] = useState(() => !searchParams.get(STUDY_SESSION_QUERY));
   const [clinicalSession, setClinicalSession] = useState<ClinicalSessionPayload | null>(null);
   const [sessionEpoch, setSessionEpoch] = useState(0);
   const autostartRequested = searchParams.get("autostart") === "1";
@@ -485,6 +493,22 @@ export function StudyBankPractice({
     return resolveFieldId(field);
   }, [field, fieldParam]);
 
+  useEffect(() => {
+    if (!sessionParam) {
+      setHeldSession(null);
+      setHeldChecked(true);
+      return;
+    }
+    const saved = loadSessionLocally(sessionParam);
+    const savedField = saved?.session.field ?? "";
+    const savedMeta = savedField ? (getFieldMeta(savedField) ?? getFieldMetaById(savedField)) : undefined;
+    const sameBoard =
+      Boolean(saved && saved.questions.length > 0) &&
+      (savedField === field || savedMeta?.id === fieldId || savedMeta?.label === field);
+    setHeldSession(sameBoard && saved ? saved : null);
+    setHeldChecked(true);
+  }, [sessionParam, field, fieldId]);
+
   const initialTopicPracticeInventory: TopicPracticeInventoryClient | null =
     initialTopicPracticePoolCount != null && initialTopicPracticeFormats
       ? { poolCount: initialTopicPracticePoolCount, formats: initialTopicPracticeFormats }
@@ -515,6 +539,9 @@ export function StudyBankPractice({
 
   const resetPracticeSession = useCallback(() => {
     fetchGenerationRef.current += 1;
+    clearPinnedStudySession(sessionParam);
+    setHeldSession(null);
+    setHeldChecked(true);
     setQuestions(null);
     setClinicalSession(null);
     setAdaptiveMeta(null);
@@ -527,7 +554,7 @@ export function StudyBankPractice({
     setSessionEpoch((epoch) => epoch + 1);
     autostartAttempted.current = false;
     zeroPoolFallbackAppliedRef.current = false;
-  }, []);
+  }, [sessionParam]);
 
   useExamFieldSessionReset(examScopeKey, resetPracticeSession);
 
@@ -1595,33 +1622,14 @@ export function StudyBankPractice({
       if (useDailySet) {
         const stashed = takeDailySet(fieldId);
         if (stashed) {
-          const prepared = stashed.questions as {
-            stem?: string;
-            question?: string;
-            options?: string[];
-            correctAnswers?: string[];
-            correctAnswer?: string;
-            explanation?: string;
-            subjectId?: string;
-            bankItemId?: string;
-            id?: string;
-            type?: string;
-            vignette?: string;
-            tags?: string[];
-          }[];
-          const raw: RawQuestionInput[] = prepared.map((q, i) => ({
-            id: i + 1,
-            question: q.question || q.stem || "",
-            options: q.options ?? [],
-            correctAnswer: q.correctAnswer || (q.correctAnswers ?? []).join(", "),
-            explanation: q.explanation ?? "",
-            field,
-            subjectId: q.subjectId ?? MIXED_SUBJECT_ID,
-            bankItemId: q.bankItemId ?? stashed.bankItemIds[i] ?? q.id,
-            type: (q.type as RawQuestionInput["type"]) ?? "multiple_choice",
-            vignette: q.vignette,
-            tags: q.tags,
-          }));
+          const prepared = stashed.questions as ServedQuestion[];
+          const raw: RawQuestionInput[] = prepared.map((q, i) =>
+            servedQuestionToRaw(q, i, {
+              field,
+              subjectId: q.subjectId ?? MIXED_SUBJECT_ID,
+              bankItemId: q.bankItemId ?? stashed.bankItemIds[i],
+            })
+          );
           setAdaptiveMeta({
             sessionRationale:
               typeof stashed.mixLine === "string" && stashed.mixLine
@@ -1645,37 +1653,17 @@ export function StudyBankPractice({
           setUpgradeHref(typeof data.upgradeUrl === "string" ? data.upgradeUrl : null);
           throw new Error(studyLimitMessage(data) || data.error || "Could not build today's set");
         }
-        type DailyQ = {
-          stem?: string;
-          question?: string;
-          options?: string[];
-          correctAnswers?: string[];
-          correctAnswer?: string;
-          explanation?: string;
-          subjectId?: string;
-          bankItemId?: string;
-          id?: string;
-          type?: string;
-          vignette?: string;
-          tags?: string[];
-        };
-        const prepared = (data.questions as DailyQ[] | undefined) ?? [];
+        const prepared = (data.questions as ServedQuestion[] | undefined) ?? [];
         if (prepared.length === 0) {
           throw new Error(data.error || "No questions ready for this board yet.");
         }
-        const raw: RawQuestionInput[] = prepared.map((q, i) => ({
-          id: i + 1,
-          question: q.question || q.stem || "",
-          options: q.options ?? [],
-          correctAnswer: q.correctAnswer || (q.correctAnswers ?? []).join(", "),
-          explanation: q.explanation ?? "",
-          field,
-          subjectId: q.subjectId ?? MIXED_SUBJECT_ID,
-          bankItemId: q.bankItemId ?? (data.bankItemIds as string[] | undefined)?.[i] ?? q.id,
-          type: (q.type as RawQuestionInput["type"]) ?? "multiple_choice",
-          vignette: q.vignette,
-          tags: q.tags,
-        }));
+        const raw: RawQuestionInput[] = prepared.map((q, i) =>
+          servedQuestionToRaw(q, i, {
+            field,
+            subjectId: q.subjectId ?? MIXED_SUBJECT_ID,
+            bankItemId: q.bankItemId ?? (data.bankItemIds as string[] | undefined)?.[i],
+          })
+        );
         setAdaptiveMeta({
           sessionRationale:
             typeof data.mixLine === "string" && data.mixLine
@@ -1713,35 +1701,17 @@ export function StudyBankPractice({
             studyLimitMessage(data) || data.error || "Could not build Today set"
           );
         }
-        type TodayQ = {
-          id: string;
-          stem: string;
-          options: string[];
-          correctAnswers: string[];
-          explanation: string;
-          subjectId?: string;
-          bankItemId?: string;
-          type?: string;
-          vignette?: string;
-          tags?: string[];
-        };
-        const prepared = (data.questions as TodayQ[] | undefined) ?? [];
+        const prepared = (data.questions as ServedQuestion[] | undefined) ?? [];
         if (prepared.length === 0) {
           throw new Error("No questions available for Today yet.");
         }
-        const raw: RawQuestionInput[] = prepared.map((q, i) => ({
-          id: i + 1,
-          question: q.stem,
-          options: q.options,
-          correctAnswer: (q.correctAnswers ?? []).join(", "),
-          explanation: q.explanation,
-          field,
-          subjectId: q.subjectId ?? MIXED_SUBJECT_ID,
-          bankItemId: q.bankItemId ?? q.id,
-          type: (q.type as RawQuestionInput["type"]) ?? "multiple_choice",
-          vignette: q.vignette,
-          tags: q.tags,
-        }));
+        const raw: RawQuestionInput[] = prepared.map((q, i) =>
+          servedQuestionToRaw(q, i, {
+            field,
+            subjectId: q.subjectId ?? MIXED_SUBJECT_ID,
+            bankItemId: q.bankItemId ?? (typeof q.id === "string" ? q.id : undefined),
+          })
+        );
         setAdaptiveMeta({
           sessionRationale:
             todayExamSlug === "naplex"
@@ -2365,6 +2335,37 @@ export function StudyBankPractice({
         className={cn(qbUi.page, onQuestionBank ? "mt-0 scroll-mt-20" : "mt-8 scroll-mt-24")}
       >
         <QuestionSessionSkeleton />
+      </div>
+    );
+  }
+
+  if (!questions && sessionParam && !heldChecked) {
+    return (
+      <div
+        id="practice-launcher"
+        className={cn(qbUi.page, onQuestionBank ? "mt-0 scroll-mt-20" : "mt-8 scroll-mt-24")}
+      >
+        <QuestionSessionSkeleton />
+      </div>
+    );
+  }
+
+  if (!questions && heldSession) {
+    return (
+      <div className="space-y-4">
+        <StudySessionPlayer
+          key={heldSession.session.sessionId}
+          field={heldSession.session.field || field}
+          subjectId={heldSession.session.subjectId}
+          questions={[]}
+          resume={heldSession}
+          sourceType="bank"
+          mode={heldSession.session.mode}
+          practiceFormat={heldSession.session.practiceFormat}
+          reviewQueue={heldSession.session.mode === "review_incorrect"}
+          title={heldSession.session.adaptiveMeta?.todaySet ? "Today's set" : "Question bank"}
+          adaptiveMeta={heldSession.session.adaptiveMeta}
+        />
       </div>
     );
   }
