@@ -91,7 +91,7 @@ function UsmleGlance() {
 function PanceGlance() {
   const cite = PANCE_OUTLINE_SOURCE.replace(/^Source:\s*/, "").split(" (")[0];
   return (
-    <section className="bl-glance" aria-labelledby="glance-heading">
+    <section className="bl-glance bl-glance--fit" aria-labelledby="glance-heading">
       <p className="bl-glance__kicker">Five blocks of 60</p>
       <h2 id="glance-heading">About five hours</h2>
       <GlanceBars

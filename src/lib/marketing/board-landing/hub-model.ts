@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { TRIAL_DAYS } from "@/lib/billing-config";
 import {
-  formatBoardQuestionSentence,
   formatSeparatePublishedCatalog,
   formatRoundedDownQuestionCount,
   servedQuestionCount,
@@ -150,7 +149,7 @@ function hubFaqs(
   const boardLabel = boardLandingBreadcrumbName(examKey);
   const price = formatMonthlyPrice("pro");
   const howMany = units
-    ? `The live bank currently serves ${formatBoardQuestionSentence(units)} for ${boardLabel}. ${formatSeparatePublishedCatalog(units)}`.trim()
+    ? `The live ${boardLabel} bank currently serves ${formatRoundedDownQuestionCount(servedQuestionCount(units))} questions. ${formatSeparatePublishedCatalog(units)}`.trim()
     : "We show the live total on this page when the bank lookup succeeds; we do not guess a number.";
   const base = [
     {

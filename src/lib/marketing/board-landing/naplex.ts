@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { TRIAL_DAYS, TRIAL_LIFETIME_QUESTIONS } from "@/lib/billing-config";
 import {
-  formatBoardQuestionSentence,
   formatExactQuestionCount,
   formatRoundedDownQuestionCount,
   servedQuestionCount,
@@ -134,7 +133,7 @@ function liveUnits(units: BoardQuestionUnits | null, degraded: boolean): BoardQu
 function naplexFaqs(units: BoardQuestionUnits | null): { question: string; answer: string }[] {
   const price = formatMonthlyPrice("pro");
   const howMany = units
-    ? `AnyExamEasy currently serves ${formatBoardQuestionSentence(units)} for NAPLEX. That total is the live scored bank, not a rounded marketing claim.`
+    ? `The live NAPLEX bank currently serves ${formatRoundedDownQuestionCount(servedQuestionCount(units))} questions. The figure is that total, floored to the hundred.`
     : "The live NAPLEX question count is shown on this page when the bank lookup succeeds. We do not publish a guessed total.";
   const domains = NAPLEX_CONTENT_OUTLINE.map((domain) => `${domain.label} (${domain.weightLabel})`).join("; ");
   return [
