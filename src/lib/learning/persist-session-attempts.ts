@@ -1,3 +1,6 @@
+import { CONVERSION_EVENTS } from "@/lib/analytics/conversion-types";
+import { scheduleAnalyticsWrite } from "@/lib/analytics/event-writer";
+import { recordConversionOnce } from "@/lib/analytics/record-once";
 import { canonicalStoredQuestionKey } from "@/lib/assessment/serve";
 import { resolveQuestionBankFieldId } from "@/lib/edtech/question-bank-scope";
 import { prisma } from "@/lib/prisma";
@@ -142,6 +145,13 @@ export async function persistCompletedSessionAttempts(params: {
       continue;
     }
     newlySaved += 1;
+    scheduleAnalyticsWrite(async () => {
+      await recordConversionOnce({
+        userId: params.userId,
+        eventName: CONVERSION_EVENTS.FIRST_QUESTION,
+        properties: { field_id: fieldId },
+      });
+    });
     try {
       const cellResult = await recordUniformCellAttempt(input);
       if (!cellResult.ok) {

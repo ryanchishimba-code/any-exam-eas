@@ -1,15 +1,28 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import {
   FIRST_TOUCH_COOKIE,
   FUNNEL_EVENT_COOKIE,
+  attributionFromRefererHeader,
   decodeFirstTouch,
+  mergeFirstTouch,
+  readFirstTouchFromCookieHeader,
   type FirstTouchAttribution,
 } from "@/lib/marketing/first-touch";
 
 export async function readFirstTouchFromAuthCookies(): Promise<FirstTouchAttribution> {
   try {
-    const jar = await cookies();
-    return decodeFirstTouch(jar.get(FIRST_TOUCH_COOKIE)?.value);
+    const headerList = await headers();
+    const fromHeader = mergeFirstTouch(
+      readFirstTouchFromCookieHeader(headerList.get("cookie")),
+      attributionFromRefererHeader(headerList.get("referer"))
+    );
+    try {
+      const jar = await cookies();
+      const fromJar = decodeFirstTouch(jar.get(FIRST_TOUCH_COOKIE)?.value);
+      return mergeFirstTouch(fromJar, fromHeader);
+    } catch {
+      return fromHeader;
+    }
   } catch {
     return {};
   }

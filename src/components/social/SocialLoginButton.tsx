@@ -5,6 +5,7 @@ import { signIn } from "next-auth/react";
 import { Button } from "@/components/ui/Button";
 import { parseBoardSlug, stampBoardIntentFromLocation } from "@/lib/auth/board-intent";
 import { DEFAULT_AUTH_CALLBACK, loginCompleteUrl, sanitizeCallbackUrl } from "@/lib/client/auth-routes";
+import { stampFirstTouchFromLocation } from "@/lib/marketing/first-touch-client";
 
 /**
  * Reusable OAuth sign-in button. Currently wired for LinkedIn; Google keeps its
@@ -55,6 +56,7 @@ export function SocialLoginButton({
       className={`w-full gap-2.5 ${large ? "!py-3.5 !text-base" : ""} ${className}`}
       onClick={() => {
         onClick?.();
+        stampFirstTouchFromLocation();
         setLoading(true);
         const carried = stampBoardIntentFromLocation() ?? parseBoardSlug(board);
         void signIn(provider, {

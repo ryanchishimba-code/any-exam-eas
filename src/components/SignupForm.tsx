@@ -50,7 +50,7 @@ import {
 } from "@/lib/analytics/vercel-funnel";
 import { isAppleAuthButtonEnabled, isGoogleAuthButtonEnabled } from "@/lib/auth/oauth-buttons";
 import { stampSignupConsentCookie } from "@/lib/legal/signup-consent-cookie";
-import { readClientFirstTouch } from "@/lib/marketing/first-touch-client";
+import { captureFirstTouch, readClientFirstTouch } from "@/lib/marketing/first-touch-client";
 import { mergeFirstTouch } from "@/lib/marketing/first-touch";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -216,6 +216,7 @@ export function SignupForm({
       const trimmedLast = trialOneScreen ? "" : lastName.trim();
       const trimmedEmail = email.trim();
       const fullName = [trimmedFirst, trimmedLast].filter(Boolean).join(" ");
+      captureFirstTouch(window.location.href, document.referrer);
       const touch = mergeFirstTouch(readClientFirstTouch(), {
         utmSource: attribution?.utmSource,
         utmMedium: attribution?.utmMedium,
@@ -301,6 +302,7 @@ export function SignupForm({
       } else if (plan === "subscribe") {
         window.location.href = subscribeCheckoutPath;
       } else if (examSlug) {
+        analytics.trialStarted({ plan_type: "trial" }, { persist: false });
         window.location.href = signupTrialDestination(examSlug);
       } else {
         markTrialWelcomePending(TRIAL_DAYS);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   attributionColumns,
+  attributionFromRefererHeader,
   decodeFirstTouch,
   encodeFirstTouch,
   externalReferrer,
@@ -33,6 +34,38 @@ describe("first-touch attribution", () => {
         utmCampaign: "spring",
       })
     ).toEqual(stored);
+  });
+
+  it("fills campaign tags when the first visit only had a referrer", () => {
+    expect(
+      mergeFirstTouch(
+        { referrer: "https://www.google.com/" },
+        { utmSource: "daily", utmMedium: "qotd", utmCampaign: "free_trial" }
+      )
+    ).toEqual({
+      utmSource: "daily",
+      utmMedium: "qotd",
+      utmCampaign: "free_trial",
+      referrer: "https://www.google.com/",
+    });
+  });
+
+  it("reads a cookie whose separators were percent-encoded", () => {
+    const encoded = encodeURIComponent(encodeFirstTouch({ utmSource: "google", utmMedium: "cpc" }));
+    expect(decodeFirstTouch(encoded)).toMatchObject({ utmSource: "google", utmMedium: "cpc" });
+  });
+
+  it("reads campaign tags from the signup page referer", () => {
+    expect(
+      attributionFromRefererHeader(
+        "https://www.anyexameasy.com/signup?plan=trial&utm_source=daily&utm_medium=qotd&utm_campaign=free_trial"
+      )
+    ).toEqual({
+      utmSource: "daily",
+      utmMedium: "qotd",
+      utmCampaign: "free_trial",
+    });
+    expect(attributionFromRefererHeader("not a url")).toEqual({});
   });
 
   it("reads the first-party cookie and drops same-site referrers", () => {

@@ -104,6 +104,18 @@ export function planHasQuestionAccessLimits(plan: StudyUsagePlan): boolean {
  * upgrade screen. `short` means this session would pass the cap but questions remain.
  * Trial callers serve that remainder. Free callers still refuse the request.
  */
+/** True only on the serve that moves a user from below the cap to the cap or past it. */
+export function crossedQuestionCap(usedAfter: number, justServed: number, limit: number): boolean {
+  if (!Number.isFinite(usedAfter) || !Number.isFinite(justServed) || !Number.isFinite(limit)) {
+    return false;
+  }
+  const served = Math.floor(justServed);
+  const cap = Math.floor(limit);
+  const after = Math.floor(usedAfter);
+  if (served <= 0 || cap <= 0) return false;
+  return after - served < cap && after >= cap;
+}
+
 export function trialLifetimeCapDecision(
   used: number,
   requested: number,

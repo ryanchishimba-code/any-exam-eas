@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { ReportClientError } from "@/components/analytics/ReportClientError";
 import { hardReloadAfterStaleChunk } from "@/lib/client/stale-chunk-recovery";
 
 export default function GlobalError({
@@ -16,6 +17,7 @@ export default function GlobalError({
 
   return (
     <div className="mx-auto flex min-h-[50vh] max-w-lg flex-col items-center justify-center px-6 text-center">
+      <ReportClientError error={error} />
       <h1 className="text-xl font-semibold text-slate-900">Something went wrong</h1>
       <p className="mt-2 text-sm text-slate-600">
         Try refreshing the page. If you just deployed, a hard refresh clears stale cached files.

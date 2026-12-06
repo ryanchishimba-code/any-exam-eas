@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
-import { TRIAL_DAYS } from "@/lib/billing-config";
+import { TRIAL_DAYS, TRIAL_LIFETIME_QUESTIONS } from "@/lib/billing-config";
 import { trialUpgradeCheckoutHref } from "@/lib/dashboard/upgrade-banner";
 import type { UserAccess } from "@/lib/access-control";
 import { prisma } from "@/lib/prisma";
+import { CONVERSION_EVENTS } from "@/lib/analytics/conversion-types";
 import { logActivity } from "@/lib/analytics/events";
+import { scheduleAnalyticsWrite } from "@/lib/analytics/event-writer";
+import { recordConversionOnce } from "@/lib/analytics/record-once";
 import {
   clampStudySessionSize,
+  crossedQuestionCap,
   MOCK_EXAM_MIN_QUESTIONS,
   planHasQuestionAccessLimits,
   resolveStudyUsagePlan,
@@ -630,6 +634,17 @@ export async function checkMockExamStart(input: {
   });
 }
 
+async function noteTrialCapHit(userId: string, justServed: number): Promise<void> {
+  const since = await trialPeriodStart(userId);
+  const used = await countQuestionsServedSince(userId, since);
+  if (!crossedQuestionCap(used, justServed, TRIAL_LIFETIME_QUESTIONS)) return;
+  await recordConversionOnce({
+    userId,
+    eventName: CONVERSION_EVENTS.CAP_HIT,
+    properties: { limit: TRIAL_LIFETIME_QUESTIONS, used },
+  });
+}
+
 export async function recordStudyQuestionsServed(
   userId: string,
   count: number,
@@ -645,4 +660,7 @@ export async function recordStudyQuestionsServed(
     summary: `Served ${count} study questions (${source})`,
     metadata: { count, source },
   });
+  if (plan === "trial") {
+    scheduleAnalyticsWrite(() => noteTrialCapHit(userId, count));
+  }
 }

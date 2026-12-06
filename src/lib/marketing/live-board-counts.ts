@@ -1,13 +1,11 @@
 /**
  * Scored totals for the six board pages.
  *
- * Those pages used to print ActiveInventoryCount, the snapshot the
- * sync-question-bank cron writes. That snapshot lags rows inserted after
- * the last refresh (PANCE stayed at 2,856). This read uses the
- * same WHERE and item-type rule as `ACTIVE_INVENTORY_ROWS_SQL`: active,
- * qaPassed, the eight inventory fields, no legacy Step 3 rows on Step 2,
- * and `studentEligibleAndSql()`. It does not write. The result is cached
- * for an hour so ISR stays static.
+ * The numbers are ActiveInventoryCount, the snapshot the sync-question-bank
+ * cron writes with the same serve gate as practice. Reading QuestionBankItem
+ * here parsed option JSON for every served row and aborted the Neon HTTP
+ * call. The result is cached for an hour so ISR stays static. A new publish
+ * shows up on the next cron refresh.
  */
 import { unstable_cache } from "next/cache";
 import {
@@ -17,9 +15,6 @@ import {
   type CountBoardSlug,
 } from "@/lib/counts";
 import { sqlQuery } from "@/lib/db";
-import { EFFECTIVE_MCQ_SQL } from "@/lib/exam-prep/effective-type-sql";
-import { studentEligibleAndSql } from "@/lib/exam-prep/student-eligibility-sql";
-import { USMLE_STEP2_SERVE_SQL } from "@/lib/exam-prep/usmle/step2-serve-sql";
 import { USMLE_FIELD_IDS } from "@/lib/exam-prep/usmle/steps";
 import { ACTIVE_INVENTORY_CACHE_TAG } from "@/lib/inventory/active-inventory-cache";
 import { INVENTORY_FIELD_IDS } from "@/lib/inventory/active-questions";
@@ -27,11 +22,8 @@ import { INVENTORY_FIELD_IDS } from "@/lib/inventory/active-questions";
 /** Hourly is enough for public copy and keeps ISR off a per-request bank scan. */
 export const LIVE_BOARD_COUNT_REVALIDATE_SECONDS = 60 * 60;
 
-/**
- * The eligibility predicate reads option JSON. A warm read is a few seconds.
- * This ceiling is only for the hourly cache fill, not the 5s interactive budget.
- */
-export const LIVE_BOARD_COUNT_QUERY_TIMEOUT_MS = 20_000;
+/** Snapshot sum. The table is a few hundred rows. */
+export const LIVE_BOARD_COUNT_QUERY_TIMEOUT_MS = 5_000;
 
 const INVENTORY_FIELD_SET = new Set<string>(INVENTORY_FIELD_IDS);
 
@@ -47,17 +39,10 @@ const BOARD_COUNT_FIELDS: Record<CountBoardSlug, readonly string[]> = {
 export const LIVE_BOARD_COUNT_SQL = `
     SELECT
       "fieldId",
-      CASE
-        WHEN ${EFFECTIVE_MCQ_SQL} THEN 'mcq'
-        ELSE COALESCE(NULLIF(BTRIM("itemType"), ''), 'mcq')
-      END AS "itemType",
-      COUNT(*)::int AS count
-    FROM "QuestionBankItem"
-    WHERE active = true
-      AND "qaPassed" = true
-      AND "fieldId" IN (${INVENTORY_FIELD_IDS.map((fieldId) => `'${fieldId}'`).join(", ")})
-      ${USMLE_STEP2_SERVE_SQL}
-      ${studentEligibleAndSql()}
+      COALESCE(NULLIF(BTRIM("itemType"), ''), 'mcq') AS "itemType",
+      SUM("count")::int AS count
+    FROM "ActiveInventoryCount"
+    WHERE "fieldId" IN (${INVENTORY_FIELD_IDS.map((fieldId) => `'${fieldId}'`).join(", ")})
     GROUP BY 1, 2
     `;
 

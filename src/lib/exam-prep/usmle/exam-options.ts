@@ -1,8 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { ACTIVE_INVENTORY_CACHE_TAG } from "@/lib/inventory/active-inventory-cache";
 import { sqlQuery } from "@/lib/db";
-import { studentEligibleAndSql } from "@/lib/exam-prep/student-eligibility-sql";
-import { USMLE_STEP2_SERVE_SQL } from "@/lib/exam-prep/usmle/step2-serve-sql";
 import { ROUTES } from "@/lib/routes";
 import { USMLE_FIELD_IDS, USMLE_STEPS, type UsmleFieldId } from "./steps";
 import type { UsmleStepLevel } from "./types";
@@ -67,23 +65,19 @@ const STEP_DIFFICULTY: Record<UsmleStepLevel, ExamDifficulty> = {
 };
 
 /**
- * Fallback when the active inventory is degraded.
- * Legacy Step 3 rows filed on `usmle-step-2` are not added to Step 3 here either:
- * the Qbank does not serve them, so they are not active inventory.
+ * Fallback when the active inventory cache is degraded.
+ * Same snapshot the cron writes. Legacy Step 3 rows are already excluded there.
  */
 async function fetchUsmleServedCounts(): Promise<Record<UsmleStepLevel, number>> {
   const rows = (await sqlQuery(
     `
-    SELECT "fieldId", COUNT(*)::int AS count
-    FROM "QuestionBankItem"
-    WHERE active = true
-      AND "qaPassed" = true
-      AND "fieldId" = ANY($1::text[])
-      ${USMLE_STEP2_SERVE_SQL}
-      ${studentEligibleAndSql()}
+    SELECT "fieldId", COALESCE(SUM("count"), 0)::int AS count
+    FROM "ActiveInventoryCount"
+    WHERE "fieldId" = ANY($1::text[])
     GROUP BY "fieldId"
     `,
-    [[...USMLE_FIELD_IDS]]
+    [[...USMLE_FIELD_IDS]],
+    { timeoutMs: 5_000 }
   )) as Array<{ fieldId: string; count: number }>;
 
   const counts: Record<UsmleStepLevel, number> = { step1: 0, step2: 0, step3: 0 };

@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { AlertCircle } from "lucide-react";
+import { ReportClientError } from "@/components/analytics/ReportClientError";
 import { ROUTES } from "@/lib/routes";
 
 /** FIXED: Graceful recovery when Study Hub data fails to load. */
 export default function StudyHubError({
+  error,
   reset,
 }: {
   error: Error & { digest?: string };
@@ -13,6 +15,7 @@ export default function StudyHubError({
 }) {
   return (
     <div className="mx-auto max-w-lg rounded-3xl border border-red-200/80 bg-white p-8 text-center shadow-sm dark:border-red-900/50 dark:bg-slate-900">
+      <ReportClientError error={error} />
       <AlertCircle className="mx-auto h-10 w-10 text-red-500" aria-hidden />
       <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
         Study Hub unavailable

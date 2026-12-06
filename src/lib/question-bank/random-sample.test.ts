@@ -69,6 +69,12 @@ describe("random-sample", () => {
     }
   });
 
+  it("strips a NUL copied from a question id", () => {
+    const probe = idProbeBetween("ab", "ab\u0000c");
+    expect(probe.includes("\u0000")).toBe(false);
+    expect(probe.length).toBeGreaterThan(0);
+  });
+
   it("pickRandomStartId returns an id from the pool", async () => {
     const id = await pickRandomStartId(
       { fieldId: "aanp-fnp", active: true, qaPassed: true },

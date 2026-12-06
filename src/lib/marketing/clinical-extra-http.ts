@@ -334,10 +334,11 @@ async function loadSlimPublishedCatalogUncached(fieldId: string): Promise<Publis
 export async function loadSlimPublishedCatalog(fieldId: string): Promise<PublishedCatalog> {
   const { readActiveInventoryStampKey } = await import("@/lib/inventory/active-inventory-stamp");
   const stamp = await readActiveInventoryStampKey();
-  if (!stamp) return loadSlimPublishedCatalogUncached(fieldId);
+  // A failed stamp used to skip the cache and run the catalog query on every
+  // request. Share one cached read until the stamp is available again.
   return unstable_cache(
     () => loadSlimPublishedCatalogUncached(fieldId),
-    ["published-clinical-slim-v1", fieldId, stamp],
+    ["published-clinical-slim-v1", fieldId, stamp ?? "unstamped"],
     {
       revalidate: ACTIVE_INVENTORY_CACHE_TTL_SECONDS,
       tags: [ACTIVE_INVENTORY_CACHE_TAG],

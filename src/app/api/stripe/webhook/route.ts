@@ -13,8 +13,8 @@ import { formatPlanUsd, getBillingPlanTier, parseBillingInterval } from "@/lib/b
 import { parseSubscriptionTier } from "@/lib/subscription-tiers";
 import type Stripe from "stripe";
 import { trackEvent } from "@/lib/analytics/events";
-import { saveTypedConversion } from "@/lib/analytics/conversions";
 import { CONVERSION_EVENTS } from "@/lib/analytics/conversion-types";
+import { recordConversionOnce } from "@/lib/analytics/record-once";
 import { EVENT_TYPES } from "@/lib/analytics/types";
 import { recordTrialUsed } from "@/lib/trial-eligibility";
 import { isInitialStripeTrial } from "@/lib/billing/trial-alert-content";
@@ -311,15 +311,15 @@ export async function POST(req: Request) {
         }
 
         if (isInitialStripeTrial(session.metadata?.plan, stripeSub.status)) {
-          saveTypedConversion(
-            CONVERSION_EVENTS.TRIAL_STARTED,
-            {
+          await recordConversionOnce({
+            userId,
+            eventName: CONVERSION_EVENTS.TRIAL_STARTED,
+            properties: {
               plan_type: "trial",
               tier: parseSubscriptionTier(session.metadata?.tier),
               interval: parseBillingInterval(session.metadata?.interval),
             },
-            { userId }
-          );
+          });
           scheduleTrialStartAlert({ userId, source: "stripe" });
         }
 

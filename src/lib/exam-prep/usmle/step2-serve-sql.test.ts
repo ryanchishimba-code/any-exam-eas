@@ -3,16 +3,11 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ACTIVE_INVENTORY_ROWS_SQL } from "@/lib/inventory/active-questions";
 import { ACTIVE_INVENTORY_STAMP_SQL } from "@/lib/inventory/active-inventory-stamp";
-import { LIVE_BOARD_COUNT_SQL } from "@/lib/marketing/live-board-counts";
 import { USMLE_STEP2_SERVE_SQL, step2ServeRowCounts } from "./step2-serve-sql";
 
 const SQL_FILES = [
-  "src/lib/marketing/live-board-counts.ts",
   "src/lib/inventory/active-questions.ts",
   "src/lib/inventory/active-inventory-stamp.ts",
-  "src/lib/question-bank-db.ts",
-  "src/lib/exam-prep/usmle/exam-options.ts",
-  "src/app/api/catalog/subjects/route.ts",
 ];
 
 describe("Step 2 served-count predicate", () => {
@@ -67,10 +62,9 @@ describe("Step 2 served-count predicate", () => {
     ).toBe(true);
   });
 
-  it("uses the null-safe SQL in every public count query", () => {
+  it("uses the null-safe SQL in the cron refresh, not on page reads", () => {
     expect(USMLE_STEP2_SERVE_SQL).toContain('"stepLevel" IS NULL');
     expect(USMLE_STEP2_SERVE_SQL).not.toContain("NOT (");
-    expect(LIVE_BOARD_COUNT_SQL).toContain(USMLE_STEP2_SERVE_SQL);
     expect(ACTIVE_INVENTORY_ROWS_SQL).toContain(USMLE_STEP2_SERVE_SQL);
     expect(ACTIVE_INVENTORY_STAMP_SQL).toContain(USMLE_STEP2_SERVE_SQL);
     for (const file of SQL_FILES) {

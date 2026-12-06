@@ -29,6 +29,8 @@ import {
 import { requireSessionGuard } from "@/lib/session-guard";
 import { requireOneTimeStripePriceId, requireStripePriceId } from "@/lib/stripe-prices";
 import { parseSubscriptionTier } from "@/lib/subscription-tiers";
+import { CONVERSION_EVENTS } from "@/lib/analytics/conversion-types";
+import { recordConversionOnce } from "@/lib/analytics/record-once";
 import { ROUTES } from "@/lib/routes";
 import {
   ADS_PURCHASE_COOKIE,
@@ -335,6 +337,11 @@ export async function POST(req: Request) {
           { status: 500 }
         );
       }
+      await recordConversionOnce({
+        userId: guard.userId,
+        eventName: CONVERSION_EVENTS.CHECKOUT_STARTED,
+        properties: { plan, tier, interval },
+      });
       return NextResponse.json({
         clientSecret: checkout.client_secret,
         promo: promoValidation,
@@ -345,6 +352,11 @@ export async function POST(req: Request) {
     }
 
     const checkout = await createCheckoutSession(baseParams);
+    await recordConversionOnce({
+      userId: guard.userId,
+      eventName: CONVERSION_EVENTS.CHECKOUT_STARTED,
+      properties: { plan, tier, interval },
+    });
     return NextResponse.json({
       url: checkout.url,
       promo: promoValidation,

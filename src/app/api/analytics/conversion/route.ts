@@ -11,11 +11,14 @@ export async function POST(req: Request) {
   const limited = await enforceRateLimit(req, "analytics-conversion", 60, 60_000);
   if (limited) return limited;
 
+  // Read the session before the body. Consuming the body first can make auth()
+  // miss the session cookie, which stored daily_answer with a null userId.
+  const guard = await optionalSessionGuard(req);
+  if (!guard.ok) return guard.response;
+
   try {
     const body = await req.json();
     const input = conversionBeaconSchema.parse(body);
-    const guard = await optionalSessionGuard(req);
-    if (!guard.ok) return guard.response;
 
     await saveConversionEvent({
       eventName: input.eventName,

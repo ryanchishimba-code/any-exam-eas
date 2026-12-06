@@ -378,7 +378,8 @@ export async function warmCompleteCaseGroups(): Promise<Set<string>> {
     GROUP BY 1, 2, 3
     HAVING COUNT(*) = 6
     `,
-    []
+    [],
+    { timeoutMs: 4_000 }
   )) as CaseGroupRow[];
   const keys = new Set<string>();
   for (const row of rows) {
@@ -434,7 +435,8 @@ async function queryIneligibleServedIds(fieldId: string): Promise<string[]> {
       ${stepGuard}
       AND NOT ${STUDENT_ELIGIBLE_SQL}
     `,
-    [fieldId]
+    [fieldId],
+    { timeoutMs: 4_000 }
   )) as Array<{ id: string }>;
   return rows.map((row) => row.id);
 }
@@ -463,11 +465,24 @@ export async function ineligibleServedIds(fieldId: string): Promise<string[]> {
       }
     )();
   } catch (error) {
-    console.warn(
-      "[eligibility] ineligible-id cache unavailable:",
-      error instanceof Error ? error.message : error
-    );
-    ids = await queryIneligibleServedIds(fieldId);
+    const message = error instanceof Error ? error.message : String(error);
+    // Next's cache helper throws this outside a request. Run the query once.
+    // A timeout or connect failure must not start the scan again: that second
+    // pass is what held Neon while the keepalive pool waited.
+    if (/incrementalCache missing/i.test(message)) {
+      try {
+        ids = await queryIneligibleServedIds(fieldId);
+      } catch (queryError) {
+        console.warn(
+          "[eligibility] ineligible-id cache unavailable:",
+          queryError instanceof Error ? queryError.message : queryError
+        );
+        return ineligibleIdCache.get(fieldId)?.ids ?? [];
+      }
+    } else {
+      console.warn("[eligibility] ineligible-id cache unavailable:", message);
+      return ineligibleIdCache.get(fieldId)?.ids ?? [];
+    }
   }
   ineligibleIdCache.set(fieldId, { at: Date.now(), ids });
   return ids;
