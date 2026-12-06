@@ -7,7 +7,7 @@ import { organizationContactPoint, LEGAL_ENTITY } from "@/lib/legal";
  * and the about meta description. No ratings and no address: the product is online only.
  */
 export const BRAND_DESCRIPTION =
-  "Practice questions for NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT, with a rationale for every option. One Pro plan after a 5-day free trial.";
+  "Practice questions for NCLEX, NAPLEX, USMLE, PANCE, FNP, and NPTE-PT, with a rationale for every option. One Pro plan after a 5-day free trial.";
 
 /** Stable id. Preview hosts still point at this production entity. */
 export const ORGANIZATION_ID = `${CANONICAL_ORIGIN}/#organization`;

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { StatusMessage } from "@/components/ui/StatusMessage";
 import { ForgotPasswordPanel } from "@/components/auth/ForgotPasswordPanel";
@@ -26,11 +26,20 @@ const panelMotion = {
 
 export function LoginForm({
   onViewChange,
+  resetSuccess = false,
+  verify = null,
+  authError = null,
+  authCode = null,
+  callbackUrl: callbackUrlProp = null,
 }: {
   onViewChange?: (view: "login" | "forgot") => void;
+  resetSuccess?: boolean;
+  verify?: string | null;
+  authError?: string | null;
+  authCode?: string | null;
+  callbackUrl?: string | null;
 } = {}) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const redirecting = useRef(false);
   const [redirectMessage, setRedirectMessage] = useState<string | null>(null);
   const [view, setView] = useState<"login" | "forgot">("login");
@@ -40,17 +49,10 @@ export function LoginForm({
     onViewChange?.(next);
   }
   const [hintEmail, setHintEmail] = useState("");
-  const resetSuccess = searchParams.get("reset") === "success";
-  const verifyLinkProblem = searchParams.get("verify");
-  const verifyProblemKind =
-    verifyLinkProblem === "invalid" || verifyLinkProblem === "missing"
-      ? verifyLinkProblem
-      : null;
-  const authError = searchParams.get("error");
-  const authCode = searchParams.get("code");
+  const verifyProblemKind = verify === "invalid" || verify === "missing" ? verify : null;
   const ipLimitError = authError === "too_many_ips" || authCode === "too_many_ips";
   const ipRequiredError = authError === "ip_required" || authCode === "ip_required";
-  const callbackUrl = sanitizeCallbackUrl(searchParams.get("callbackUrl"));
+  const callbackUrl = sanitizeCallbackUrl(callbackUrlProp);
 
   const { data: session, status } = useSession();
 

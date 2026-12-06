@@ -1,6 +1,7 @@
 import type { BillingInterval } from "@/lib/billing-config";
 import { parseBillingInterval } from "@/lib/billing-plans";
 import { parseBoardSlug } from "@/lib/auth/board-intent";
+import { firstPracticeSetHref } from "@/lib/study/first-ten-href";
 import { parseSubscriptionTier, type SubscriptionTier } from "@/lib/subscription-tiers";
 import type { SignupPlan } from "@/lib/validators/auth";
 import type { ExamSlug } from "@/types/edtech";
@@ -70,7 +71,11 @@ export function resolveSignedInSignup(input: {
     return { action: "dashboard", href: "/dashboard" };
   }
 
-  return { action: "start-trial", href: "/dashboard?welcome=trial" };
+  const exam = parseBoardSlug(input.exam);
+  return {
+    action: "start-trial",
+    href: exam ? signupTrialDestination(exam) : "/dashboard?welcome=trial",
+  };
 }
 
 /**
@@ -109,8 +114,13 @@ export function signupExamIsLocked(exam: string): boolean {
   return LOCKED_SIGNUP_EXAMS.has(exam);
 }
 
+/**
+ * Known exam: open the first 10-question set. No welcome flag, so the overlay
+ * and the dashboard tour stay off this path. Unknown exam: choose a board.
+ */
 export function signupTrialDestination(exam: ExamSlug | ""): string {
-  return exam ? "/dashboard?welcome=trial" : "/select-exam?welcome=trial";
+  if (!exam) return "/select-exam?welcome=trial";
+  return firstPracticeSetHref(exam) ?? "/select-exam?welcome=trial";
 }
 
 /** One status for the current step. Step 2 is never announced while step 1 is showing. */

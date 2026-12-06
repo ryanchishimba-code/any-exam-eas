@@ -1,10 +1,22 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { useState } from "react";
 import { AuthFocusLayout } from "@/components/auth/AuthFocusLayout";
 import { LoginForm } from "@/components/LoginForm";
 
-export function LoginPageView() {
+export function LoginPageView({
+  resetSuccess = false,
+  verify = null,
+  authError = null,
+  authCode = null,
+  callbackUrl = null,
+}: {
+  resetSuccess?: boolean;
+  verify?: string | null;
+  authError?: string | null;
+  authCode?: string | null;
+  callbackUrl?: string | null;
+}) {
   const [view, setView] = useState<"login" | "forgot">("login");
   const forgot = view === "forgot";
 
@@ -15,17 +27,14 @@ export function LoginPageView() {
         forgot ? "Enter the email on your account. We'll send a link to choose a new one." : undefined
       }
     >
-      <Suspense
-        fallback={
-          <div className="space-y-3 py-1" aria-hidden>
-            <div className="h-12 animate-pulse rounded-xl bg-[#e2e8f0]" />
-            <div className="h-12 animate-pulse rounded-xl bg-[#e2e8f0]" />
-            <div className="h-11 animate-pulse rounded-full bg-[#e2e8f0]" />
-          </div>
-        }
-      >
-        <LoginForm onViewChange={setView} />
-      </Suspense>
+      <LoginForm
+        onViewChange={setView}
+        resetSuccess={resetSuccess}
+        verify={verify}
+        authError={authError}
+        authCode={authCode}
+        callbackUrl={callbackUrl}
+      />
     </AuthFocusLayout>
   );
 }

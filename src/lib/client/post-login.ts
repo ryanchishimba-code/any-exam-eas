@@ -6,9 +6,11 @@ import { saveReturningUserHint } from "@/lib/client/returning-user";
 import { isExamSlug } from "@/lib/edtech/exams";
 import { stampBoardIntentFromLocation } from "@/lib/auth/board-intent";
 import { sanitizeCallbackUrl } from "@/lib/client/auth-routes";
+import { isFirstPracticeSetPath } from "@/lib/study/first-ten-href";
 import { resolvePostLoginDestination as resolveDestination } from "@/lib/client/post-login-routing";
 import { TRIAL_DAYS } from "@/lib/billing-config";
 import { markTrialWelcomePending } from "@/lib/client/trial-welcome";
+import { analytics } from "@/lib/analytics";
 import { ROUTES } from "@/lib/routes";
 import type { LoginReactivationSnapshot } from "@/lib/auth/login-routing-snapshot";
 
@@ -234,12 +236,20 @@ export async function completeLoginFlow(params: {
     if (
       status?.status === "trialing" &&
       status.hasAccess &&
-      !destination.includes("welcome=trial")
+      !destination.includes("welcome=trial") &&
+      !examSlug &&
+      !isFirstPracticeSetPath(destination)
     ) {
-      if (!examSlug) {
-        markTrialWelcomePending(status.daysRemaining ?? TRIAL_DAYS);
-        destination += destination.includes("?") ? "&welcome=trial" : "?welcome=trial";
-      }
+      markTrialWelcomePending(status.daysRemaining ?? TRIAL_DAYS);
+      destination += destination.includes("?") ? "&welcome=trial" : "?welcome=trial";
+    }
+
+    if (
+      status?.status === "trialing" &&
+      status.hasAccess &&
+      isFirstPracticeSetPath(destination)
+    ) {
+      analytics.trialStarted({ plan_type: "trial" }, { persist: false });
     }
 
     if (!destination) destination = ROUTES.dashboard;

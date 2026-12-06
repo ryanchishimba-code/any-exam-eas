@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { cache, Suspense } from "react";
+import { NclexStickyTrialBar } from "@/components/marketing/board-landing/NclexStickyTrialBar";
 import { PricingBelowFold } from "@/components/pricing/PricingBelowFold";
 import { PricingReveal } from "@/components/pricing/PricingReveal";
 import { PricingTiers } from "@/components/pricing/PricingTiers";
@@ -12,6 +13,7 @@ import { loadNclexLandingCounts } from "@/lib/marketing/nclex-landing-counts";
 import { pricingPageCountView } from "@/lib/marketing/pricing-page-counts";
 import { loadPublicQuestionCounts } from "@/lib/marketing/public-question-count";
 import { buildPricingJsonLd, buildPricingMetadata } from "@/lib/seo/marketing-metadata";
+import { PRICING_MONTHLY_TRIAL_HREF } from "@/lib/marketing/pricing-page-offer";
 import { formatMonthlyPrice } from "@/lib/site";
 import "@/styles/pricing-page.css";
 
@@ -82,6 +84,7 @@ export default async function PricingPage() {
           countNote={QUESTION_COUNT_AND_REPORT_NOTE}
         />
         <PricingReveal />
+        <NclexStickyTrialBar href={PRICING_MONTHLY_TRIAL_HREF} board="pricing" />
       </div>
     </>
   );

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { MarketingHeroActions } from "@/components/marketing/MarketingHeroActions";
 import { HomeQuickBites } from "@/components/marketing/elevation/HomeQuickBites";
 import { HomeFreeQuizSection } from "@/components/marketing/free-quiz/HomeFreeQuizSection";
-import { HomeStickyCta } from "@/components/marketing/elevation/HomeStickyCta";
+import { NclexStickyTrialBar } from "@/components/marketing/board-landing/NclexStickyTrialBar";
 import "@/styles/home-visual.css";
 import { LANDING_TRIAL_HREF } from "@/lib/landing/content";
 import { formatPublicTrialOfferLine } from "@/lib/site";
@@ -12,7 +12,6 @@ import { HOME_FAQ } from "@/lib/marketing/home-faq";
 import {
   HERO_TRIAL_CTA_LABEL,
   HOME_SEE_QUESTIONS_HREF,
-  homeStickyCtaLabel,
   homeTrialCloseHeading,
 } from "@/lib/marketing/home-cta";
 import {
@@ -50,7 +49,6 @@ export function PublicHome({
   /** Floored live total — same label family as homepage metadata. */
   heroQuestionCountLabel?: string | null;
 }) {
-  const stickyLabel = homeStickyCtaLabel();
   const heroSubline = formatHomeHeroSubline(heroQuestionCountLabel);
   const offerLine = formatPublicTrialOfferLine();
   const heroQuotes = HOME_PROOF_NAMES.map((name) =>
@@ -58,7 +56,7 @@ export function PublicHome({
   ).filter((row) => row != null);
 
   return (
-    <div className="home-visual home-has-sticky">
+    <div className="home-visual">
       <MarketingPhotoHero
         heroId="home"
         className="home-hero"
@@ -179,7 +177,7 @@ export function PublicHome({
         <p className="home-offer-line">{offerLine}</p>
       </section>
 
-      <HomeStickyCta label={stickyLabel} offer={offerLine} />
+      <NclexStickyTrialBar href={LANDING_TRIAL_HREF} board="home" />
     </div>
   );
 }

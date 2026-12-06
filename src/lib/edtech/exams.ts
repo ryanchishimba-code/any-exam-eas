@@ -88,6 +88,12 @@ export const EXAM_CATALOG: Record<ExamSlug, ExamDefinition> = {
 
 export const EXAM_SLUGS = Object.keys(EXAM_CATALOG) as ExamSlug[];
 
+/**
+ * Boards on the public signup picker. MPJE stays in the catalog for in-app
+ * law practice, and is not a separate public exam.
+ */
+export const SIGNUP_EXAM_SLUGS = EXAM_SLUGS.filter((slug) => slug !== "mpje");
+
 export function getExam(slug: string): ExamDefinition | undefined {
   return EXAM_CATALOG[slug as ExamSlug];
 }

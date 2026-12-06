@@ -32,7 +32,10 @@ describe("signup from a board page", () => {
     expect(
       shouldPersistIncomingBoard(null, board, "capture")
     ).toEqual({ persist: true, examSlug: board });
-    expect(signupTrialDestination(board)).toBe("/dashboard?welcome=trial");
+    expect(signupTrialDestination(board)).toContain("/question-bank?");
+    expect(signupTrialDestination(board)).toContain("count=10");
+    expect(signupTrialDestination(board)).toContain("autostart=1");
+    expect(signupTrialDestination(board)).not.toContain("welcome=trial");
   });
 
   it("reads the board from a landing, study guide, quiz, or pricing-with-board URL", () => {

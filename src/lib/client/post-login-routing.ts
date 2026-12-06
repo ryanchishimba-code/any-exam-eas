@@ -2,6 +2,7 @@ import { sanitizeCallbackUrl } from "@/lib/client/auth-routes";
 import { isExamSlug } from "@/lib/edtech/exams";
 import { ROUTES } from "@/lib/routes";
 import { isQuickBitePath } from "@/lib/quick-bites/boards";
+import { isFirstPracticeSetPath } from "@/lib/study/first-ten-href";
 import { isStudyFeedPath } from "@/lib/study-feed/catalog";
 
 export type PostLoginSubscriptionStatus = {
@@ -57,6 +58,12 @@ export function resolvePostLoginDestination(
     }
 
     return "/settings?reactivate=1";
+  }
+
+  // Signup with a known exam opens the first set even after the board is saved.
+  // Other question-bank callbacks still land on the dashboard.
+  if (isFirstPracticeSetPath(safe)) {
+    return safe;
   }
 
   // A saved board is the account's exam. Later logins open that dashboard

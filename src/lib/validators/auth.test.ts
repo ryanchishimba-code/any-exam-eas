@@ -25,6 +25,27 @@ describe("signUpSchema", () => {
     expect(parsed.dateOfBirth).toBe("1992-03-20");
   });
 
+  it("accepts a trial signup before a name is collected", () => {
+    const parsed = signUpSchema.parse({
+      email: "student@example.com",
+      password: "TestPassword1",
+      acceptedTerms: true,
+      plan: "trial",
+      examSlug: "nclex",
+    });
+    expect(parsed.firstName).toBeUndefined();
+    expect(parsed.lastName).toBeUndefined();
+  });
+
+  it("rejects a first name without a last name", () => {
+    expect(() =>
+      signUpSchema.parse({
+        ...baseSignup,
+        lastName: "",
+      })
+    ).toThrow();
+  });
+
   it("rejects signup when terms are not accepted", () => {
     expect(() =>
       signUpSchema.parse({

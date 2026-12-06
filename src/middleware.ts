@@ -35,6 +35,8 @@ export const config = {
     "/engine/:path*",
     "/checkout",
     "/checkout/:path*",
+    "/upgrade",
+    "/upgrade/:path*",
     "/prep",
     "/prep/:path*",
     "/exam",

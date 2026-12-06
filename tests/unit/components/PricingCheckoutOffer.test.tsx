@@ -83,15 +83,16 @@ describe("pricing and checkout offer copy", () => {
     expect(screen.queryByText(/stripe/i)).not.toBeInTheDocument();
     expect(screen.getByText("Individual experiences. Results vary.")).toBeInTheDocument();
     expect(screen.getByText(/The best questions I've found for NCLEX prep/)).toBeInTheDocument();
+    expect(screen.getByText("Nathan C. (NCLEX)")).toBeInTheDocument();
+    expect(screen.getByText("Priscilla J. (NCLEX)")).toBeInTheDocument();
+    expect(screen.getByText("N. (PA)")).toBeInTheDocument();
+    expect(screen.queryByText(/Frank C\.|Nick B\.|Mag B\.|Steven/)).not.toBeInTheDocument();
     expect(screen.queryByText(/uworld|kaplan|archer|rxprep|amboss/i)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /start free trial, no card required/i })).toHaveAttribute(
       "href",
       PRICING_MONTHLY_TRIAL_HREF
     );
-    expect(screen.getByRole("link", { name: /^start free trial$/i })).toHaveAttribute(
-      "href",
-      PRICING_MONTHLY_TRIAL_HREF
-    );
+    expect(screen.queryByRole("link", { name: /^start free trial$/i })).not.toBeInTheDocument();
   });
 
   it("keeps interval dollar prices on the shared billing picker and drops percent-off badges", async () => {

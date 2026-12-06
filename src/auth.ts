@@ -243,7 +243,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       }
       return true;
     },
-    async jwt({ token, user, account }) {
+    async jwt({ token, user, account, trigger, session }) {
+      if (trigger === "update" && session && typeof session === "object" && "name" in session) {
+        const nextName = formatDisplayName(typeof session.name === "string" ? session.name : null);
+        if (nextName) token.name = nextName;
+      }
       if (user?.id) {
         token.id = user.id;
         token.role = user.role ?? "user";
@@ -305,8 +309,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (session.user && token.id) {
         session.user.id = token.id as string;
         session.user.role = (token.role as string) ?? "user";
-        if (session.user.name) {
-          session.user.name = formatDisplayName(session.user.name) ?? session.user.name;
+        const tokenName = typeof token.name === "string" ? token.name : session.user.name;
+        if (tokenName) {
+          session.user.name = formatDisplayName(tokenName) ?? tokenName;
         }
         if (typeof token.hasAccess === "boolean") {
           session.user.hasAccess = token.hasAccess;

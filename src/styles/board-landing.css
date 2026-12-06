@@ -2409,26 +2409,10 @@
   text-underline-offset: 0.15em;
 }
 
-.nclex-sticky-trial {
-  display: none;
-}
-
 @media (max-width: 767px) {
-  :root {
-    --aee-sticky-trial-bar: calc(5.5rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  html:has(.nclex-sticky-trial) {
-    scroll-padding-bottom: var(--aee-sticky-trial-bar);
-  }
-
-  body:has(.nclex-sticky-trial) {
-    padding-bottom: var(--aee-sticky-trial-bar);
-  }
-
   .board-landing--nclex-offer,
   .board-landing--board-flow {
-    padding-bottom: var(--aee-sticky-trial-bar);
+    padding-bottom: var(--aee-sticky-trial-bar, calc(6.75rem + env(safe-area-inset-bottom, 0px)));
   }
 
   .bl-glance,
@@ -2439,42 +2423,11 @@
   }
 
   .board-landing .mkt-hero-foot {
-    bottom: calc(4.85rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(6.1rem + env(safe-area-inset-bottom, 0px));
   }
 
   .board-landing .mkt-photo-hero:has(.mkt-hero-foot) .mkt-photo-hero__inner {
-    padding-bottom: calc(9.75rem + 4.85rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  .nclex-sticky-trial {
-    display: block;
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 40;
-    padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
-    background: var(--color-surface-elevated, #fff);
-    border-top: 1px solid var(--color-border, rgba(15, 23, 42, 0.12));
-  }
-
-  .nclex-sticky-trial a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.1rem;
-    min-height: 2.75rem;
-    border-radius: 999px;
-    background: #0f766e;
-    color: #fff;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .nclex-sticky-trial a span {
-    font-size: 0.75rem;
-    font-weight: 600;
+    padding-bottom: calc(9.75rem + 6.1rem + env(safe-area-inset-bottom, 0px));
   }
 }
 

@@ -16,8 +16,7 @@ test.describe("Signup → trial → dashboard", () => {
     await fillControlledInput(page.getByLabel("Email"), uniqueEmail);
     await fillControlledInput(page.getByRole("textbox", { name: "Password", exact: true }), "E2eTrialPass1!");
     await expect(page.getByText(/preparing for nclex/i)).toBeVisible();
-    await page.getByLabel("First name").fill("E2E");
-    await page.getByLabel("Last name").fill("Trial");
+    await expect(page.getByLabel("First name")).toHaveCount(0);
     await acceptSignupTerms(page);
 
     const submit = page.getByRole("button", { name: /start.*trial|create account/i });
@@ -26,7 +25,7 @@ test.describe("Signup → trial → dashboard", () => {
 
     await expect
       .poll(
-        async () => /\/(dashboard|select-exam)/.test(page.url()),
+        async () => /\/question-bank\?/.test(page.url()) && page.url().includes("count=10"),
         { timeout: 120_000 }
       )
       .toBe(true);
@@ -47,13 +46,15 @@ test.describe("Signup → trial → dashboard", () => {
 
     await fillControlledInput(page.getByLabel("Email"), uniqueEmail);
     await fillControlledInput(page.getByRole("textbox", { name: "Password", exact: true }), "E2eTrialPass1!");
-    await page.getByLabel("First name").fill("E2E");
-    await page.getByLabel("Last name").fill("Pance");
+    await expect(page.getByLabel("First name")).toHaveCount(0);
     await acceptSignupTerms(page);
     await page.getByRole("button", { name: "Start free trial, no card required" }).click();
 
     await expect
-      .poll(async () => /\/dashboard/.test(page.url()), { timeout: 120_000 })
+      .poll(
+        async () => /\/question-bank\?/.test(page.url()) && page.url().includes("field=pance"),
+        { timeout: 120_000 }
+      )
       .toBe(true);
     await expect(page.getByText(/PANCE/i).first()).toBeVisible({ timeout: 30_000 });
   });

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { DailyTrialSticky } from "@/components/marketing/DailyTrialCta";
+import { NclexStickyTrialBar } from "@/components/marketing/board-landing/NclexStickyTrialBar";
+import { dailyTrialHref } from "@/lib/marketing/daily-trial";
 import { QotdPractice } from "@/components/marketing/QotdPractice";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import {
@@ -106,7 +107,7 @@ export default async function DailyExamTodayPage({ params }: Props) {
           absoluteShareUrl={qotdAbsoluteUrl(exam, today)}
         />
       </div>
-      <DailyTrialSticky board={exam} />
+      <NclexStickyTrialBar href={dailyTrialHref(exam)} board={exam} />
     </div>
   );
 }

@@ -15,8 +15,10 @@ import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { QOTD_HUB_TITLE } from "@/lib/demo/qotd-titles";
 import { getSiteUrl } from "@/lib/seo";
 import { publicBreadcrumbJsonLd, publicLearningResourceJsonLd } from "@/lib/seo/public-schema";
+import { NclexStickyTrialBar } from "@/components/marketing/board-landing/NclexStickyTrialBar";
 import { DailyInboxCapture } from "@/components/marketing/DailyInboxCapture";
-import { DailyTrialLink, DailyTrialSticky } from "@/components/marketing/DailyTrialCta";
+import { DailyTrialLink } from "@/components/marketing/DailyTrialCta";
+import { dailyTrialHref } from "@/lib/marketing/daily-trial";
 import type { ExamSlug } from "@/types/edtech";
 
 /**
@@ -136,7 +138,7 @@ export default function DailyHubPage() {
           </ul>
         </section>
       </div>
-      <DailyTrialSticky board={featured} />
+      <NclexStickyTrialBar href={dailyTrialHref(featured)} board={featured} />
     </div>
   );
 }

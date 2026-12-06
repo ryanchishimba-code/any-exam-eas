@@ -11,6 +11,7 @@ import { getExamScopedStats } from "@/lib/edtech/stats";
 import { fieldIdForExamSlug } from "@/lib/edtech/question-bank-scope";
 import { consentedTestimonialForExam } from "@/lib/trial/consented-testimonial";
 import { runPageDb } from "@/lib/page-access-error";
+import { AUTH_LOGIN_PATH } from "@/lib/auth/verify-email-urls";
 import { ROUTES } from "@/lib/routes";
 import type { UserAccess } from "@/lib/access-control";
 
@@ -56,7 +57,7 @@ export default async function UpgradePage({
     if (sp.reason) callback.set("reason", sp.reason);
     if (sp.offer) callback.set("offer", sp.offer);
     const next = callback.size > 0 ? `${ROUTES.upgrade}?${callback.toString()}` : ROUTES.upgrade;
-    redirect(`${ROUTES.auth.login}?callbackUrl=${encodeURIComponent(next)}`);
+    redirect(`${AUTH_LOGIN_PATH}?callbackUrl=${encodeURIComponent(next)}`);
   }
 
   const returnPath =

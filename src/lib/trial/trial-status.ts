@@ -70,8 +70,9 @@ export function trialDayOneCue(input: {
 }
 
 export function trialStatusBarMessage(model: TrialStatusBarModel): string {
+  const usage = `${model.questionsUsed} of ${model.questionLimit} questions used`;
   if (model.urgent) {
-    return `Your trial ends ${formatTrialEndWeekday(model.trialEndsAt)}. Keep your progress — ${model.monthlyLabel}/mo.`;
+    return `Your trial ends ${formatTrialEndWeekday(model.trialEndsAt)}. ${usage}. Keep your progress — ${model.monthlyLabel}/mo.`;
   }
   const dayLabel =
     model.daysRemaining === 1
