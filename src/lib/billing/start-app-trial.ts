@@ -1,3 +1,5 @@
+import { CONVERSION_EVENTS } from "@/lib/analytics/conversion-types";
+import { recordConversionOnce } from "@/lib/analytics/record-once";
 import { trialEndsAtFromNow } from "@/lib/billing-config";
 import { parseBillingInterval } from "@/lib/billing-plans";
 import { scheduleTrialStartAlert } from "@/lib/billing/trial-alert";
@@ -60,6 +62,15 @@ export async function startCardFreeTrialForUser(params: {
   scheduleTrialStartAlert({
     userId: params.userId,
     source: params.signupSource ?? null,
+  });
+  await recordConversionOnce({
+    userId: params.userId,
+    eventName: CONVERSION_EVENTS.TRIAL_STARTED,
+    properties: {
+      plan_type: "trial",
+      tier: data.planTier,
+      interval: data.planInterval,
+    },
   });
   return { started: true };
 }

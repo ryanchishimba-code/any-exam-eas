@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { AlertCircle } from "lucide-react";
+import { ReportClientError } from "@/components/analytics/ReportClientError";
 import { ROUTES } from "@/lib/routes";
 
 /** FIXED: User-friendly error when exam selection fails to render. */
 export default function SelectExamError({
+  error,
   reset,
 }: {
   error: Error & { digest?: string };
@@ -13,6 +15,7 @@ export default function SelectExamError({
 }) {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-lg flex-col items-center justify-center px-6 text-center">
+      <ReportClientError error={error} />
       <AlertCircle className="h-10 w-10 text-amber-500" aria-hidden />
       <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
         Couldn&apos;t load exam selection

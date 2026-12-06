@@ -16,6 +16,7 @@
 
 import { useEffect } from "react";
 import { AlertTriangle, RefreshCw } from "lucide-react";
+import { ReportClientError } from "@/components/analytics/ReportClientError";
 
 export default function AdminPortalError({
   error,
@@ -36,6 +37,7 @@ export default function AdminPortalError({
 
   return (
     <div className="flex min-h-[40vh] flex-col items-center justify-center gap-6 px-4 text-center">
+      <ReportClientError error={error} />
       <span className="flex h-14 w-14 items-center justify-center rounded-full bg-red-50 dark:bg-red-500/10">
         <AlertTriangle
           className="h-7 w-7 text-red-500 dark:text-red-400"

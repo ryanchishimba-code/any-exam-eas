@@ -23,17 +23,34 @@ export function hasFirstTouch(attr: FirstTouchAttribution): boolean {
   return Boolean(attr.utmSource || attr.utmMedium || attr.utmCampaign || attr.referrer);
 }
 
-/** First snapshot wins. A later visit does not replace it. */
+/**
+ * The first campaign snapshot wins. A later visit does not replace source,
+ * medium, or campaign once any of them is stored.
+ * A referrer-only visit does not count as that snapshot: campaign tags that
+ * arrive later (the signup URL, for example) still fill the empty fields.
+ */
 export function mergeFirstTouch(
   stored: FirstTouchAttribution,
   incoming: FirstTouchAttribution
 ): FirstTouchAttribution {
-  if (hasFirstTouch(stored)) return stored;
+  if (stored.utmSource || stored.utmMedium || stored.utmCampaign) return stored;
+  const incomingHasUtm = Boolean(
+    incoming.utmSource || incoming.utmMedium || incoming.utmCampaign
+  );
+  if (!incomingHasUtm) {
+    if (hasFirstTouch(stored)) return stored;
+    return {
+      utmSource: incoming.utmSource,
+      utmMedium: incoming.utmMedium,
+      utmCampaign: incoming.utmCampaign,
+      referrer: incoming.referrer,
+    };
+  }
   return {
     utmSource: incoming.utmSource,
     utmMedium: incoming.utmMedium,
     utmCampaign: incoming.utmCampaign,
-    referrer: incoming.referrer,
+    referrer: stored.referrer || incoming.referrer,
   };
 }
 
@@ -45,7 +62,17 @@ export function encodeFirstTouch(attr: FirstTouchAttribution): string {
 
 export function decodeFirstTouch(raw: string | null | undefined): FirstTouchAttribution {
   if (!raw) return {};
-  const parts = raw.split("|");
+  let value = raw.trim();
+  if (value.startsWith('"') && value.endsWith('"')) value = value.slice(1, -1);
+  // A cookie jar may percent-encode the whole value, turning the separators into %7C.
+  if (!value.includes("|") && /%7C/i.test(value)) {
+    try {
+      value = decodeURIComponent(value);
+    } catch {
+      /* keep the raw value */
+    }
+  }
+  const parts = value.split("|");
   const read = (index: number, max: number) => {
     const piece = parts[index];
     if (!piece) return undefined;
@@ -87,6 +114,18 @@ export function attributionFromSearch(search: string): Pick<
     utmMedium: cleanAttributionValue(params.get("utm_medium")),
     utmCampaign: cleanAttributionValue(params.get("utm_campaign")),
   };
+}
+
+/** Campaign tags on the page that sent the signup request. Same-site path is ignored. */
+export function attributionFromRefererHeader(
+  referer: string | null | undefined
+): Pick<FirstTouchAttribution, "utmSource" | "utmMedium" | "utmCampaign"> {
+  if (!referer) return {};
+  try {
+    return attributionFromSearch(new URL(referer).search);
+  } catch {
+    return {};
+  }
 }
 
 /** Keep an external referrer as origin + path. Drop query strings and same-site visits. */

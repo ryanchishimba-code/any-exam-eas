@@ -5,6 +5,7 @@ import {
   clampStudySessionSize,
   resolveStudyUsagePlan,
   STUDY_USAGE_LIMITS,
+  crossedQuestionCap,
   trialLifetimeCapDecision,
   trialLifetimeServedCount,
 } from "@/lib/study/usage-limits-config";
@@ -108,6 +109,13 @@ describe("trial limits", () => {
       remaining: 0,
       status: 429,
     });
+  });
+
+  it("marks cap_hit only on the serve that reaches 100", () => {
+    expect(crossedQuestionCap(100, 5, TRIAL_LIFETIME_QUESTIONS)).toBe(true);
+    expect(crossedQuestionCap(99, 1, TRIAL_LIFETIME_QUESTIONS)).toBe(false);
+    expect(crossedQuestionCap(105, 5, TRIAL_LIFETIME_QUESTIONS)).toBe(false);
+    expect(crossedQuestionCap(100, 100, TRIAL_LIFETIME_QUESTIONS)).toBe(true);
   });
 
   it("locks post-trial free tier to zero study questions", () => {

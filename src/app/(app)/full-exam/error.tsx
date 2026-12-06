@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { ReportClientError } from "@/components/analytics/ReportClientError";
 import { ROUTES } from "@/lib/routes";
 
 export default function FullExamError({
@@ -24,6 +25,7 @@ export default function FullExamError({
 
   return (
     <div className="mx-auto max-w-lg space-y-4 px-6 py-16 text-center">
+      <ReportClientError error={error} />
       <h1 className="text-xl font-semibold text-[var(--color-ink)]">Exam simulator unavailable</h1>
       <p className="text-sm leading-relaxed text-[var(--color-ink-muted)]">
         We could not load the full exam simulator. This is usually a brief database connection blip —

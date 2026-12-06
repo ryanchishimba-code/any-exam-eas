@@ -13,6 +13,7 @@ import { ageAttestationDateIso } from "@/lib/age-attestation";
 import { readSignupUtms } from "@/lib/auth/signup-utms";
 import { signupFromDailyProperties } from "@/lib/marketing/daily-trial";
 import {
+  attributionFromRefererHeader,
   cleanAttributionValue,
   mergeFirstTouch,
   readFirstTouchFromCookieHeader,
@@ -43,7 +44,10 @@ export async function POST(req: Request) {
       ...utms,
       referrer: cleanAttributionValue(text("referrer"), 300),
     };
-    const touch = mergeFirstTouch(readFirstTouchFromCookieHeader(req.headers.get("cookie")), fromBody);
+    const touch = mergeFirstTouch(
+      mergeFirstTouch(readFirstTouchFromCookieHeader(req.headers.get("cookie")), fromBody),
+      attributionFromRefererHeader(req.headers.get("referer"))
+    );
     const user = await registerUser(input, {
       signupSource: formatTrialSource({
         utmSource: touch.utmSource,
