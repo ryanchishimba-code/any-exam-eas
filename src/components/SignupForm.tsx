@@ -31,7 +31,7 @@ import {
 } from "@/lib/validators/password-policy";
 import type { SubscriptionTier } from "@/lib/subscription-tiers";
 import type { ExamSlug } from "@/types/edtech";
-import { EXAM_CATALOG, EXAM_SLUGS } from "@/lib/edtech/exams";
+import { EXAM_CATALOG, EXAM_SLUGS, SIGNUP_EXAM_SLUGS } from "@/lib/edtech/exams";
 import { defaultExamDatePreview, todayIso } from "@/lib/edtech/exam-date-utils";
 import { ExamDatePicker } from "@/components/edtech/ExamDatePicker";
 import {
@@ -130,7 +130,9 @@ export function SignupForm({
     ? `/signup?code=${encodeURIComponent(passCode.trim().toUpperCase())}`
     : plan === "subscribe"
       ? subscribeCheckoutPath
-      : "/dashboard";
+      : signupTrialDestination(examSlug);
+  const examChoices =
+    initialExam === "mpje" || examSlug === "mpje" ? EXAM_SLUGS : SIGNUP_EXAM_SLUGS;
 
   const passwordChecks = checkPassword(password);
   const passwordValid = isPasswordValid(password);
@@ -173,12 +175,12 @@ export function SignupForm({
   }
 
   function validateProfile(): boolean {
-    const missingName = !firstName.trim() || !lastName.trim();
+    const missingName = !trialOneScreen && (!firstName.trim() || !lastName.trim());
     setNameMessage(missingName ? "Enter your first and last name." : "");
     setExamMessage(examSlug ? "" : "Choose the exam you're preparing for.");
     if (!accepted) setError("Accept the terms to continue.");
     else setError("");
-    return Boolean(firstName.trim() && lastName.trim() && examSlug && accepted);
+    return Boolean(!missingName && examSlug && accepted);
   }
 
   function focusExam(slug: ExamSlug) {
@@ -210,10 +212,10 @@ export function SignupForm({
     setLoading(true);
 
     try {
-      const trimmedFirst = firstName.trim();
-      const trimmedLast = lastName.trim();
+      const trimmedFirst = trialOneScreen ? "" : firstName.trim();
+      const trimmedLast = trialOneScreen ? "" : lastName.trim();
       const trimmedEmail = email.trim();
-      const fullName = `${trimmedFirst} ${trimmedLast}`;
+      const fullName = [trimmedFirst, trimmedLast].filter(Boolean).join(" ");
       const touch = mergeFirstTouch(readClientFirstTouch(), {
         utmSource: attribution?.utmSource,
         utmMedium: attribution?.utmMedium,
@@ -276,7 +278,7 @@ export function SignupForm({
 
       saveReturningUserHint({
         email: trimmedEmail,
-        name: fullName,
+        name: fullName || undefined,
         lastMethod: "email",
       });
 
@@ -298,6 +300,8 @@ export function SignupForm({
         window.location.href = examSlug ? "/dashboard" : "/select-exam";
       } else if (plan === "subscribe") {
         window.location.href = subscribeCheckoutPath;
+      } else if (examSlug) {
+        window.location.href = signupTrialDestination(examSlug);
       } else {
         markTrialWelcomePending(TRIAL_DAYS);
         window.location.href = signupTrialDestination(examSlug);
@@ -538,7 +542,7 @@ export function SignupForm({
                 <p className="mt-1 text-sm text-[#334155]">{passCodeHelp(passCode)}</p>
               </div>
             ) : (
-              <button type="button" className="aee-auth-text-btn" onClick={() => setPassOpen(true)}>
+              <button type="button" className="aee-auth-text-btn aee-auth-pass-link" onClick={() => setPassOpen(true)}>
                 Have a pass code?
               </button>
             )}
@@ -548,6 +552,8 @@ export function SignupForm({
       {trialOneScreen || step === 2 ? (
         <div className="aee-auth-step" data-testid="signup-step-profile">
           <div className="aee-auth-fields">
+            {trialOneScreen ? null : (
+            <>
             <div className="aee-auth-names">
               <div>
                 <label htmlFor="signup-first-name" className="aee-auth-label">
@@ -593,6 +599,8 @@ export function SignupForm({
                 {nameMessage}
               </p>
             ) : null}
+            </>
+            )}
 
             <fieldset className="space-y-2" disabled={loading}>
               <legend className="aee-auth-label">
@@ -621,7 +629,7 @@ export function SignupForm({
                   aria-invalid={examMessage ? true : undefined}
                   aria-describedby={examMessage ? "signup-exam-error" : undefined}
                 >
-                  {EXAM_SLUGS.map((slug, index) => {
+                  {examChoices.map((slug, index) => {
                     const exam = EXAM_CATALOG[slug];
                     const selected = examSlug === slug;
                     return (
@@ -642,7 +650,7 @@ export function SignupForm({
                           }
                           event.preventDefault();
                           const delta = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
-                          const next = EXAM_SLUGS[(index + delta + EXAM_SLUGS.length) % EXAM_SLUGS.length]!;
+                          const next = examChoices[(index + delta + examChoices.length) % examChoices.length]!;
                           focusExam(next);
                         }}
                         className="aee-auth-exam"

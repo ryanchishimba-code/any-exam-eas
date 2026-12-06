@@ -7,11 +7,11 @@ import { formatMonthlyPrice, formatPublicTrialOfferLine } from "@/lib/site";
 export const HOME_FAQ = [
   {
     q: "Which exams are included?",
-    a: "All seven are on one subscription: NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT. USMLE covers Step 1, Step 2 CK, and Step 3.",
+    a: "All six are on one subscription: NCLEX, NAPLEX, USMLE, PANCE, FNP, and NPTE-PT. USMLE covers Step 1, Step 2 CK, and Step 3.",
   },
   {
     q: "How does AnyExamEasy compare to typical prep sites?",
-    a: `One Pro plan covers all seven exams. ${HOME_GUIDELINE_LINE} on scored items, Quick Bites video lessons, NCLEX exam mode, and readiness tools are included—not sold per exam.`,
+    a: `One Pro plan covers all six exams. ${HOME_GUIDELINE_LINE} on scored items, Quick Bites video lessons, NCLEX exam mode, and readiness tools are included—not sold per exam.`,
   },
   {
     q: "Do I need a payment method to start?",
@@ -19,7 +19,7 @@ export const HOME_FAQ = [
   },
   {
     q: "What does Pro cost after the trial?",
-    a: `After the free trial, Pro is ${formatMonthlyPrice("pro")}/month, all seven exams, cancel anytime.`,
+    a: `After the free trial, Pro is ${formatMonthlyPrice("pro")}/month, all six exams, cancel anytime.`,
   },
   {
     q: "Can I cancel anytime?",

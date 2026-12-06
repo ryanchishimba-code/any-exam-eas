@@ -23,19 +23,19 @@ export const examSlugSchema = z.enum([
   "mpje",
 ]);
 
+const optionalPersonName = z
+  .string()
+  .trim()
+  .max(60, "Name is too long.")
+  .optional()
+  .transform((value) => (value ? value : undefined));
+
 export const signUpSchema = z.object({
   email: z.string().trim().email().transform(normalizeEmail),
   password: passwordSchema,
-  firstName: z
-    .string()
-    .trim()
-    .min(1, "First name is required.")
-    .max(60, "First name is too long."),
-  lastName: z
-    .string()
-    .trim()
-    .min(1, "Last name is required.")
-    .max(60, "Last name is too long."),
+  /** Collected after the first practice session. Both stay empty until then. */
+  firstName: optionalPersonName,
+  lastName: optionalPersonName,
   dateOfBirth: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, "Enter a valid date.")
@@ -60,6 +60,15 @@ export const signUpSchema = z.object({
     .max(40)
     .optional()
     .transform((value) => (value ? value : undefined)),
+}).superRefine((data, ctx) => {
+  const hasFirst = Boolean(data.firstName);
+  const hasLast = Boolean(data.lastName);
+  if (hasFirst === hasLast) return;
+  ctx.addIssue({
+    code: z.ZodIssueCode.custom,
+    message: "Enter your first and last name.",
+    path: [hasFirst ? "lastName" : "firstName"],
+  });
 });
 
 export const loginSchema = z.object({

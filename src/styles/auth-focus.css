@@ -254,6 +254,16 @@
   color: #115e59;
 }
 
+.aee-auth-pass-link {
+  min-height: 2rem;
+  justify-content: flex-start;
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .aee-auth-text-btn:focus-visible,
 .aee-auth-focus a:focus-visible,
 .aee-auth-focus button:focus-visible,

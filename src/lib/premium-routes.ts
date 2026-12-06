@@ -13,6 +13,7 @@ export const PREMIUM_PAGE_PREFIXES = [
   "/generate",
   "/progress",
   "/checkout",
+  "/upgrade",
   "/engine",
   "/practice",
   "/mpje",

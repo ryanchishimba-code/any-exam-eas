@@ -26,15 +26,14 @@ describe("homepage faq and price placement", () => {
     expect(joined).not.toMatch(/24\/7|support hours|\d+,\d+\+?\s*questions/i);
     expect(joined).toContain("100 questions, 5 days, no card");
     expect(joined).toContain(
-      "All seven are on one subscription: NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT."
+      "All six are on one subscription: NCLEX, NAPLEX, USMLE, PANCE, FNP, and NPTE-PT."
     );
-    expect(joined).not.toMatch(/\ball six\b/i);
+    expect(joined).not.toMatch(/\bMPJE\b/);
     const json = JSON.stringify(buildHomeJsonLd());
-    expect(json).toContain(
-      "Select NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT — all seven share one subscription."
-    );
-    expect(json).toContain("seven exams on one Pro plan: NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT.");
-    expect(json).not.toContain("all six share");
+    expect(json).toContain("Select NCLEX, USMLE, NAPLEX, PANCE, FNP, or NPTE-PT. All six share one subscription.");
+    expect(json).toContain("six boards on one Pro plan.");
+    expect(json).not.toContain("seven exams");
+    expect(json).not.toContain("MPJE");
     expect(HOME_FAQ.length).toBeLessThanOrEqual(6);
   });
 

@@ -4,8 +4,8 @@ import "@/styles/why-anyexameasy.css";
 
 const FACTS = [
   {
-    title: "Seven exams",
-    body: "NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT.",
+    title: "Six exams",
+    body: "NCLEX, NAPLEX, USMLE, PANCE, FNP, and NPTE-PT.",
   },
   {
     title: "A rationale",
@@ -50,7 +50,7 @@ export function WhyAnyExamEasy({
   home?: boolean;
 }) {
   const quotes = quotesForBoard(board);
-  const homeTitles = new Set(["Seven exams", "A rationale", "A roadmap"]);
+  const homeTitles = new Set(["Six exams", "A rationale", "A roadmap"]);
   const facts = FACTS.filter((fact) => fact.title !== "NGN case studies" || board === "nclex").filter(
     (fact) => !home || homeTitles.has(fact.title)
   );

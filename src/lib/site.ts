@@ -109,7 +109,7 @@ export function formatLandingTrialScopeSentence(): string {
 
 /** Board landing FAQ — same trial facts as the hero line. */
 export function formatLandingTrialFaqAnswer(): string {
-  return `Start a ${TRIAL_DAYS}-day trial with ${TRIAL_LIFETIME_QUESTIONS} practice questions across seven exams, including MPJE. No payment method required; cancel in Settings anytime.`;
+  return `Start a ${TRIAL_DAYS}-day trial with ${TRIAL_LIFETIME_QUESTIONS} practice questions across all six boards. No payment method required; cancel in Settings anytime.`;
 }
 
 /**

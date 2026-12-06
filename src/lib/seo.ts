@@ -178,14 +178,8 @@ export function buildRootMetadata(): Metadata {
   };
 }
 
-const HOME_EXAM_LIST = "NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT";
-
-/** Homepage JSON-LD pitch. Counts MPJE with the other six exams. */
 function homeJsonLdPlatformLine(totalQuestionsLabel?: string): string {
-  return seoPlatformPitch(totalQuestionsLabel).replace(
-    "six boards on one Pro plan.",
-    `seven exams on one Pro plan: ${HOME_EXAM_LIST}.`
-  );
+  return seoPlatformPitch(totalQuestionsLabel);
 }
 
 /** JSON-LD for homepage — Organization + WebSite with search action. */
@@ -252,7 +246,7 @@ export function buildHomeJsonLd(totalQuestionsLabel?: string) {
             "@type": "HowToStep",
             position: 1,
             name: "Choose your exam",
-            text: "Select NCLEX, NAPLEX, MPJE, USMLE, PANCE, FNP, and NPTE-PT — all seven share one subscription.",
+            text: "Select NCLEX, USMLE, NAPLEX, PANCE, FNP, or NPTE-PT. All six share one subscription.",
           },
           {
             "@type": "HowToStep",

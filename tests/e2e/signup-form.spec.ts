@@ -220,7 +220,8 @@ test.describe("Signup form", () => {
     await expect(page.getByText(/flashcards on the NCLEX, NAPLEX/i)).toHaveCount(0);
     await expect(page.getByText(/DATABASE_URL/)).toHaveCount(0);
     await expect(page.getByLabel("Email")).toBeVisible();
-    await expect(page.getByLabel("First name")).toBeVisible();
+    await expect(page.getByLabel("First name")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Have a pass code?" })).toBeVisible();
     await expect(page.getByText("Takes 30 seconds")).toBeVisible();
     await expect(page.getByText("The best questions I've found for NCLEX prep.")).toBeVisible();
     await expect(page.getByRole("button", { name: "Start free trial, no card required" })).toBeVisible();

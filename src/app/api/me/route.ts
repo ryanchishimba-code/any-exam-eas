@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireSessionGuard } from "@/lib/session-guard";
 import { normalizeEmail } from "@/lib/validators/auth";
-import { normalizeStoredName } from "@/lib/display-name";
+import { joinPersonName, normalizeStoredName } from "@/lib/display-name";
 
 export const runtime = "nodejs";
 
@@ -58,4 +59,38 @@ export async function GET(req: Request) {
       name: normalizeStoredName(byEmail.name) ?? byEmail.name,
     },
   });
+}
+
+const nameUpdateSchema = z.object({
+  firstName: z.string().trim().min(1, "Enter your first name.").max(60),
+  lastName: z.string().trim().min(1, "Enter your last name.").max(60),
+});
+
+/** Saves the name collected after the first practice session. */
+export async function PATCH(req: Request) {
+  const guard = await requireSessionGuard(req);
+  if (!guard.ok) return guard.response;
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Enter your first and last name." }, { status: 400 });
+  }
+
+  const parsed = nameUpdateSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Enter your first and last name." }, { status: 400 });
+  }
+
+  const name =
+    normalizeStoredName(joinPersonName(parsed.data.firstName, parsed.data.lastName)) ??
+    joinPersonName(parsed.data.firstName, parsed.data.lastName);
+
+  await prisma.user.update({
+    where: { id: guard.userId },
+    data: { name },
+  });
+
+  return NextResponse.json({ name });
 }

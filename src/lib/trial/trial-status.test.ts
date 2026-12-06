@@ -33,6 +33,7 @@ describe("trial status math", () => {
     expect(urgent.urgent).toBe(true);
     expect(trialStatusBarMessage(urgent)).toContain("Your trial ends");
     expect(trialStatusBarMessage(urgent)).toContain("Friday");
+    expect(trialStatusBarMessage(urgent)).toContain("120 of 100 questions used");
 
     const calm = buildTrialStatusBarModel({
       trialEndsAt: endsAt,

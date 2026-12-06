@@ -59,7 +59,9 @@ describe("signup query intent", () => {
     expect(signupExamIsLocked("npte-pt")).toBe(true);
     expect(signupExamIsLocked("nclex")).toBe(true);
     expect(signupExamIsLocked("")).toBe(false);
-    expect(signupTrialDestination("nclex")).toBe("/dashboard?welcome=trial");
+    expect(signupTrialDestination("nclex")).toBe(
+      "/question-bank?field=nursing&mode=bank&subjectId=__mixed__&count=10&autostart=1"
+    );
     expect(signupTrialDestination("")).toBe("/select-exam?welcome=trial");
     expect(signupSubscribeCheckoutPath(trial)).toBe(
       "/checkout?plan=subscribe&interval=yearly&tier=pro&promo=SAVE"
@@ -106,6 +108,15 @@ describe("signup query intent", () => {
         trialAvailable: true,
       })
     ).toEqual({ action: "start-trial", href: "/dashboard?welcome=trial" });
+
+    expect(
+      resolveSignedInSignup({
+        plan: "trial",
+        exam: "nclex",
+        accessStatus: "none",
+        trialAvailable: true,
+      }).href
+    ).toBe("/question-bank?field=nursing&mode=bank&subjectId=__mixed__&count=10&autostart=1");
 
     expect(
       resolveSignedInSignup({

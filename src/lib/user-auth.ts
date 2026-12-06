@@ -37,6 +37,13 @@ async function withRegisterRetry<T>(fn: () => Promise<T>): Promise<T> {
   });
 }
 
+/** Null until the student adds a name after the first session. */
+function storedSignupName(firstName?: string, lastName?: string): string | null {
+  const joined = joinPersonName(firstName ?? "", lastName ?? "");
+  if (!joined) return null;
+  return normalizeStoredName(joined) ?? joined;
+}
+
 /** Public user fields — never expose passwordHash to clients. */
 export type SafeUser = Pick<User, "id" | "email" | "name" | "createdAt" | "lastLoginAt">;
 
@@ -237,10 +244,7 @@ export async function registerUser(
           const created = await tx.user.create({
             data: {
               email: parsed.email,
-              name:
-                normalizeStoredName(
-                  joinPersonName(parsed.firstName, parsed.lastName)
-                ) ?? joinPersonName(parsed.firstName, parsed.lastName),
+              name: storedSignupName(parsed.firstName, parsed.lastName),
               ...passwordCredentialFields(passwordHash),
               dateOfBirth: dob,
               ...attributionColumns(options?.attribution),

@@ -219,6 +219,7 @@ export function LoginPanel({
           </label>
           <input
             id={emailId}
+            name="email"
             required
             type="email"
             autoComplete="email"
@@ -249,6 +250,7 @@ export function LoginPanel({
           <div className="relative">
             <input
               id={passwordId}
+              name="password"
               required
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"

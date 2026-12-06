@@ -14,7 +14,7 @@ import type { LandingExamCountDisplay } from "@/lib/marketing/question-bank-coun
 import { TRIAL_CTA_LABEL, TRIAL_DAYS } from "@/lib/site";
 import { CONSENTED_TESTIMONIAL_SEEDS } from "@/lib/testimonials/consented-seed";
 
-const QUOTE_ORDER = ["Nathan C.", "Priscilla J.", "Frank C.", "Nick B.", "Mag B."] as const;
+const QUOTE_ORDER = ["Nathan C.", "Priscilla J.", "N., PA"] as const;
 
 type PricingBelowFoldProps = {
   totalLabel: string;
@@ -28,6 +28,11 @@ function examShort(exam: string): string {
   if (exam.startsWith("PANCE")) return "PANCE";
   if (exam.includes("FNP")) return "FNP";
   return exam;
+}
+
+function quoteAttribution(name: string, exam: string): string {
+  if (name === "N., PA") return "N. (PA)";
+  return `${name} (${examShort(exam)})`;
 }
 
 function Check() {
@@ -333,7 +338,7 @@ export function PricingBelowFold({ totalLabel, exams, countNote }: PricingBelowF
               <blockquote key={row.id} className={`q reveal d${index + 1}`}>
                 <p>“{row.quote}”</p>
                 <footer>
-                  {row.name} ({examShort(row.exam)})
+                  {quoteAttribution(row.name, row.exam)}
                 </footer>
               </blockquote>
             ))}
@@ -382,15 +387,6 @@ export function PricingBelowFold({ totalLabel, exams, countNote }: PricingBelowF
         </div>
       </section>
 
-      <div className="sticky-cta" aria-label="Start your trial">
-        <div>
-          <div className="s-price">{price}/month</div>
-          <div className="s-sub">{TRIAL_DAYS} days free. Cancel anytime.</div>
-        </div>
-        <Link className="btn btn-primary" href={PRICING_MONTHLY_TRIAL_HREF} prefetch={false}>
-          Start free trial
-        </Link>
-      </div>
     </>
   );
 }

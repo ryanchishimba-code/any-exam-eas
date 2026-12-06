@@ -24,7 +24,7 @@ test.describe("Landing page", () => {
     await expect(page.getByText(/no payment method required/i).first()).toBeVisible();
     await expect(page.getByText("100 questions, 5 days, no card. Then $27.99/month, cancel anytime.").first()).toBeVisible();
     await expect(page.locator("footer").getByText(/\$\d/)).toHaveCount(0);
-    await expect(page.getByText("Seven exams", { exact: true })).toBeVisible();
+    await expect(page.getByText("Six exams", { exact: true })).toBeVisible();
     await expect(page.getByText("A rationale", { exact: true })).toBeVisible();
     await expect(page.getByText("A roadmap", { exact: true })).toBeVisible();
     await expect(page.getByText("One full-length exam is included in the trial.")).toHaveCount(0);
@@ -177,17 +177,15 @@ test.describe("Landing page", () => {
 
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    await expect(page.locator(".home-sticky")).toHaveCount(0);
-    await page.evaluate(() => window.scrollTo(0, 900));
-    const sticky = page.locator(".home-sticky a");
+    const sticky = page.locator(".nclex-sticky-trial__cta");
     await expect(sticky).toBeVisible();
-    await expect(sticky).toContainText(/\$27\.99\/mo · start free trial/i);
+    await expect(sticky).toContainText(/start my free trial/i);
+    await expect(page.locator(".nclex-sticky-trial__login")).toHaveAttribute("href", "/auth/login");
     const stickyBox = await sticky.boundingBox();
     expect(stickyBox?.height ?? 0).toBeGreaterThanOrEqual(44);
 
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.evaluate(() => window.scrollTo(0, 900));
-    await expect(page.locator(".home-sticky")).toBeHidden();
+    await expect(page.locator(".nclex-sticky-trial")).toBeHidden();
   });
 
   test("landing hero passes axe checks", async ({ page }) => {

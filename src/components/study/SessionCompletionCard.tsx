@@ -6,6 +6,7 @@ import { BookOpen, LayoutGrid } from "lucide-react";
 import { STUDY_HUB_PATH } from "@/lib/study-hub/config";
 import { cn } from "@/lib/utils";
 import { PhoneFold } from "@/components/study/PhoneFold";
+import { SessionNamePrompt } from "@/components/study/SessionNamePrompt";
 
 export type SessionSummaryStats = {
   correct: number;
@@ -138,6 +139,7 @@ export function SessionCompletionCard({
         className
       )}
     >
+      <SessionNamePrompt />
       {!compact ? (
         <>
           <div className="flex items-center gap-3 sm:hidden">

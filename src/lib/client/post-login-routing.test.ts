@@ -142,6 +142,14 @@ describe("resolvePostLoginDestination", () => {
     ).toBe("/dashboard");
   });
 
+  it("keeps the first 10-question set after signup when the exam is already saved", () => {
+    const firstSet =
+      "/question-bank?field=nursing&mode=bank&subjectId=__mixed__&count=10&autostart=1";
+    expect(resolvePostLoginDestination(firstSet, { hasAccess: true, status: "trialing" }, "nclex")).toBe(
+      firstSet
+    );
+  });
+
   it("returns dashboard for subscribed users with an exam", () => {
     expect(
       resolvePostLoginDestination("/dashboard", { hasAccess: true }, "usmle")
