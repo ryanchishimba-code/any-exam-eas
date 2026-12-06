@@ -1,16 +1,14 @@
 /**
  * Short-lived snapshot of the served bank for one field.
  *
- * The gate matches student-facing counts: active, qaPassed, and
- * `studentEligibleAndSql()` (that predicate already drops code-hidden ids).
- * NGN and SATA rows stay in the groups. A new blueprint category is included
- * because the category list is `getExamBlueprint`, not a written domain table.
- * The cache expires in a minute and shares the inventory tag, so a purge
- * drops it immediately.
+ * Counts come from ActiveInventoryCount. The sync cron already applied
+ * active, qaPassed, and student eligibility. Grouping QuestionBankItem by
+ * difficulty on this path re-parsed option JSON every minute and timed out
+ * the dashboard. Difficulty is left unrated; domain totals still move when
+ * the cron refreshes. The cache shares the inventory tag, so a purge drops it.
  */
 
 import { unstable_cache } from "next/cache";
-import { studentEligibleAndSql } from "@/lib/exam-prep/student-eligibility-sql";
 import { getExamBlueprint } from "@/lib/engine/blueprints";
 import { blueprintCategoryIdForQuestion } from "@/lib/inventory/blueprint-domain-pool";
 import { ACTIVE_INVENTORY_CACHE_TAG } from "@/lib/inventory/active-inventory-cache";
@@ -52,28 +50,20 @@ function domainIdForGroup(fieldId: string, row: BankGroupRow): string | null {
 export async function loadPracticeBankStats(fieldId: string): Promise<ServedBankStats | null> {
   const blueprint = getExamBlueprint(fieldId);
   if (!blueprint) return null;
-  const stepGuard =
-    fieldId === "usmle-step-2"
-      ? `AND ("stepLevel" IS NULL OR "stepLevel" <> 'step3')`
-      : "";
   const rows = (await sqlQuery(
     `
     SELECT
       COALESCE("subjectId", '') AS "subjectId",
       COALESCE(NULLIF(BTRIM("clientNeeds"), ''), '') AS "clientNeeds",
-      COALESCE(NULLIF(BTRIM("blueprintDomain"), ''), '') AS "blueprintDomain",
-      difficulty,
-      COUNT(*)::int AS count
-    FROM "QuestionBankItem"
+      '' AS "blueprintDomain",
+      NULL::int AS difficulty,
+      SUM("count")::int AS count
+    FROM "ActiveInventoryCount"
     WHERE "fieldId" = $1
-      AND active = true
-      AND "qaPassed" = true
-      ${stepGuard}
-      ${studentEligibleAndSql()}
-    GROUP BY 1, 2, 3, 4
+    GROUP BY 1, 2
     `,
     [fieldId],
-    { timeoutMs: 8_000 }
+    { timeoutMs: 5_000 }
   )) as BankGroupRow[];
 
   const grouped: ServedBankCountRow[] = rows.map((row) => {

@@ -21,8 +21,9 @@ describe("NCLEX landing counts", () => {
       "utf8"
     );
     const countFn = practice.slice(practice.indexOf("export async function countActiveQuestions"));
-    expect(countFn.slice(0, 700)).toContain("studentEligibleAndSql()");
-    expect(countFn.slice(0, 700)).toContain('"qaPassed" = true');
+    expect(countFn.slice(0, 900)).toContain('FROM "ActiveInventoryCount"');
+    expect(countFn.slice(0, 900)).not.toContain("studentEligibleAndSql()");
+    expect(countFn.slice(0, 900)).not.toContain('"QuestionBankItem"');
     expect(source).toContain("loadClinicalExtrasOverHttp");
     expect(NCLEX_LANDING_COUNT_REVALIDATE_SECONDS).toBe(300);
     const page = readFileSync(path.join(process.cwd(), "src/app/nclex/page.tsx"), "utf8");

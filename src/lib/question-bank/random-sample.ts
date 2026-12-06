@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import { stripNul } from "@/lib/postgres-text";
 import { prisma } from "@/lib/prisma";
 
 type BankRow = Parameters<
@@ -26,18 +27,21 @@ function codeAt(id: string, index: number): number | null {
  * The result never contains a NUL, even when the ids have different lengths.
  */
 export function idProbeBetween(minId: string, maxId: string): string {
-  const len = Math.max(minId.length, maxId.length);
+  // Question ids are the probe payload. A NUL here is Postgres 22021 on findFirst.
+  const min = stripNul(minId);
+  const max = stripNul(maxId);
+  const len = Math.max(min.length, max.length);
   let out = "";
   for (let i = 0; i < len; i++) {
-    const a = codeAt(minId, i);
-    const b = codeAt(maxId, i);
+    const a = codeAt(min, i);
+    const b = codeAt(max, i);
     if (a == null && b == null) break;
     if (a == null) {
-      out += maxId[i]!;
+      out += max[i]!;
       continue;
     }
     if (b == null) {
-      out += minId[i]!;
+      out += min[i]!;
       continue;
     }
     const lo = Math.min(a, b);
@@ -45,8 +49,9 @@ export function idProbeBetween(minId: string, maxId: string): string {
     const code = lo + Math.floor(Math.random() * (hi - lo + 1));
     out += String.fromCharCode(code > 0 ? code : lo);
   }
-  if (!out || out.includes("\u0000")) return minId;
-  return out;
+  const safe = stripNul(out);
+  if (!safe) return min;
+  return safe;
 }
 
 /**
@@ -95,7 +100,7 @@ export async function pickRandomStartId(
   if (!maxId || minId === maxId) return minId;
 
   for (let attempt = 0; attempt < 5; attempt++) {
-    const probe = idProbeBetween(minId, maxId);
+    const probe = stripNul(idProbeBetween(minId, maxId));
     const hit = await prisma.questionBankItem.findFirst({
       where: { AND: [where, { id: { gte: probe } }] },
       select: { id: true },
@@ -121,14 +126,15 @@ async function rowsFromId(
   startId: string,
   take: number
 ): Promise<BankRow[]> {
+  const bound = stripNul(startId);
   const primary = await prisma.questionBankItem.findMany({
-    where: { AND: [where, { id: { gte: startId } }] },
+    where: { AND: [where, { id: { gte: bound } }] },
     take,
     orderBy: { id: "asc" },
   });
   if (primary.length >= take) return primary;
   const wrap = await prisma.questionBankItem.findMany({
-    where: { AND: [where, { id: { lt: startId } }] },
+    where: { AND: [where, { id: { lt: bound } }] },
     take: take - primary.length,
     orderBy: { id: "asc" },
   });
@@ -166,7 +172,7 @@ async function scatterStartIds(
 
   const starts: string[] = [];
   for (let attempt = 0; attempt < windows; attempt++) {
-    const probe = idProbeBetween(minId, maxId);
+    const probe = stripNul(idProbeBetween(minId, maxId));
     const hit = await prisma.questionBankItem.findFirst({
       where: { AND: [where, { id: { gte: probe } }] },
       select: { id: true },

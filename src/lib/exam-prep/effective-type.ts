@@ -278,7 +278,8 @@ export async function reclassifiedMcqIds(fieldId: string): Promise<string[]> {
       AND "qaPassed" = true
       AND ${EFFECTIVE_MCQ_SQL}
     `,
-    [fieldId]
+    [fieldId],
+    { timeoutMs: 4_000 }
   )) as Array<{ id: string }>;
   const ids = rows.map((row) => row.id);
   reclassIdCache.set(fieldId, { at: Date.now(), ids });

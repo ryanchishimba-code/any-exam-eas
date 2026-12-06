@@ -46,11 +46,12 @@ describe("served question counts", () => {
     );
     expect(SERVED_QUESTION_COUNT_REVALIDATE_SECONDS).toBe(60 * 60);
     expect(SERVED_QUESTION_COUNT_REVALIDATE_SECONDS).toBeLessThanOrEqual(60 * 60);
-    expect(source).toContain("loadLiveBoardQuestionCounts");
+    expect(source).toContain("readStoredActiveInventory");
+    expect(source).not.toContain("queryActiveInventoryRows");
     expect(source).toContain('["served-clinical-extras-v1"]');
     expect(bundle).toContain("loadServedQuestionCounts");
     const gate = readFileSync(
-      path.join(process.cwd(), "src/lib/marketing/live-board-counts.ts"),
+      path.join(process.cwd(), "src/lib/inventory/active-questions.ts"),
       "utf8"
     );
     expect(gate).toContain("studentEligibleAndSql()");

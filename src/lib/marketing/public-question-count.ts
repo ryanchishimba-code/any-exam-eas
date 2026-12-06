@@ -1,10 +1,9 @@
 /**
  * One public question-count read for server pages and `/api/marketing/bank-counts`.
  *
- * The number is `loadServedQuestionCounts`: the student-serving gate, cached
- * at most one hour. Document heads floor that bank total. Published NGN
- * catalog items are not included. The cron snapshot (`ActiveInventoryCount`)
- * is not read here, so a stamp from an earlier refresh cannot keep an old total.
+ * The number is `loadServedQuestionCounts`: the cron snapshot of the
+ * student-serving gate. Document heads floor that bank total. Published NGN
+ * catalog items are not included. The page does not scan QuestionBankItem.
  *
  * This path is `unstable_cache` only. It must not call the Upstash REST
  * client: that fetch is `cache: "no-store"` and turns an ISR page dynamic

@@ -25,24 +25,20 @@ function counts(rows: { fieldId: string; itemType: string; count: number }[]): L
 }
 
 describe("live board question counts", () => {
-  it("uses the snapshot serve filter and caches it for an hour", () => {
+  it("reads the cron snapshot and caches it for an hour", () => {
     const source = readFileSync(path.join(process.cwd(), "src/lib/marketing/live-board-counts.ts"), "utf8");
     const snapshot = readFileSync(path.join(process.cwd(), "src/lib/inventory/active-questions.ts"), "utf8");
     expect(LIVE_BOARD_COUNT_REVALIDATE_SECONDS).toBe(3600);
-    expect(LIVE_BOARD_COUNT_QUERY_TIMEOUT_MS).toBeGreaterThan(5_000);
+    expect(LIVE_BOARD_COUNT_QUERY_TIMEOUT_MS).toBe(5_000);
     expect(source).toContain("revalidate: LIVE_BOARD_COUNT_REVALIDATE_SECONDS");
     expect(source).toContain("unstable_cache");
-    expect(source).toContain("studentEligibleAndSql()");
-    expect(source).toContain("EFFECTIVE_MCQ_SQL");
+    expect(source).not.toContain("studentEligibleAndSql()");
+    expect(source).not.toContain('FROM "QuestionBankItem"');
     expect(source).not.toMatch(/unstable_noStore|connection\(/);
-    expect(LIVE_BOARD_COUNT_SQL).toContain("active = true");
-    expect(LIVE_BOARD_COUNT_SQL).toContain('"qaPassed" = true');
-    expect(LIVE_BOARD_COUNT_SQL).toContain('FROM "QuestionBankItem"');
-    expect(LIVE_BOARD_COUNT_SQL).toContain('"stepLevel" IS NULL');
-    expect(LIVE_BOARD_COUNT_SQL).toContain(`"stepLevel" <> 'step3'`);
-    expect(LIVE_BOARD_COUNT_SQL).toContain("studentEligibility");
-    expect(LIVE_BOARD_COUNT_SQL).not.toContain("ActiveInventoryCount");
+    expect(LIVE_BOARD_COUNT_SQL).toContain('FROM "ActiveInventoryCount"');
     expect(snapshot).toContain("studentEligibleAndSql()");
+    expect(snapshot).toContain("active = true");
+    expect(snapshot).toContain('"qaPassed" = true');
     for (const fieldId of ["nursing", "pharmacy", "pance", "aanp-fnp", "npte-pt", "usmle-step-1", "usmle-step-2", "usmle-step-3"]) {
       expect(LIVE_BOARD_COUNT_SQL).toContain(`'${fieldId}'`);
     }

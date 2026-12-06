@@ -10,44 +10,31 @@ export const dynamic = "force-dynamic";
  * Keep Neon compute from autosuspending between user traffic.
  * Neon scale-to-zero sleeps after ~5 minutes idle; this cron runs every
  * 3 minutes (see vercel.json) so compute stays warm ahead of study traffic.
+ *
+ * HTTP only. Prisma is capped at two connections per isolate. A TCP ping
+ * queued behind a bank scan until the function was killed (pool timeout,
+ * then UserExamPreference and ActivityLog writes waiting on the same slots).
  */
 export async function GET(req: Request) {
   if (!isCronAuthorized(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const warm = await warmNeonCompute("cron.db-keepalive");
+  const warm = await warmNeonCompute("cron.db-keepalive", {
+    maxAttempts: 2,
+    timeoutMs: 8_000,
+    baseDelayMs: 400,
+  });
 
-  // Always attempt Prisma even if HTTP warm failed — either path can wake compute.
-  const t0 = Date.now();
-  let prismaMs: number | null = null;
-  let prismaOk = false;
-  try {
-    const { getPrisma } = await import("@/lib/prisma");
-    await getPrisma().$queryRaw`SELECT 1`;
-    prismaOk = true;
-    prismaMs = Date.now() - t0;
-  } catch (error) {
-    prismaMs = Date.now() - t0;
-    console.warn(
-      "[cron/db-keepalive] prisma ping failed:",
-      error instanceof Error ? error.message : error
-    );
-  }
-
-  // Success if either path reached Postgres — both keep the endpoint awake.
-  const ok = warm.ok || prismaOk;
   return NextResponse.json(
     {
-      ok,
+      ok: warm.ok,
       neonHttpMs: warm.ms,
-      prismaMs,
       warmed: warm.ok,
-      prismaOk,
     },
     {
-      status: ok ? 200 : 503,
-      headers: ok ? undefined : { "Retry-After": "30" },
+      status: warm.ok ? 200 : 503,
+      headers: warm.ok ? undefined : { "Retry-After": "30" },
     }
   );
 }
