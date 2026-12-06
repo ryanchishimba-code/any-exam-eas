@@ -66,7 +66,9 @@ async function persistConversion(
     await fetch("/api/analytics/conversion", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      credentials: "include",
       keepalive: true,
+      cache: "no-store",
       body: JSON.stringify({
         eventName,
         properties,

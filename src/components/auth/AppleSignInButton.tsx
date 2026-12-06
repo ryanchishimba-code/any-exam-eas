@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { isAppleAuthButtonEnabled } from "@/lib/auth/oauth-buttons";
 import { parseBoardSlug, stampBoardIntentFromLocation } from "@/lib/auth/board-intent";
 import { DEFAULT_AUTH_CALLBACK, loginCompleteUrl, sanitizeCallbackUrl } from "@/lib/client/auth-routes";
+import { stampFirstTouchFromLocation } from "@/lib/marketing/first-touch-client";
 
 type AppleSignInButtonProps = {
   callbackUrl?: string;
@@ -45,6 +46,7 @@ export function AppleSignInButton({
       } ${className}`}
       onClick={() => {
         onClick?.();
+        stampFirstTouchFromLocation();
         setLoading(true);
         const carried = stampBoardIntentFromLocation() ?? parseBoardSlug(board);
         void signIn("apple", {

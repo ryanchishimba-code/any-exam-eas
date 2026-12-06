@@ -7,6 +7,8 @@ import { AGE_ATTESTATION_PLACEHOLDER_DOB } from "@/lib/age-attestation";
 import { trialEndsAtFromNow } from "@/lib/billing-config";
 import { scheduleTrialStartAlert } from "@/lib/billing/trial-alert";
 import { hasConsumedTrial } from "@/lib/trial-eligibility";
+import { CONVERSION_EVENTS } from "@/lib/analytics/conversion-types";
+import { recordConversionOnce } from "@/lib/analytics/record-once";
 import { attributionColumns, type FirstTouchAttribution } from "@/lib/marketing/first-touch";
 
 /** Thrown when a brand-new social account has no current terms stamp. */
@@ -131,6 +133,11 @@ export async function findOrCreateGoogleUser(params: {
       userId: user.id,
       email,
       recordTrial: true,
+    });
+    await recordConversionOnce({
+      userId: user.id,
+      eventName: CONVERSION_EVENTS.TRIAL_STARTED,
+      properties: { plan_type: "trial", tier: "pro", interval: "yearly" },
     });
   }
 

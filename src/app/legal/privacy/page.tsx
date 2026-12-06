@@ -134,6 +134,9 @@ export default function PrivacyPage() {
               cookies: Web Analytics uses a request hash discarded after one day, and Speed Insights
               sends page-performance measurements.
             </p>
+            <p className="mt-2">
+              Vercel Web Analytics and Speed Insights measure page views and page speed on this site.
+            </p>
           </section>
 
           <section>

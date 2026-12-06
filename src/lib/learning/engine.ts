@@ -1,3 +1,6 @@
+import { CONVERSION_EVENTS } from "@/lib/analytics/conversion-types";
+import { scheduleAnalyticsWrite } from "@/lib/analytics/event-writer";
+import { recordConversionOnce } from "@/lib/analytics/record-once";
 import { resolveAttemptCorrect } from "@/lib/learning/attempt-selection";
 import { runAdaptiveSelection } from "@/lib/core/prisma-adapter";
 import { prioritizeForReview } from "@/lib/questions/adaptive";
@@ -44,6 +47,13 @@ export async function processLearningAttempt(
 
   // Uniform Skill Cell write (NCLEX / NAPLEX / USMLE / blueprint boards) — fail-safe.
   if (persisted && !alreadySaved) {
+    scheduleAnalyticsWrite(async () => {
+      await recordConversionOnce({
+        userId: input.userId,
+        eventName: CONVERSION_EVENTS.FIRST_QUESTION,
+        properties: { field_id: input.fieldId },
+      });
+    });
     try {
       const { recordUniformCellAttempt } = await import(
         "@/lib/engine/mastery/uniform-engine"

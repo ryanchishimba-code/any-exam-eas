@@ -9,6 +9,9 @@ export const CONVERSION_EVENTS = {
   PRICING_VIEWED: "pricing_viewed",
   PLAN_SELECTED: "plan_selected",
   TRIAL_STARTED: "trial_started",
+  CHECKOUT_STARTED: "checkout_started",
+  FIRST_QUESTION: "first_question",
+  CAP_HIT: "cap_hit",
   SIGNUP_COMPLETED: "signup_completed",
   /** Product tour. Not an ad conversion — excluded from the marketing funnel charts. */
   TOUR_SHOWN: "tour_shown",
@@ -43,6 +46,9 @@ export type ConversionProperties = {
   pricing_viewed: { path?: string };
   plan_selected: { plan_type: string; interval?: string; tier?: string };
   trial_started: { plan_type?: string; tier?: string; interval?: string };
+  checkout_started: { plan?: string; tier?: string; interval?: string };
+  first_question: { field_id?: string };
+  cap_hit: { limit: number; used?: number };
   signup_completed: { plan?: string; tier?: string; interval?: string; exam_slug?: string };
   tour_shown: { tour: string; board: string; device: "mobile" | "desktop"; trial: boolean };
   tour_step_viewed: { step_id: string; step_index: number; total_steps: number };

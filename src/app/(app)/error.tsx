@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { ReportClientError } from "@/components/analytics/ReportClientError";
 
 const AUTO_RETRY_KEY = "aee:app-error-auto-retry";
 
@@ -35,6 +36,7 @@ export default function AppError({
 
   return (
     <div className="mx-auto max-w-lg space-y-4 px-6 py-16 text-center">
+      <ReportClientError error={error} />
       <h1 className="text-xl font-semibold text-[var(--color-ink)]">Something went wrong</h1>
       <p className="text-sm leading-relaxed text-[var(--color-ink-muted)]">
         We hit a temporary problem loading this page — often a brief database connection blip on

@@ -2,6 +2,7 @@
 
 import { signIn } from "next-auth/react";
 import { Button } from "@/components/ui/Button";
+import { stampFirstTouchFromLocation } from "@/lib/marketing/first-touch-client";
 
 type GoogleSignInButtonProps = {
   callbackUrl?: string;
@@ -29,6 +30,7 @@ export function GoogleSignInButton({
       } ${className}`}
       onClick={() => {
         onClick?.();
+        stampFirstTouchFromLocation();
         void signIn("google", { callbackUrl });
       }}
     >

@@ -23,6 +23,8 @@ import { scheduleWelcomeTrialEmail } from "@/lib/trial-email-triggers";
 import { hasConsumedTrial } from "@/lib/trial-eligibility";
 import { trialEndsAtFromNow } from "@/lib/billing-config";
 import { redeemFreePassOnTx } from "@/lib/promo/redeem-free-pass";
+import { CONVERSION_EVENTS } from "@/lib/analytics/conversion-types";
+import { recordConversionOnce } from "@/lib/analytics/record-once";
 import { attributionColumns, type FirstTouchAttribution } from "@/lib/marketing/first-touch";
 
 /** Outer wrap stays light — Prisma $extends already retries; stacking caused pool pile-up. */
@@ -276,6 +278,11 @@ export async function registerUser(
         email: parsed.email,
         source: options?.signupSource ?? null,
         recordTrial: true,
+      });
+      await recordConversionOnce({
+        userId: user.id,
+        eventName: CONVERSION_EVENTS.TRIAL_STARTED,
+        properties: { plan_type: "trial", tier: planTier, interval: planInterval },
       });
     }
 
