@@ -7,8 +7,6 @@ import {
 import { ACTIVE_INVENTORY_RESPONSE_CACHE_CONTROL } from "@/lib/inventory/active-inventory-cache";
 import { getCachedActiveInventory } from "@/lib/marketing/question-bank-counts";
 import { sqlQuery } from "@/lib/db";
-import { studentEligibleAndSql } from "@/lib/exam-prep/student-eligibility-sql";
-import { USMLE_STEP2_SERVE_SQL } from "@/lib/exam-prep/usmle/step2-serve-sql";
 import { getSubjectsForFieldId } from "@/lib/subjects/registry";
 
 /** Inventory totals in this payload follow the published stamp, not a 60s module cache. */
@@ -41,15 +39,12 @@ async function countQuestionsByField(): Promise<Map<string, number>> {
 
   const rows = (await sqlQuery(
     `
-    SELECT "fieldId", COUNT(*)::int AS count
-    FROM "QuestionBankItem"
-    WHERE active = true
-      AND "qaPassed" = true
-      ${USMLE_STEP2_SERVE_SQL}
-      ${studentEligibleAndSql()}
+    SELECT "fieldId", COALESCE(SUM("count"), 0)::int AS count
+    FROM "ActiveInventoryCount"
     GROUP BY "fieldId"
     `,
-    []
+    [],
+    { timeoutMs: 5_000 }
   )) as Array<{ fieldId: string; count: number }>;
   return new Map(rows.map((row) => [row.fieldId, Number(row.count) || 0]));
 }

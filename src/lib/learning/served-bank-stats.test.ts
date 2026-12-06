@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { buildPracticeMeasure, type PracticeAnswer } from "@/lib/learning/practice-measure";
-import { studentEligibleAndSql } from "@/lib/exam-prep/student-eligibility-sql";
 import {
   PRACTICE_BANK_STATS_REVALIDATE_SECONDS,
 } from "@/lib/learning/served-bank-stats-cache";
@@ -186,17 +185,21 @@ describe("served bank stats", () => {
     expect(rerated.accuracyPct).toBe(rerate.accuracyPct);
   });
 
-  it("reads the live serve gate and a one-minute cache", () => {
+  it("reads the stored serve snapshot and a one-minute cache", () => {
     const source = readFileSync(
       resolve(process.cwd(), "src/lib/learning/served-bank-stats-cache.ts"),
       "utf8"
     );
+    const refresh = readFileSync(
+      resolve(process.cwd(), "src/lib/inventory/active-questions.ts"),
+      "utf8"
+    );
     expect(PRACTICE_BANK_STATS_REVALIDATE_SECONDS).toBe(60);
     expect(source).toContain("revalidate: PRACTICE_BANK_STATS_REVALIDATE_SECONDS");
-    expect(source).toContain("active = true");
-    expect(source).toContain('"qaPassed" = true');
-    expect(source).toContain("studentEligibleAndSql()");
-    expect(studentEligibleAndSql()).toContain("studentEligibility,status");
+    expect(source).toContain('FROM "ActiveInventoryCount"');
+    expect(source).not.toContain("studentEligibleAndSql()");
+    expect(source).not.toContain('"QuestionBankItem"');
+    expect(refresh).toContain("studentEligibleAndSql()");
     expect(source).not.toMatch(/DOMAIN_DEPTH_MIN|servedCount\s*=\s*\d{2,}/);
   });
 });

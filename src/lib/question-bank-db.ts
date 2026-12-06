@@ -5,8 +5,7 @@ import {
   retainStudentEligibleBankItems,
   warmCompleteCaseGroups,
 } from "@/lib/exam-prep/student-eligibility";
-import { studentEligibleAndSql } from "@/lib/exam-prep/student-eligibility-sql";
-import { USMLE_STEP2_SERVE_SQL } from "@/lib/exam-prep/usmle/step2-serve-sql";
+import { stripNul, stripNulList } from "@/lib/postgres-text";
 import { enrichBankItemFromRow } from "@/lib/mpje/parse-bank-options";
 import { prisma } from "@/lib/prisma";
 import { isMpjeField } from "@/lib/mpje/config";
@@ -300,25 +299,30 @@ function activeSubjectWhere(
   blueprintTopics?: string[],
   itemType?: string | null
 ) {
+  const topics = blueprintTopics ? stripNulList(blueprintTopics) : [];
+  const task = taskCategory ? stripNul(taskCategory).trim() : "";
+  const type = itemType ? stripNul(itemType).trim() : "";
   return {
-    fieldId,
-    subjectId,
+    fieldId: stripNul(fieldId),
+    subjectId: stripNul(subjectId),
     active: true as const,
     qaPassed: true as const,
-    ...(taskCategory?.trim() ? { taskCategory: taskCategory.trim() } : {}),
-    ...(blueprintTopics?.length ? { blueprintTopic: { in: blueprintTopics } } : {}),
-    ...(itemType?.trim() ? { itemType: itemType.trim() } : {}),
-    ...usmleStepSeparationWhere(fieldId),
+    ...(task ? { taskCategory: task } : {}),
+    ...(topics.length ? { blueprintTopic: { in: topics } } : {}),
+    ...(type ? { itemType: type } : {}),
+    ...usmleStepSeparationWhere(stripNul(fieldId)),
   };
 }
 
 function activeFieldWhere(fieldId: string, taskCategory?: string | null) {
+  const task = taskCategory ? stripNul(taskCategory).trim() : "";
+  const field = stripNul(fieldId);
   return {
-    fieldId,
+    fieldId: field,
     active: true as const,
     qaPassed: true as const,
-    ...(taskCategory?.trim() ? { taskCategory: taskCategory.trim() } : {}),
-    ...usmleStepSeparationWhere(fieldId),
+    ...(task ? { taskCategory: task } : {}),
+    ...usmleStepSeparationWhere(field),
   };
 }
 
@@ -749,17 +753,18 @@ export async function fetchQuestionBankItems(params: {
 
 export async function countActiveQuestions(fieldId?: string) {
   const { sqlQuery } = await import("@/lib/db");
+  // The sync cron already applied the serve gate. Summing that snapshot is a
+  // few milliseconds. Counting QuestionBankItem here parses option JSON for
+  // every served row and is what timed out practice sessions.
+  const field = fieldId == null ? null : stripNul(fieldId);
   const rows = (await sqlQuery(
     `
-    SELECT COUNT(*)::int AS count
-    FROM "QuestionBankItem"
-    WHERE active = true
-      AND "qaPassed" = true
-      AND ($1::text IS NULL OR "fieldId" = $1)
-      ${USMLE_STEP2_SERVE_SQL}
-      ${studentEligibleAndSql()}
+    SELECT COALESCE(SUM("count"), 0)::int AS count
+    FROM "ActiveInventoryCount"
+    WHERE ($1::text IS NULL OR "fieldId" = $1)
     `,
-    [fieldId ?? null]
+    [field],
+    { timeoutMs: 5_000 }
   )) as Array<{ count: number }>;
   return Number(rows[0]?.count ?? 0);
 }
@@ -767,32 +772,24 @@ export async function countActiveQuestions(fieldId?: string) {
 /**
  * Count of serve-ready questions for a single (field, subject).
  *
- * Uses the EXACT same `where` as the serve path (`activeSubjectWhere`), so this
- * count can never disagree with what topic-filtered practice actually draws
- * from. This is the trust-critical contract: displayed topic count === pool the
- * filter serves. (Tested in question-bank-db.subject-counts.test.ts.)
+ * Reads the snapshot the sync cron writes with the same serve gate as
+ * practice (`active`, `qaPassed`, student eligibility, Step 2 / Step 3 split).
+ * Displayed topic count stays aligned with that pool without scanning the bank.
  */
 export async function countActiveSubjectQuestions(
   fieldId: string,
   subjectId: string
 ): Promise<number> {
   const { sqlQuery } = await import("@/lib/db");
-  const stepGuard =
-    fieldId === "usmle-step-2"
-      ? `AND ("stepLevel" IS NULL OR "stepLevel" <> 'step3')`
-      : "";
   const rows = (await sqlQuery(
     `
-    SELECT COUNT(*)::int AS count
-    FROM "QuestionBankItem"
+    SELECT COALESCE(SUM("count"), 0)::int AS count
+    FROM "ActiveInventoryCount"
     WHERE "fieldId" = $1
       AND "subjectId" = $2
-      AND active = true
-      AND "qaPassed" = true
-      ${stepGuard}
-      ${studentEligibleAndSql()}
     `,
-    [fieldId, subjectId]
+    [stripNul(fieldId), stripNul(subjectId)],
+    { timeoutMs: 5_000 }
   )) as Array<{ count: number }>;
   return Number(rows[0]?.count ?? 0);
 }
@@ -800,8 +797,8 @@ export async function countActiveSubjectQuestions(
 /**
  * Serve-ready question counts for every subject in a field, in one query.
  *
- * Uses Neon HTTP (`neon()`) against the pooled DATABASE_URL. Predicate matches
- * `activeFieldWhere` (active + qaPassed + USMLE Step 2 / Step 3 separation).
+ * Sums `ActiveInventoryCount`. The cron refresh is the only path that scans
+ * `QuestionBankItem` with the eligibility predicate.
  */
 export async function getSubjectServedCounts(
   fieldId: string
@@ -810,22 +807,16 @@ export async function getSubjectServedCounts(
 
   type CountRow = { subjectId: string; count: number };
 
-  const stepGuard =
-    fieldId === "usmle-step-2"
-      ? `AND ("stepLevel" IS NULL OR "stepLevel" <> 'step3')`
-      : "";
   const rows = (await sqlQuery(
     `
-    SELECT "subjectId", COUNT(*)::int AS count
-    FROM "QuestionBankItem"
+    SELECT "subjectId", COALESCE(SUM("count"), 0)::int AS count
+    FROM "ActiveInventoryCount"
     WHERE "fieldId" = $1
-      AND active = true
-      AND "qaPassed" = true
-      ${stepGuard}
-      ${studentEligibleAndSql()}
+      AND "subjectId" <> ''
     GROUP BY "subjectId"
     `,
-    [fieldId]
+    [stripNul(fieldId)],
+    { timeoutMs: 5_000 }
   )) as CountRow[];
 
   const counts: Record<string, number> = {};

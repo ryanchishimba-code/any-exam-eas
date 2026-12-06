@@ -86,9 +86,12 @@ const { DATA, matchWhere, neonSql } = vi.hoisted(() => {
   }
 
   async function query(text: string, params: unknown[] = []) {
-    const fieldId = String(params[0] ?? "");
+    const fieldId = params[0] == null ? "" : String(params[0]);
     const subjectId = params.length > 1 ? String(params[1]) : null;
-    const excludeStep3 = text.includes("step3");
+    // The snapshot writer already dropped legacy Step 3 rows on Step 2.
+    const excludeStep3 = text.includes("ActiveInventoryCount")
+      ? fieldId === "usmle-step-2"
+      : text.includes("step3");
     const rows = eligibleRows(fieldId, subjectId, excludeStep3);
     if (text.includes("GROUP BY")) {
       const groups = new Map<string, number>();

@@ -1,3 +1,4 @@
+import { stripNul } from "@/lib/postgres-text";
 import { prisma } from "@/lib/prisma";
 
 /** Latest bank sync row. Split from the generator so practice start does not load it. */
@@ -8,19 +9,21 @@ export async function getLastQuestionBankSync() {
 }
 
 /**
- * Serve-ready count for a (field, subject). Mirrors the serve filter
- * (`active && qaPassed`, plus USMLE Step 2/3 separation).
+ * Serve-ready count for a (field, subject).
+ * The cron snapshot already applied active, qaPassed, eligibility, and the
+ * Step 2 / Step 3 split. Practice start must not count QuestionBankItem.
  */
 export async function getSubjectQuestionCount(fieldId: string, subjectId: string) {
-  return prisma.questionBankItem.count({
-    where: {
-      fieldId,
-      subjectId,
-      active: true,
-      qaPassed: true,
-      ...(fieldId === "usmle-step-2"
-        ? { OR: [{ stepLevel: null }, { stepLevel: { not: "step3" } }] }
-        : {}),
-    },
-  });
+  const { sqlQuery } = await import("@/lib/db");
+  const rows = (await sqlQuery(
+    `
+    SELECT COALESCE(SUM("count"), 0)::int AS count
+    FROM "ActiveInventoryCount"
+    WHERE "fieldId" = $1
+      AND "subjectId" = $2
+    `,
+    [stripNul(fieldId), stripNul(subjectId)],
+    { timeoutMs: 5_000 }
+  )) as Array<{ count: number }>;
+  return Number(rows[0]?.count ?? 0);
 }
