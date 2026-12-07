@@ -89,7 +89,7 @@ const BOARD_HERO_MARKETING: Record<BoardSlug, BoardHeroMarketingCopy> = {
     testimonial: {
       name: "Nathan C.",
       quote: "The best questions I've found for NCLEX prep.",
-      board: "NCLEX-RN",
+      board: "NCLEX-RN student",
     },
   },
   naplex: {
