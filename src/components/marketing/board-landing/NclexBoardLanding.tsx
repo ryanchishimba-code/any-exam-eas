@@ -1,4 +1,3 @@
-import { BoardFeatureGrid } from "@/components/marketing/board-landing/BoardFeatureGrid";
 import { BoardLandingHero } from "@/components/marketing/board-landing/BoardLandingHero";
 import { BoardLandingTestimonials } from "@/components/marketing/board-landing/BoardLandingTestimonials";
 import { BoardPainIcons } from "@/components/marketing/board-landing/BoardPainIcons";
@@ -81,12 +80,6 @@ export function NclexBoardLanding({
       />
 
       <WhyAnyExamEasy board="nclex" trialHref={model.trialHref} />
-
-      {model.features.length > 0 ? (
-        <div className="bl-band">
-          <BoardFeatureGrid cards={model.features} tight visual />
-        </div>
-      ) : null}
 
       {model.quickBite ? (
         <div className="bl-band bl-band--alt" id="quick-bites">

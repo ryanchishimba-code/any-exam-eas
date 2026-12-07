@@ -79,6 +79,16 @@ export function buildNclexToolkitDonutSegments(input: {
       id: "explained",
       label: "Explained answers",
       detail: "Keyed answer plus distractor reasons.",
+    },
+    {
+      id: "review",
+      label: "Topic & weak-area review",
+      detail: "Blueprint topic drills and silent weak-area blocks.",
+    },
+    {
+      id: "mobile",
+      label: "Mobile-friendly",
+      detail: "Study on your phone without sideways scroll.",
     }
   );
 

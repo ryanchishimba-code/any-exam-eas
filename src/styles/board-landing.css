@@ -2412,7 +2412,20 @@
 @media (max-width: 767px) {
   .board-landing--nclex-offer,
   .board-landing--board-flow {
-    padding-bottom: var(--aee-sticky-trial-bar, calc(6.75rem + env(safe-area-inset-bottom, 0px)));
+    padding-bottom: var(--aee-sticky-trial-bar, calc(4rem + env(safe-area-inset-bottom, 0px)));
+  }
+
+  /* Quiz controls and FAQ rows sit above the fixed bar, not only the page end. */
+  .board-landing--board-flow .bl-free-quiz,
+  .board-landing--naplex-flow .bl-free-quiz,
+  .board-landing--board-flow .bl-band--faq,
+  .board-landing--naplex-flow .bl-band--faq {
+    padding-bottom: var(--aee-sticky-trial-bar, calc(4rem + env(safe-area-inset-bottom, 0px)));
+  }
+
+  .board-landing .bl-free-quiz__nav,
+  .board-landing .bl-faq details {
+    scroll-margin-bottom: var(--aee-sticky-trial-bar, calc(4rem + env(safe-area-inset-bottom, 0px)));
   }
 
   .bl-glance,
@@ -2423,11 +2436,11 @@
   }
 
   .board-landing .mkt-hero-foot {
-    bottom: calc(6.1rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
   }
 
   .board-landing .mkt-photo-hero:has(.mkt-hero-foot) .mkt-photo-hero__inner {
-    padding-bottom: calc(9.75rem + 6.1rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(9.75rem + 4rem + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -3519,7 +3532,7 @@
   .bl-charts,
   .bl-explain,
   .bl-pain-icons {
-    padding-bottom: calc(1.25rem + var(--aee-sticky-trial-bar, 5.5rem));
+    padding-bottom: calc(1.25rem + var(--aee-sticky-trial-bar, 4rem));
   }
 }
 

@@ -32,8 +32,8 @@ export function NclexStickyTrialBar({ href, board = "nclex" }: { href: string; b
         className="nclex-sticky-trial__cta"
         onClick={() => analytics.ctaClicked("board_sticky_trial", `sticky_${board}`)}
       >
-        Start my free trial — no card
-        <span>Cancel anytime</span>
+        <span className="nclex-sticky-trial__label">Start my free trial — no card</span>
+        <span className="nclex-sticky-trial__sub">Cancel anytime</span>
       </Link>
       <Link href={AUTH_LOGIN_PATH} className="nclex-sticky-trial__login">
         Log in

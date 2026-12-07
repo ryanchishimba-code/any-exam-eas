@@ -16,7 +16,7 @@ describe("board hero foot", () => {
     expect(boardHeroMarketingCopy("nclex").testimonial).toEqual({
       name: "Nathan C.",
       quote: seedQuote("Nathan C."),
-      board: "NCLEX-RN",
+      board: "NCLEX-RN student",
     });
     expect(boardHeroMarketingCopy("naplex").testimonial).toBeNull();
     expect(boardHeroMarketingCopy("pance").testimonial?.name).toBe("N., PA");

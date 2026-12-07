@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { useSession } from "next-auth/react";
+import { usePathname } from "next/navigation";
+import { footerSignupHref } from "@/lib/marketing/board-paths";
 import { ROUTES } from "@/lib/routes";
 
-const SIGNED_OUT_LINKS = [
-  { href: "/auth/login", label: "Log in" },
-  { href: ROUTES.auth.signup, label: "Sign up" },
-] as const;
+const SIGNED_OUT_BASE = [{ href: "/auth/login", label: "Log in" }] as const;
 
 const SIGNED_IN_LINKS = [
   { href: ROUTES.dashboard, label: "Dashboard" },
@@ -28,8 +27,11 @@ export function FooterSignedOutNote({ label }: { label: string }) {
 /** Account column. First paint matches the logged-out cache; the session updates it. */
 export function FooterAccountLinks() {
   const { data, status } = useSession();
+  const pathname = usePathname();
   const signedIn = status === "authenticated" && Boolean(data?.user);
-  const links = signedIn ? SIGNED_IN_LINKS : SIGNED_OUT_LINKS;
+  const links = signedIn
+    ? SIGNED_IN_LINKS
+    : [...SIGNED_OUT_BASE, { href: footerSignupHref(pathname || "/"), label: "Sign up" }];
   return (
     <nav aria-label="Account links">
       <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-ink)]">

@@ -113,6 +113,9 @@ describe("NCLEX landing model", () => {
     expect(model.studentTrustBadge?.label).toMatch(/Trusted by nurses and nursing students/);
     expect(model.formats).toEqual([]);
     expect(model.faqs).toHaveLength(5);
+    expect(model.faqs.find((faq) => faq.question === "How much does NCLEX prep cost?")?.answer).toBe(
+      "Pro is $27.99/month after your 5-day free trial. Cancel anytime."
+    );
     expect(JSON.stringify(model.jsonLd)).toMatch(/dateModified/);
     expect(model.quickBite?.slug).toBe(OPEN_QUICK_BITE_SLUG);
     expect(model.quickBite?.mediaUrl).toBe(`/api/quick-bites/${OPEN_QUICK_BITE_SLUG}/media`);

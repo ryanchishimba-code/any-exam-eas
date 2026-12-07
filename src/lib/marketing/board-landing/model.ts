@@ -450,7 +450,7 @@ function nclexFaqs(units: BoardQuestionUnits | null): { question: string; answer
     },
     {
       question: "How much does NCLEX prep cost?",
-      answer: `Pro is ${price}/mo for NCLEX and five other exams after your ${TRIAL_DAYS}-day free trial.`,
+      answer: `Pro is ${price}/month after your ${TRIAL_DAYS}-day free trial. Cancel anytime.`,
     },
     {
       question: "Is there a free trial?",

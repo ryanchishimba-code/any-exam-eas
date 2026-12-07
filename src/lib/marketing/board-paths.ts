@@ -31,3 +31,13 @@ export function marketingLandingPath(pathname: string): string {
 export function isMarketingLandingPath(pathname: string): boolean {
   return MARKETING_DARK_HERO_PATHS.has(marketingLandingPath(pathname));
 }
+
+/** Footer signup on a board landing keeps that board. Other pages stay /signup. */
+export function footerSignupHref(pathname: string): string {
+  const path = marketingLandingPath(pathname).replace(/\/$/, "") || "/";
+  const slug = path.slice(1);
+  if ((MARKETING_BOARD_SLUGS as readonly string[]).includes(slug)) {
+    return `/signup?exam=${slug}&board=${slug}`;
+  }
+  return "/signup";
+}

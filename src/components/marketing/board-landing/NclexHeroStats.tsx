@@ -25,7 +25,7 @@ export function NclexHeroStats({ questionLabel }: { questionLabel: string | null
         <li>
           <ShieldCheck aria-hidden="true" />
           <p>
-            <strong>{TRIAL_DAYS} days free</strong>
+            <strong>{TRIAL_DAYS} days free,</strong>
             <span>no card required</span>
           </p>
         </li>
