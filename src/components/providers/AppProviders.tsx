@@ -3,6 +3,7 @@
 import type { Session } from "next-auth";
 import { Suspense, type ReactNode } from "react";
 import { BoardIntentBeacon } from "@/components/auth/BoardIntentBeacon";
+import { SignupExamBridge } from "@/components/auth/SignupExamBridge";
 import { SessionProvider } from "@/components/SessionProvider";
 import { initialClientSession } from "@/lib/auth/client-session";
 import { LoginModalRoot } from "@/components/auth/LoginModalRoot";
@@ -31,6 +32,7 @@ export function AppProviders({
         <GoogleAnalytics />
         <Suspense fallback={null}>
           <BoardIntentBeacon />
+          <SignupExamBridge />
         </Suspense>
         <SessionProvider session={initialClientSession(session)}>
           <AdsConversionFlush />

@@ -14,6 +14,7 @@ import {
   signupStepStatus,
   signupSubscribeCheckoutPath,
   signupTrialDestination,
+  visibleSignupExam,
 } from "@/lib/auth/signup-intent";
 import { passCodeHelp, isFacultyAccessCode } from "@/lib/promo/faculty-access";
 import { CONSENTED_TESTIMONIAL_SEEDS } from "@/lib/testimonials/consented-seed";
@@ -101,7 +102,7 @@ export function SignupForm({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [examSlug, setExamSlug] = useState<ExamSlug | "">(initialExam);
+  const [examSlug, setExamSlug] = useState<ExamSlug | "">(visibleSignupExam(initialExam));
   const [testDate, setTestDate] = useState("");
   const [showTestDate, setShowTestDate] = useState(false);
   const [accepted, setAccepted] = useState(false);
@@ -709,14 +710,16 @@ export function SignupForm({
             ) : null}
 
             {trialOneScreen ? null : <p className="text-sm text-[#334155]">You must be 18 or older.</p>}
-            <LegalCheckbox
-              variant={trialOneScreen ? "short" : "full"}
-              checked={accepted}
-              onChange={(value) => {
-                setAccepted(value);
-                if (value) setError("");
-              }}
-            />
+            <div data-signup-terms="">
+              <LegalCheckbox
+                variant={trialOneScreen ? "short" : "full"}
+                checked={accepted}
+                onChange={(value) => {
+                  setAccepted(value);
+                  if (value) setError("");
+                }}
+              />
+            </div>
           </div>
         </div>
       ) : null}

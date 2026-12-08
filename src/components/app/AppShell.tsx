@@ -38,7 +38,7 @@ export function AppShell({
           "flex",
           SHELL_LAYOUT_TRANSITION,
           immersive
-            ? "max-w-none gap-0 px-0 pb-0 pt-[var(--nav-height)]"
+            ? "max-w-none gap-0 px-0 pb-0 pt-[var(--app-below-nav,var(--nav-height))]"
             : cn(
                 "gap-6 px-4 pt-[var(--page-top)] sm:px-6 xl:gap-8 xl:px-8",
                 "pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-8"

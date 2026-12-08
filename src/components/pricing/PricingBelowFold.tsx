@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import { PricingPlanCta } from "@/components/pricing/PricingPlanCta";
 import { TRIAL_LIFETIME_QUESTIONS } from "@/lib/billing-config";
 import { formatPlanUsd, getBillingPlanTier } from "@/lib/billing-plans";
 import { PRICING_MONTHLY_TRIAL_HREF } from "@/lib/marketing/pricing-page-offer";
@@ -380,9 +380,11 @@ export function PricingBelowFold({ totalLabel, exams, countNote }: PricingBelowF
           <p className="final-sub">
             {TRIAL_DAYS} days free, then {price}/month
           </p>
-          <Link className="btn btn-primary btn-lg" href={PRICING_MONTHLY_TRIAL_HREF} prefetch={false}>
-            {TRIAL_CTA_LABEL}
-          </Link>
+          <PricingPlanCta
+            className="btn btn-primary btn-lg"
+            href={PRICING_MONTHLY_TRIAL_HREF}
+            label={TRIAL_CTA_LABEL}
+          />
           <p className="final-note">No card needed. Cancel anytime in Settings.</p>
         </div>
       </section>

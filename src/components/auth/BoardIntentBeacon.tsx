@@ -13,7 +13,7 @@ import {
 /**
  * Remembers the board on a landing, guide, quiz, or pricing-with-board page
  * so signup and sign-in still see it after an OAuth or email round trip.
- * Home and other generic pages clear it. Login and signup keep it.
+ * The last board stays until the cookie expires so signup CTAs can pass it.
  */
 export function BoardIntentBeacon() {
   const pathname = usePathname() || "/";

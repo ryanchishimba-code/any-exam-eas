@@ -7,6 +7,24 @@ import { acceptSignupTerms, fillControlledInput } from "./helpers/forms";
  * Full Stripe wallet flows stay in scripts/test-payments.mjs.
  */
 test.describe("Signup → trial → dashboard", () => {
+  test("bare signup preselects NCLEX and keeps the terms checkbox on screen", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 667 });
+    await page.goto("/signup", { waitUntil: "domcontentloaded" });
+
+    const nclex = page.getByRole("radio", { name: /NCLEX/i });
+    await expect(nclex).toBeChecked();
+    await page.getByRole("radio", { name: /NAPLEX/i }).click();
+    await expect(page.getByRole("radio", { name: /NAPLEX/i })).toBeChecked();
+    await nclex.click();
+    await expect(nclex).toBeChecked();
+
+    const terms = page.getByRole("checkbox");
+    await expect(terms).toBeVisible();
+    const box = await terms.boundingBox();
+    expect(box).not.toBeNull();
+    expect((box?.y ?? 999) + (box?.height ?? 0)).toBeLessThanOrEqual(667);
+  });
+
   test("trial signup surfaces plan disclosure and lands in the app", async ({ page }) => {
     const uniqueEmail = `e2e-trial-${Date.now()}@example.com`;
 

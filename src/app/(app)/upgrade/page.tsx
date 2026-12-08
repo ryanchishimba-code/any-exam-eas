@@ -13,6 +13,7 @@ import { consentedTestimonialForExam } from "@/lib/trial/consented-testimonial";
 import { runPageDb } from "@/lib/page-access-error";
 import { AUTH_LOGIN_PATH } from "@/lib/auth/verify-email-urls";
 import { ROUTES } from "@/lib/routes";
+import { recordTrialTotalCapHit } from "@/lib/study/usage-limits";
 import type { UserAccess } from "@/lib/access-control";
 
 export const metadata = {
@@ -72,6 +73,14 @@ export default async function UpgradePage({
   }
 
   if (capReached && access.role === "trial") {
+    try {
+      await recordTrialTotalCapHit(session.user.id);
+    } catch (error) {
+      console.warn(
+        "[upgrade] cap_hit skipped:",
+        error instanceof Error ? error.message : error
+      );
+    }
     return <TrialCapScreen />;
   }
 

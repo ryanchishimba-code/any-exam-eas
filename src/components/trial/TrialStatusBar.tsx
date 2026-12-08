@@ -20,35 +20,13 @@ export function TrialStatusBar({
 
   return (
     <div
-      className={cn(
-        "border-b border-[var(--color-border)]/80 bg-[var(--color-surface-elevated)]/95 backdrop-blur-sm",
-        model.urgent && "border-[color-mix(in_srgb,var(--color-accent)_35%,transparent)] bg-[color-mix(in_srgb,var(--color-accent)_8%,var(--color-surface-elevated))]",
-        className
-      )}
+      className={cn("trial-status-bar", model.urgent && "trial-status-bar--urgent", className)}
+      data-trial-status=""
       role="status"
     >
-      <div
-        className={cn(
-          "mx-auto flex max-w-6xl flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6",
-          model.urgent && "sm:py-3"
-        )}
-      >
-        <p
-          className={cn(
-            "text-[13px] font-medium leading-snug text-[var(--color-ink)]",
-            model.urgent && "text-[14px] sm:text-[15px]"
-          )}
-        >
-          {message}
-        </p>
-        <Link
-          href={model.upgradeHref}
-          className={cn(
-            pillClass,
-            "inline-flex shrink-0 items-center justify-center rounded-full px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:opacity-95",
-            model.urgent && "px-5 py-2.5 text-[14px]"
-          )}
-        >
+      <div className="trial-status-bar__row">
+        <p className="trial-status-bar__message">{message}</p>
+        <Link href={model.upgradeHref} className={cn(pillClass, "trial-status-bar__upgrade")}>
           Upgrade — {model.monthlyLabel}/mo
         </Link>
       </div>

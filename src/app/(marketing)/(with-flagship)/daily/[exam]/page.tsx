@@ -80,7 +80,7 @@ export default async function DailyExamTodayPage({ params }: Props) {
   const description = qotdExamMetaDescription(exam);
 
   return (
-    <div className="aee-qotd-page">
+    <div className="aee-qotd-page" data-signup-exam={exam}>
       <JsonLdScript
         data={publicWebPageJsonLd({
           name: title,

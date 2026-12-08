@@ -329,6 +329,11 @@ export async function POST(req: Request) {
   };
 
   try {
+    await recordConversionOnce({
+      userId: guard.userId,
+      eventName: CONVERSION_EVENTS.CHECKOUT_STARTED,
+      properties: { plan, tier, interval },
+    });
     if (embedded) {
       const checkout = await createEmbeddedCheckoutSession(baseParams);
       if (!checkout.client_secret) {
@@ -337,11 +342,6 @@ export async function POST(req: Request) {
           { status: 500 }
         );
       }
-      await recordConversionOnce({
-        userId: guard.userId,
-        eventName: CONVERSION_EVENTS.CHECKOUT_STARTED,
-        properties: { plan, tier, interval },
-      });
       return NextResponse.json({
         clientSecret: checkout.client_secret,
         promo: promoValidation,
@@ -352,11 +352,6 @@ export async function POST(req: Request) {
     }
 
     const checkout = await createCheckoutSession(baseParams);
-    await recordConversionOnce({
-      userId: guard.userId,
-      eventName: CONVERSION_EVENTS.CHECKOUT_STARTED,
-      properties: { plan, tier, interval },
-    });
     return NextResponse.json({
       url: checkout.url,
       promo: promoValidation,
