@@ -7,6 +7,7 @@ import {
   signupExamIsLocked,
   signupSubscribeCheckoutPath,
   signupTrialDestination,
+  visibleSignupExam,
 } from "@/lib/auth/signup-intent";
 
 const intervals = ["monthly", "quarterly", "semiannual", "yearly"] as const;
@@ -40,6 +41,9 @@ describe("signup query intent", () => {
     expect(resolveSignupIntent({ exam: "usmle" }).exam).toBe("usmle");
     expect(resolveSignupIntent({ exam: "not-a-board" }).exam).toBe("");
     expect(resolveSignupIntent({}).exam).toBe("");
+    expect(visibleSignupExam("")).toBe("nclex");
+    expect(visibleSignupExam("naplex")).toBe("naplex");
+    expect(signupExamIsLocked("")).toBe(false);
     expect(resolveSignupIntent({ code: " rn-7k4q-2m " }).passCode).toBe("RN-7K4Q-2M");
     expect(resolveSignupIntent({}).passCode).toBe("");
   });

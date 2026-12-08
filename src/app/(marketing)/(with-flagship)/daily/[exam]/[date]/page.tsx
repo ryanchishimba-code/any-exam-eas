@@ -94,7 +94,7 @@ export default async function DailyExamDatedPage({ params }: Props) {
   const guidePath = qotdStudyGuidePath(exam);
 
   return (
-    <div className="aee-qotd-page">
+    <div className="aee-qotd-page" data-signup-exam={exam}>
       <JsonLdScript
         data={publicWebPageJsonLd({
           name: title,

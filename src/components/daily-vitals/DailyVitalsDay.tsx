@@ -12,9 +12,9 @@ export function DailyVitalsDay({ date }: { date: string }) {
   const puzzle = toPublicPuzzle(date, now);
   if (!puzzle) return null;
   return (
-    <>
+    <div data-signup-exam={puzzle.board}>
       <DailyVitalsPlayer puzzle={puzzle} today={todayIsoCentral(now)} />
       <NclexStickyTrialBar href={puzzle.trialHref} board={puzzle.board} />
-    </>
+    </div>
   );
 }

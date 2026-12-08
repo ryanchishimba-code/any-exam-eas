@@ -56,7 +56,7 @@ export default function DailyHubPage() {
   const featuredName = EXAM_CATALOG[featured].shortName;
 
   return (
-    <div className="aee-qotd-hub">
+    <div className="aee-qotd-hub" data-signup-exam={featured}>
       <JsonLdScript data={publicBreadcrumbJsonLd([{ name: "Question of the Day", path: "/daily" }])} />
       <JsonLdScript
         data={publicLearningResourceJsonLd({

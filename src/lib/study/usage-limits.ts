@@ -638,10 +638,19 @@ async function noteTrialCapHit(userId: string, justServed: number): Promise<void
   const since = await trialPeriodStart(userId);
   const used = await countQuestionsServedSince(userId, since);
   if (!crossedQuestionCap(used, justServed, TRIAL_LIFETIME_QUESTIONS)) return;
-  await recordConversionOnce({
+  await recordTrialTotalCapHit(userId, used);
+}
+
+/** Once per user when a trial lands on /upgrade?reason=trial_total. */
+export async function recordTrialTotalCapHit(userId: string, used?: number): Promise<boolean> {
+  const served =
+    typeof used === "number"
+      ? used
+      : await countQuestionsServedSince(userId, await trialPeriodStart(userId));
+  return recordConversionOnce({
     userId,
     eventName: CONVERSION_EVENTS.CAP_HIT,
-    properties: { limit: TRIAL_LIFETIME_QUESTIONS, used },
+    properties: { limit: TRIAL_LIFETIME_QUESTIONS, used: served },
   });
 }
 

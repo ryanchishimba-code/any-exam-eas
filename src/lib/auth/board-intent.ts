@@ -21,8 +21,6 @@ export type BoardWriteDecision =
   | { persist: true; examSlug: ExamSlug }
   | { persist: false; examSlug: ExamSlug | null };
 
-const AUTH_KEEP_PREFIXES = ["/login", "/signup", "/register", "/auth", "/checkout"] as const;
-
 /**
  * Accept a board slug, an exam slug, or a practice field id (`nursing`, `pharmacy`, `mpje`).
  */
@@ -159,15 +157,12 @@ export function shouldPersistIncomingBoard(
   return { persist: true, examSlug: incomingBoard };
 }
 
-/** Auth screens keep a board cookie set on the previous page. Other pages clear it. */
-export function boardIntentPathAction(pathname: string): "keep" | "clear" {
-  const path = (pathname || "/").split("?")[0] || "/";
-  if (
-    AUTH_KEEP_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))
-  ) {
-    return "keep";
-  }
-  return "clear";
+/**
+ * Keep the last board until the cookie expires so a signup CTA on any page
+ * can still pass it. Page context and the query string win at click time.
+ */
+export function boardIntentPathAction(_pathname: string): "keep" | "clear" {
+  return "keep";
 }
 
 export function writeBoardIntentCookie(slug: ExamSlug): string {

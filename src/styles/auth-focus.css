@@ -649,6 +649,81 @@
   color: #0f172a;
 }
 
+/* Bare trial signup: email, password, exam, terms, and submit fit a phone. */
+@media (max-width: 767px) {
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-auth-main {
+    padding: 0.45rem 1rem 1rem;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-auth-body {
+    margin-top: 0.35rem;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-auth-logo {
+    min-height: 2rem;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-auth-title {
+    font-size: 1.45rem;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-auth-detail {
+    margin-top: 0.3rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-auth-form {
+    margin-top: 0.55rem;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-auth-fields {
+    gap: 0.45rem;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-auth-label {
+    margin-bottom: 0.15rem;
+    font-size: 0.8125rem;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .apple-input {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) #signup-password-reqs {
+    margin-top: 0.2rem;
+    gap: 0.35rem 0.75rem;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-auth-exam-full {
+    display: none;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-auth-exam-grid .aee-auth-exam {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.5rem;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-auth-exam-name {
+    font-size: 0.8125rem;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) [data-signup-terms] {
+    margin-top: 0.1rem;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-legal-short {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .aee-auth-focus:has([data-signup-step="trial"]) .aee-auth-submit {
+    min-height: 2.75rem;
+    margin-top: 0.65rem;
+  }
+}
+
 @keyframes aee-auth-in {
   from {
     opacity: 0;

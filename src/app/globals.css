@@ -204,6 +204,77 @@ body:has([data-public-offer]) {
   --page-top: 1.25rem;
 }
 
+/* Trial status sits under the fixed nav. Do not reserve a second nav-height. */
+.trial-status-bar {
+  position: relative;
+  z-index: 40;
+  margin-top: var(--nav-height);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-elevated);
+  color: var(--color-ink);
+}
+
+.trial-status-bar--urgent {
+  border-bottom-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface-elevated));
+}
+
+.trial-status-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.625rem 1rem;
+}
+
+.trial-status-bar__message {
+  flex: 1 1 14rem;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 560;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+.trial-status-bar--urgent .trial-status-bar__message {
+  font-size: 0.875rem;
+}
+
+.trial-status-bar__upgrade {
+  position: static;
+  flex: 0 0 auto;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.2;
+  color: #fff;
+}
+
+[data-theme="dark"] .trial-status-bar,
+[data-theme="dark"] .trial-status-bar__message {
+  color: var(--color-ink);
+}
+
+[data-theme="dark"] .trial-status-bar {
+  background: var(--color-surface-elevated);
+  border-bottom-color: var(--color-border);
+}
+
+[data-theme="dark"] .trial-status-bar__upgrade {
+  color: #fff;
+}
+
+body:has([data-trial-status]) {
+  --page-top: 0.75rem;
+  --app-below-nav: 0px;
+}
+
 /* Same rule as the head style in the root layout. Kept here so a later
    stylesheet cannot put the bar back into the photo-hero flow. */
 body:has([data-hero]) [data-public-offer] {

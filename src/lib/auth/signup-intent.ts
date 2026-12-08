@@ -115,6 +115,14 @@ export function signupExamIsLocked(exam: string): boolean {
 }
 
 /**
+ * Bare /signup has no exam in the URL, so the picker stays changeable.
+ * NCLEX is selected so the form can be submitted without an extra tap.
+ */
+export function visibleSignupExam(initial: ExamSlug | ""): ExamSlug {
+  return initial || "nclex";
+}
+
+/**
  * Known exam: open the first 10-question set. No welcome flag, so the overlay
  * and the dashboard tour stay off this path. Unknown exam: choose a board.
  */

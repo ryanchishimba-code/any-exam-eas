@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PricingPlanCta } from "@/components/pricing/PricingPlanCta";
 import { PricingViewBeacon } from "@/components/pricing/PricingViewBeacon";
 import { formatPlanUsd, getBillingPlanTier } from "@/lib/billing-plans";
 import {
@@ -40,9 +41,11 @@ export function PricingTiers({ className }: PricingTiersProps) {
         <span>/month</span>
       </div>
       {trust}
-      <Link className="btn btn-primary btn-lg" href={PRICING_MONTHLY_TRIAL_HREF} prefetch={false}>
-        {TRIAL_CTA_LABEL}
-      </Link>
+      <PricingPlanCta
+        className="btn btn-primary btn-lg"
+        href={PRICING_MONTHLY_TRIAL_HREF}
+        label={TRIAL_CTA_LABEL}
+      />
       <p className="plan-term">{PRICING_FOLD_TRIAL_LINE}</p>
       <ul className="plan-included">
         {PRICING_INCLUDED_NEAR_CTA.map((item) => (

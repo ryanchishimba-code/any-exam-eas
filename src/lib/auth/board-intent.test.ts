@@ -150,7 +150,11 @@ describe("generic signup", () => {
     });
     expect(boardFromPathname("/")).toBeNull();
     expect(boardFromPathname("/about")).toBeNull();
-    expect(boardIntentPathAction("/")).toBe("clear");
+    expect(boardIntentPathAction("/")).toBe("keep");
+    expect(boardIntentPathAction("/pricing")).toBe("keep");
+    expect(boardIntentPathAction("/daily/nclex")).toBe("keep");
+    expect(boardIntentPathAction("/daily-vitals")).toBe("keep");
+    expect(boardIntentPathAction("/about")).toBe("keep");
     expect(boardIntentPathAction("/signup")).toBe("keep");
     expect(boardIntentPathAction("/login/complete")).toBe("keep");
     expect(

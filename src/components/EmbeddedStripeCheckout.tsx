@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { CONVERSION_EVENTS, trackConversion } from "@/lib/analytics";
 import { useEffect, useMemo, useState } from "react";
 import { InlineError, StatusMessage } from "@/components/ui/StatusMessage";
 import { CheckoutReview } from "@/components/checkout/CheckoutReview";
@@ -99,6 +100,15 @@ export function EmbeddedStripeCheckout({
       setError("Free trials start from signup and do not collect a card.");
       return;
     }
+    trackConversion(
+      CONVERSION_EVENTS.CHECKOUT_STARTED,
+      {
+        plan: "subscribe",
+        tier: nextTier,
+        interval: nextInterval,
+      },
+      { persist: false }
+    );
     setSelectedPlan("subscribe");
     setSelectedTier(nextTier);
     setSelectedInterval(nextInterval);
