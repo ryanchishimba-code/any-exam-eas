@@ -111,7 +111,7 @@ describe("POST /api/marketing/free-quiz/grade", () => {
     };
   });
 
-  it("returns score and answer review without explanations", async () => {
+  it("returns the first rationale and locks the rest", async () => {
     const response = await POST_GRADE(
       gradeRequest({
         board: "nclex",
@@ -129,12 +129,17 @@ describe("POST /api/marketing/free-quiz/grade", () => {
     const body = await response.json();
     expect(body).toMatchObject({ score: 2, total: 2 });
     expect(body.results[1]?.correct).toBe(true);
+    expect(body.results[0]?.rationale).toBe("Hypovolemia requires fluid resuscitation first.");
     const serialized = JSON.stringify(body);
-    expect(serialized).not.toContain("Hypovolemia");
+    expect(serialized).toContain("Hypovolemia requires fluid resuscitation first.");
     expect(serialized).not.toContain("Pain control requires");
-    expect(body.results[0]).not.toHaveProperty("rationale");
+    expect(serialized).not.toContain("Medical-surgical nursing");
+    expect(serialized).not.toContain("Pain management guideline");
+    expect(body.results[1]).not.toHaveProperty("rationale");
     expect(body.results[0]).not.toHaveProperty("sources");
     expect(body.results[0]).not.toHaveProperty("explanation");
+    expect(body.results[1]).not.toHaveProperty("sources");
+    expect(body.results[1]).not.toHaveProperty("explanation");
   });
 
   it("grades multi-select strictly", () => {
@@ -186,6 +191,9 @@ describe("POST /api/marketing/free-quiz/grade", () => {
       selected: ["Priority action A"],
       correctAnswers: ["Priority action A"],
       correct: true,
+      rationale: "Action A is first because it stabilizes the client before other steps.",
     });
+    expect(body.results.slice(1).every((item: { rationale?: string }) => !("rationale" in item))).toBe(true);
+    expect(JSON.stringify(body)).not.toContain("Clinical reference");
   });
 });

@@ -1,7 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
 import { LandingCta } from "@/components/landing/LandingCta";
+import { CollapsibleRationale } from "@/components/study/questions/CollapsibleRationale";
+import {
+  adaptBoardPracticeWording,
+  practiceBoardFromExam,
+} from "@/lib/engine/rationale/parse-rationale-display";
 import {
   freeQuizSignupHref,
   type FreeQuizBoardSlug,
@@ -10,6 +15,12 @@ import {
   type PublicFreeQuizPayload,
   type PublicFreeQuizQuestion,
 } from "@/lib/marketing/free-quiz";
+import { studentRationalePlain } from "@/lib/questions/student-display-text";
+import {
+  selectRationaleLead,
+  shouldCollapseRationale,
+  visibleRationaleRemainder,
+} from "@/lib/study/rationale-disclosure";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"] as const;
 
@@ -85,9 +96,15 @@ function ChoiceList({
               <span className="bl-letter" aria-hidden>
                 {LETTERS[index] ?? index + 1}
               </span>
-              <span className="bl-free-quiz__choice-text">{option}</span>
-              {locked && isSelected ? <span className="bl-free-quiz__choice-tag">Your answer</span> : null}
-              {locked && isCorrect ? <span className="bl-free-quiz__choice-tag">Correct</span> : null}
+              <span className="bl-free-quiz__choice-body">
+                <span className="bl-free-quiz__choice-text">{option}</span>
+                {locked && (isSelected || isCorrect) ? (
+                  <span className="bl-free-quiz__choice-tags">
+                    {isSelected ? <span className="bl-free-quiz__choice-tag">Your answer</span> : null}
+                    {isCorrect ? <span className="bl-free-quiz__choice-tag">Correct</span> : null}
+                  </span>
+                ) : null}
+              </span>
             </button>
           </li>
         );
@@ -136,16 +153,68 @@ function reviewOptions(item: FreeQuizGradeResultItem, fromQuiz: string[] | undef
   return [...new Set([...item.correctAnswers, ...item.selected])];
 }
 
+/** Readable rationale body: drop heading markers, keep paragraph breaks. */
+function rationaleBody(text: string): string {
+  return studentRationalePlain(text)
+    .replace(/^\s*#{1,6}\s+/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+/**
+ * First-question sample. A short rationale stays open.
+ * A longer one uses the same short lead and Show more disclosure as study review.
+ */
+function FreeQuizSampleRationale({
+  text,
+  board,
+  questionId,
+}: {
+  text: string;
+  board: FreeQuizBoardSlug;
+  questionId: string;
+}) {
+  const prepared = adaptBoardPracticeWording(text, practiceBoardFromExam(board));
+  const plain = rationaleBody(prepared);
+  const lead = selectRationaleLead({ explanation: prepared });
+  const rest = lead ? visibleRationaleRemainder(plain, lead).trim() : "";
+  const collapse = Boolean(lead && rest && shouldCollapseRationale([plain]));
+  const summary = plain || lead;
+  if (!summary) return null;
+
+  const labeled = (body: ReactNode) => (
+    <>
+      <strong>Rationale. </strong>
+      {body}
+    </>
+  );
+
+  return (
+    <div className="bl-free-quiz__rationale">
+      {collapse ? (
+        <CollapsibleRationale resetKey={questionId} lead={labeled(lead)}>
+          <p className="bl-free-quiz__rationale-rest">{rest}</p>
+        </CollapsibleRationale>
+      ) : (
+        <p className="bl-free-quiz__rationale-lead">{labeled(summary)}</p>
+      )}
+    </div>
+  );
+}
+
 function ReviewItem({
   item,
   options,
   board,
+  revealRationale,
 }: {
   item: FreeQuizGradeResultItem;
   options: string[];
   board: FreeQuizBoardSlug;
+  revealRationale: boolean;
 }) {
   const signupHref = freeQuizSignupHref(board);
+  const sampleRationale = revealRationale ? item.rationale?.trim() : "";
 
   return (
     <article className="bl-free-quiz__review-item">
@@ -161,18 +230,22 @@ function ReviewItem({
         multi={item.selection === "multi"}
         locked
       />
-      <div className="bl-free-quiz__upsell">
-        <p className="bl-free-quiz__upsell-lead">Want explanations?</p>
-        <LandingCta
-          href={signupHref}
-          ctaName="free_quiz_explanations"
-          location="free_quiz_review"
-          className="bl-free-quiz__upsell-btn"
-        >
-          Start for free
-        </LandingCta>
-        <p className="bl-free-quiz__trial-note">No card needed</p>
-      </div>
+      {sampleRationale ? (
+        <FreeQuizSampleRationale text={sampleRationale} board={board} questionId={item.id} />
+      ) : (
+        <div className="bl-free-quiz__upsell">
+          <p className="bl-free-quiz__upsell-lead">Want explanations?</p>
+          <LandingCta
+            href={signupHref}
+            ctaName="free_quiz_explanations"
+            location="free_quiz_review"
+            className="bl-free-quiz__upsell-btn"
+          >
+            Start for free
+          </LandingCta>
+          <p className="bl-free-quiz__trial-note">No card needed</p>
+        </div>
+      )}
     </article>
   );
 }
@@ -308,6 +381,7 @@ export function FreeQuizPlayer({ board }: { board: FreeQuizBoardSlug }) {
               <ReviewItem
                 item={item}
                 board={board}
+                revealRationale={position === 0}
                 options={reviewOptions(item, questions.find((question) => question.id === item.id)?.options)}
               />
             </li>

@@ -82,6 +82,11 @@ export type FreeQuizGradeResultItem = {
   selected: string[];
   correctAnswers: string[];
   correct: boolean;
+  /**
+   * Full rationale for the first question only.
+   * Later results omit this field so their explanations stay locked.
+   */
+  rationale?: string;
 };
 
 export type FreeQuizGradePayload = {
@@ -426,6 +431,12 @@ export function gradeFreeQuizAnswers(
 
   const order = bank.questions.map((question) => question.id);
   results.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+
+  const first = results[0];
+  const sampleRationale = first ? byId.get(first.id)?.rationale.trim() : "";
+  if (first && sampleRationale) {
+    results[0] = { ...first, rationale: sampleRationale };
+  }
 
   return {
     ok: true,

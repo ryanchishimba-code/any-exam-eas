@@ -47,6 +47,15 @@ export function NclexHeroSample({ trialHref }: { trialHref: string }) {
             <strong>Rationale. </strong>
             {sample.rationale}
           </p>
+          <div className="bl-nclex-sample__trial">
+            <SessionAwareTrialCta
+              trialHref={trialHref}
+              trialLabel="Keep going — start your free trial"
+              signedOutCtaName="nclex_sample_trial"
+              location="nclex_sample"
+            />
+            <p className="bl-nclex-sample__risk">No card. Cancel anytime.</p>
+          </div>
           <div className="bl-nclex-sample__proof">
             {quotes.map((row) => (
               <figure key={row.id}>
@@ -59,13 +68,6 @@ export function NclexHeroSample({ trialHref }: { trialHref: string }) {
               </figure>
             ))}
           </div>
-          <SessionAwareTrialCta
-            trialHref={trialHref}
-            trialLabel="Keep going — start your free trial"
-            signedOutCtaName="nclex_sample_trial"
-            location="nclex_sample"
-          />
-          <p className="bl-nclex-sample__risk">No card. Cancel anytime.</p>
         </>
       ) : (
         <p className="bl-nclex-sample__hint">Pick an answer. The rationale opens after you choose.</p>

@@ -185,10 +185,25 @@ describe("gradeFreeQuizAnswers", () => {
     if (!graded.ok) return;
     expect(graded.payload.score).toBe(2);
     expect(graded.payload.results[0]?.correct).toBe(true);
+    expect(graded.payload.results[0]?.rationale).toBe("Fever management comes first in this vignette.");
     expect(graded.payload.results[1]?.correct).toBe(true);
     expect(graded.payload.results[1]).not.toHaveProperty("rationale");
+    expect(graded.payload.results[0]).not.toHaveProperty("sources");
     expect(graded.payload.results[1]).not.toHaveProperty("sources");
     expect(graded.payload.results[1]).not.toHaveProperty("explanation");
+  });
+
+  it("keeps the sample rationale on the first question when answers arrive out of order", () => {
+    const graded = gradeFreeQuizAnswers(bank, "2026-10-24", [
+      { id: "sata-1", selected: ["Document intake", "Assess hydration", "Administer PRN antiemetic"] },
+      { id: "single-1", selected: ["Give antipyretic"] },
+    ]);
+    expect(graded.ok).toBe(true);
+    if (!graded.ok) return;
+    expect(graded.payload.results.map((item) => item.id)).toEqual(["single-1", "sata-1"]);
+    expect(graded.payload.results[0]?.rationale).toBe("Fever management comes first in this vignette.");
+    expect(graded.payload.results[1]).not.toHaveProperty("rationale");
+    expect(JSON.stringify(graded.payload)).not.toContain("Supportive care and documentation");
   });
 
   it("marks a partial SATA attempt incorrect", () => {
