@@ -33,7 +33,7 @@ export function FreePracticeLink({
       <p className="fp-promo__note">
         {meta
           ? board === "nclex"
-            ? "Try a free NCLEX quiz. See your score and a full rationale, no account required."
+            ? "Try a free NCLEX quiz. See your score and a full rationale. No account required."
             : `Read 10 free ${meta.label} practice questions with answers and rationales. No account required.`
           : "Read free practice questions for NCLEX, NAPLEX, PANCE, AANP FNP, USMLE, and NPTE-PT."}
       </p>

@@ -21,7 +21,7 @@ describe("public free quiz copy", () => {
     );
     expect(homeSection).toContain("Try a free quiz");
     expect(homeSection).toContain(
-      "Open a board page and try the free quiz. See your score and a full rationale, no account required."
+      "Open a board page and try the free quiz. See your score and a full rationale. No account required."
     );
     expect(homeSection).not.toMatch(/read the explanations/i);
     expect(homeSection).not.toMatch(/ten live sample/i);
@@ -32,7 +32,7 @@ describe("public free quiz copy", () => {
       "utf8"
     );
     expect(practiceLink).toContain(
-      "Try a free NCLEX quiz. See your score and a full rationale, no account required."
+      "Try a free NCLEX quiz. See your score and a full rationale. No account required."
     );
     expect(practiceLink).not.toContain(
       "Try a free NCLEX quiz with answers and rationales. No account required."
