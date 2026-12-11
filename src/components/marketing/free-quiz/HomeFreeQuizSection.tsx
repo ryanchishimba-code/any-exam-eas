@@ -19,7 +19,7 @@ export function HomeFreeQuizSection() {
     >
       <h2 id="home-free-quiz-heading">Try a free quiz</h2>
       <p className="home-free-quiz__lede">
-        Open a board page, answer real sample questions, and read the explanations.
+        Open a board page and try the free quiz. See your score and a full rationale, no account required.
       </p>
       <FreePracticeLink />
       <ul className="home-free-quiz__boards">

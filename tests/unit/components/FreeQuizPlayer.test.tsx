@@ -53,7 +53,8 @@ describe("FreeQuizPlayer selection", () => {
                   selected: ["Leave the room"],
                   correctAnswers: ["Obtain vital signs"],
                   correct: false,
-                  rationale: "SECRET_RATIONALE",
+                  rationale:
+                    "Airway comes before any other action. Later steps include documentation, calling the provider, and analgesia only after breathing is stable and the client is safe from immediate harm.",
                 },
                 {
                   id: "q2",
@@ -62,6 +63,7 @@ describe("FreeQuizPlayer selection", () => {
                   selected: ["Stridor"],
                   correctAnswers: ["Stridor"],
                   correct: true,
+                  rationale: "LOCKED_RATIONALE",
                 },
               ],
             }),
@@ -120,10 +122,16 @@ describe("FreeQuizPlayer selection", () => {
     expect(correctPick).toHaveClass("is-selected");
     expect(correctPick).toHaveClass("is-correct");
 
-    expect(screen.getAllByText("Want explanations?").length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "Start for free" }).length).toBeGreaterThan(0);
-    expect(screen.queryByText(/SECRET_RATIONALE/)).toBeNull();
-    expect(screen.queryByText(/Rationale/)).toBeNull();
+    expect(screen.getAllByText("Want explanations?")).toHaveLength(1);
+    expect(screen.getAllByRole("link", { name: "Start for free" })).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Start 5-day free trial" })).toBeInTheDocument();
+    expect(screen.getByText(/Airway comes before any other action/)).toBeInTheDocument();
+    expect(screen.queryByText(/Later steps include documentation/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/LOCKED_RATIONALE/)).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Show more" }));
+    expect(screen.getByText(/Later steps include documentation/)).toBeInTheDocument();
+    expect(screen.queryByText(/LOCKED_RATIONALE/)).toBeNull();
   });
 
   it("toggles a multi-select choice off before submit", async () => {
