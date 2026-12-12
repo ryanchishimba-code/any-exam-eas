@@ -64,6 +64,7 @@ async function gatherNaplexBlueprintTopicPool(params: {
   naplexTopic?: string;
   taskCategory?: string | null;
   stateCode?: string;
+  seenFamilies?: SeenNclexFamilies;
 }): Promise<BankItem[]> {
   const seen = new Set<string>();
   const merged: BankItem[] = [];
@@ -85,6 +86,7 @@ async function gatherNaplexBlueprintTopicPool(params: {
       poolMultiplier: 4,
       taskCategory: params.taskCategory,
       stateCode: params.stateCode,
+      seenFamilies: params.seenFamilies,
     });
     const vetted = filterBankItemsForSessionPool({
       fieldId: params.fieldId,
@@ -103,6 +105,7 @@ async function gatherNaplexBlueprintTopicPool(params: {
         fieldId: params.fieldId,
         count: Math.min(QUESTION_BANK_SAMPLE_MAX_PULL, params.poolTarget * 3),
         taskCategory: params.taskCategory,
+        seenFamilies: params.seenFamilies,
       });
       const fieldVetted = filterBankItemsForSessionPool({
         fieldId: params.fieldId,
@@ -124,6 +127,7 @@ async function gatherNaplexBlueprintTopicPool(params: {
         count: params.poolTarget,
         poolMultiplier: 4,
         itemType: "constructed_response",
+        seenFamilies: params.seenFamilies,
       });
       const calcVetted = filterBankItemsForSessionPool({
         fieldId: params.fieldId,
@@ -139,6 +143,7 @@ async function gatherNaplexBlueprintTopicPool(params: {
         fieldId: params.fieldId,
         count: QUESTION_BANK_SAMPLE_MAX_PULL,
         taskCategory: params.taskCategory,
+        seenFamilies: params.seenFamilies,
       });
       const calcLike = filterBankItemsForSessionPool({
         fieldId: params.fieldId,
@@ -488,7 +493,7 @@ export async function gatherTopicBankSessionPool(params: {
    * Default `session` keeps exact-count session oversampling.
    */
   poolMode?: "session" | "selection";
-  /** NCLEX answered families. Other boards leave this unset. */
+  /** Answered families. Nursing and pharmacy load these. Untagged boards leave this unset. */
   seenFamilies?: SeenNclexFamilies;
 }): Promise<BankItem[]> {
   await warmCompleteCaseGroups();
@@ -524,6 +529,7 @@ export async function gatherTopicBankSessionPool(params: {
         naplexTopic: params.naplexTopic,
         taskCategory: params.taskCategory,
         stateCode: params.stateCode,
+        seenFamilies: params.seenFamilies,
       });
     }
 

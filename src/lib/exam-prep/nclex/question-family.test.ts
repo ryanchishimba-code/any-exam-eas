@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   QUESTION_FAMILY_META_KEY,
   questionFamilyKey,
+  selectPickerQuestionsByFamily,
   takeQuestionsByFamily,
 } from "./question-family";
 
@@ -67,5 +68,62 @@ describe("question family selection", () => {
       new Set(["q1"])
     );
     expect(seenSingleton.map((item) => item.id)).toEqual(["q2", "q1"]);
+  });
+
+  it("applies the no-two-from-one-family rule to NAPLEX and leaves an untagged board unchanged", () => {
+    const naplex = [
+      row("n1", "alligation"),
+      row("n2", "alligation"),
+      row("n3", "kinetics"),
+      row("n4", null),
+    ];
+    const picked = selectPickerQuestionsByFamily({
+      fieldId: "pharmacy",
+      items: naplex,
+      limit: 3,
+      seen: {
+        keys: new Set(["alligation", "n4"]),
+        familyLabels: ["alligation"],
+      },
+    });
+    expect(picked.map((item) => item.id)).toEqual(["n3", "n4", "n1"]);
+    expect(picked.filter((item) => questionFamilyKey(item) === "alligation")).toHaveLength(1);
+
+    const untagged = [
+      { id: "u1", curationMeta: null },
+      { id: "u2" },
+      { id: "u3", curationMeta: { family: "   " } },
+    ];
+    const same = selectPickerQuestionsByFamily({
+      fieldId: "usmle-step-2",
+      items: untagged,
+      limit: 2,
+      seen: { keys: new Set(["u1"]), familyLabels: [] },
+    });
+    expect(same).toBe(untagged);
+
+    const taggedOtherBoard = [
+      row("p1", "asthma"),
+      row("p2", "asthma"),
+      row("p3", "diabetes"),
+    ];
+    const other = selectPickerQuestionsByFamily({
+      fieldId: "pance",
+      items: taggedOtherBoard,
+      limit: 2,
+      seen: null,
+    });
+    expect(other.map((item) => item.id)).toEqual(["p1", "p3"]);
+  });
+
+  it("keeps NCLEX id-keyed families when the row has no stored family", () => {
+    const items = [row("q1", null), row("q2", null)];
+    const picked = selectPickerQuestionsByFamily({
+      fieldId: "nursing",
+      items,
+      limit: 2,
+      seen: { keys: new Set(["q1"]), familyLabels: [] },
+    });
+    expect(picked.map((item) => item.id)).toEqual(["q2", "q1"]);
   });
 });
