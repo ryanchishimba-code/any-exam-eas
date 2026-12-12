@@ -1,4 +1,4 @@
-# Quick Bites: Asthma vs COPD Inhalers (GINA 2026 + GOLD 2026)
+# Quick Bites: Asthma vs COPD Inhalers (GINA 2026 + GOLD 2027)
 voice: en-US-AndrewNeural
 rate: +4%
 series: Quick Bites
@@ -11,7 +11,7 @@ outfile: quick-bites-pharm-ep08-asthma-copd.mp4
 
 ## TITLE
 type: title
-> Welcome to Quick Bites by AnyExamEasy. Today: asthma versus chronic obstructive pulmonary disease, and which inhaler goes first, using the twenty twenty-six global asthma and lung disease reports.
+> Welcome to Quick Bites by AnyExamEasy. Today: asthma versus chronic obstructive pulmonary disease, and which inhaler goes first, using the current global asthma and lung disease reports.
 
 ## Quick Guess
 - {v:airway} @asthma

@@ -202,27 +202,27 @@
     {
       "id": "ep36-q08",
       "type": "single_best_answer",
-      "stem": "Refeeding electrolyte drops are counted within:",
+      "stem": "Refeeding electrolyte drops are counted within what time after restarting calories?",
       "options": [
         {
           "id": "A",
-          "text": "Five days of restarting calories"
+          "text": "5 days"
         },
         {
           "id": "B",
-          "text": "Five months"
+          "text": "5 months"
         },
         {
           "id": "C",
-          "text": "The first ten minutes only"
+          "text": "10 minutes"
         },
         {
           "id": "D",
-          "text": "A year"
+          "text": "1 year"
         }
       ],
       "keys": [
-        "B"
+        "A"
       ],
       "explanation": "A fall in phosphorus, potassium, or magnesium within five days is the window.",
       "videoTimestamp": "1:46"
