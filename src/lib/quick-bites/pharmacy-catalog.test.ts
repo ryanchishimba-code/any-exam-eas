@@ -78,12 +78,12 @@ describe("Quick Bites: Pharmacy catalog", () => {
 
   it("keeps pharmacy media on a private prefix and posters public", () => {
     const slug = "quick-bites-pharm-ep07-insulin";
-    // The re-rendered ep07 and ep08 live under a new folder so the old files are never overwritten.
+    // ep07 stays on v3-20261212. ep08's later cut is v4-20261212 so the old files are never overwritten.
     expect(pharmacyQuickBiteVideoPath(slug)).toBe(`quick-bites-pharmacy/v3-20261212/${slug}-web.mp4`);
     expect(pharmacyQuickBiteCaptionsPath(slug)).toBe(`quick-bites-pharmacy/v3-20261212/${slug}.vtt`);
     const asthma = "quick-bites-pharm-ep08-asthma-copd";
-    expect(pharmacyQuickBiteVideoPath(asthma)).toBe(`quick-bites-pharmacy/v3-20261212/${asthma}-web.mp4`);
-    expect(pharmacyQuickBiteCaptionsPath(asthma)).toBe(`quick-bites-pharmacy/v3-20261212/${asthma}.vtt`);
+    expect(pharmacyQuickBiteVideoPath(asthma)).toBe(`quick-bites-pharmacy/v4-20261212/${asthma}-web.mp4`);
+    expect(pharmacyQuickBiteCaptionsPath(asthma)).toBe(`quick-bites-pharmacy/v4-20261212/${asthma}.vtt`);
     expect(pharmacyQuickBitePoster(slug).webp).toBe(`/quick-bites-pharmacy/${slug}-poster.webp`);
     const beers = "quick-bites-pharm-ep16-beers";
     expect(pharmacyQuickBiteVideoPath(beers)).toBe(`quick-bites-pharmacy/${beers}-web.mp4`);
