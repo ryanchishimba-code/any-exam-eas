@@ -117,19 +117,22 @@ describe("Quick Bites: Pharmacy catalog", () => {
     };
     const sourceIsophane = insulinFile.questions.find((question) => question.id === "ep07-insulin-q04");
     expect(sourceIsophane?.options.find((option) => option.id === "E")?.text).toBe(
-      "It can last up to about 24 hours"
+      "It usually lasts about 12 to 24 hours, depending on the dose and the person"
     );
     expect(sourceIsophane?.keys).toEqual(["B", "C", "D", "E"]);
     expect(sourceIsophane?.videoTimestamp).toBe("0:55");
     const isophane = insulin.questions.find((question) => question.id === "ep07-insulin-q04");
     const durationOption = isophane?.options.find(
-      (option) => option.text === "It can last up to about 24 hours"
+      (option) =>
+        option.text === "It usually lasts about 12 to 24 hours, depending on the dose and the person"
     );
     expect(durationOption?.id).toBeTruthy();
     expect(isophane?.keys).toContain(durationOption?.id);
     expect(isophane?.videoTimestamp).toBe("0:55");
-    expect(isophane?.explanation).toContain("up to about 24 hours");
-    expect(JSON.stringify(publicQuickBiteQuiz(insulin))).toContain("It can last up to about 24 hours");
+    expect(isophane?.explanation).toContain("usually lasts about 12 to 24 hours");
+    expect(JSON.stringify(publicQuickBiteQuiz(insulin))).toContain(
+      "It usually lasts about 12 to 24 hours, depending on the dose and the person"
+    );
     expect(JSON.stringify(publicQuickBiteQuiz(insulin))).not.toContain("18 hours");
     const quizDir = new URL("./quizzes-pharmacy/", import.meta.url);
     const rawQuizzes = readdirSync(quizDir)

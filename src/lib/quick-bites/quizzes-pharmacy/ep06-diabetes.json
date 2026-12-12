@@ -129,15 +129,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Start semaglutide at a low dose"
+          "text": "Start semaglutide at a low dose, then titrate up slowly"
         },
         {
           "id": "B",
-          "text": "Start tirzepatide instead"
+          "text": "Start tirzepatide instead, which has no thyroid warning"
         },
         {
           "id": "C",
-          "text": "Start semaglutide and check thyroid tests yearly"
+          "text": "Start semaglutide and check thyroid ultrasound every year"
         },
         {
           "id": "D",
@@ -199,15 +199,15 @@
         },
         {
           "id": "B",
-          "text": "Give glucagon now"
+          "text": "Give glucagon now, by injection into the thigh"
         },
         {
           "id": "C",
-          "text": "Skip the next meal"
+          "text": "Skip the next meal and recheck glucose in an hour"
         },
         {
           "id": "D",
-          "text": "Take an extra glipizide dose"
+          "text": "Take an extra glipizide dose with the next meal"
         }
       ],
       "keys": [

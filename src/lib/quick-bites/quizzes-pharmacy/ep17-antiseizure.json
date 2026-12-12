@@ -14,15 +14,15 @@
         },
         {
           "id": "B",
-          "text": "The usual dose and pace"
+          "text": "The usual dose, with the usual pace of climbing"
         },
         {
           "id": "C",
-          "text": "About double the usual dose"
+          "text": "About double the usual dose, with the usual climb"
         },
         {
           "id": "D",
-          "text": "One full dose on day 1, no titration"
+          "text": "One full target dose on day 1, with no titration"
         }
       ],
       "keys": [
@@ -38,15 +38,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Raise the dose right away"
+          "text": "Raise the dose right away, since the level is low"
         },
         {
           "id": "B",
-          "text": "Stop phenytoin"
+          "text": "Stop phenytoin, since the level shows it is not working"
         },
         {
           "id": "C",
-          "text": "Ignore the level"
+          "text": "Ignore the level, since albumin does not alter results"
         },
         {
           "id": "D",
@@ -101,7 +101,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Check a lithium level"
+          "text": "Check a lithium level before the first dose"
         },
         {
           "id": "B",
@@ -109,11 +109,11 @@
         },
         {
           "id": "C",
-          "text": "Start at double the dose"
+          "text": "Start at double the dose for faster control"
         },
         {
           "id": "D",
-          "text": "Give folic acid only"
+          "text": "Give folic acid alone, with no other checks"
         }
       ],
       "keys": [
@@ -163,11 +163,11 @@
       "options": [
         {
           "id": "A",
-          "text": "At the last full dose"
+          "text": "Restart at the last full dose you had taken"
         },
         {
           "id": "B",
-          "text": "At double the last dose"
+          "text": "Restart at double the last dose to catch up"
         },
         {
           "id": "C",
@@ -175,7 +175,7 @@
         },
         {
           "id": "D",
-          "text": "It can never be restarted"
+          "text": "It cannot be restarted after such a long gap"
         }
       ],
       "keys": [
@@ -191,7 +191,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Valproate as first choice"
+          "text": "Valproate as the first choice for seizure control"
         },
         {
           "id": "B",
@@ -199,11 +199,11 @@
         },
         {
           "id": "C",
-          "text": "No folic acid needed"
+          "text": "No folic acid is needed with any seizure drug"
         },
         {
           "id": "D",
-          "text": "Carbamazepine without testing"
+          "text": "Carbamazepine without testing the gene first"
         }
       ],
       "keys": [
@@ -285,15 +285,15 @@
         },
         {
           "id": "B",
-          "text": "Stop valproate today"
+          "text": "Stop valproate today, then wait to see if seizures return"
         },
         {
           "id": "C",
-          "text": "Double the valproate dose"
+          "text": "Double the valproate dose to prevent seizures in pregnancy"
         },
         {
           "id": "D",
-          "text": "No change is needed"
+          "text": "No change is needed, since she is now seizure-free on it"
         }
       ],
       "keys": [

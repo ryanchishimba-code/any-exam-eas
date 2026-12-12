@@ -10,11 +10,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Yes, it is below 100"
+          "text": "Yes, it is below 100, so the goal has been met"
         },
         {
           "id": "B",
-          "text": "Yes, cholesterol goals are no longer used"
+          "text": "Yes, cholesterol goals are no longer used in this guideline"
         },
         {
           "id": "C",
@@ -22,7 +22,7 @@
         },
         {
           "id": "D",
-          "text": "No, the goal is below 40"
+          "text": "No, the goal is below 40, or below 30 if very high risk"
         }
       ],
       "keys": [
@@ -108,15 +108,15 @@
         },
         {
           "id": "B",
-          "text": "No statin until a heart attack occurs"
+          "text": "No statin until a heart attack or stroke has occurred"
         },
         {
           "id": "C",
-          "text": "An LDL goal below 55"
+          "text": "An LDL goal below 55 mg/dL, as in very high risk patients"
         },
         {
           "id": "D",
-          "text": "Diet only; statins are not used in diabetes"
+          "text": "Diet and exercise only; statins are not used in diabetes"
         }
       ],
       "keys": [
@@ -188,15 +188,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Dispense both; no interaction"
+          "text": "Dispense both, because there is no interaction between them"
         },
         {
           "id": "B",
-          "text": "Double the simvastatin dose"
+          "text": "Double the simvastatin dose to offset the interaction"
         },
         {
           "id": "C",
-          "text": "Take clarithromycin at bedtime"
+          "text": "Take clarithromycin at bedtime, away from the statin dose"
         },
         {
           "id": "D",

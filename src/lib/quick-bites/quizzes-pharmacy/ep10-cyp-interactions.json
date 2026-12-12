@@ -256,15 +256,15 @@
         },
         {
           "id": "B",
-          "text": "Iron induces liver enzymes"
+          "text": "Iron induces liver enzymes that clear the thyroid drug"
         },
         {
           "id": "C",
-          "text": "Levothyroxine blocks iron's enzyme"
+          "text": "Levothyroxine blocks iron's enzyme in the gut"
         },
         {
           "id": "D",
-          "text": "There is no problem"
+          "text": "There is no problem; the two can be taken together"
         }
       ],
       "keys": [

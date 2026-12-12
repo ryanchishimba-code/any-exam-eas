@@ -72,19 +72,19 @@
       "options": [
         {
           "id": "A",
-          "text": "Statins became first-line in pregnancy"
+          "text": "Statins became first-line therapy for all pregnant patients"
         },
         {
           "id": "B",
-          "text": "The blanket pregnancy contraindication was removed, though most still stop"
+          "text": "The blanket contraindication was removed, though most still stop"
         },
         {
           "id": "C",
-          "text": "Statins were banned in all adults"
+          "text": "Statins were banned in all women of childbearing age"
         },
         {
           "id": "D",
-          "text": "Statins became required in pregnancy"
+          "text": "Statins became required in every pregnancy with high LDL"
         }
       ],
       "keys": [
@@ -167,15 +167,15 @@
         },
         {
           "id": "B",
-          "text": "Warfarin"
+          "text": "Warfarin, because it is the oldest option"
         },
         {
           "id": "C",
-          "text": "A newer oral blood thinner"
+          "text": "A newer oral blood thinner, such as apixaban"
         },
         {
           "id": "D",
-          "text": "Aspirin alone"
+          "text": "Aspirin alone, taken at a low dose each day"
         }
       ],
       "keys": [
@@ -254,7 +254,7 @@
       "options": [
         {
           "id": "A",
-          "text": "A pediatric growth chart"
+          "text": "A pediatric growth chart from the CDC for infants"
         },
         {
           "id": "B",
@@ -262,11 +262,11 @@
         },
         {
           "id": "C",
-          "text": "The pregnancy letter categories"
+          "text": "The old pregnancy letter categories, A through X"
         },
         {
           "id": "D",
-          "text": "A drug price list"
+          "text": "A wholesale drug price list from the pharmacy"
         }
       ],
       "keys": [
@@ -282,15 +282,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Codeine is fine"
+          "text": "Codeine is fine at a low dose while nursing"
         },
         {
           "id": "B",
-          "text": "Codeine, but pump and discard"
+          "text": "Take codeine, but pump and discard the milk"
         },
         {
           "id": "C",
-          "text": "Stop breastfeeding for a week"
+          "text": "Stop breastfeeding for a week while on codeine"
         },
         {
           "id": "D",

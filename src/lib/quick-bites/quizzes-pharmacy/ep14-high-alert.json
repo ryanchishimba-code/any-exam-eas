@@ -10,11 +10,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Dispense as written"
+          "text": "Dispense as written, since daily dosing is standard"
         },
         {
           "id": "B",
-          "text": "Dispense and add a calendar"
+          "text": "Dispense and add a calendar to remind her of the doses"
         },
         {
           "id": "C",
@@ -22,7 +22,7 @@
         },
         {
           "id": "D",
-          "text": "Change it to twice daily"
+          "text": "Change it to twice daily, since split doses work better"
         }
       ],
       "keys": [
@@ -77,15 +77,15 @@
         },
         {
           "id": "B",
-          "text": "U means a different drug"
+          "text": "U means a different drug entirely"
         },
         {
           "id": "C",
-          "text": "Insurance requires it"
+          "text": "Insurance plans require it for payment"
         },
         {
           "id": "D",
-          "text": "It sets the insulin type"
+          "text": "It sets the insulin type on the label"
         }
       ],
       "keys": [
@@ -129,11 +129,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Give it slowly over 1 minute"
+          "text": "Give it slowly over about 1 minute by IV push"
         },
         {
           "id": "B",
-          "text": "Give it as ordered"
+          "text": "Give it as ordered, since the dose is correct"
         },
         {
           "id": "C",
@@ -141,7 +141,7 @@
         },
         {
           "id": "D",
-          "text": "Give it into the muscle instead"
+          "text": "Give it into the muscle instead of the vein"
         }
       ],
       "keys": [
@@ -157,11 +157,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Dispense it"
+          "text": "Dispense it as written, with counseling on safe use and disposal"
         },
         {
           "id": "B",
-          "text": "Cut the patch in half"
+          "text": "Cut the patch in half so the first dose is lower and safe"
         },
         {
           "id": "C",
@@ -169,7 +169,7 @@
         },
         {
           "id": "D",
-          "text": "Dispense it with naloxone"
+          "text": "Dispense it with naloxone, which covers the overdose risk"
         }
       ],
       "keys": [
@@ -250,15 +250,15 @@
         },
         {
           "id": "B",
-          "text": "The capital letters show the dose"
+          "text": "The capital letters mark the dose strength on the package"
         },
         {
           "id": "C",
-          "text": "They are brand names"
+          "text": "They are brand names, written in capitals by the maker"
         },
         {
           "id": "D",
-          "text": "They show the drug is high-alert"
+          "text": "They flag each drug as a high-alert medicine on labels"
         }
       ],
       "keys": [

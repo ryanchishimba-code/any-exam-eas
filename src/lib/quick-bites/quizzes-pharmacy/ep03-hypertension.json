@@ -14,15 +14,15 @@
         },
         {
           "id": "B",
-          "text": "Lifestyle changes alone for 3 to 6 months"
+          "text": "Lifestyle changes alone for 3 to 6 months, then recheck"
         },
         {
           "id": "C",
-          "text": "One first-line drug"
+          "text": "One first-line drug, then add a second after a month"
         },
         {
           "id": "D",
-          "text": "A beta-blocker"
+          "text": "A beta-blocker alone, with other drugs added later"
         }
       ],
       "keys": [
@@ -122,15 +122,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Start two drugs in one pill"
+          "text": "Start two drugs together in one pill right away"
         },
         {
           "id": "B",
-          "text": "No action needed"
+          "text": "No action needed; recheck at the next yearly visit"
         },
         {
           "id": "C",
-          "text": "Start a beta-blocker"
+          "text": "Start a beta-blocker and recheck in 4 weeks"
         },
         {
           "id": "D",
@@ -213,19 +213,19 @@
       "options": [
         {
           "id": "A",
-          "text": "Stop losartan and have the prescriber choose a drug that is safe in pregnancy"
+          "text": "Stop losartan and ask the prescriber for a pregnancy-safe drug"
         },
         {
           "id": "B",
-          "text": "Continue losartan"
+          "text": "Continue losartan through the first trimester, then reassess"
         },
         {
           "id": "C",
-          "text": "Switch to lisinopril"
+          "text": "Switch to lisinopril, which is gentler on the fetus"
         },
         {
           "id": "D",
-          "text": "Add aliskiren"
+          "text": "Add aliskiren to protect the kidneys during pregnancy"
         }
       ],
       "keys": [

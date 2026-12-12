@@ -10,15 +10,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Yes, it is one of the four pillars"
+          "text": "Yes, it is one of the four pillars of therapy that cut deaths"
         },
         {
           "id": "B",
-          "text": "Only at high doses"
+          "text": "Only at high doses, where it lowers the death rate"
         },
         {
           "id": "C",
-          "text": "Only when combined with digoxin"
+          "text": "Only when combined with digoxin, which adds the benefit"
         },
         {
           "id": "D",

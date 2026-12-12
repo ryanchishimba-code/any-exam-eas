@@ -227,15 +227,15 @@
         },
         {
           "id": "B",
-          "text": "International normalized ratio"
+          "text": "International normalized ratio, the test used to adjust warfarin"
         },
         {
           "id": "C",
-          "text": "Creatinine clearance only"
+          "text": "Creatinine clearance alone, rechecked once every week"
         },
         {
           "id": "D",
-          "text": "No routine lab test is needed"
+          "text": "No routine lab test is needed after the first rate is set"
         }
       ],
       "keys": [

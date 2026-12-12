@@ -10,11 +10,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Yes, at a low dose"
+          "text": "Yes, if the dose is kept low"
         },
         {
           "id": "B",
-          "text": "Yes, if given with food"
+          "text": "Yes, if it is given with food"
         },
         {
           "id": "C",
@@ -22,7 +22,7 @@
         },
         {
           "id": "D",
-          "text": "Only at bedtime"
+          "text": "Yes, given only at bedtime"
         }
       ],
       "keys": [
@@ -66,11 +66,11 @@
       "options": [
         {
           "id": "A",
-          "text": "With a kitchen spoon"
+          "text": "With a kitchen spoon from the drawer"
         },
         {
           "id": "B",
-          "text": "By guessing a capful"
+          "text": "By eye, using a capful as a guide"
         },
         {
           "id": "C",
@@ -78,7 +78,7 @@
         },
         {
           "id": "D",
-          "text": "With a teacup"
+          "text": "With a small teacup, filled to a mark"
         }
       ],
       "keys": [
@@ -294,7 +294,7 @@
       "keys": [
         "C"
       ],
-      "explanation": "C is correct: 900 divided by 400, times 5, is 11.25 mL. A is the whole day's amount. B is half of one dose. D is double the full-day volume (22.5 \u00d7 2).",
+      "explanation": "C is correct: 900 divided by 400, times 5, is 11.25 mL. A is the whole day's amount. B is half of one dose. D is double the full-day volume (22.5 × 2).",
       "videoTimestamp": "3:13"
     }
   ]

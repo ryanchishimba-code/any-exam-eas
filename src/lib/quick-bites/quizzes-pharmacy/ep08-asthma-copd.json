@@ -42,15 +42,15 @@
         },
         {
           "id": "B",
-          "text": "It causes thrush"
+          "text": "It causes thrush and a hoarse voice"
         },
         {
           "id": "C",
-          "text": "It is too expensive"
+          "text": "It is too expensive for most patients"
         },
         {
           "id": "D",
-          "text": "It only works in COPD"
+          "text": "It only works in COPD, not in asthma"
         }
       ],
       "keys": [
@@ -70,15 +70,15 @@
         },
         {
           "id": "B",
-          "text": "Albuterol alone as needed"
+          "text": "Albuterol as needed alone, with no daily medicine"
         },
         {
           "id": "C",
-          "text": "Salmeterol twice daily alone"
+          "text": "Salmeterol twice daily alone, with albuterol as needed"
         },
         {
           "id": "D",
-          "text": "Oral steroids every day"
+          "text": "Daily oral steroids, with albuterol as needed for flares"
         }
       ],
       "keys": [
@@ -94,19 +94,19 @@
       "options": [
         {
           "id": "A",
-          "text": "Dispense it as written"
+          "text": "Dispense it as written, since salmeterol is a controller"
         },
         {
           "id": "B",
-          "text": "Tell the patient to stop their rescue inhaler"
+          "text": "Tell the patient to stop the rescue inhaler and use salmeterol alone"
         },
         {
           "id": "C",
-          "text": "Contact the prescriber: asthma needs an inhaled steroid with any long-acting bronchodilator"
+          "text": "Contact the prescriber: asthma also needs an inhaled steroid"
         },
         {
           "id": "D",
-          "text": "Dispense it and add albuterol"
+          "text": "Dispense it and add albuterol as the rescue medicine"
         }
       ],
       "keys": [
@@ -140,7 +140,7 @@
       "keys": [
         "B"
       ],
-      "explanation": "B is correct: start two long-acting bronchodilators, and eosinophils are low, so no inhaled steroid yet. A is a steroid plus beta agonist combination, which is not encouraged as a start in COPD. C is not enough for a patient with a past flare. D is not one of the long-acting bronchodilators that come first in COPD.",
+      "explanation": "B is correct: start two long-acting bronchodilators, and eosinophils of 120 are below the 300 level for adding a steroid at the start, so start with the two bronchodilators and add a steroid later only if flares continue. A is a steroid plus beta agonist combination, which is not encouraged as a start in COPD. C is not enough for a patient with a past flare. D is not one of the long-acting bronchodilators that come first in COPD.",
       "videoTimestamp": "3:06"
     },
     {

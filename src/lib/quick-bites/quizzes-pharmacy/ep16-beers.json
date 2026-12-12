@@ -10,7 +10,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Take diphenhydramine nightly"
+          "text": "Take diphenhydramine nightly, at a low dose, for sleep"
         },
         {
           "id": "B",
@@ -18,11 +18,11 @@
         },
         {
           "id": "C",
-          "text": "Take double the dose"
+          "text": "Take double the dose to get a stronger sleep effect"
         },
         {
           "id": "D",
-          "text": "Use hydroxyzine instead"
+          "text": "Use hydroxyzine instead, as it is a gentler option"
         }
       ],
       "keys": [
@@ -77,15 +77,15 @@
         },
         {
           "id": "B",
-          "text": "Low blood sugar"
+          "text": "Low blood sugar and sweating"
         },
         {
           "id": "C",
-          "text": "Weight loss"
+          "text": "Weight loss and poor appetite"
         },
         {
           "id": "D",
-          "text": "Thrush"
+          "text": "Thrush and a sore throat"
         }
       ],
       "keys": [
@@ -157,11 +157,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Continue indefinitely"
+          "text": "Continue it indefinitely, since it protects the stomach"
         },
         {
           "id": "B",
-          "text": "Double the dose"
+          "text": "Double the dose to protect against bleeding in the stomach"
         },
         {
           "id": "C",
@@ -169,7 +169,7 @@
         },
         {
           "id": "D",
-          "text": "Add a second acid reducer"
+          "text": "Add a second acid reducer for extra stomach protection"
         }
       ],
       "keys": [
@@ -185,7 +185,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Start it now"
+          "text": "Start it now, since it prevents a first heart attack"
         },
         {
           "id": "B",
@@ -193,11 +193,11 @@
         },
         {
           "id": "C",
-          "text": "Start it at double dose"
+          "text": "Start it at double dose for stronger prevention"
         },
         {
           "id": "D",
-          "text": "Start it only with ibuprofen"
+          "text": "Start it together with ibuprofen for extra benefit"
         }
       ],
       "keys": [
@@ -213,15 +213,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Yes, all older adults should stop aspirin"
+          "text": "Yes, all older adults should stop aspirin after age 75"
         },
         {
           "id": "B",
-          "text": "Yes, at age 80 automatically"
+          "text": "Yes, the Beers list says to stop it automatically at age 80"
         },
         {
           "id": "C",
-          "text": "Yes, switch to ibuprofen"
+          "text": "Yes, switch to ibuprofen, which is safer for the heart"
         },
         {
           "id": "D",

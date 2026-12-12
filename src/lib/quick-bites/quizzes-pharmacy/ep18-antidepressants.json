@@ -225,11 +225,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Add a second antidepressant"
+          "text": "Add a second antidepressant to treat the symptoms"
         },
         {
           "id": "B",
-          "text": "Increase tramadol"
+          "text": "Increase tramadol to ease the pain and muscle spasm"
         },
         {
           "id": "C",
@@ -237,7 +237,7 @@
         },
         {
           "id": "D",
-          "text": "Start linezolid"
+          "text": "Start linezolid to treat the underlying infection"
         }
       ],
       "keys": [
@@ -253,15 +253,15 @@
       "options": [
         {
           "id": "A",
-          "text": "It starts within hours"
+          "text": "It starts within hours of the first dose of the drug"
         },
         {
           "id": "B",
-          "text": "It causes twitchy, overactive reflexes"
+          "text": "It causes twitchy, overactive reflexes with muscle jerks"
         },
         {
           "id": "C",
-          "text": "It is caused by serotonin drugs"
+          "text": "It is caused by drugs that raise serotonin in the brain"
         },
         {
           "id": "D",

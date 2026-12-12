@@ -38,11 +38,11 @@
       "options": [
         {
           "id": "A",
-          "text": "They block the angiotensin II receptor"
+          "text": "They block the angiotensin II receptor in the airway"
         },
         {
           "id": "B",
-          "text": "They raise potassium"
+          "text": "They raise potassium, which irritates the airway"
         },
         {
           "id": "C",
@@ -50,7 +50,7 @@
         },
         {
           "id": "D",
-          "text": "They release aldosterone"
+          "text": "They release aldosterone, which dries the throat"
         }
       ],
       "keys": [

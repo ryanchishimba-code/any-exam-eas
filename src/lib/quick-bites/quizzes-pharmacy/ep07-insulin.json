@@ -110,7 +110,7 @@
         },
         {
           "id": "E",
-          "text": "It can last up to about 24 hours"
+          "text": "It usually lasts about 12 to 24 hours, depending on the dose and the person"
         }
       ],
       "keys": [
@@ -119,7 +119,7 @@
         "D",
         "E"
       ],
-      "explanation": "B, C, D, and E are correct: isophane is cloudy, is rolled gently, peaks around 4 to 12 hours, and can last up to about 24 hours. A is wrong: the flat, no-peak pattern describes long-acting basal insulins like glargine.",
+      "explanation": "B, C, D, and E are correct: isophane is cloudy, is rolled gently, peaks around 4 to 12 hours, and usually lasts about 12 to 24 hours. A is wrong: the flat, no-peak pattern describes long-acting basal insulins like glargine.",
       "videoTimestamp": "0:55"
     },
     {
@@ -157,11 +157,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Mix them, clear before cloudy"
+          "text": "Mix them in one syringe, clear before cloudy"
         },
         {
           "id": "B",
-          "text": "Mix them only at bedtime"
+          "text": "Mix them only at bedtime, with the lispro drawn first"
         },
         {
           "id": "C",
@@ -169,7 +169,7 @@
         },
         {
           "id": "D",
-          "text": "Mix them only in a pen"
+          "text": "Mix them only in a pen, never in a syringe"
         }
       ],
       "keys": [
@@ -213,15 +213,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Dispense as written"
+          "text": "Dispense as written, since the dose is clear"
         },
         {
           "id": "B",
-          "text": "Switch to glargine"
+          "text": "Switch to glargine, which is a safer insulin"
         },
         {
           "id": "C",
-          "text": "Change it to 100 units"
+          "text": "Change it to 100 units, which is the usual dose"
         },
         {
           "id": "D",

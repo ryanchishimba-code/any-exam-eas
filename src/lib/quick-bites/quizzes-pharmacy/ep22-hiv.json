@@ -38,11 +38,11 @@
       "options": [
         {
           "id": "A",
-          "text": "A protease inhibitor alone"
+          "text": "A protease inhibitor given alone as one drug"
         },
         {
           "id": "B",
-          "text": "Two entry blockers"
+          "text": "Two entry blockers started at the same time"
         },
         {
           "id": "C",
@@ -50,7 +50,7 @@
         },
         {
           "id": "D",
-          "text": "One backbone drug alone"
+          "text": "One backbone drug given alone for the first month"
         }
       ],
       "keys": [
@@ -226,11 +226,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Yes, double dose"
+          "text": "Yes, start now at a double dose to make up for the delay"
         },
         {
           "id": "B",
-          "text": "Yes, it always helps"
+          "text": "Yes, it still prevents infection even this late"
         },
         {
           "id": "C",
@@ -238,7 +238,7 @@
         },
         {
           "id": "D",
-          "text": "Yes, for 6 months"
+          "text": "Yes, start now and continue it for a full 6 months"
         }
       ],
       "keys": [
@@ -282,7 +282,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Take them together with food"
+          "text": "Take them together with a meal to help absorption"
         },
         {
           "id": "B",
@@ -290,11 +290,11 @@
         },
         {
           "id": "C",
-          "text": "No spacing needed"
+          "text": "No spacing is needed because they do not interact"
         },
         {
           "id": "D",
-          "text": "Take bictegravir 12 hours after"
+          "text": "Take bictegravir 12 hours after the antacid dose"
         }
       ],
       "keys": [
