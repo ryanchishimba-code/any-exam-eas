@@ -15,7 +15,7 @@ import {
   quickBiteVideoPath,
 } from "./catalog";
 import {
-  PHARMACY_EP07_MEDIA_VERSION,
+  PHARMACY_EP07_EP08_MEDIA_VERSION,
   PHARMACY_QUICK_BITE_EPISODES,
   pharmacyQuickBiteCaptionsPath,
   pharmacyQuickBiteVideoPath,
@@ -204,11 +204,13 @@ describe("Quick Bites catalog", () => {
     expect(isOpenQuickBite(OPEN_QUICK_BITE_SLUG)).toBe(true);
 
     for (const episode of PHARMACY_QUICK_BITE_EPISODES) {
-      const versioned = episode.slug === "quick-bites-pharm-ep07-insulin";
+      const versioned =
+        episode.slug === "quick-bites-pharm-ep07-insulin" ||
+        episode.slug === "quick-bites-pharm-ep08-asthma-copd";
       const folder = versioned
-        ? `quick-bites-pharmacy/${PHARMACY_EP07_MEDIA_VERSION}`
+        ? `quick-bites-pharmacy/${PHARMACY_EP07_EP08_MEDIA_VERSION}`
         : "quick-bites-pharmacy";
-      expect(episode.mediaVersion).toBe(versioned ? PHARMACY_EP07_MEDIA_VERSION : undefined);
+      expect(episode.mediaVersion).toBe(versioned ? PHARMACY_EP07_EP08_MEDIA_VERSION : undefined);
       expect(pharmacyQuickBiteVideoPath(episode.slug)).toBe(`${folder}/${episode.slug}-web.mp4`);
       expect(pharmacyQuickBiteCaptionsPath(episode.slug)).toBe(`${folder}/${episode.slug}.vtt`);
       expect(pharmacyQuickBiteVideoPath(episode.slug).startsWith("quick-bites/")).toBe(false);
