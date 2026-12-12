@@ -13,7 +13,11 @@ import {
   loadSeenNclexFamilies,
   seenNclexFamilyKeySet,
 } from "@/lib/exam-prep/nclex/question-family-history";
-import { takeQuestionsByFamily } from "@/lib/exam-prep/nclex/question-family";
+import {
+  fieldLoadsQuestionFamilyHistory,
+  poolHasStoredQuestionFamily,
+  takeQuestionsByFamily,
+} from "@/lib/exam-prep/nclex/question-family";
 import { bankItemToSessionRaw } from "@/lib/exam-prep/prepare-bank-session";
 import { runAdaptiveSelection } from "@/lib/core/prisma-adapter";
 import {
@@ -171,8 +175,9 @@ export async function POST(req: Request) {
 
     const sessionCount = resolveQuestionBankSessionCount(usageCheck.allowedCount);
     const clientTopicPerformance = body.topicPerformance ?? [];
-    const nclexSeen =
-      fieldId === "nursing" ? await loadSeenNclexFamilies(premium.userId, fieldId) : null;
+    const nclexSeen = fieldLoadsQuestionFamilyHistory(fieldId)
+      ? await loadSeenNclexFamilies(premium.userId, fieldId)
+      : null;
 
     // Weakness history and bank sampling are independent — run together.
     const [topicPerformance, gathered] = await Promise.all([
@@ -188,15 +193,25 @@ export async function POST(req: Request) {
         seenFamilies: nclexSeen ?? undefined,
       }),
     ]);
-    const items =
-      fieldId === "nursing"
-        ? takeQuestionsByFamily(
-            shuffleBankItems(gathered),
-            sessionCount,
-            seenNclexFamilyKeySet(nclexSeen),
-            gathered.length
-          )
-        : gathered;
+    let items = gathered;
+    if (fieldId === "nursing") {
+      items = takeQuestionsByFamily(
+        shuffleBankItems(gathered),
+        sessionCount,
+        seenNclexFamilyKeySet(nclexSeen),
+        gathered.length
+      );
+    } else if (poolHasStoredQuestionFamily(gathered)) {
+      const seen =
+        nclexSeen ?? (await loadSeenNclexFamilies(premium.userId, fieldId));
+      const picked = takeQuestionsByFamily(
+        shuffleBankItems(gathered),
+        sessionCount,
+        new Set(seen.familyLabels),
+        gathered.length
+      );
+      if (picked.length > 0) items = picked;
+    }
 
     if (items.length < sessionCount) {
       return NextResponse.json(

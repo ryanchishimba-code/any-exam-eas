@@ -15,7 +15,11 @@ import {
   seenNclexFamilyKeySet,
   type SeenNclexFamilies,
 } from "@/lib/exam-prep/nclex/question-family-history";
-import { takeQuestionsByFamily } from "@/lib/exam-prep/nclex/question-family";
+import {
+  fieldLoadsQuestionFamilyHistory,
+  poolHasStoredQuestionFamily,
+  selectPickerQuestionsByFamily,
+} from "@/lib/exam-prep/nclex/question-family";
 import {
   blueprintAreaLabel,
   isBlueprintAreaId,
@@ -341,8 +345,10 @@ export async function GET(req: Request) {
     if (sessionModulesFailed) throw sessionModulesFailed;
   }
 
-  const nclexSeen: SeenNclexFamilies | null =
-    fieldId === "nursing" && !timedExam ? await loadSeenNclexFamilies(userId, fieldId) : null;
+  let nclexSeen: SeenNclexFamilies | null =
+    !timedExam && fieldLoadsQuestionFamilyHistory(fieldId)
+      ? await loadSeenNclexFamilies(userId, fieldId)
+      : null;
 
   const sampled = await withDbRetry(async () => {
     if (blueprintAreaId && questionBank && !timedExam && !formatBucket) {
@@ -797,14 +803,22 @@ export async function GET(req: Request) {
         ? blueprintSubject.replace(/-/g, " ")
         : getFieldSubject(field, subjectId!)!.label;
 
-  if (fieldId === "nursing" && !preAssembledTimed) {
-    const familyPicked = takeQuestionsByFamily(
+  if (
+    !preAssembledTimed &&
+    !timedExam &&
+    !fieldLoadsQuestionFamilyHistory(fieldId) &&
+    poolHasStoredQuestionFamily(items)
+  ) {
+    nclexSeen = await loadSeenNclexFamilies(userId, fieldId);
+  }
+
+  if (!preAssembledTimed) {
+    items = selectPickerQuestionsByFamily({
+      fieldId,
       items,
-      sessionLimit,
-      seenNclexFamilyKeySet(nclexSeen),
-      items.length
-    );
-    if (familyPicked.length > 0) items = familyPicked;
+      limit: sessionLimit,
+      seen: nclexSeen,
+    });
   }
 
   const raw: ExamQuestion[] = items.map((item, i) =>

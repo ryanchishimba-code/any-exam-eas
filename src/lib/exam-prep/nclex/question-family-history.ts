@@ -1,9 +1,11 @@
 /**
- * Families a student has already answered, for NCLEX practice and custom quizzes.
+ * Families a student has already answered, for practice and custom quizzes.
  *
  * Two indexed reads: the student's attempts on this board, then the family
  * string on those question rows. No per-question round trip and no scan of
- * unrelated boards.
+ * unrelated boards. Nursing also treats an untagged answered id as its own
+ * family. Other boards exclude only explicit `curation_meta.family` labels,
+ * so a board with no family tags is not filtered.
  */
 import type { Prisma } from "@prisma/client";
 import { sqlQuery } from "@/lib/db";
@@ -63,6 +65,24 @@ export function unseenNclexFamilyWhere(seen: SeenNclexFamilies): Prisma.Question
     });
   }
   return parts.length > 0 ? { AND: parts } : {};
+}
+
+/**
+ * Exclude sibling rows of families this student has already answered.
+ * Does not exclude answered ids. A board with no stored family labels
+ * gets a null filter and keeps its current sample.
+ */
+export function unseenStoredFamilyLabelWhere(
+  seen: SeenNclexFamilies | null | undefined
+): Prisma.QuestionBankItemWhereInput | null {
+  if (!seen || seen.familyLabels.length === 0) return null;
+  return {
+    NOT: {
+      OR: seen.familyLabels.map((family) => ({
+        curationMeta: { path: [QUESTION_FAMILY_META_KEY], equals: family },
+      })),
+    },
+  };
 }
 
 type AttemptIdRow = { id: string };
