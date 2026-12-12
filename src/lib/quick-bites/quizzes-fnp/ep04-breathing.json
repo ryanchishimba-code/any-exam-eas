@@ -90,7 +90,7 @@
     {
       "id": "ep04-breathing-q04",
       "type": "single_best_answer",
-      "stem": "Under GOLD 2026, group E requires at least:",
+      "stem": "Under the current GOLD report, group E requires at least:",
       "options": [
         {
           "id": "A",
@@ -146,7 +146,7 @@
     {
       "id": "ep04-breathing-q06",
       "type": "single_best_answer",
-      "stem": "COPD, 1 moderate flare, eos 350, treatment-naive. Start (GOLD 2026)?",
+      "stem": "COPD, 1 moderate flare, eos 350, treatment-naive. Start?",
       "options": [
         {
           "id": "A",
