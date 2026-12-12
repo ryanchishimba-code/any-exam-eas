@@ -42,8 +42,8 @@ const EPISODES: EpisodeSeed[] = [
     slug: "quick-bites-pance-ep04-airways-lung-circulation",
     number: 4,
     title: "Airways and Lung Circulation",
-    duration: "4:23",
-    mediaVersion: PANCE_QUICK_BITES_MEDIA_VERSION,
+    duration: "4:19",
+    mediaVersion: "v2-20261212",
   },
   {
     slug: "quick-bites-pance-ep05-lung-infections-kids",
@@ -134,7 +134,7 @@ const EPISODES: EpisodeSeed[] = [
     number: 17,
     title: "Blood: Anemia, Clotting and Cancers",
     duration: "4:04",
-    mediaVersion: PANCE_QUICK_BITES_MEDIA_VERSION,
+    mediaVersion: "v2-20261212",
   },
   {
     slug: "quick-bites-pance-ep18-renal-gu",

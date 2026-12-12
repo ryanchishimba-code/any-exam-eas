@@ -42,8 +42,8 @@ const EPISODES: EpisodeSeed[] = [
     slug: "quick-bites-fnp-ep04-breathing",
     number: 4,
     title: "Breathing Across Ages",
-    duration: "4:04",
-    mediaVersion: FNP_QUICK_BITES_MEDIA_VERSION,
+    duration: "4:01",
+    mediaVersion: "v2-20261212",
   },
   {
     slug: "quick-bites-fnp-ep05-mind-mood",

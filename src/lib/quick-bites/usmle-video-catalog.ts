@@ -193,8 +193,8 @@ const EPISODES: EpisodeSeed[] = [
     slug: "quick-bites-usmle-ep22-gram-positive-hepatitis",
     number: 22,
     title: "The Gram-Positive Tree, and Two Hepatitis Stories",
-    duration: "3:35",
-    mediaVersion: USMLE_VIDEO_WAVE3_MEDIA_VERSION,
+    duration: "3:33",
+    mediaVersion: "v5-20261212",
     examStep: "step-1",
   },
   {

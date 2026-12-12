@@ -142,6 +142,70 @@ describe("Quick Bites catalog integrity", () => {
     );
   });
 
+  it("points the Dec 12 re-renders at their own media versions", () => {
+    const panceEp04 = PANCE_QUICK_BITE_EPISODES.find(
+      (episode) => episode.slug === "quick-bites-pance-ep04-airways-lung-circulation"
+    )!;
+    expect(panceEp04).toMatchObject({ mediaVersion: "v2-20261212", duration: "4:19" });
+    expect(panceQuickBiteVideoPath(panceEp04.slug)).toBe(
+      "quick-bites-pance/v2-20261212/quick-bites-pance-ep04-airways-lung-circulation-web.mp4"
+    );
+    expect(panceQuickBiteCaptionsPath(panceEp04.slug)).toBe(
+      "quick-bites-pance/v2-20261212/quick-bites-pance-ep04-airways-lung-circulation.vtt"
+    );
+
+    const panceEp17 = PANCE_QUICK_BITE_EPISODES.find(
+      (episode) => episode.slug === "quick-bites-pance-ep17-heme"
+    )!;
+    expect(panceEp17).toMatchObject({ mediaVersion: "v2-20261212", duration: "4:04" });
+    expect(panceQuickBiteVideoPath(panceEp17.slug)).toBe(
+      "quick-bites-pance/v2-20261212/quick-bites-pance-ep17-heme-web.mp4"
+    );
+    expect(panceQuickBiteCaptionsPath(panceEp17.slug)).toBe(
+      "quick-bites-pance/v2-20261212/quick-bites-pance-ep17-heme.vtt"
+    );
+    expect(
+      PANCE_QUICK_BITE_EPISODES.filter((episode) => episode.mediaVersion !== PANCE_QUICK_BITES_MEDIA_VERSION).map(
+        (episode) => episode.slug
+      )
+    ).toEqual(["quick-bites-pance-ep04-airways-lung-circulation", "quick-bites-pance-ep17-heme"]);
+
+    const fnpEp04 = FNP_QUICK_BITE_EPISODES.find((episode) => episode.slug === "quick-bites-fnp-ep04-breathing")!;
+    expect(fnpEp04).toMatchObject({ mediaVersion: "v2-20261212", duration: "4:01" });
+    expect(fnpQuickBiteVideoPath(fnpEp04.slug)).toBe(
+      "quick-bites-fnp/v2-20261212/quick-bites-fnp-ep04-breathing-web.mp4"
+    );
+    expect(fnpQuickBiteCaptionsPath(fnpEp04.slug)).toBe(
+      "quick-bites-fnp/v2-20261212/quick-bites-fnp-ep04-breathing.vtt"
+    );
+    expect(
+      FNP_QUICK_BITE_EPISODES.filter((episode) => episode.mediaVersion !== FNP_QUICK_BITES_MEDIA_VERSION).map(
+        (episode) => episode.slug
+      )
+    ).toEqual(["quick-bites-fnp-ep04-breathing"]);
+
+    const usmleEp22 = USMLE_VIDEO_QUICK_BITE_EPISODES.find(
+      (episode) => episode.slug === "quick-bites-usmle-ep22-gram-positive-hepatitis"
+    )!;
+    expect(usmleEp22).toMatchObject({ mediaVersion: "v5-20261212", duration: "3:33" });
+    expect(usmleVideoQuickBiteVideoPath(usmleEp22.slug)).toBe(
+      "quick-bites-usmle/v5-20261212/quick-bites-usmle-ep22-gram-positive-hepatitis-web.mp4"
+    );
+    expect(usmleVideoQuickBiteCaptionsPath(usmleEp22.slug)).toBe(
+      "quick-bites-usmle/v5-20261212/quick-bites-usmle-ep22-gram-positive-hepatitis.vtt"
+    );
+    expect(
+      USMLE_VIDEO_QUICK_BITE_EPISODES.find(
+        (episode) => episode.slug === "quick-bites-usmle-ep21-glucose-calcium-cortisol"
+      )?.mediaVersion
+    ).toBe(USMLE_VIDEO_WAVE3_MEDIA_VERSION);
+    expect(
+      USMLE_VIDEO_QUICK_BITE_EPISODES.find(
+        (episode) => episode.slug === "quick-bites-usmle-ep23-do-not-wait-until-morning"
+      )?.mediaVersion
+    ).toBe(USMLE_VIDEO_WAVE3_MEDIA_VERSION);
+  });
+
   it("gives every episode one quiz file and one poster pair, with no repeated stems in a series", () => {
     const root = path.join(process.cwd(), "src/lib/quick-bites");
     const nursingQuizzes = readQuizzes(path.join(root, "quizzes"));
