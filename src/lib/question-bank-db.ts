@@ -482,7 +482,7 @@ export async function sampleQuestionBankItems(params: {
 }
 
 async function sampleCuratedSubjectRows(
-  curatedWhere: ReturnType<typeof activeSubjectWhere>,
+  curatedWhere: Prisma.QuestionBankItemWhereInput,
   curatedTotal: number,
   curatedWant: number
 ): Promise<BankItem[]> {
