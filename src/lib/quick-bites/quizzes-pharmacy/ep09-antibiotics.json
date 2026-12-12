@@ -42,15 +42,15 @@
         },
         {
           "id": "B",
-          "text": "It cannot reach the blood"
+          "text": "It cannot reach the blood after the first dose"
         },
         {
           "id": "C",
-          "text": "It only covers Pseudomonas"
+          "text": "It only covers Pseudomonas, not the usual lung germs"
         },
         {
           "id": "D",
-          "text": "It causes thrush"
+          "text": "It causes thrush, a yeast infection of the mouth"
         }
       ],
       "keys": [

@@ -101,7 +101,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Valbenazine"
+          "text": "Valbenazine for tardive dyskinesia"
         },
         {
           "id": "B",
@@ -109,11 +109,11 @@
         },
         {
           "id": "C",
-          "text": "Clozapine"
+          "text": "Clozapine in place of haloperidol"
         },
         {
           "id": "D",
-          "text": "Lithium"
+          "text": "Lithium to settle the spasm"
         }
       ],
       "keys": [
@@ -226,15 +226,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Children under 12"
+          "text": "Children under 12 who take them long term"
         },
         {
           "id": "B",
-          "text": "Pregnant patients"
+          "text": "Pregnant patients in the first trimester"
         },
         {
           "id": "C",
-          "text": "Patients with diabetes"
+          "text": "Patients with diabetes or high cholesterol"
         },
         {
           "id": "D",
@@ -258,15 +258,15 @@
         },
         {
           "id": "B",
-          "text": "Wait for the next scheduled lab"
+          "text": "Wait for the next scheduled lab draw"
         },
         {
           "id": "C",
-          "text": "Double the clozapine dose"
+          "text": "Double the clozapine dose to control it"
         },
         {
           "id": "D",
-          "text": "Start an antidepressant"
+          "text": "Start an antidepressant for the symptoms"
         }
       ],
       "keys": [

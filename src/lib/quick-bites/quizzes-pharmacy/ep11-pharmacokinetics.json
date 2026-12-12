@@ -122,7 +122,7 @@
       "options": [
         {
           "id": "A",
-          "text": "A proportional, small rise"
+          "text": "A small, proportional rise in level"
         },
         {
           "id": "B",
@@ -130,11 +130,11 @@
         },
         {
           "id": "C",
-          "text": "The level falls"
+          "text": "The level falls after a few days"
         },
         {
           "id": "D",
-          "text": "No change"
+          "text": "No change, since the dose barely moved"
         }
       ],
       "keys": [
@@ -275,7 +275,7 @@
       "options": [
         {
           "id": "A",
-          "text": "It stays only in the blood"
+          "text": "It stays mostly in the blood and does not enter tissue"
         },
         {
           "id": "B",
@@ -283,11 +283,11 @@
         },
         {
           "id": "C",
-          "text": "It needs a smaller loading dose"
+          "text": "It needs a smaller loading dose than a small volume drug"
         },
         {
           "id": "D",
-          "text": "It is cleared faster"
+          "text": "It is cleared faster, so doses must be given more often"
         }
       ],
       "keys": [

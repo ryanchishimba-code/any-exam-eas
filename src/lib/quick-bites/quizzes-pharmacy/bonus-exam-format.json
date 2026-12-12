@@ -94,15 +94,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Unlimited attempts"
+          "text": "Unlimited attempts, as long as the fee is paid each time"
         },
         {
           "id": "B",
-          "text": "3 attempts total"
+          "text": "3 attempts total, after which a new application is needed"
         },
         {
           "id": "C",
-          "text": "1 attempt per year"
+          "text": "1 attempt per year, with a 12-month wait after any failed try"
         },
         {
           "id": "D",
@@ -154,15 +154,15 @@
         },
         {
           "id": "B",
-          "text": "It is part of the clinical board exam"
+          "text": "It is a section of the clinical board exam, taken together"
         },
         {
           "id": "C",
-          "text": "It is national with no state content"
+          "text": "It is a national exam with no state-specific content"
         },
         {
           "id": "D",
-          "text": "It covers calculations only"
+          "text": "It covers calculations only, with no law questions at all"
         }
       ],
       "keys": [

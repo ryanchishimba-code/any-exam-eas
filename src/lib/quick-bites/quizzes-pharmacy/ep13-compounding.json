@@ -10,11 +10,11 @@
       "options": [
         {
           "id": "A",
-          "text": "Yes, at room temperature"
+          "text": "Yes, at room temperature, since the hood keeps the air clean"
         },
         {
           "id": "B",
-          "text": "Yes, if refrigerated"
+          "text": "Yes, if refrigerated, because cold slows microbial growth"
         },
         {
           "id": "C",
@@ -22,7 +22,7 @@
         },
         {
           "id": "D",
-          "text": "Yes, if frozen"
+          "text": "Yes, if frozen, because freezing prevents microbial growth"
         }
       ],
       "keys": [

@@ -66,15 +66,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Recheck tomorrow"
+          "text": "Recheck it tomorrow"
         },
         {
           "id": "B",
-          "text": "Charcoal only"
+          "text": "Give charcoal alone"
         },
         {
           "id": "C",
-          "text": "Fomepizole"
+          "text": "Start fomepizole now"
         },
         {
           "id": "D",
@@ -129,7 +129,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Activated charcoal binds iron well"
+          "text": "Activated charcoal binds iron well, so give it first"
         },
         {
           "id": "B",
@@ -137,11 +137,11 @@
         },
         {
           "id": "C",
-          "text": "Give naloxone"
+          "text": "Give naloxone, the usual antidote for pill overdoses"
         },
         {
           "id": "D",
-          "text": "Give fomepizole"
+          "text": "Give fomepizole, the iron overdose antidote"
         }
       ],
       "keys": [
@@ -192,7 +192,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Pinpoint pupils and slow breathing"
+          "text": "Pinpoint pupils, slow breathing, and drowsiness"
         },
         {
           "id": "B",
@@ -200,11 +200,11 @@
         },
         {
           "id": "C",
-          "text": "Drooling, tears, and sweating"
+          "text": "Drooling, tears, sweating, and a slow heart rate"
         },
         {
           "id": "D",
-          "text": "Slow heart with pinpoint pupils"
+          "text": "A slow heart rate with pinpoint pupils and wheeze"
         }
       ],
       "keys": [
@@ -220,7 +220,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Naloxone"
+          "text": "Naloxone by injection"
         },
         {
           "id": "B",
@@ -228,11 +228,11 @@
         },
         {
           "id": "C",
-          "text": "Physostigmine"
+          "text": "Physostigmine by injection"
         },
         {
           "id": "D",
-          "text": "Flumazenil"
+          "text": "Flumazenil by injection"
         }
       ],
       "keys": [

@@ -48,7 +48,7 @@ import {
 const RETIRED_COUNT = "5" + "00";
 const TRIAL_CAP_DRIFT = [
   new RegExp(`${RETIRED_COUNT} practice questions`, "i"),
-  new RegExp("five " + "hundred(?! dollars)", "i"),
+  new RegExp("five " + "hundred(?! (?:dollars|units|insulin)\\b)", "i"),
   new RegExp(`${RETIRED_COUNT} during the trial`, "i"),
   new RegExp(`${RETIRED_COUNT}-question trial`, "i"),
   new RegExp(`${RETIRED_COUNT} questions run out`, "i"),
@@ -155,6 +155,8 @@ describe("trial question cap", () => {
 
     expect("five " + "hundred practice questions").toMatch(TRIAL_CAP_DRIFT[1]);
     expect("Four to five " + "hundred dollars just to restudy").not.toMatch(TRIAL_CAP_DRIFT[1]);
+    expect("five " + "hundred units per milliliter").not.toMatch(TRIAL_CAP_DRIFT[1]);
+    expect("Concentrated five " + "hundred insulin").not.toMatch(TRIAL_CAP_DRIFT[1]);
 
     const hits: string[] = [];
     for (const file of files) {

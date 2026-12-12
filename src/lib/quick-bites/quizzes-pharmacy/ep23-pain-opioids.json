@@ -157,11 +157,11 @@
       "options": [
         {
           "id": "A",
-          "text": "The new drug is always weaker"
+          "text": "The new drug is weaker at the same milligram dose"
         },
         {
           "id": "B",
-          "text": "To save money"
+          "text": "To reduce the cost of the new opioid prescription"
         },
         {
           "id": "C",
@@ -169,7 +169,7 @@
         },
         {
           "id": "D",
-          "text": "Because the table is always wrong"
+          "text": "Because the conversion table is wrong by that margin"
         }
       ],
       "keys": [

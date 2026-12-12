@@ -81,15 +81,15 @@
         },
         {
           "id": "B",
-          "text": "Give it"
+          "text": "Give it, since the nasal spray is safe"
         },
         {
           "id": "C",
-          "text": "Skip flu vaccine this year"
+          "text": "Skip the flu vaccine this year"
         },
         {
           "id": "D",
-          "text": "Give both"
+          "text": "Give both the spray and the shot"
         }
       ],
       "keys": [
@@ -105,7 +105,7 @@
       "options": [
         {
           "id": "A",
-          "text": "No action needed"
+          "text": "No action needed; the doses can be given 14 days apart"
         },
         {
           "id": "B",
@@ -113,11 +113,11 @@
         },
         {
           "id": "C",
-          "text": "Repeat MMR today"
+          "text": "Repeat the MMR today, since the live vaccines clashed"
         },
         {
           "id": "D",
-          "text": "Give varicella again tomorrow"
+          "text": "Give varicella again tomorrow, which restarts the clock"
         }
       ],
       "keys": [
@@ -161,7 +161,7 @@
       "options": [
         {
           "id": "A",
-          "text": "It is a live vaccine"
+          "text": "It is a live vaccine, like the older shingles vaccine"
         },
         {
           "id": "B",
@@ -169,11 +169,11 @@
         },
         {
           "id": "C",
-          "text": "It is a single dose"
+          "text": "It is a single dose that gives lifelong protection"
         },
         {
           "id": "D",
-          "text": "It starts at age 75"
+          "text": "It is first given at age 75, and not at any earlier age"
         }
       ],
       "keys": [
@@ -217,15 +217,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Routinely recommended at 68"
+          "text": "Routinely recommended for all healthy adults at 68"
         },
         {
           "id": "B",
-          "text": "Only for children"
+          "text": "Only for infants and young children, not adults"
         },
         {
           "id": "C",
-          "text": "Given every year"
+          "text": "Given every year in the fall, like the flu vaccine"
         },
         {
           "id": "D",

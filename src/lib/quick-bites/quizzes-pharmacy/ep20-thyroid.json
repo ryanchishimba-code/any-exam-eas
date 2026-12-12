@@ -10,7 +10,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Double the dose"
+          "text": "Double the dose to overcome the lost drug"
         },
         {
           "id": "B",
@@ -18,11 +18,11 @@
         },
         {
           "id": "C",
-          "text": "Switch to methimazole"
+          "text": "Switch to methimazole for better absorption"
         },
         {
           "id": "D",
-          "text": "Stop the levothyroxine"
+          "text": "Stop the levothyroxine and recheck in a month"
         }
       ],
       "keys": [
@@ -101,7 +101,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Full dose of 1.6 mcg/kg per day"
+          "text": "A full dose of 1.6 mcg/kg per day from day 1"
         },
         {
           "id": "B",
@@ -109,11 +109,11 @@
         },
         {
           "id": "C",
-          "text": "Start with methimazole first"
+          "text": "Start with methimazole first to calm the heart"
         },
         {
           "id": "D",
-          "text": "No need for thyroid monitoring"
+          "text": "No need for thyroid monitoring with this dose"
         }
       ],
       "keys": [
@@ -129,15 +129,15 @@
       "options": [
         {
           "id": "A",
-          "text": "In 1 week"
+          "text": "In about 1 week"
         },
         {
           "id": "B",
-          "text": "In 2 days"
+          "text": "In about 2 days"
         },
         {
           "id": "C",
-          "text": "In 6 months"
+          "text": "In about 6 months"
         },
         {
           "id": "D",
@@ -282,15 +282,15 @@
       "options": [
         {
           "id": "A",
-          "text": "Stop all treatment"
+          "text": "Stop all treatment and recheck in a few months"
         },
         {
           "id": "B",
-          "text": "Double the methimazole"
+          "text": "Double the methimazole to keep her controlled"
         },
         {
           "id": "C",
-          "text": "Add levothyroxine"
+          "text": "Add levothyroxine on top of the methimazole"
         },
         {
           "id": "D",
