@@ -23,8 +23,8 @@ const ORDER = [
   ["Heart Failure: The Four Pillars", "quick-bites-pharm-ep04-heart-failure", "3:42"],
   ["Statins: Intensity, Goals + Safety", "quick-bites-pharm-ep05-lipids", "4:03"],
   ["Type 2 Diabetes: Pick by the Patient", "quick-bites-pharm-ep06-diabetes", "4:07"],
-  ["Insulin: Onset, Peak + Safety", "quick-bites-pharm-ep07-insulin", "3:55"],
-  ["Asthma vs COPD Inhalers", "quick-bites-pharm-ep08-asthma-copd", "4:06"],
+  ["Insulin: Onset, Peak + Safety", "quick-bites-pharm-ep07-insulin", "3:47"],
+  ["Asthma vs COPD Inhalers", "quick-bites-pharm-ep08-asthma-copd", "4:20"],
   ["Antibiotics: Bug-Drug Match", "quick-bites-pharm-ep09-antibiotics", "3:02"],
   ["Drug Interactions: CYP Inhibitors vs Inducers", "quick-bites-pharm-ep10-cyp-interactions", "2:57"],
   ["Pharmacokinetics in Pictures", "quick-bites-pharm-ep11-pharmacokinetics", "2:42"],
@@ -78,9 +78,12 @@ describe("Quick Bites: Pharmacy catalog", () => {
 
   it("keeps pharmacy media on a private prefix and posters public", () => {
     const slug = "quick-bites-pharm-ep07-insulin";
-    // The re-rendered ep07 lives under a new folder so the old file is never overwritten.
-    expect(pharmacyQuickBiteVideoPath(slug)).toBe(`quick-bites-pharmacy/v2-20261017/${slug}-web.mp4`);
-    expect(pharmacyQuickBiteCaptionsPath(slug)).toBe(`quick-bites-pharmacy/v2-20261017/${slug}.vtt`);
+    // The re-rendered ep07 and ep08 live under a new folder so the old files are never overwritten.
+    expect(pharmacyQuickBiteVideoPath(slug)).toBe(`quick-bites-pharmacy/v3-20261212/${slug}-web.mp4`);
+    expect(pharmacyQuickBiteCaptionsPath(slug)).toBe(`quick-bites-pharmacy/v3-20261212/${slug}.vtt`);
+    const asthma = "quick-bites-pharm-ep08-asthma-copd";
+    expect(pharmacyQuickBiteVideoPath(asthma)).toBe(`quick-bites-pharmacy/v3-20261212/${asthma}-web.mp4`);
+    expect(pharmacyQuickBiteCaptionsPath(asthma)).toBe(`quick-bites-pharmacy/v3-20261212/${asthma}.vtt`);
     expect(pharmacyQuickBitePoster(slug).webp).toBe(`/quick-bites-pharmacy/${slug}-poster.webp`);
     const beers = "quick-bites-pharm-ep16-beers";
     expect(pharmacyQuickBiteVideoPath(beers)).toBe(`quick-bites-pharmacy/${beers}-web.mp4`);

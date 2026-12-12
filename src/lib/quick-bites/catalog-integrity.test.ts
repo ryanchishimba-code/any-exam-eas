@@ -138,7 +138,7 @@ describe("Quick Bites catalog integrity", () => {
     expect(PHARMACY_QUICK_BITE_EPISODES.at(-1)?.slug).toBe("quick-bites-pharm-bonus-exam-format");
     expect(PHARMACY_QUICK_BITE_EPISODES.filter((episode) => episode.slug.includes("ep07"))).toHaveLength(1);
     expect(pharmacyQuickBiteVideoPath("quick-bites-pharm-ep07-insulin")).toBe(
-      "quick-bites-pharmacy/v2-20261017/quick-bites-pharm-ep07-insulin-web.mp4"
+      "quick-bites-pharmacy/v3-20261212/quick-bites-pharm-ep07-insulin-web.mp4"
     );
   });
 

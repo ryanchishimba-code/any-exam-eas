@@ -18,11 +18,11 @@ type EpisodeSeed = {
 };
 
 /**
- * ep07 was re-rendered on Oct 17, 2026 so the audio says "can last up to about
- * twenty-four hours", matching quiz Q4. The new MP4 and VTT live under this subfolder;
- * the original files stay at the old path untouched.
+ * ep07 and ep08 were re-rendered on Dec 12, 2026 with the corrected scripts from
+ * PR #559 (ep07 NPH duration, ep08 GOLD eosinophil lines). The new MP4 and VTT
+ * live under this subfolder; the earlier files stay at their old paths untouched.
  */
-export const PHARMACY_EP07_MEDIA_VERSION = "v2-20261017";
+export const PHARMACY_EP07_EP08_MEDIA_VERSION = "v3-20261212";
 
 const EPISODES: EpisodeSeed[] = [
   {
@@ -65,14 +65,15 @@ const EPISODES: EpisodeSeed[] = [
     slug: "quick-bites-pharm-ep07-insulin",
     number: 7,
     title: "Insulin: Onset, Peak + Safety",
-    duration: "3:55",
-    mediaVersion: PHARMACY_EP07_MEDIA_VERSION,
+    duration: "3:47",
+    mediaVersion: PHARMACY_EP07_EP08_MEDIA_VERSION,
   },
   {
     slug: "quick-bites-pharm-ep08-asthma-copd",
     number: 8,
     title: "Asthma vs COPD Inhalers",
-    duration: "4:06",
+    duration: "4:20",
+    mediaVersion: PHARMACY_EP07_EP08_MEDIA_VERSION,
   },
   {
     slug: "quick-bites-pharm-ep09-antibiotics",
