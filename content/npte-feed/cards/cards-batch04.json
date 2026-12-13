@@ -1,0 +1,727 @@
+[
+ {
+  "id": "npte-076",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "GMFCS levels",
+  "front": "What do GMFCS levels I to V mean in cerebral palsy?",
+  "bottom": "I walks without limits; II with limits; III hand-held device; IV self-mobility with limits; V transported.",
+  "bullets": {
+   "clue": "Descriptors by age band (<2, 2–4, 4–6, 6–12, 12–18 y); reclassify as the child grows.",
+   "treat": "Plan goals and equipment by level; power mobility from level IV.",
+   "trap": "GMFCS describes gross motor function, not quality of movement or type of CP."
+  },
+  "back": "I walks without limits; II with limits; III hand-held device; IV self-mobility with limits; V transported. Key clue: Descriptors by age band (<2, 2–4, 4–6, 6–12, 12–18 y); reclassify as the child grows. PT move: Plan goals and equipment by level; power mobility from level IV. Exam trap: GMFCS describes gross motor function, not quality of movement or type of CP.",
+  "word_count": 61,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-076.svg",
+   "alt": "Figure of GMFCS levels: I; Walks, no limits; II; Walks with limits; III; Hand-held device; IV; Self-mobility; V; Transported."
+  },
+  "source": {
+   "guideline": "CanChild GMFCS-E&R",
+   "year": "2007",
+   "url": "https://canchild.ca/resources/42-gmfcs-e-r/",
+   "alt_url": null,
+   "recommendation": "GMFCS E&R classifies mobility into five levels."
+  },
+  "verified": "Fetched: canchild.ca; key terms found on the cited page"
+ },
+ {
+  "id": "npte-077",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Duchenne muscular dystrophy",
+  "front": "Boy rises from the floor by walking his hands up his legs with calf pseudohypertrophy. What is the sign and the exercise rule?",
+  "bottom": "Gowers sign in Duchenne muscular dystrophy; use submaximal exercise and avoid eccentric or maximal resistance.",
+  "bullets": {
+   "clue": "X-linked; proximal weakness first; elevated CK.",
+   "treat": "Stretching, positioning and submaximal aerobic activity; monitor cardiac and respiratory function.",
+   "trap": "Heavy resisted or eccentric exercise damages dystrophic muscle."
+  },
+  "back": "Gowers sign in Duchenne muscular dystrophy; use submaximal exercise and avoid eccentric or maximal resistance. Key clue: X-linked; proximal weakness first; elevated CK. PT move: Stretching, positioning and submaximal aerobic activity; monitor cardiac and respiratory function. Exam trap: Heavy resisted or eccentric exercise damages dystrophic muscle.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-077.svg",
+   "alt": "Figure of Duchenne muscular dystrophy: Gowers sign; Avoid eccentric; Submaximal exercise."
+  },
+  "source": {
+   "guideline": "Management of motor rehabilitation in individuals with muscular dystrophies. 1st Consensus Conference report from UILDM - Italian Muscular Dystrophy A",
+   "year": "2019",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8290512/",
+   "alt_url": null,
+   "recommendation": "Duchenne dystrophy causes progressive proximal weakness with Gowers sign."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-078",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Down syndrome atlantoaxial instability",
+  "front": "Child with Down syndrome and neck pain with new weakness or gait change: what is the concern?",
+  "bottom": "Atlantoaxial instability with possible cord compression: stop activity and refer.",
+  "bullets": {
+   "clue": "Screen by history and neuro exam (pain, gait change, weakness); routine X-rays are not advised.",
+   "treat": "Avoid neck flexion and extension loads; refer urgently for imaging if neurologic signs appear.",
+   "trap": "Do not stretch the neck aggressively in this population."
+  },
+  "back": "Atlantoaxial instability with possible cord compression: stop activity and refer. Key clue: Screen by history and neuro exam (pain, gait change, weakness); routine X-rays are not advised. PT move: Avoid neck flexion and extension loads; refer urgently for imaging if neurologic signs appear. Exam trap: Do not stretch the neck aggressively in this population.",
+  "word_count": 54,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-078.svg",
+   "alt": "Figure of Down syndrome atlantoaxial instability: Atlantoaxial; Cord compression; Stop and refer."
+  },
+  "source": {
+   "guideline": "Atlantoaxial Instability",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK519563/",
+   "alt_url": null,
+   "recommendation": "Atlantoaxial instability can cause spinal cord compression in Down syndrome."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-079",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "SCI functional outcomes",
+  "front": "Complete SCI at C6: what is the expected functional level?",
+  "bottom": "Independent manual wheelchair on level surfaces, tenodesis grasp, and some transfers; assistance for other ADLs.",
+  "bullets": {
+   "clue": "C5: power wheelchair and feeding with devices; C7–8: independent transfers and living.",
+   "treat": "Train tenodesis, wheelchair propulsion, depression relief and transfers.",
+   "trap": "Do not stretch the finger flexors out in C6 patients; tenodesis needs them tight."
+  },
+  "back": "Independent manual wheelchair on level surfaces, tenodesis grasp, and some transfers; assistance for other ADLs. Key clue: C5: power wheelchair and feeding with devices; C7–8: independent transfers and living. PT move: Train tenodesis, wheelchair propulsion, depression relief and transfers. Exam trap: Do not stretch the finger flexors out in C6 patients; tenodesis needs them tight.",
+  "word_count": 55,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-079.svg",
+   "alt": "Figure of SCI functional outcomes: Manual wheelchair; Level surfaces; Tenodesis grasp."
+  },
+  "source": {
+   "guideline": "PVA Consortium for Spinal Cord Medicine: Outcomes Following Traumatic Spinal Cord Injury (CPG)",
+   "year": "1999",
+   "url": "https://pva.org/wp-content/uploads/2021/09/cpg_outcomes-following-traumatic-sci.pdf",
+   "alt_url": null,
+   "recommendation": "PVA outcomes CPG: expected functional outcomes by level of complete SCI."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-080",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Incomplete SCI syndromes",
+  "front": "Ipsilateral weakness and loss of position sense with contralateral loss of pain and temperature: which syndrome?",
+  "bottom": "Brown-Séquard syndrome (hemisection).",
+  "bullets": {
+   "clue": "Central cord: arms weaker than legs. Anterior cord: loses motor, pain and temperature.",
+   "treat": "Train residual function, gait training and prevent contractures.",
+   "trap": "Central cord is the most common incomplete syndrome, especially in older adults."
+  },
+  "back": "Brown-Séquard syndrome (hemisection). Key clue: Central cord: arms weaker than legs. Anterior cord: loses motor, pain and temperature. PT move: Train residual function, gait training and prevent contractures. Exam trap: Central cord is the most common incomplete syndrome, especially in older adults.",
+  "word_count": 42,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-080.svg",
+   "alt": "Figure of Incomplete SCI syndromes: Hemisection; Central cord; Arms weaker; than legs; Anterior cord; Loses motor; Pain, temperature."
+  },
+  "source": {
+   "guideline": "Spinal Cord Injuries",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+   "alt_url": null,
+   "recommendation": "Brown-Séquard, central cord and anterior cord syndromes have distinct patterns."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-081",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Cerebellar signs",
+  "front": "Intention tremor, dysmetria and wide-based gait: which structure is affected?",
+  "bottom": "Cerebellum: ataxia, dysmetria, dysdiadochokinesia and nystagmus on the same side as the lesion.",
+  "bullets": {
+   "clue": "Finger-to-nose, heel-to-shin and rapid alternating movement tests.",
+   "treat": "Train balance, weighted bracelets for tremor, and a stable base for ADLs.",
+   "trap": "Romberg is positive with proprioceptive loss, not cerebellar ataxia."
+  },
+  "back": "Cerebellum: ataxia, dysmetria, dysdiadochokinesia and nystagmus on the same side as the lesion. Key clue: Finger-to-nose, heel-to-shin and rapid alternating movement tests. PT move: Train balance, weighted bracelets for tremor, and a stable base for ADLs. Exam trap: Romberg is positive with proprioceptive loss, not cerebellar ataxia.",
+  "word_count": 47,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-081.svg",
+   "alt": "Figure of Cerebellar signs: Ataxia; Dysmetria; Same side."
+  },
+  "source": {
+   "guideline": "Neuroanatomy, Cerebellar Dysfunction",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK545251/",
+   "alt_url": null,
+   "recommendation": "Cerebellar lesions cause ipsilateral ataxia."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-082",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "UMN versus LMN",
+  "front": "Hyperreflexia, spasticity and a positive Babinski: upper or lower motor neuron?",
+  "bottom": "Upper motor neuron lesion: hyperreflexia, clonus, and a positive Babinski.",
+  "bullets": {
+   "clue": "LMN: flaccid weakness, atrophy, fasciculations, hyporeflexia.",
+   "treat": "Spasticity management and stretching; strengthening with caution.",
+   "trap": "Spinal shock after acute SCI looks like LMN with absent reflexes."
+  },
+  "back": "Upper motor neuron lesion: hyperreflexia, clonus, and a positive Babinski. Key clue: LMN: flaccid weakness, atrophy, fasciculations, hyporeflexia. PT move: Spasticity management and stretching; strengthening with caution. Exam trap: Spinal shock after acute SCI looks like LMN with absent reflexes.",
+  "word_count": 40,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-082.svg",
+   "alt": "Figure of UMN versus LMN: UMN; Hyperreflexia; Clonus; Babinski; Spasticity; LMN; Flaccid weakness; Atrophy; Fasciculations; Hyporeflexia."
+  },
+  "source": {
+   "guideline": "How to Localize Neurologic Lesions by Physical Examination",
+   "year": "2022",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK493159/",
+   "alt_url": "https://www.ncbi.nlm.nih.gov/books/NBK541082/",
+   "recommendation": "UMN signs include hyperreflexia, clonus, and a positive Babinski; LMN signs include flaccidity, atrophy, and hyporeflexia."
+  },
+  "verified": "Fetched: StatPearls NBK541082 lists hyperreflexia, clonus, spasticity, and the Babinski sign as upper motor neuron signs. The card's StatPearls localization page (NBK493159) lists the same UMN pattern: hyperreflexia, clonus, and an extensor plantar response."
+ },
+ {
+  "id": "npte-083",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Interventions",
+  "topic": "Motor learning",
+  "front": "Which practice schedule improves long-term retention: blocked or random?",
+  "bottom": "Random practice improves retention and transfer, though blocked practice improves early performance.",
+  "bullets": {
+   "clue": "Knowledge of results is outcome feedback; knowledge of performance is movement feedback.",
+   "treat": "Use random, variable practice; fade feedback to build independence.",
+   "trap": "Too much constant feedback leads to dependence on the therapist."
+  },
+  "back": "Random practice improves retention and transfer, though blocked practice improves early performance. Key clue: Knowledge of results is outcome feedback; knowledge of performance is movement feedback. PT move: Use random, variable practice; fade feedback to build independence. Exam trap: Too much constant feedback leads to dependence on the therapist.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-083.svg",
+   "alt": "Figure of Motor learning: Random; Blocked; Improves retention; Improves transfer; Early performance."
+  },
+  "source": {
+   "guideline": "Shea & Morgan: Contextual interference effects on acquisition, retention and transfer of a motor skill, J Exp Psychol Hum Learn Mem",
+   "year": "1979",
+   "url": "https://gwern.net/doc/psychology/spaced-repetition/1979-shea.pdf",
+   "alt_url": null,
+   "recommendation": "Variable random practice improves retention."
+  },
+  "verified": "Fetched: Shea & Morgan 1979 text: blocked, random, retention found"
+ },
+ {
+  "id": "npte-084",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Brunnstrom stages",
+  "front": "Stage 3 of Brunnstrom's recovery after stroke: what describes it?",
+  "bottom": "Spasticity is marked and voluntary movement occurs only in synergy.",
+  "bullets": {
+   "clue": "Stage 1 flaccidity, stage 2 emerging spasticity, stage 4 decreasing spasticity.",
+   "treat": "Facilitate out-of-synergy movements; avoid reinforcing abnormal tone.",
+   "trap": "Do not use strong resistance that increases tone."
+  },
+  "back": "Spasticity is marked and voluntary movement occurs only in synergy. Key clue: Stage 1 flaccidity, stage 2 emerging spasticity, stage 4 decreasing spasticity. PT move: Facilitate out-of-synergy movements; avoid reinforcing abnormal tone. Exam trap: Do not use strong resistance that increases tone.",
+  "word_count": 42,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-084.svg",
+   "alt": "Figure of Brunnstrom stages: Marked spasticity; Only in synergy."
+  },
+  "source": {
+   "guideline": "Improving the utility of the Brunnstrom recovery stages in patients with stroke: Validation and quantification",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4979857/",
+   "alt_url": null,
+   "recommendation": "Brunnstrom stages describe progression from flaccidity to isolated movement."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-085",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Aphasia and neglect",
+  "front": "Fluent but nonsensical speech with poor comprehension: which aphasia and which area?",
+  "bottom": "Wernicke aphasia: temporal lobe (left posterior superior temporal).",
+  "bullets": {
+   "clue": "Broca: nonfluent speech with intact comprehension. Right parietal lesions cause left neglect.",
+   "treat": "Use simple gestures and visual cues; present stimuli from the neglected side.",
+   "trap": "Do not assume a patient with aphasia is confused."
+  },
+  "back": "Wernicke aphasia: temporal lobe (left posterior superior temporal). Key clue: Broca: nonfluent speech with intact comprehension. Right parietal lesions cause left neglect. PT move: Use simple gestures and visual cues; present stimuli from the neglected side. Exam trap: Do not assume a patient with aphasia is confused.",
+  "word_count": 47,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-085.svg",
+   "alt": "Figure of Aphasia and neglect: Wernicke aphasia; Temporal lobe."
+  },
+  "source": {
+   "guideline": "StatPearls: Aphasia",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559315/",
+   "alt_url": null,
+   "recommendation": "Wernicke aphasia is fluent with poor comprehension."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-086",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Interventions",
+  "topic": "Hemiplegic shoulder",
+  "front": "How do you protect a flaccid hemiplegic shoulder?",
+  "bottom": "Support the arm, avoid pulling on it, and avoid overhead pulleys.",
+  "bullets": {
+   "clue": "Subluxation causes pain; the arm needs positioning, not traction.",
+   "treat": "Use a lapboard or arm trough and careful handling; begin ROM and rehab per plan of care.",
+   "trap": "No forceful passive ROM above 90° on a flaccid shoulder."
+  },
+  "back": "Support the arm, avoid pulling on it, and avoid overhead pulleys. Key clue: Subluxation causes pain; the arm needs positioning, not traction. PT move: Use a lapboard or arm trough and careful handling; begin ROM and rehab per plan of care. Exam trap: No forceful passive ROM above 90° on a flaccid shoulder.",
+  "word_count": 53,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-086.svg",
+   "alt": "Figure of Hemiplegic shoulder: Avoid pulling; Support the arm; No overhead pulleys."
+  },
+  "source": {
+   "guideline": "2. Shoulder Pain and Complex Regional Pain Syndrome (CRPS) following Stroke | Canadian Stroke Best Practices",
+   "year": "",
+   "url": "https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/2-shoulder-pain-and-complex-regional-pain-syndrome",
+   "alt_url": null,
+   "recommendation": "Positioning and support reduce shoulder pain and subluxation after stroke."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-087",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Dynamic Gait Index cutoffs",
+  "front": "Which Dynamic Gait Index and Functional Gait Assessment scores indicate fall risk?",
+  "bottom": "DGI 19 or less; FGA 22 or less (community-dwelling older adults).",
+  "bullets": {
+   "clue": "DGI scores 0–24; FGA 0–30, 10 items.",
+   "treat": "Use with Berg and TUG; track change against the minimal detectable change.",
+   "trap": "Cutoffs vary by population; do not apply a single value to every diagnosis."
+  },
+  "back": "DGI 19 or less; FGA 22 or less (community-dwelling older adults). Key clue: DGI scores 0–24; FGA 0–30, 10 items. PT move: Use with Berg and TUG; track change against the minimal detectable change. Exam trap: Cutoffs vary by population; do not apply a single value to every diagnosis.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-087.svg",
+   "alt": "Figure of Dynamic Gait Index cutoffs: 19; DGI or less; FGA 22 or less."
+  },
+  "source": {
+   "guideline": "APTA Neurology CPG: Core Outcome Measures for Adults With Neurologic Conditions",
+   "year": "2018",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6023606/",
+   "alt_url": null,
+   "recommendation": "Neurologic core outcomes CPG: DGI and FGA are recommended gait and balance measures."
+  },
+  "verified": "Fetched: pmc.ncbi.nlm.nih.gov; key terms found on the cited page"
+ },
+ {
+  "id": "npte-088",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Dermatomes",
+  "front": "Which dermatome is the thumb, middle finger, little finger, umbilicus and medial malleolus?",
+  "bottom": "Thumb C6, middle finger C7, little finger C8, umbilicus T10, medial malleolus L4.",
+  "bullets": {
+   "clue": "Nipple T4; dorsum of foot L5; lateral foot S1.",
+   "treat": "Use dermatomes to localize sensory level after SCI.",
+   "trap": "Dermatomes overlap and vary between individuals."
+  },
+  "back": "Thumb C6, middle finger C7, little finger C8, umbilicus T10, medial malleolus L4. Key clue: Nipple T4; dorsum of foot L5; lateral foot S1. PT move: Use dermatomes to localize sensory level after SCI. Exam trap: Dermatomes overlap and vary between individuals.",
+  "word_count": 42,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-088.svg",
+   "alt": "Figure of Dermatomes: Umbilicus T10; Thumb C6; Middle finger C7; Little finger C8; Medial malleolus L4."
+  },
+  "source": {
+   "guideline": "Anatomy, Skin, Dermatomes",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK535401/",
+   "alt_url": null,
+   "recommendation": "Dermatome landmarks help localize the level of a lesion."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-089",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "NYHA heart failure classes",
+  "front": "Heart failure with symptoms at ordinary activity but comfortable at rest: which NYHA class?",
+  "bottom": "Class II: slight limitation of activity; comfortable at rest.",
+  "bullets": {
+   "clue": "I no limitation; III marked limitation with less-than-ordinary activity; IV symptoms at rest.",
+   "treat": "Exercise is safe and recommended in stable HF; monitor weight and symptoms.",
+   "trap": "Sudden weight gain over 2–3 pounds in a day or 5 in a week signals decompensation."
+  },
+  "back": "Class II: slight limitation of activity; comfortable at rest. Key clue: I no limitation; III marked limitation with less-than-ordinary activity; IV symptoms at rest. PT move: Exercise is safe and recommended in stable HF; monitor weight and symptoms. Exam trap: Sudden weight gain over 2–3 pounds in a day or 5 in a week signals decompensation.",
+  "word_count": 56,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-089.svg",
+   "alt": "Figure of NYHA heart failure classes: Slight limitation; Class II; Comfortable at rest."
+  },
+  "source": {
+   "guideline": "Classification of Functional Capacity and Objective Assessment - Professional Heart Daily | American Heart Association",
+   "year": "1994",
+   "url": "https://professional.heart.org/en/guidelines-and-statements/classification",
+   "alt_url": null,
+   "recommendation": "NYHA classes describe heart failure symptom severity."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-090",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "METs",
+  "front": "How many mL O2/kg/min is 1 MET, and what are the MET ranges for light, moderate and vigorous activity?",
+  "bottom": "1 MET = 3.5 mL/kg/min; light under 3, moderate 3–5.9, vigorous 6 or more.",
+  "bullets": {
+   "clue": "Walking 3 mph is about 3.3 METs.",
+   "treat": "Match tasks to patient capacity: use METs to plan ADLs and exercise.",
+   "trap": "MET values are for typical adults; deconditioned patients feel the same task as harder."
+  },
+  "back": "1 MET = 3.5 mL/kg/min; light under 3, moderate 3–5.9, vigorous 6 or more. Key clue: Walking 3 mph is about 3.3 METs. PT move: Match tasks to patient capacity: use METs to plan ADLs and exercise. Exam trap: MET values are for typical adults; deconditioned patients feel the same task as harder.",
+  "word_count": 53,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-090.svg",
+   "alt": "Figure of METs: 1 MET; 3.5 mL/kg/min; Light under 3; Vigorous 6 or more."
+  },
+  "source": {
+   "guideline": "Physical Activity Guidelines for Americans, 2nd ed.",
+   "year": "2018",
+   "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf",
+   "alt_url": null,
+   "recommendation": "Physical Activity Guidelines: moderate intensity is 3 to less than 6 METs; vigorous is 6 or more."
+  },
+  "verified": "Fetched: odphp.health.gov; key terms found on the cited page"
+ },
+ {
+  "id": "npte-091",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Resting vital sign hold limits",
+  "front": "Before exercise: which resting values mean hold or consult first?",
+  "bottom": "Hold: SBP over 200 or under 90, DBP over 110, resting HR over 100 or under 50 unexplained, or new symptoms.",
+  "bullets": {
+   "clue": "Typical adult: HR 60–100, RR 12–20, SpO2 95% or more.",
+   "treat": "Check vital signs, symptoms and orders; follow facility protocol or plan of care.",
+   "trap": "Values vary by diagnosis; use the physician's parameters. HR >100 is a PT convention."
+  },
+  "back": "Hold: SBP over 200 or under 90, DBP over 110, resting HR over 100 or under 50 unexplained, or new symptoms. Key clue: Typical adult: HR 60–100, RR 12–20, SpO2 95% or more. PT move: Check vital signs, symptoms and orders; follow facility protocol or plan of care. Exam trap: Values vary by diagnosis; use the physician's parameters. HR >100 is a PT convention.",
+  "word_count": 64,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-091.svg",
+   "alt": "Figure of Resting vital sign hold limits: DBP over 110; SBP over 200; Hold exercise."
+  },
+  "source": {
+   "guideline": "Blood Pressure Screening by Outpatient Physical Therapists: A Call to Action and Clinical Recommendations | Physical Therapy | Oxford Academic",
+   "year": "",
+   "url": "https://academic.oup.com/ptj/article/100/6/1008/5811692",
+   "alt_url": null,
+   "recommendation": "Resting hypertension above these limits is a relative contraindication to exercise testing."
+  },
+  "verified": "Textbook: resting hold limits (ACSM/PT convention; cited paper covers BP screening)"
+ },
+ {
+  "id": "npte-092",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Interventions",
+  "topic": "Chest pain and nitroglycerin",
+  "front": "Patient with known angina gets chest pain during exercise: what is the immediate plan?",
+  "bottom": "Stop, sit, check vitals, help them take their own nitroglycerin; call 911 if no relief 5 min after 1 dose.",
+  "bullets": {
+   "clue": "Use only the patient's own prescribed nitroglycerin; follow label limits (e.g., low SBP).",
+   "treat": "Call 911 if pain is not relieved or is worse 5 minutes after one dose; document and notify the physician.",
+   "trap": "Do not resume exercise because the pain has eased."
+  },
+  "back": "Stop, sit, check vitals, help them take their own nitroglycerin; call 911 if no relief 5 min after 1 dose. Key clue: Use only the patient's own prescribed nitroglycerin; follow label limits (e.g., low SBP). PT move: Call 911 if pain is not relieved or is worse 5 minutes after one dose; document and notify the physician. Exam trap: Do not resume exercise because the pain has eased.",
+  "word_count": 68,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-092.svg",
+   "alt": "Figure of Chest pain and nitroglycerin: 1; Stop and sit; 2; Check vitals; 3; Own nitroglycerin; 4; Call 911 if no relief."
+  },
+  "source": {
+   "guideline": "Acute Coronary Syndromes: Diagnosis and Management, Part I (Mayo Clin Proc)",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2755812/",
+   "alt_url": null,
+   "recommendation": "Stop activity and seek emergency care if angina is not relieved promptly."
+  },
+  "verified": "Fetched: pmc2755812: 1 dose nitroglycerin, if no relief or worse at 5 minutes call 9-1-1 found"
+ },
+ {
+  "id": "npte-093",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Interventions",
+  "topic": "Postural drainage",
+  "front": "Which position drains the posterior basal segments of the lower lobes?",
+  "bottom": "Prone with the head down (Trendelenburg about 20°).",
+  "bullets": {
+   "clue": "Position the segment to drain with gravity; percuss or vibrate over the lung segment.",
+   "treat": "Avoid head-down positions with increased ICP, severe HF, reflux or recent aspiration risk.",
+   "trap": "Avoid treating right after meals; wait 1 to 2 hours."
+  },
+  "back": "Prone with the head down (Trendelenburg about 20°). Key clue: Position the segment to drain with gravity; percuss or vibrate over the lung segment. PT move: Avoid head-down positions with increased ICP, severe HF, reflux or recent aspiration risk. Exam trap: Avoid treating right after meals; wait 1 to 2 hours.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-093.svg",
+   "alt": "Figure of Postural drainage: Trendelenburg; Prone; Head down."
+  },
+  "source": {
+   "guideline": "Postural Drainage and Vibration",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK604210/",
+   "alt_url": null,
+   "recommendation": "Postural drainage positions use gravity for specific lung segments."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-094",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Hypertension categories",
+  "front": "What are the blood pressure categories for normal, elevated, stage 1 and stage 2 hypertension?",
+  "bottom": "Normal under 120/80; elevated 120–129/under 80; stage 1 130–139 or 80–89; stage 2 140/90 or more.",
+  "bullets": {
+   "clue": "Use an average of two or more readings on two or more occasions.",
+   "treat": "Exercise helps lower BP; monitor response and meds.",
+   "trap": "A single high reading does not diagnose hypertension."
+  },
+  "back": "Normal under 120/80; elevated 120–129/under 80; stage 1 130–139 or 80–89; stage 2 140/90 or more. Key clue: Use an average of two or more readings on two or more occasions. PT move: Exercise helps lower BP; monitor response and meds. Exam trap: A single high reading does not diagnose hypertension.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-094.svg",
+   "alt": "Figure of Hypertension categories: N; Under 120/80; E; Elevated; 1; Stage 1; 2; Stage 2."
+  },
+  "source": {
+   "guideline": "2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation and Management of High Blood Press",
+   "year": "2025",
+   "url": "https://www.ahajournals.org/doi/full/10.1161/CIR.0000000000001356",
+   "alt_url": null,
+   "recommendation": "The 2025 AHA/ACC guideline defines hypertension as 130/80 mmHg or higher."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-095",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Myasthenia gravis",
+  "front": "Ptosis and diplopia worse at the end of the day that improve with rest: diagnosis and exercise rule?",
+  "bottom": "Myasthenia gravis: fatigable weakness. Exercise in short bouts at peak medication effect, with rests.",
+  "bullets": {
+   "clue": "Autoantibodies to the acetylcholine receptor; weakness worsens with repeated use.",
+   "treat": "Schedule exercise when meds peak; short bouts with rest; avoid overfatigue.",
+   "trap": "Heat and overexertion worsen weakness; avoid exercise at peak fatigue."
+  },
+  "back": "Myasthenia gravis: fatigable weakness. Exercise in short bouts at peak medication effect, with rests. Key clue: Autoantibodies to the acetylcholine receptor; weakness worsens with repeated use. PT move: Schedule exercise when meds peak; short bouts with rest; avoid overfatigue. Exam trap: Heat and overexertion worsen weakness; avoid exercise at peak fatigue.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-095.svg",
+   "alt": "Figure of Myasthenia gravis: Fatigable weakness; Peak medication; Short bouts."
+  },
+  "source": {
+   "guideline": "Exercise and Physical Therapy for Myasthenia Gravis (EuMGA)",
+   "year": "",
+   "url": "https://eumga.eu/insights/exercise-and-physical-therapy-for-myasthenia-gravis/",
+   "alt_url": null,
+   "recommendation": "Myasthenia gravis weakness worsens with activity and improves with rest."
+  },
+  "verified": "Fetched: eumga.eu: stable medication and avoid overexertion found; heat caution is textbook"
+ },
+ {
+  "id": "npte-096",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Interventions",
+  "topic": "Cystic fibrosis airway clearance",
+  "front": "Cystic fibrosis with thick secretions: which interventions help clear the airways?",
+  "bottom": "Airway clearance: postural drainage with percussion, active cycle of breathing, oscillating PEP and exercise.",
+  "bullets": {
+   "clue": "Daily airway clearance plus aerobic exercise slows decline.",
+   "treat": "Time treatments after bronchodilators; hydrate and exercise regularly.",
+   "trap": "Avoid overly aggressive percussion in unstable bone or rib fracture."
+  },
+  "back": "Airway clearance: postural drainage with percussion, active cycle of breathing, oscillating PEP and exercise. Key clue: Daily airway clearance plus aerobic exercise slows decline. PT move: Time treatments after bronchodilators; hydrate and exercise regularly. Exam trap: Avoid overly aggressive percussion in unstable bone or rib fracture.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-096.svg",
+   "alt": "Figure of Cystic fibrosis airway clearance: Oscillating PEP; Postural drainage; Percussion."
+  },
+  "source": {
+   "guideline": "Airway Clearance Techniques (ACTs) | Cystic Fibrosis Foundation",
+   "year": "",
+   "url": "https://www.cff.org/managing-cf/airway-clearance-techniques-acts",
+   "alt_url": null,
+   "recommendation": "Airway clearance is a cornerstone of CF care."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-097",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Interventions",
+  "topic": "Exercise-induced bronchoconstriction",
+  "front": "Wheezing and chest tightness during, or 5 to 15 minutes after, exercise in an asthmatic: what helps?",
+  "bottom": "Warm up, use a pre-exercise bronchodilator if prescribed (5–20 min before), and use interval exercise.",
+  "bullets": {
+   "clue": "Starts during or after exercise; peaks 5–15 minutes after stopping; cold air worsens.",
+   "treat": "Gradual warm-up, mask in cold air, breathing control and pacing.",
+   "trap": "No warm-up followed by sudden maximal effort triggers symptoms."
+  },
+  "back": "Warm up, use a pre-exercise bronchodilator if prescribed (5–20 min before), and use interval exercise. Key clue: Starts during or after exercise; peaks 5–15 minutes after stopping; cold air worsens. PT move: Gradual warm-up, mask in cold air, breathing control and pacing. Exam trap: No warm-up followed by sudden maximal effort triggers symptoms.",
+  "word_count": 53,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-097.svg",
+   "alt": "Figure of Exercise-induced bronchoconstriction: 1; Warm up; 2; Bronchodilator; 3; Interval exercise."
+  },
+  "source": {
+   "guideline": "Official American Thoracic Society Clinical Practice Guideline: Exercise-induced Bronchoconstriction | American Journal of Respiratory and Critical Ca",
+   "year": "",
+   "url": "https://academic.oup.com/ajrccm/article/187/9/1016/8510121",
+   "alt_url": null,
+   "recommendation": "Warm-up and pre-treatment reduce exercise-induced bronchoconstriction."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-098",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Hip ROM norms",
+  "front": "What are the normal hip ROM values: flexion, extension, abduction, rotation?",
+  "bottom": "AAOS norms: flexion 120°, extension 30°, abduction 45°, adduction 30°, IR and ER 45° each.",
+  "bullets": {
+   "clue": "Hip OA often limits internal rotation first.",
+   "treat": "Measure with a goniometer centered on the greater trochanter.",
+   "trap": "Knee flexion lets hip flexion reach 120°; with the knee straight it is less."
+  },
+  "back": "AAOS norms: flexion 120°, extension 30°, abduction 45°, adduction 30°, IR and ER 45° each. Key clue: Hip OA often limits internal rotation first. PT move: Measure with a goniometer centered on the greater trochanter. Exam trap: Knee flexion lets hip flexion reach 120°; with the knee straight it is less.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-098.svg",
+   "alt": "Figure of Hip ROM norms: Flexion 120; Extension 30; Abduction 45; Adduction 30; IR and ER 45."
+  },
+  "source": {
+   "guideline": "AAOS joint motion norms (goniometer.io AAOS chart); Norkin & White norms differ slightly",
+   "year": "",
+   "url": "https://goniometer.io/rom-chart.pdf",
+   "alt_url": null,
+   "recommendation": "Normal hip ROM values come from standard goniometry references."
+  },
+  "verified": "Fetched: goniometer.io AAOS chart: hip 120/30/45/30/45/45 found"
+ },
+ {
+  "id": "npte-099",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Upper limb ROM norms",
+  "front": "What are the normal ROM values for shoulder flexion, abduction, rotation and elbow flexion?",
+  "bottom": "AAOS norms: shoulder flexion and abduction 180°, ER 90°, IR 70°; elbow flexion 150°.",
+  "bullets": {
+   "clue": "Shoulder extension is 60°; forearm supination and pronation 80–90°.",
+   "treat": "Use these norms to judge deficits against the opposite side.",
+   "trap": "Full 180° elevation = about 120° glenohumeral + 60° scapulothoracic; GH alone gives about 120°."
+  },
+  "back": "AAOS norms: shoulder flexion and abduction 180°, ER 90°, IR 70°; elbow flexion 150°. Key clue: Shoulder extension is 60°; forearm supination and pronation 80–90°. PT move: Use these norms to judge deficits against the opposite side. Exam trap: Full 180° elevation = about 120° glenohumeral + 60° scapulothoracic; GH alone gives about 120°.",
+  "word_count": 54,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-099.svg",
+   "alt": "Figure of Upper limb ROM norms: Flexion 180; Abduction 180; ER 90; IR 70; Elbow flexion 150."
+  },
+  "source": {
+   "guideline": "AAOS joint motion norms (goniometer.io AAOS chart); Norkin & White norms differ slightly",
+   "year": "",
+   "url": "https://goniometer.io/rom-chart.pdf",
+   "alt_url": null,
+   "recommendation": "Standard goniometric references list shoulder flexion and abduction as 180°."
+  },
+  "verified": "Fetched: goniometer.io AAOS chart: shoulder 180/60/180/40/90/70 and elbow 150 found; 2:1 rhythm is textbook"
+ },
+ {
+  "id": "npte-100",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Lower limb ROM norms",
+  "front": "What are the normal ROM values for knee flexion, ankle dorsiflexion, plantarflexion, inversion and eversion?",
+  "bottom": "AAOS norms: knee flexion 135°, dorsiflexion 20°, plantarflexion 50°, inversion 35°, eversion 15°.",
+  "bullets": {
+   "clue": "Walking needs about 65° knee flexion in swing and 10° dorsiflexion at terminal stance.",
+   "treat": "Compare with the opposite side; test dorsiflexion with the knee straight and bent.",
+   "trap": "Gastrocnemius tightness limits dorsiflexion with the knee extended only."
+  },
+  "back": "AAOS norms: knee flexion 135°, dorsiflexion 20°, plantarflexion 50°, inversion 35°, eversion 15°. Key clue: Walking needs about 65° knee flexion in swing and 10° dorsiflexion at terminal stance. PT move: Compare with the opposite side; test dorsiflexion with the knee straight and bent. Exam trap: Gastrocnemius tightness limits dorsiflexion with the knee extended only.",
+  "word_count": 55,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-100.svg",
+   "alt": "Figure of Lower limb ROM norms: Knee flexion 135; Dorsiflexion 20; Plantarflexion 50; Inversion 35; Eversion 15."
+  },
+  "source": {
+   "guideline": "AAOS joint motion norms (goniometer.io AAOS chart); Norkin & White norms differ slightly",
+   "year": "",
+   "url": "https://goniometer.io/rom-chart.pdf",
+   "alt_url": null,
+   "recommendation": "Normal lower limb ROM from standard references."
+  },
+  "verified": "Fetched: goniometer.io AAOS chart: knee 135 and ankle 20/50/35/15 found"
+ }
+]

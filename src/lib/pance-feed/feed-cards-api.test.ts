@@ -66,6 +66,13 @@ const boards = [
       getStudyCard(new Request("https://example.test"), { params: Promise.resolve({ exam: "aanp-fnp", id }) }),
     cards: () => loadStudyFeedCards("aanp-fnp"),
   },
+  {
+    name: "npte-pt",
+    list: () => getStudyCards(new Request("https://example.test"), { params: Promise.resolve({ exam: "npte-pt" }) }),
+    one: (id: string) =>
+      getStudyCard(new Request("https://example.test"), { params: Promise.resolve({ exam: "npte-pt", id }) }),
+    cards: () => loadStudyFeedCards("npte-pt"),
+  },
 ] as const;
 
 describe("flashcard feed payloads", () => {

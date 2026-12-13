@@ -8,8 +8,8 @@ import {
   type UsmleFeedStepExam,
 } from "@/lib/study-feed/usmle-feed";
 
-/** Boards with a public paid flashcard feed. NPTE does not have one. USMLE stays hidden until its flag is on. */
-export const STUDY_FEED_EXAMS = ["pance", "nclex", "naplex", "aanp-fnp"] as const;
+/** Boards with a public paid flashcard feed. USMLE stays hidden until its flag is on. */
+export const STUDY_FEED_EXAMS = ["pance", "nclex", "naplex", "aanp-fnp", "npte-pt"] as const;
 export type StudyFeedExam = (typeof STUDY_FEED_EXAMS)[number];
 export type FeedCatalogExam = StudyFeedExam | UsmleFeedStepExam;
 
@@ -67,6 +67,16 @@ export const STUDY_FEEDS: Record<StudyFeedExam, StudyFeedBoard> = {
     apiBase: "/api/study-feed/aanp-fnp",
     testId: "fnp-feed",
     description: "Full-screen FNP flashcard feed for paid plans.",
+  },
+  "npte-pt": {
+    exam: "npte-pt",
+    contentDir: "npte-feed",
+    idPrefix: "npte",
+    label: "NPTE-PT Feed",
+    href: "/study-tools/npte-pt/feed",
+    apiBase: "/api/study-feed/npte-pt",
+    testId: "npte-pt-feed",
+    description: "Full-screen NPTE-PT flashcard feed for paid plans.",
   },
 };
 

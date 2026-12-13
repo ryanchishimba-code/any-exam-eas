@@ -69,6 +69,18 @@ const TINT: Record<string, string> = {
   Ophthalmology: "#7c3aed",
   Perioperative: "#0369a1",
   Behavioral: "#9333ea",
+  "Neuromuscular & Nervous": "#6d28d9",
+  "Cardiovascular & Pulmonary": "#be123c",
+  Integumentary: "#c2410c",
+  "Metabolic & Endocrine": "#0e7490",
+  Gastrointestinal: "#b45309",
+  Lymphatic: "#0369a1",
+  "System Interactions": "#7c3aed",
+  "Equipment, Devices & Technologies": "#1d4ed8",
+  "Therapeutic Modalities": "#0f766e",
+  "Safety & Protection": "#b45309",
+  "Professional Responsibilities": "#475569",
+  "Research & Evidence-Based Practice": "#4338ca",
 };
 
 type Slide = { key: string; id: string; again: boolean };
@@ -687,7 +699,7 @@ export function PanceFeed({
                         {card.bullets.clue}
                       </li>
                       <li className="t">
-                        <b>First-line</b>
+                        <b>{board.exam === "npte-pt" ? "PT move" : "First-line"}</b>
                         {card.bullets.treat}
                       </li>
                       <li className="x">

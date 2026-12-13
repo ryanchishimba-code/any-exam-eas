@@ -1,0 +1,727 @@
+[
+ {
+  "id": "npte-101",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Interventions",
+  "topic": "Joint mobilization rules",
+  "front": "How do Maitland grades differ, and which way does a convex surface glide?",
+  "bottom": "Maitland: I small, early range; II large, mid-range; III large, to the limit; IV small, at the limit; V thrust.",
+  "bullets": {
+   "clue": "Convex on concave: glide opposite the bone's motion; concave on convex: same direction.",
+   "treat": "Grades I–II treat pain; III–IV treat stiffness when irritability is low.",
+   "trap": "Convex-concave is a commonly taught rule; the evidence is mixed. Use loose-pack positions."
+  },
+  "back": "Maitland: I small, early range; II large, mid-range; III large, to the limit; IV small, at the limit; V thrust. Key clue: Convex on concave: glide opposite the bone's motion; concave on convex: same direction. PT move: Grades I–II treat pain; III–IV treat stiffness when irritability is low. Exam trap: Convex-concave is a commonly taught rule; the evidence is mixed. Use loose-pack positions.",
+  "word_count": 63,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-101.svg",
+   "alt": "Figure of Joint mobilization rules: I small, early; II large, mid-range; III large, to limit; IV small, at limit; V thrust."
+  },
+  "source": {
+   "guideline": "Maitland/Kaltenborn manual therapy texts (grades); Sueki et al., Convex-Concave Rules of Arthrokinematics (evidence is mixed)",
+   "year": "",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22333460/",
+   "alt_url": null,
+   "recommendation": "Maitland grades I–II treat pain and III–IV treat stiffness."
+  },
+  "verified": "Textbook: Maitland grades (3 references, search only); cited paper (pubmed) argues the convex-concave rule is flawed"
+ },
+ {
+  "id": "npte-102",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Hip flexor and ITB length tests",
+  "front": "Which test assesses iliopsoas and rectus femoris length, and which assesses the iliotibial band?",
+  "bottom": "Thomas test (hip flexors and rectus femoris); Ober test (iliotibial band and tensor fasciae latae).",
+  "bullets": {
+   "clue": "FABER (Patrick) screens the hip and SI joint.",
+   "treat": "Stretch the tight muscle group and strengthen the antagonist.",
+   "trap": "In Ober's test, lower the top leg; failure to adduct below horizontal is positive."
+  },
+  "back": "Thomas test (hip flexors and rectus femoris); Ober test (iliotibial band and tensor fasciae latae). Key clue: FABER (Patrick) screens the hip and SI joint. PT move: Stretch the tight muscle group and strengthen the antagonist. Exam trap: In Ober's test, lower the top leg; failure to adduct below horizontal is positive.",
+  "word_count": 52,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-102.svg",
+   "alt": "Figure of Hip flexor and ITB length tests: Thomas; Ober; Hip flexors; Iliotibial band."
+  },
+  "source": {
+   "guideline": "Normative and Critical Criteria for Iliotibial Band and Iliopsoas Muscle Flexibility",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2902027/",
+   "alt_url": null,
+   "recommendation": "Thomas test assesses hip flexor length; Ober tests ITB tightness."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-103",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "PCL and collateral ligament tests",
+  "front": "Which tests assess the PCL, MCL and LCL?",
+  "bottom": "PCL: posterior drawer and posterior sag sign. MCL: valgus stress. LCL: varus stress.",
+  "bullets": {
+   "clue": "Test valgus and varus stress at 0° and 30° of flexion.",
+   "treat": "Laxity at 0° suggests combined injury.",
+   "trap": "The posterior sag can look like a positive anterior drawer."
+  },
+  "back": "PCL: posterior drawer and posterior sag sign. MCL: valgus stress. LCL: varus stress. Key clue: Test valgus and varus stress at 0° and 30° of flexion. PT move: Laxity at 0° suggests combined injury. Exam trap: The posterior sag can look like a positive anterior drawer.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-103.svg",
+   "alt": "Figure of PCL and collateral ligament tests: PCL; Posterior drawer; Sag; Posterior sag; MCL; Valgus stress; LCL; Varus stress."
+  },
+  "source": {
+   "guideline": "StatPearls: Posterior Cruciate Ligament Knee Injuries",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK430726/",
+   "alt_url": null,
+   "recommendation": "Valgus and varus stress tests assess the collateral ligaments; posterior drawer tests the PCL."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-104",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Biceps and labrum tests",
+  "front": "Which test is used for biceps tendon irritation and which for a SLAP lesion?",
+  "bottom": "Speed and Yergason for the biceps tendon; O'Brien active compression for a SLAP lesion.",
+  "bullets": {
+   "clue": "Speed: resisted shoulder flexion with the forearm supinated and elbow extended.",
+   "treat": "Add imaging if tests are positive with mechanical symptoms.",
+   "trap": "Special tests are individually weak; combine with history and clusters."
+  },
+  "back": "Speed and Yergason for the biceps tendon; O'Brien active compression for a SLAP lesion. Key clue: Speed: resisted shoulder flexion with the forearm supinated and elbow extended. PT move: Add imaging if tests are positive with mechanical symptoms. Exam trap: Special tests are individually weak; combine with history and clusters.",
+  "word_count": 50,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-104.svg",
+   "alt": "Figure of Biceps and labrum tests: Spd; Speed; Y; Yergason; Slap; SLAP lesion."
+  },
+  "source": {
+   "guideline": "Hegedus et al.: Physical examination tests of the shoulder, systematic review, Br J Sports Med",
+   "year": "2012",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22773322/",
+   "alt_url": null,
+   "recommendation": "Shoulder special tests have limited accuracy alone; clusters improve diagnosis."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-105",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Scaphoid fracture",
+  "front": "Fall on an outstretched hand with snuffbox tenderness and a normal X-ray: what do you suspect and do?",
+  "bottom": "Scaphoid fracture: immobilize in a thumb spica and arrange repeat imaging.",
+  "bullets": {
+   "clue": "Risk of avascular necrosis due to retrograde blood supply.",
+   "treat": "Refer; avoid loading the wrist until cleared.",
+   "trap": "A normal initial X-ray does not rule out a scaphoid fracture."
+  },
+  "back": "Scaphoid fracture: immobilize in a thumb spica and arrange repeat imaging. Key clue: Risk of avascular necrosis due to retrograde blood supply. PT move: Refer; avoid loading the wrist until cleared. Exam trap: A normal initial X-ray does not rule out a scaphoid fracture.",
+  "word_count": 44,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-105.svg",
+   "alt": "Figure of Scaphoid fracture: Thumb spica; Repeat imaging."
+  },
+  "source": {
+   "guideline": "Fractures of the scaphoid | The BMJ",
+   "year": "2020",
+   "url": "https://www.bmj.com/content/369/bmj.m1908",
+   "alt_url": null,
+   "recommendation": "Scaphoid fractures can be missed on initial X-rays."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-106",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "De Quervain tenosynovitis",
+  "front": "Radial wrist pain with thumb use: which test and which tendons?",
+  "bottom": "Finkelstein test: abductor pollicis longus and extensor pollicis brevis.",
+  "bullets": {
+   "clue": "Pain in the first dorsal compartment with ulnar deviation.",
+   "treat": "Thumb spica splint, activity modification and gradual loading.",
+   "trap": "Intersection syndrome is more proximal on the forearm."
+  },
+  "back": "Finkelstein test: abductor pollicis longus and extensor pollicis brevis. Key clue: Pain in the first dorsal compartment with ulnar deviation. PT move: Thumb spica splint, activity modification and gradual loading. Exam trap: Intersection syndrome is more proximal on the forearm.",
+  "word_count": 40,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-106.svg",
+   "alt": "Figure of De Quervain tenosynovitis: Abductor pollicis; Extensor pollicis; Finkelstein test."
+  },
+  "source": {
+   "guideline": "Finkelstein's Test Is Superior to Eichhoff's Test in the Investigation of de Quervain's Disease",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6103758/",
+   "alt_url": null,
+   "recommendation": "De Quervain involves the first dorsal compartment tendons."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-107",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Pediatric hip disorders",
+  "front": "Painless limp in a 5-year-old boy versus knee pain and external rotation in an obese 13-year-old: which diagnoses?",
+  "bottom": "Legg-Calvé-Perthes (age 4–8, avascular necrosis) versus slipped capital femoral epiphysis (adolescent, obese).",
+  "bullets": {
+   "clue": "SCFE: non-weight-bearing and urgent orthopedic referral.",
+   "treat": "Protect the hip, refer, and avoid loading until cleared.",
+   "trap": "Hip pathology can present as knee pain; always examine the hip."
+  },
+  "back": "Legg-Calvé-Perthes (age 4–8, avascular necrosis) versus slipped capital femoral epiphysis (adolescent, obese). Key clue: SCFE: non-weight-bearing and urgent orthopedic referral. PT move: Protect the hip, refer, and avoid loading until cleared. Exam trap: Hip pathology can present as knee pain; always examine the hip.",
+  "word_count": 44,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-107.svg",
+   "alt": "Figure of Pediatric hip disorders: Perthes; SCFE; Age 4-8; Adolescent."
+  },
+  "source": {
+   "guideline": "Clinical practice: the hip from birth to adolescence",
+   "year": "",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19727813/",
+   "alt_url": null,
+   "recommendation": "Perthes affects young children; SCFE affects obese adolescents."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-108",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Osgood-Schlatter",
+  "front": "Adolescent athlete with pain and a bump at the tibial tubercle: what is it and how is it managed?",
+  "bottom": "Osgood-Schlatter disease: traction apophysitis of the tibial tubercle; activity modification and stretching.",
+  "bullets": {
+   "clue": "Pain with kneeling, jumping and running; self-limiting at skeletal maturity.",
+   "treat": "Quadriceps and hamstring flexibility, load management, ice after activity.",
+   "trap": "Complete rest is rarely needed; reduce load, do not stop all activity."
+  },
+  "back": "Osgood-Schlatter disease: traction apophysitis of the tibial tubercle; activity modification and stretching. Key clue: Pain with kneeling, jumping and running; self-limiting at skeletal maturity. PT move: Quadriceps and hamstring flexibility, load management, ice after activity. Exam trap: Complete rest is rarely needed; reduce load, do not stop all activity.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-108.svg",
+   "alt": "Figure of Osgood-Schlatter: Stretching; Tibial tubercle; Modification."
+  },
+  "source": {
+   "guideline": "Osgood-Schlatter Disease",
+   "year": "",
+   "url": "https://ncbi.nlm.nih.gov/books/NBK441995/",
+   "alt_url": null,
+   "recommendation": "Osgood-Schlatter is a self-limiting traction apophysitis."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-109",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Osteoporosis",
+  "front": "What T-score defines osteoporosis in postmenopausal women and men 50 and older, and which exercises help?",
+  "bottom": "T-score of −2.5 or lower; weight-bearing, resistance and balance exercise.",
+  "bullets": {
+   "clue": "Avoid loaded spinal flexion and twisting; fall prevention is key.",
+   "treat": "Progress resistance training, extension-based posture work and balance training.",
+   "trap": "Do not prescribe sit-ups or forward bending with weights."
+  },
+  "back": "T-score of −2.5 or lower; weight-bearing, resistance and balance exercise. Key clue: Avoid loaded spinal flexion and twisting; fall prevention is key. PT move: Progress resistance training, extension-based posture work and balance training. Exam trap: Do not prescribe sit-ups or forward bending with weights.",
+  "word_count": 44,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-109.svg",
+   "alt": "Figure of Osteoporosis: -2.5; T-score or lower; Weight-bearing; Balance exercise."
+  },
+  "source": {
+   "guideline": "BHOF: The clinician's guide to prevention and treatment of osteoporosis",
+   "year": "2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546973/",
+   "alt_url": null,
+   "recommendation": "Osteoporosis is defined by a T-score of −2.5 or lower."
+  },
+  "verified": "Fetched: pmc9546973: T-score -2.5 or below diagnosis found; exercise advice is textbook"
+ },
+ {
+  "id": "npte-110",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Lumbar spinal stenosis",
+  "front": "Leg pain with walking that eases when sitting or leaning on a shopping cart: which diagnosis and posture?",
+  "bottom": "Lumbar spinal stenosis: relieved by flexion and aggravated by extension.",
+  "bullets": {
+   "clue": "Neurogenic claudication; symptoms ease with sitting or bending forward.",
+   "treat": "Flexion-based exercise, walking with a flexed posture and body-weight supported treadmill.",
+   "trap": "Vascular claudication eases with standing rest, not with flexion."
+  },
+  "back": "Lumbar spinal stenosis: relieved by flexion and aggravated by extension. Key clue: Neurogenic claudication; symptoms ease with sitting or bending forward. PT move: Flexion-based exercise, walking with a flexed posture and body-weight supported treadmill. Exam trap: Vascular claudication eases with standing rest, not with flexion.",
+  "word_count": 45,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-110.svg",
+   "alt": "Figure of Lumbar spinal stenosis: Flexion; Extension; Relieved; Aggravated."
+  },
+  "source": {
+   "guideline": "Whitman et al.: A comparison between two physical therapy treatment programs for lumbar spinal stenosis, Spine",
+   "year": "2006",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17047542/",
+   "alt_url": null,
+   "recommendation": "LBP CPG: classify patients and tailor treatment to their movement preferences."
+  },
+  "verified": "Fetched: pubmed abstract: flexion exercise and body-weight-supported treadmill found"
+ },
+ {
+  "id": "npte-111",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Glasgow Coma Scale",
+  "front": "What are the GCS components and range, and what score is severe?",
+  "bottom": "Eye 1–4, verbal 1–5, motor 1–6; total 3–15; 8 or less is severe.",
+  "bullets": {
+   "clue": "Score the best response in each category.",
+   "treat": "Monitor changes; a falling GCS requires urgent medical review.",
+   "trap": "GCS is not a measure of cognition recovery or prognosis."
+  },
+  "back": "Eye 1–4, verbal 1–5, motor 1–6; total 3–15; 8 or less is severe. Key clue: Score the best response in each category. PT move: Monitor changes; a falling GCS requires urgent medical review. Exam trap: GCS is not a measure of cognition recovery or prognosis.",
+  "word_count": 45,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-111.svg",
+   "alt": "Figure of Glasgow Coma Scale: E; Eye 1-4; V; Verbal 1-5; M; Motor 1-6; 8; Severe if 8 or less."
+  },
+  "source": {
+   "guideline": "Glasgow Coma Scale",
+   "year": "",
+   "url": "https://ncbi.nlm.nih.gov/books/NBK513298/",
+   "alt_url": null,
+   "recommendation": "GCS ranges 3 to 15; 8 or less indicates severe TBI."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-112",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Bell palsy",
+  "front": "Sudden unilateral facial weakness including the forehead: diagnosis and plan?",
+  "bottom": "Bell palsy: peripheral facial nerve (CN VII); protect the eye and refer for steroids early.",
+  "bullets": {
+   "clue": "Forehead involved = lower motor neuron; stroke spares the forehead.",
+   "treat": "Eye protection, facial exercises, massage and education; most recover within months.",
+   "trap": "Avoid aggressive electrical stimulation early in recovery."
+  },
+  "back": "Bell palsy: peripheral facial nerve (CN VII); protect the eye and refer for steroids early. Key clue: Forehead involved = lower motor neuron; stroke spares the forehead. PT move: Eye protection, facial exercises, massage and education; most recover within months. Exam trap: Avoid aggressive electrical stimulation early in recovery.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-112.svg",
+   "alt": "Figure of Bell palsy: Facial nerve; Protect the eye."
+  },
+  "source": {
+   "guideline": "Bell Palsy: Rapid Evidence Review | AFP",
+   "year": "2023",
+   "url": "https://www.aafp.org/afp/2023/0400/bell-palsy",
+   "alt_url": null,
+   "recommendation": "Bell palsy involves the forehead; central lesions spare it."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-113",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Amyotrophic lateral sclerosis",
+  "front": "Progressive weakness with fasciculations and spasticity, no sensory loss: what is the diagnosis and exercise advice?",
+  "bottom": "ALS: upper and lower motor neuron signs; use submaximal exercise and avoid overwork fatigue.",
+  "bullets": {
+   "clue": "Bulbar signs, respiratory muscle weakness; sensation is spared.",
+   "treat": "Energy conservation, assistive devices, respiratory care and caregiver education.",
+   "trap": "High-resistance exercise accelerates fatigue; avoid it."
+  },
+  "back": "ALS: upper and lower motor neuron signs; use submaximal exercise and avoid overwork fatigue. Key clue: Bulbar signs, respiratory muscle weakness; sensation is spared. PT move: Energy conservation, assistive devices, respiratory care and caregiver education. Exam trap: High-resistance exercise accelerates fatigue; avoid it.",
+  "word_count": 43,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-113.svg",
+   "alt": "Figure of Amyotrophic lateral sclerosis: Upper motor signs; Avoid overwork; Lower motor signs."
+  },
+  "source": {
+   "guideline": "Exercise with Amyotrophic Lateral Sclerosis (ALS)",
+   "year": "2022",
+   "url": "https://www.neuropt.org/docs/default-source/degenerative-diseases-sig/ddsig-fact-sheets/ddsig-fact-sheet-updates-2022/exercise-and-als-2022.pdf",
+   "alt_url": null,
+   "recommendation": "ALS affects both upper and lower motor neurons without sensory loss."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-114",
+  "system": "Safety & Protection",
+  "blueprint_weight": "3%",
+  "task_area": "Nonsystem: Safety & Protection",
+  "topic": "Seizure first aid",
+  "front": "A patient has a generalized tonic-clonic seizure during therapy. What do you do?",
+  "bottom": "Protect the head, turn on the side after the jerking, time the seizure, and call for help if over 5 minutes.",
+  "bullets": {
+   "clue": "Do not restrain or place anything in the mouth.",
+   "treat": "Document duration, appearance and recovery; notify the physician.",
+   "trap": "Do not restrain; give no food or water until fully alert."
+  },
+  "back": "Protect the head, turn on the side after the jerking, time the seizure, and call for help if over 5 minutes. Key clue: Do not restrain or place anything in the mouth. PT move: Document duration, appearance and recovery; notify the physician. Exam trap: Do not restrain; give no food or water until fully alert.",
+  "word_count": 55,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-114.svg",
+   "alt": "Figure of Seizure first aid: 1; Protect the head; 2; Turn on the side; 3; Time the seizure; 4; Help if over 5 min."
+  },
+  "source": {
+   "guideline": "First Aid for Seizures | Epilepsy | CDC",
+   "year": "",
+   "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/",
+   "alt_url": null,
+   "recommendation": "Seizure first aid: protect the person, time the seizure, and seek help after 5 minutes."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-115",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Interventions",
+  "topic": "Spina bifida and latex",
+  "front": "Which allergy precaution applies to children with spina bifida?",
+  "bottom": "Latex allergy: use latex-free gloves, bands and equipment.",
+  "bullets": {
+   "clue": "Higher lesion levels often need a wheelchair; sacral levels usually walk.",
+   "treat": "Hydrocephalus shunt monitoring; skin checks for pressure injuries.",
+   "trap": "Signs of shunt malfunction are headache, vomiting and lethargy."
+  },
+  "back": "Latex allergy: use latex-free gloves, bands and equipment. Key clue: Higher lesion levels often need a wheelchair; sacral levels usually walk. PT move: Hydrocephalus shunt monitoring; skin checks for pressure injuries. Exam trap: Signs of shunt malfunction are headache, vomiting and lethargy.",
+  "word_count": 42,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-115.svg",
+   "alt": "Figure of Spina bifida and latex: Latex-free gloves; Latex allergy; Latex-free bands."
+  },
+  "source": {
+   "guideline": "Latex allergy guidelines for people with spina bifida",
+   "year": "2018",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7838984/",
+   "alt_url": null,
+   "recommendation": "Latex allergy is common in spina bifida."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-116",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Cranial nerve testing",
+  "front": "Which cranial nerve is tested by a smile, shoulder shrug, tongue protrusion and gag?",
+  "bottom": "VII (smile), XI (shrug), XII (tongue), IX and X (gag).",
+  "bullets": {
+   "clue": "Eye movement: III, IV, VI; facial sensation: V; hearing and balance: VIII.",
+   "treat": "Screen cranial nerves in neurological exams, especially after head injury or stroke.",
+   "trap": "Tongue deviates toward the weak side in hypoglossal lesions."
+  },
+  "back": "VII (smile), XI (shrug), XII (tongue), IX and X (gag). Key clue: Eye movement: III, IV, VI; facial sensation: V; hearing and balance: VIII. PT move: Screen cranial nerves in neurological exams, especially after head injury or stroke. Exam trap: Tongue deviates toward the weak side in hypoglossal lesions.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-116.svg",
+   "alt": "Figure of Cranial nerve testing: VII; Smile; XI; Shrug; XII; Tongue; IX; Gag."
+  },
+  "source": {
+   "guideline": "Cranial Nerve Testing",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK585066/",
+   "alt_url": null,
+   "recommendation": "Cranial nerve testing localizes brainstem and nerve lesions."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-117",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Spirometry patterns",
+  "front": "FEV1/FVC below 0.70 versus reduced FVC with normal ratio: which patterns?",
+  "bottom": "Obstructive: low FEV1/FVC ratio (COPD, asthma). Restrictive: low FVC and TLC with normal ratio.",
+  "bullets": {
+   "clue": "Obstructive disease has air trapping; restrictive has low lung volumes.",
+   "treat": "Obstructive: breathing control and airway clearance; restrictive: volume expansion and strengthening.",
+   "trap": "COPD airflow limitation is not fully reversible; asthma is largely reversible."
+  },
+  "back": "Obstructive: low FEV1/FVC ratio (COPD, asthma). Restrictive: low FVC and TLC with normal ratio. Key clue: Obstructive disease has air trapping; restrictive has low lung volumes. PT move: Obstructive: breathing control and airway clearance; restrictive: volume expansion and strengthening. Exam trap: COPD airflow limitation is not fully reversible; asthma is largely reversible.",
+  "word_count": 52,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-117.svg",
+   "alt": "Figure of Spirometry patterns: Obstructive; Restrictive; Low FEV1/FVC; Low FVC and TLC."
+  },
+  "source": {
+   "guideline": "GOLD Global Strategy for the Diagnosis, Management and Prevention of COPD",
+   "year": "2026",
+   "url": "https://goldcopd.org/2026-gold-report/",
+   "alt_url": null,
+   "recommendation": "GOLD defines COPD by post-bronchodilator FEV1/FVC below 0.70."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-118",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Breath sounds",
+  "front": "Which breath sounds are crackles, wheezes, and stridor, and what do they mean?",
+  "bottom": "Crackles: fluid or atelectasis. Wheezes: narrowed small airways. Stridor: upper airway obstruction.",
+  "bullets": {
+   "clue": "Absent breath sounds suggest pneumothorax or effusion.",
+   "treat": "Stridor is an emergency; stop and call for help.",
+   "trap": "Crackles that clear with a cough may be atelectasis rather than edema."
+  },
+  "back": "Crackles: fluid or atelectasis. Wheezes: narrowed small airways. Stridor: upper airway obstruction. Key clue: Absent breath sounds suggest pneumothorax or effusion. PT move: Stridor is an emergency; stop and call for help. Exam trap: Crackles that clear with a cough may be atelectasis rather than edema.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-118.svg",
+   "alt": "Figure of Breath sounds: Cr; Crackles, fluid; Wh; Wheezes; St; Stridor."
+  },
+  "source": {
+   "guideline": "StatPearls: Lung Sounds",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK537253/",
+   "alt_url": null,
+   "recommendation": "Breath sounds help identify airway and lung pathology."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-119",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Interventions",
+  "topic": "Oxygen delivery devices",
+  "front": "Which device delivers higher FiO2 reliably: nasal cannula, simple mask, or non-rebreather?",
+  "bottom": "Nasal cannula 24–44%; simple mask 40–60%; non-rebreather about 90% at 10–15 L/min (ideal).",
+  "bullets": {
+   "clue": "Cannula adds about 4% FiO2 per L/min above room air (a rule of thumb).",
+   "treat": "Check the order; titrate oxygen to the SpO2 goal and monitor skin pressure.",
+   "trap": "Do not turn up oxygen above prescribed limits in COPD."
+  },
+  "back": "Nasal cannula 24–44%; simple mask 40–60%; non-rebreather about 90% at 10–15 L/min (ideal). Key clue: Cannula adds about 4% FiO2 per L/min above room air (a rule of thumb). PT move: Check the order; titrate oxygen to the SpO2 goal and monitor skin pressure. Exam trap: Do not turn up oxygen above prescribed limits in COPD.",
+  "word_count": 56,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-119.svg",
+   "alt": "Figure of Oxygen delivery devices: NC; Nasal cannula; Mask; Simple mask; NRB; Non-rebreather."
+  },
+  "source": {
+   "guideline": "Appropriate Use of Oxygen Delivery Devices (Open Anesthesiol J)",
+   "year": "",
+   "url": "https://openanesthesiajournal.com/VOLUME/11/PAGE/35/FULLTEXT/",
+   "alt_url": null,
+   "recommendation": "Oxygen devices deliver different FiO2 ranges."
+  },
+  "verified": "Fetched: openanesthesiajournal: NC 1-6 L 0.24-0.44; simple mask 0.40-0.60; non-rebreather 10-15 L 0.90-1.00 found; 4%/L rule is textbook"
+ },
+ {
+  "id": "npte-120",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "ECG arrhythmias during exercise",
+  "front": "During exercise, which arrhythmias require stopping and calling for help?",
+  "bottom": "Ventricular tachycardia, ventricular fibrillation, and frequent or multifocal PVCs.",
+  "bullets": {
+   "clue": "Atrial fibrillation with rapid response and new heart block also require stopping.",
+   "treat": "Stop, check pulse and symptoms, and activate emergency response if unstable.",
+   "trap": "Occasional isolated PVCs in healthy people are not a reason to stop."
+  },
+  "back": "Ventricular tachycardia, ventricular fibrillation, and frequent or multifocal PVCs. Key clue: Atrial fibrillation with rapid response and new heart block also require stopping. PT move: Stop, check pulse and symptoms, and activate emergency response if unstable. Exam trap: Occasional isolated PVCs in healthy people are not a reason to stop.",
+  "word_count": 50,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-120.svg",
+   "alt": "Figure of ECG arrhythmias during exercise: Ventricular tachycardia; Ventricular fibrillation; Multifocal PVCs."
+  },
+  "source": {
+   "guideline": "2020 ESC Guidelines on sports cardiology and exercise in patients with cardiovascular disease | European Heart Journal | Oxford Academic",
+   "year": "2020",
+   "url": "https://academic.oup.com/eurheartj/article/42/1/17/5898937",
+   "alt_url": null,
+   "recommendation": "Dangerous ventricular arrhythmias are a reason to stop exercise."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-121",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Pulmonary embolism signs",
+  "front": "Sudden dyspnea, pleuritic chest pain and tachycardia after surgery: what do you do?",
+  "bottom": "Suspect pulmonary embolism: stop activity and activate emergency response.",
+  "bullets": {
+   "clue": "Risk: immobility, recent surgery, DVT; signs: tachypnea, low SpO2, hemoptysis.",
+   "treat": "Stop, keep the patient at rest, monitor vitals and call for help.",
+   "trap": "Do not wait for further symptoms or test results."
+  },
+  "back": "Suspect pulmonary embolism: stop activity and activate emergency response. Key clue: Risk: immobility, recent surgery, DVT; signs: tachypnea, low SpO2, hemoptysis. PT move: Stop, keep the patient at rest, monitor vitals and call for help. Exam trap: Do not wait for further symptoms or test results.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-121.svg",
+   "alt": "Figure of Pulmonary embolism signs: Emergency response; Pulmonary embolism; Stop activity."
+  },
+  "source": {
+   "guideline": "APTA Cardiopulmonary: Role of PTs in Individuals at Risk for or Diagnosed With Venous Thromboembolism",
+   "year": "2016",
+   "url": "https://academic.oup.com/ptj/article/96/2/143/2686356",
+   "alt_url": null,
+   "recommendation": "APTA review: prompt recognition and referral for suspected VTE."
+  },
+  "verified": "Fetched: academic.oup.com; key terms found on the cited page"
+ },
+ {
+  "id": "npte-122",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Heart transplant exercise response",
+  "front": "How does heart rate respond to exercise after cardiac transplant, and how do you monitor intensity?",
+  "bottom": "Denervated heart: higher resting HR, slow rise and slow recovery; use RPE, not target HR.",
+  "bullets": {
+   "clue": "Resting HR is higher (about 90–110) after transplant; the peak HR is blunted.",
+   "treat": "Longer warm-up and cool-down; monitor RPE and BP.",
+   "trap": "Do not judge effort by target HR; the denervated heart responds late."
+  },
+  "back": "Denervated heart: higher resting HR, slow rise and slow recovery; use RPE, not target HR. Key clue: Resting HR is higher (about 90–110) after transplant; the peak HR is blunted. PT move: Longer warm-up and cool-down; monitor RPE and BP. Exam trap: Do not judge effort by target HR; the denervated heart responds late.",
+  "word_count": 54,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-122.svg",
+   "alt": "Figure of Heart transplant exercise response: Slow rise; Higher resting HR; Use RPE."
+  },
+  "source": {
+   "guideline": "Exercise after heart transplantation: An overview",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3879527/",
+   "alt_url": null,
+   "recommendation": "A transplanted heart is denervated, so the HR response is delayed."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-123",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Interventions",
+  "topic": "Pacemaker exercise limits",
+  "front": "Patient with a pacemaker starts exercise: which HR limit applies, and what arm precaution follows implant?",
+  "bottom": "Keep HR below the device's upper rate limit; keep the implant-side arm below shoulder level early after implant.",
+  "bullets": {
+   "clue": "Know the device settings, especially the upper tracking rate, before exercise.",
+   "treat": "Monitor HR, RPE and symptoms; follow the surgeon's arm and lifting limits per protocol or plan of care.",
+   "trap": "Do not ignore the early arm and lifting limits (about 4 weeks, under 5 lb) after a fresh implant."
+  },
+  "back": "Keep HR below the device's upper rate limit; keep the implant-side arm below shoulder level early after implant. Key clue: Know the device settings, especially the upper tracking rate, before exercise. PT move: Monitor HR, RPE and symptoms; follow the surgeon's arm and lifting limits per protocol or plan of care. Exam trap: Do not ignore the early arm and lifting limits (about 4 weeks, under 5 lb) after a fresh implant.",
+  "word_count": 72,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-123.svg",
+   "alt": "Figure of Pacemaker exercise limits: Arm below shoulder; Upper rate limit; Early after implant."
+  },
+  "source": {
+   "guideline": "Pacing and ICD Considerations in Cardiac Rehab (NCCRA)",
+   "year": "2024",
+   "url": "https://nccraonline.org/wp-content/uploads/2024/04/Pacing-and-ICD-Considerations-in-Cardiac-Rehab-NCCRA-STATE-April-2024-DAIL.pdf",
+   "alt_url": null,
+   "recommendation": "A transplanted heart is denervated, so the HR response is delayed."
+  },
+  "verified": "Fetched: nccraonline.org: upper tracking rate and arm below shoulder level ~4 weeks, no lifting >5 lb found"
+ },
+ {
+  "id": "npte-124",
+  "system": "Integumentary",
+  "blueprint_weight": "5%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Burn depth and rule of nines",
+  "front": "Blistered, moist, painful skin that blanches: which burn depth, and what is the adult rule of nines?",
+  "bottom": "Superficial partial-thickness burn. Adult rule of nines: head 9, each arm 9, each leg 18, trunk 18+18, perineum 1.",
+  "bullets": {
+   "clue": "Full-thickness burns are leathery and painless and need grafting.",
+   "treat": "Estimate total body surface area to guide fluid needs and referral.",
+   "trap": "Rule of nines is for adults (use Lund-Browder for children); superficial burns are not counted."
+  },
+  "back": "Superficial partial-thickness burn. Adult rule of nines: head 9, each arm 9, each leg 18, trunk 18+18, perineum 1. Key clue: Full-thickness burns are leathery and painless and need grafting. PT move: Estimate total body surface area to guide fluid needs and referral. Exam trap: Rule of nines is for adults (use Lund-Browder for children); superficial burns are not counted.",
+  "word_count": 60,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-124.svg",
+   "alt": "Figure of Burn depth and rule of nines: Head; Head 9; Arm; Each arm 9; Leg; Each leg 18; Trunk; Trunk 18+18; 1; Perineum 1."
+  },
+  "source": {
+   "guideline": "Rule of Nines",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK513287/",
+   "alt_url": null,
+   "recommendation": "Burn depth is classified by appearance, pain, and blanching."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-125",
+  "system": "Integumentary",
+  "blueprint_weight": "5%",
+  "task_area": "Interventions",
+  "topic": "Burn positioning",
+  "front": "Which positions prevent contractures in burns of the neck, axilla, anterior elbow and hand?",
+  "bottom": "Neck extension with no pillow, shoulder abduction, elbow extension, and hands in intrinsic-plus.",
+  "bullets": {
+   "clue": "Burns contract toward flexion and adduction, so splint in the opposite direction.",
+   "treat": "Positioning, splinting, early ROM and scar compression garments (24 to 30 mmHg).",
+   "trap": "Do not place a pillow under the head of a patient with an anterior neck burn."
+  },
+  "back": "Neck extension with no pillow, shoulder abduction, elbow extension, and hands in intrinsic-plus. Key clue: Burns contract toward flexion and adduction, so splint in the opposite direction. PT move: Positioning, splinting, early ROM and scar compression garments (24 to 30 mmHg). Exam trap: Do not place a pillow under the head of a patient with an anterior neck burn.",
+  "word_count": 59,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-125.svg",
+   "alt": "Figure of Burn positioning: Neck extension; Intrinsic-plus; Shoulder abduction."
+  },
+  "source": {
+   "guideline": "The Rehabilitation of Severely Burned Patients: Prevention and Treatment of Scarring",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3187992/",
+   "alt_url": null,
+   "recommendation": "Antideformity positioning prevents burn contractures."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ }
+]

@@ -35,4 +35,10 @@ describe("header and feed follow the board just chosen", () => {
     expect(headerExamSlug("naplex", null)).toBe("naplex");
     expect(studyFeedForExam("naplex")?.href).toBe("/study-tools/naplex/feed");
   });
+
+  it("points NPTE-PT at its feed path", () => {
+    expect(headerExamSlug("npte-pt", null)).toBe("npte-pt");
+    expect(studyFeedForExam("npte-pt")?.href).toBe("/study-tools/npte-pt/feed");
+    expect(studyFeedForExam("npte-pt")?.label).toBe("NPTE-PT Feed");
+  });
 });

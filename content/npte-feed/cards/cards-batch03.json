@@ -1,0 +1,727 @@
+[
+ {
+  "id": "npte-051",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Interventions",
+  "topic": "Concussion return to activity",
+  "front": "After concussion, what is the evidence-based sequence for activity?",
+  "bottom": "Brief relative rest (24–48 h), then gradual symptom-limited aerobic activity and stepwise return.",
+  "bullets": {
+   "clue": "Symptoms guide progress: raise load if symptoms do not worsen more than mildly.",
+   "treat": "Add cervical and vestibular rehab if neck or dizziness findings persist.",
+   "trap": "Prolonged strict rest delays recovery."
+  },
+  "back": "Brief relative rest (24–48 h), then gradual symptom-limited aerobic activity and stepwise return. Key clue: Symptoms guide progress: raise load if symptoms do not worsen more than mildly. PT move: Add cervical and vestibular rehab if neck or dizziness findings persist. Exam trap: Prolonged strict rest delays recovery.",
+  "word_count": 48,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-051.svg",
+   "alt": "Figure of Concussion return to activity: 1; Relative rest; 2; 24-48 h; 3; Aerobic activity; 4; Stepwise return."
+  },
+  "source": {
+   "guideline": "Consensus statement on concussion in sport: the 6th International Conference on Concussion in Sport, Amsterdam 2022",
+   "year": "2023",
+   "url": "https://bjsm.bmj.com/content/57/11/695",
+   "alt_url": "https://www.aafp.org/afp/2024/1000/practice-guidelines-concussion-in-sport",
+   "recommendation": "Amsterdam 2022 consensus (BJSM 2023): relative rest for up to 2 days, light activity within 24–48 hours, then stepwise symptom-limited return."
+  },
+  "verified": "Fetched: BJSM page doi 10.1136/bjsports-2023-106898: relative (not strict) rest for up to 2 days; light activity in the first 24–48 hours; stepwise return if symptoms increase no more than mildly and briefly."
+ },
+ {
+  "id": "npte-052",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Interventions",
+  "topic": "Vestibular hypofunction exercises",
+  "front": "Unilateral vestibular hypofunction with oscillopsia on head turns: which exercise is first-line?",
+  "bottom": "Gaze stabilization (VOR x1 viewing) exercises, with balance and gait training.",
+  "bullets": {
+   "clue": "Dizziness with head movement; positive head impulse test toward the weak side.",
+   "treat": "Head turns while fixing on a target, progressive speed and duration, daily.",
+   "trap": "Avoid prolonged vestibular suppressant drugs; they slow compensation."
+  },
+  "back": "Gaze stabilization (VOR x1 viewing) exercises, with balance and gait training. Key clue: Dizziness with head movement; positive head impulse test toward the weak side. PT move: Head turns while fixing on a target, progressive speed and duration, daily. Exam trap: Avoid prolonged vestibular suppressant drugs; they slow compensation.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-052.svg",
+   "alt": "Figure of Vestibular hypofunction exercises: VOR x1 viewing; Gaze stabilization; Balance training."
+  },
+  "source": {
+   "guideline": "APTA Neurology CPG: Vestibular Rehabilitation for Peripheral Vestibular Hypofunction (2021 update)",
+   "year": "2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8920012/",
+   "alt_url": null,
+   "recommendation": "Vestibular CPG: gaze stabilization and balance training are strongly recommended for hypofunction."
+  },
+  "verified": "Fetched: pmc.ncbi.nlm.nih.gov; key terms found on the cited page"
+ },
+ {
+  "id": "npte-053",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Parkinson disease staging and cueing",
+  "front": "Parkinson disease with bilateral signs and impaired postural reflexes: which Hoehn and Yahr stage?",
+  "bottom": "Stage 3: bilateral involvement with postural instability, still physically independent.",
+  "bullets": {
+   "clue": "Stage 1 unilateral; stage 2 bilateral without balance impairment.",
+   "treat": "Aerobic and resistance exercise, balance and gait training, and external cues for freezing.",
+   "trap": "Cueing (visual, auditory) helps freezing and gait; train with big amplitude and high effort."
+  },
+  "back": "Stage 3: bilateral involvement with postural instability, still physically independent. Key clue: Stage 1 unilateral; stage 2 bilateral without balance impairment. PT move: Aerobic and resistance exercise, balance and gait training, and external cues for freezing. Exam trap: Cueing (visual, auditory) helps freezing and gait; train with big amplitude and high effort.",
+  "word_count": 52,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-053.svg",
+   "alt": "Figure of Parkinson disease staging and cueing: Stage 3; Still independent; Postural instability."
+  },
+  "source": {
+   "guideline": "APTA CPG: Physical Therapist Management of Parkinson Disease",
+   "year": "2022",
+   "url": "https://academic.oup.com/ptj/article/102/4/pzab302/6502309",
+   "alt_url": null,
+   "recommendation": "Parkinson disease CPG: recommend aerobic, resistance, balance, gait and cueing interventions."
+  },
+  "verified": "Fetched: academic.oup.com; key terms found on the cited page"
+ },
+ {
+  "id": "npte-054",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Peripheral nerve injuries hand",
+  "front": "Wrist drop, claw hand, and ape hand: name the nerve for each.",
+  "bottom": "Radial: wrist drop. Ulnar: claw hand (4th–5th digits). Median: ape hand; benediction hand on attempted fist.",
+  "bullets": {
+   "clue": "Froment sign is positive in ulnar palsy; Tinel at the site.",
+   "treat": "Splint to prevent contracture while recovery occurs; strengthen the unaffected muscles.",
+   "trap": "Ape hand is thenar atrophy with thumb adduction; ulnar claw affects digits 4 and 5."
+  },
+  "back": "Radial: wrist drop. Ulnar: claw hand (4th–5th digits). Median: ape hand; benediction hand on attempted fist. Key clue: Froment sign is positive in ulnar palsy; Tinel at the site. PT move: Splint to prevent contracture while recovery occurs; strengthen the unaffected muscles. Exam trap: Ape hand is thenar atrophy with thumb adduction; ulnar claw affects digits 4 and 5.",
+  "word_count": 59,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-054.svg",
+   "alt": "Figure of Peripheral nerve injuries hand: R; Radial wrist drop; U; Ulnar claw hand; M; Median ape hand."
+  },
+  "source": {
+   "guideline": "Examination of the Peripheral Nerves of the Hand and Upper Limb (OrthoFracs)",
+   "year": "",
+   "url": "https://www.orthofracs.com/clinical/examinations/peripheral-nerves-upper-limb/",
+   "alt_url": null,
+   "recommendation": "Radial, ulnar and median nerve injuries have characteristic hand deformities."
+  },
+  "verified": "Fetched: orthofracs.com: wrist drop, claw, Froment, ape hand, benediction found"
+ },
+ {
+  "id": "npte-055",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Brachial plexus injuries",
+  "front": "Newborn with the arm adducted and internally rotated, wrist flexed: which injury?",
+  "bottom": "Erb palsy (C5–6): waiter's tip posture. Klumpke (C8–T1): claw hand.",
+  "bullets": {
+   "clue": "Erb: no shoulder abduction, elbow flexion. Klumpke: weak hand grip with Horner sign.",
+   "treat": "Positioning, gentle ROM to prevent contracture and early referral if no recovery by 3 months.",
+   "trap": "Do not wait for recovery before starting ROM."
+  },
+  "back": "Erb palsy (C5–6): waiter's tip posture. Klumpke (C8–T1): claw hand. Key clue: Erb: no shoulder abduction, elbow flexion. Klumpke: weak hand grip with Horner sign. PT move: Positioning, gentle ROM to prevent contracture and early referral if no recovery by 3 months. Exam trap: Do not wait for recovery before starting ROM.",
+  "word_count": 52,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-055.svg",
+   "alt": "Figure of Brachial plexus injuries: Erb C5-6; Waiter tip; Klumpke C8-T1; Claw hand."
+  },
+  "source": {
+   "guideline": "The evaluation and management of neonatal brachial plexus palsy",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8711584/",
+   "alt_url": null,
+   "recommendation": "Neonatal brachial plexus injury patterns correspond to the roots involved."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-056",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Interventions",
+  "topic": "Constraint-induced movement therapy",
+  "front": "Stroke: which motor criteria make a patient a candidate for constraint-induced movement therapy?",
+  "bottom": "At least 20° wrist extension and 10° MCP/IP extension of all digits (EXCITE higher-functioning criteria).",
+  "bullets": {
+   "clue": "The less-affected hand is constrained for most waking hours, with intensive task practice.",
+   "treat": "Shaping and task-specific practice for the affected arm.",
+   "trap": "Poor cognition or safety concerns limit the use of restraint."
+  },
+  "back": "At least 20° wrist extension and 10° MCP/IP extension of all digits (EXCITE higher-functioning criteria). Key clue: The less-affected hand is constrained for most waking hours, with intensive task practice. PT move: Shaping and task-specific practice for the affected arm. Exam trap: Poor cognition or safety concerns limit the use of restraint.",
+  "word_count": 52,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-056.svg",
+   "alt": "Figure of Constraint-induced movement therapy: MCP extension; All digits; 20 wrist extension."
+  },
+  "source": {
+   "guideline": "Effect of Constraint-Induced Movement Therapy on Upper Extremity Function 3 to 9 Months After Stroke: The EXCITE Randomized Clinical Trial | Cerebrova",
+   "year": "",
+   "url": "https://jamanetwork.com/journals/jama/fullarticle/203876",
+   "alt_url": null,
+   "recommendation": "CIMT criteria: 20° wrist and 10° finger extension for stroke survivors."
+  },
+  "verified": "Fetched: JAMA 2006 EXCITE (independent read): 20° wrist and 10° MCP/IP criteria found"
+ },
+ {
+  "id": "npte-057",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Modified Ashworth Scale",
+  "front": "What does Modified Ashworth Scale score 1+ mean?",
+  "bottom": "Slight catch, followed by minimal resistance through less than half the ROM.",
+  "bullets": {
+   "clue": "Scored 0, 1, 1+, 2, 3, 4; grade 4 is rigid in flexion or extension.",
+   "treat": "Use to document spasticity before and after intervention.",
+   "trap": "MAS measures resistance to passive stretch, not functional impairment."
+  },
+  "back": "Slight catch, followed by minimal resistance through less than half the ROM. Key clue: Scored 0, 1, 1+, 2, 3, 4; grade 4 is rigid in flexion or extension. PT move: Use to document spasticity before and after intervention. Exam trap: MAS measures resistance to passive stretch, not functional impairment.",
+  "word_count": 50,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-057.svg",
+   "alt": "Figure of Modified Ashworth Scale: Slight catch; Less than half ROM; Minimal resistance."
+  },
+  "source": {
+   "guideline": "Modified Ashworth Scale (MAS) for Multiple Sclerosis (MS) | APTA",
+   "year": "2009",
+   "url": "https://www.apta.org/patient-care/evidence-based-practice-resources/test-measures/modified-ashworth-scale-mas-for-multiple-sclerosis-ms",
+   "alt_url": null,
+   "recommendation": "MAS grades range 0 to 4 with a 1+ step."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-058",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Guillain-Barre syndrome",
+  "front": "Ascending weakness and absent reflexes after a viral illness: what is the diagnosis and PT precaution?",
+  "bottom": "GBS: ascending weakness, absent reflexes. Monitor vitals, FVC and autonomic signs; avoid overfatigue.",
+  "bullets": {
+   "clue": "Monitor vital signs and respiratory and autonomic function.",
+   "treat": "Position, gentle ROM, avoid overfatigue; progress as strength returns.",
+   "trap": "Overwork can worsen weakness during recovery; pace activity."
+  },
+  "back": "GBS: ascending weakness, absent reflexes. Monitor vitals, FVC and autonomic signs; avoid overfatigue. Key clue: Monitor vital signs and respiratory and autonomic function. PT move: Position, gentle ROM, avoid overfatigue; progress as strength returns. Exam trap: Overwork can worsen weakness during recovery; pace activity.",
+  "word_count": 44,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-058.svg",
+   "alt": "Figure of Guillain-Barre syndrome: Ascending weakness; Avoid overfatigue; Absent reflexes."
+  },
+  "source": {
+   "guideline": "European Academy of Neurology/Peripheral Nerve Society Guideline on diagnosis and treatment of <fc>Guillain–Barré</fc> syndrome - Doorn - 2023 - Europ",
+   "year": "2023",
+   "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/ene.16073",
+   "alt_url": null,
+   "recommendation": "GBS is an acute demyelinating neuropathy; exercise must avoid overfatigue."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-059",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Multiple sclerosis",
+  "front": "MS patient has transient worsening of weakness after a hot shower. What is this and what is the plan?",
+  "bottom": "Uhthoff phenomenon: heat-related temporary worsening; cool down and rest.",
+  "bullets": {
+   "clue": "Fatigue, heat sensitivity, spasticity and ataxia are common.",
+   "treat": "Exercise in cool environments, pace activity, include aerobic and strength training.",
+   "trap": "Do not push through fatigue or schedule sessions in heated pools."
+  },
+  "back": "Uhthoff phenomenon: heat-related temporary worsening; cool down and rest. Key clue: Fatigue, heat sensitivity, spasticity and ataxia are common. PT move: Exercise in cool environments, pace activity, include aerobic and strength training. Exam trap: Do not push through fatigue or schedule sessions in heated pools.",
+  "word_count": 45,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-059.svg",
+   "alt": "Figure of Multiple sclerosis: Uhthoff phenomenon; Temporary worsening; Heat-related."
+  },
+  "source": {
+   "guideline": "Multiple Sclerosis and Exercise",
+   "year": "2023",
+   "url": "https://www.neuropt.org/docs/default-source/degenerative-diseases-sig/ddsig-fact-sheets/ddsig-fact-sheet-updates-2022/ms-and-exercise_final_2023.pdf?sfvrsn=4f115b43_2",
+   "alt_url": null,
+   "recommendation": "Heat can temporarily worsen MS symptoms."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-060",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Orthostatic hypotension",
+  "front": "What drop in blood pressure upon standing defines orthostatic hypotension?",
+  "bottom": "SBP drop of 20 mmHg or more, or DBP of 10 mmHg or more, within 3 minutes of standing.",
+  "bullets": {
+   "clue": "Dizziness, pallor, syncope on sitting or standing.",
+   "treat": "Progress positions slowly, use compression, abdominal binder and ankle pumps.",
+   "trap": "Check vital signs lying, sitting and standing before assuming dizziness is from anxiety."
+  },
+  "back": "SBP drop of 20 mmHg or more, or DBP of 10 mmHg or more, within 3 minutes of standing. Key clue: Dizziness, pallor, syncope on sitting or standing. PT move: Progress positions slowly, use compression, abdominal binder and ankle pumps. Exam trap: Check vital signs lying, sitting and standing before assuming dizziness is from anxiety.",
+  "word_count": 55,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-060.svg",
+   "alt": "Figure of Orthostatic hypotension: 20; SBP drop, mmHg; DBP drop of 10; Within 3 minutes."
+  },
+  "source": {
+   "guideline": "Orthostatic hypotension - Symptoms, diagnosis and treatment | BMJ Best Practice US",
+   "year": "2026",
+   "url": "https://bestpractice.bmj.com/topics/en-us/972",
+   "alt_url": null,
+   "recommendation": "Orthostatic hypotension: a 20 mmHg systolic or 10 mmHg diastolic fall within 3 minutes of standing."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-061",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Karvonen heart rate",
+  "front": "How do you calculate a target heart rate with the Karvonen method?",
+  "bottom": "THR = (HRmax − HRrest) × intensity + HRrest; HRmax is estimated by 220 − age.",
+  "bullets": {
+   "clue": "Moderate is 40–59% of heart rate reserve; vigorous is 60–89% (ACSM).",
+   "treat": "Use RPE (6–20 scale: 12–13 moderate, 14–17 vigorous) when the HR response is blunted.",
+   "trap": "HRmax = 220 − age is only an estimate (SD about 10–12 bpm); beta-blockers blunt HR too."
+  },
+  "back": "THR = (HRmax − HRrest) × intensity + HRrest; HRmax is estimated by 220 − age. Key clue: Moderate is 40–59% of heart rate reserve; vigorous is 60–89% (ACSM). PT move: Use RPE (6–20 scale: 12–13 moderate, 14–17 vigorous) when the HR response is blunted. Exam trap: HRmax = 220 − age is only an estimate (SD about 10–12 bpm); beta-blockers blunt HR too.",
+  "word_count": 64,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-061.svg",
+   "alt": "Figure of Karvonen heart rate: THR; HRmax and HRrest; Intensity; 220 and age."
+  },
+  "source": {
+   "guideline": "ACSM exercise intensity categories (Table 6, reproduced in Hypertens Res)",
+   "year": "2019",
+   "url": "https://www.nature.com/articles/s41440-019-0344-1/tables/6",
+   "alt_url": null,
+   "recommendation": "Heart rate reserve method uses HRmax and resting HR."
+  },
+  "verified": "Fetched: nature.com ACSM table: HRR moderate 40-<60%, vigorous 60-<90%, RPE 12-13 / 14-17 found; 220-age SD is textbook"
+ },
+ {
+  "id": "npte-062",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Arterial blood gas interpretation",
+  "front": "pH 7.30, PaCO2 55, HCO3 26: what is the acid-base state?",
+  "bottom": "Respiratory acidosis: low pH with high PaCO2.",
+  "bullets": {
+   "clue": "Normal: pH 7.35–7.45, PaCO2 35–45, HCO3 22–26 mEq/L.",
+   "treat": "Treat the cause per physician; mobilization and airway clearance may help.",
+   "trap": "Check compensation: a normal pH means fully compensated."
+  },
+  "back": "Respiratory acidosis: low pH with high PaCO2. Key clue: Normal: pH 7.35–7.45, PaCO2 35–45, HCO3 22–26 mEq/L. PT move: Treat the cause per physician; mobilization and airway clearance may help. Exam trap: Check compensation: a normal pH means fully compensated.",
+  "word_count": 40,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-062.svg",
+   "alt": "Figure of Arterial blood gas interpretation: pH; Low pH; CO2; High PaCO2; Dx; Respiratory acidosis."
+  },
+  "source": {
+   "guideline": "Fundamentals of Arterial Blood Gas Interpretation : Kidney360",
+   "year": "",
+   "url": "https://journals.lww.com/kidney360/fulltext/10.34067/kid.0008102021~fundamentals-of-arterial-blood-gas-interpretation",
+   "alt_url": null,
+   "recommendation": "ABG normal values and respiratory acidosis pattern."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-063",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Interventions",
+  "topic": "Oxygen saturation during exercise",
+  "front": "A patient with COPD drops below 88% SpO2 with exertion. What do you do?",
+  "bottom": "Stop or pause, rest, use pursed-lip breathing and oxygen per order; notify the team if SpO2 stays low.",
+  "bullets": {
+   "clue": "Stable COPD resting SpO2 is often 90–95%; 88–92% is the target when CO2 retention is a risk.",
+   "treat": "Use pulse oximetry, pursed-lip breathing and paced exertion; follow the order's SpO2 threshold.",
+   "trap": "Do not use SpO2 alone; correlate with dyspnea and symptoms."
+  },
+  "back": "Stop or pause, rest, use pursed-lip breathing and oxygen per order; notify the team if SpO2 stays low. Key clue: Stable COPD resting SpO2 is often 90–95%; 88–92% is the target when CO2 retention is a risk. PT move: Use pulse oximetry, pursed-lip breathing and paced exertion; follow the order's SpO2 threshold. Exam trap: Do not use SpO2 alone; correlate with dyspnea and symptoms.",
+  "word_count": 64,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-063.svg",
+   "alt": "Figure of Oxygen saturation during exercise: 1; Stop or pause; 2; Rest; 3; Pursed-lip breathing; 4; Oxygen per order."
+  },
+  "source": {
+   "guideline": "ESSA position statement: exercise for chronic obstructive pulmonary disease",
+   "year": "2020",
+   "url": "https://www.essa.org.au/Common/Uploaded%20files/Publications/position-statement-exercise-chronic-obstructive-pulmonary-disease.pdf",
+   "alt_url": null,
+   "recommendation": "GOLD: oxygen saturation target of 88 to 92% in exacerbations."
+  },
+  "verified": "Fetched: essa.org.au: 88% training concern and 80% testing stop threshold found; the stop threshold is convention, so follow the order"
+ },
+ {
+  "id": "npte-064",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Ankle-brachial index",
+  "front": "What do ABI values mean: normal, mild PAD, and critical limb ischemia?",
+  "bottom": "Normal 1.0–1.4; PAD ≤0.90 (mild 0.7–0.9, moderate 0.4–0.69, severe <0.4); above 1.4 is stiff vessels.",
+  "bullets": {
+   "clue": "ABI above 1.4 is noncompressible, common in diabetes; use toe-brachial index.",
+   "treat": "Supervised walking to moderate claudication pain, rest, repeat.",
+   "trap": "Compression is contraindicated in severe arterial disease (ABI < 0.5)."
+  },
+  "back": "Normal 1.0–1.4; PAD ≤0.90 (mild 0.7–0.9, moderate 0.4–0.69, severe <0.4); above 1.4 is stiff vessels. Key clue: ABI above 1.4 is noncompressible, common in diabetes; use toe-brachial index. PT move: Supervised walking to moderate claudication pain, rest, repeat. Exam trap: Compression is contraindicated in severe arterial disease (ABI < 0.5).",
+  "word_count": 50,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-064.svg",
+   "alt": "Figure of Ankle-brachial index: 1.0; Normal 1.0-1.4; 0.90; PAD at 0.90; 0.4; Severe; 1.4; Stiff vessels."
+  },
+  "source": {
+   "guideline": "StatPearls: Ankle Brachial Index",
+   "year": "2023",
+   "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK544226/",
+   "alt_url": null,
+   "recommendation": "ABI: below 0.9 indicates PAD; above 1.4 is a non-compressible vessel."
+  },
+  "verified": "Fetched: www.ncbi.nlm.nih.gov; key terms found on the cited page"
+ },
+ {
+  "id": "npte-065",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Interventions",
+  "topic": "Sternal precautions",
+  "front": "After median sternotomy, which restrictions are typical?",
+  "bottom": "No lifting over 5 to 10 pounds and no pushing or pulling with the arms for about 6 to 8 weeks.",
+  "bullets": {
+   "clue": "Splint the chest with a pillow when coughing; avoid reaching behind.",
+   "treat": "Walking program and supported breathing, per protocol or plan of care.",
+   "trap": "Limits vary: follow surgeon or institution protocol; newer protocols limit by pain and function."
+  },
+  "back": "No lifting over 5 to 10 pounds and no pushing or pulling with the arms for about 6 to 8 weeks. Key clue: Splint the chest with a pillow when coughing; avoid reaching behind. PT move: Walking program and supported breathing, per protocol or plan of care. Exam trap: Limits vary: follow surgeon or institution protocol; newer protocols limit by pain and function.",
+  "word_count": 63,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-065.svg",
+   "alt": "Figure of Sternal precautions: No pushing; No lifting; 6 to 8 weeks."
+  },
+  "source": {
+   "guideline": "Sternal Precautions: Is It Time for Change? Precautions versus Restrictions – A Review of Literature and Recommendations for Revision",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3056839/",
+   "alt_url": null,
+   "recommendation": "Sternal precautions protect healing bone after cardiac surgery."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-066",
+  "system": "Integumentary",
+  "blueprint_weight": "5%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Wound healing phases",
+  "front": "What are the wound healing phases and their times?",
+  "bottom": "Hemostasis: immediate. Inflammation to day 3–4; proliferation to about day 21; remodeling to 2 years.",
+  "bullets": {
+   "clue": "Granulation tissue and epithelialization occur in the proliferative phase.",
+   "treat": "Match treatment to phase: protect, support moist healing, then strengthen scar.",
+   "trap": "A wound that stalls in inflammation is often infected or ischemic."
+  },
+  "back": "Hemostasis: immediate. Inflammation to day 3–4; proliferation to about day 21; remodeling to 2 years. Key clue: Granulation tissue and epithelialization occur in the proliferative phase. PT move: Match treatment to phase: protect, support moist healing, then strengthen scar. Exam trap: A wound that stalls in inflammation is often infected or ischemic.",
+  "word_count": 52,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-066.svg",
+   "alt": "Figure of Wound healing phases: 1; Hemostasis; 2; Inflammation; 3; Proliferation; 4; Remodeling."
+  },
+  "source": {
+   "guideline": "Wound Healing Phases",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470443/",
+   "alt_url": null,
+   "recommendation": "Wound healing proceeds through predictable overlapping phases."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-067",
+  "system": "Integumentary",
+  "blueprint_weight": "5%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Ulcer types",
+  "front": "Medial malleolus ulcer with edema and hemosiderin staining: venous, arterial or neuropathic?",
+  "bottom": "Venous: shallow, irregular, medial malleolus; treat with compression.",
+  "bullets": {
+   "clue": "Arterial: toes, lateral malleolus, pale, painful. Neuropathic: plantar, painless.",
+   "treat": "Compression 30–40 mmHg for venous ulcers once arterial disease is excluded (ABI).",
+   "trap": "Do not use compression with severe arterial insufficiency."
+  },
+  "back": "Venous: shallow, irregular, medial malleolus; treat with compression. Key clue: Arterial: toes, lateral malleolus, pale, painful. Neuropathic: plantar, painless. PT move: Compression 30–40 mmHg for venous ulcers once arterial disease is excluded (ABI). Exam trap: Do not use compression with severe arterial insufficiency.",
+  "word_count": 43,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-067.svg",
+   "alt": "Figure of Ulcer types: Venous ulcer; Use compression; Medial malleolus."
+  },
+  "source": {
+   "guideline": "Venous, Arterial, and Neuropathic Leg Ulcers With Emphasis on the Geriatric Population",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10212749/",
+   "alt_url": null,
+   "recommendation": "Venous, arterial and neuropathic ulcers differ by location and appearance."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-068",
+  "system": "Therapeutic Modalities",
+  "blueprint_weight": "3%",
+  "task_area": "Nonsystem: Therapeutic Modalities",
+  "topic": "Therapeutic ultrasound",
+  "front": "Which frequency heats deeper tissue and which treats superficial tissue?",
+  "bottom": "1 MHz reaches 2–5 cm (deep); 3 MHz reaches 1–2 cm (superficial).",
+  "bullets": {
+   "clue": "Continuous mode heats; pulsed mode is non-thermal.",
+   "treat": "Keep the head moving; treat 2 to 3 times the effective radiating area.",
+   "trap": "Never use over malignancy, pregnant uterus, active DVT, eyes, heart or growth plates."
+  },
+  "back": "1 MHz reaches 2–5 cm (deep); 3 MHz reaches 1–2 cm (superficial). Key clue: Continuous mode heats; pulsed mode is non-thermal. PT move: Keep the head moving; treat 2 to 3 times the effective radiating area. Exam trap: Never use over malignancy, pregnant uterus, active DVT, eyes, heart or growth plates.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-068.svg",
+   "alt": "Figure of Therapeutic ultrasound: 3 MHz superficial; Reaches 1-2 cm; 1 MHz deep; Reaches 2-5 cm."
+  },
+  "source": {
+   "guideline": "StatPearls: Ultrasound Therapy",
+   "year": "2023",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK547717/",
+   "alt_url": null,
+   "recommendation": "Therapeutic ultrasound: 1 MHz for deeper tissue, 3 MHz for superficial."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-069",
+  "system": "Therapeutic Modalities",
+  "blueprint_weight": "3%",
+  "task_area": "Nonsystem: Therapeutic Modalities",
+  "topic": "TENS parameters",
+  "front": "Which TENS settings target acute pain via the gate control mechanism?",
+  "bottom": "High frequency (about 80–120 Hz), short pulse width, comfortable sensory-level intensity.",
+  "bullets": {
+   "clue": "Low-frequency TENS (2–4 Hz) targets endogenous opioids with visible muscle contraction.",
+   "treat": "Place electrodes around the painful area; avoid carotid sinus and broken skin.",
+   "trap": "TENS is contraindicated with a demand pacemaker and over the pregnant uterus."
+  },
+  "back": "High frequency (about 80–120 Hz), short pulse width, comfortable sensory-level intensity. Key clue: Low-frequency TENS (2–4 Hz) targets endogenous opioids with visible muscle contraction. PT move: Place electrodes around the painful area; avoid carotid sinus and broken skin. Exam trap: TENS is contraindicated with a demand pacemaker and over the pregnant uterus.",
+  "word_count": 52,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-069.svg",
+   "alt": "Figure of TENS parameters: High frequency; Short pulse width; Sensory level."
+  },
+  "source": {
+   "guideline": "StatPearls: Transcutaneous Electrical Nerve Stimulation",
+   "year": "2023",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK537188/",
+   "alt_url": null,
+   "recommendation": "TENS: conventional high-frequency stimulation for gate control; low-frequency for opioid effects."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-070",
+  "system": "Therapeutic Modalities",
+  "blueprint_weight": "3%",
+  "task_area": "Nonsystem: Therapeutic Modalities",
+  "topic": "Cryotherapy and heat",
+  "front": "Acute ankle sprain at 24 hours: heat or cold? Name two cold contraindications.",
+  "bottom": "Cold for acute injury; cold contraindications include cold urticaria, Raynaud and impaired sensation.",
+  "bullets": {
+   "clue": "Cold: 10 to 20 minutes; heat: 15 to 20 minutes with skin checks.",
+   "treat": "Heat for subacute or chronic stiffness once swelling and bleeding are controlled.",
+   "trap": "Do not apply heat over acute inflammation or impaired circulation."
+  },
+  "back": "Cold for acute injury; cold contraindications include cold urticaria, Raynaud and impaired sensation. Key clue: Cold: 10 to 20 minutes; heat: 15 to 20 minutes with skin checks. PT move: Heat for subacute or chronic stiffness once swelling and bleeding are controlled. Exam trap: Do not apply heat over acute inflammation or impaired circulation.",
+  "word_count": 54,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-070.svg",
+   "alt": "Figure of Cryotherapy and heat: Cold; Contraindications; Acute injury; Cold urticaria; Raynaud."
+  },
+  "source": {
+   "guideline": "Contraindications for superficial heat and therapeutic ultrasound: do sources agree?",
+   "year": "2004",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15179658/",
+   "alt_url": null,
+   "recommendation": "Superficial heat and ultrasound: contraindications and precautions differ among sources."
+  },
+  "verified": "Fetched: pubmed.ncbi.nlm.nih.gov; key terms found on the cited page"
+ },
+ {
+  "id": "npte-071",
+  "system": "Therapeutic Modalities",
+  "blueprint_weight": "3%",
+  "task_area": "Nonsystem: Therapeutic Modalities",
+  "topic": "Electrical stimulation polarity",
+  "front": "Iontophoresis of dexamethasone: which electrode is the active electrode?",
+  "bottom": "Negative (cathode), because dexamethasone phosphate is negatively charged.",
+  "bullets": {
+   "clue": "Like charges repel, so the active electrode matches the drug charge.",
+   "treat": "Use a low current density and check skin before and after.",
+   "trap": "Skin burns occur under the cathode with high current."
+  },
+  "back": "Negative (cathode), because dexamethasone phosphate is negatively charged. Key clue: Like charges repel, so the active electrode matches the drug charge. PT move: Use a low current density and check skin before and after. Exam trap: Skin burns occur under the cathode with high current.",
+  "word_count": 45,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-071.svg",
+   "alt": "Figure of Electrical stimulation polarity: Negative cathode; Dexamethasone; Negatively charged."
+  },
+  "source": {
+   "guideline": "In Vitro Optimization of Dexamethasone Phosphate Delivery by Iontophoresis",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2557054/",
+   "alt_url": null,
+   "recommendation": "Iontophoresis uses electrical repulsion of like charges."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-072",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Congenital muscular torticollis",
+  "front": "Infant with head tilted right and rotated left: what is the problem and the plan?",
+  "bottom": "Congenital muscular torticollis (right SCM tightness): early stretching and positioning.",
+  "bullets": {
+   "clue": "Head tilts toward the tight SCM and rotates away; check for hip dysplasia.",
+   "treat": "Start PT early; tummy time, stretching, positioning and family education.",
+   "trap": "Do not wait and see: later treatment takes longer."
+  },
+  "back": "Congenital muscular torticollis (right SCM tightness): early stretching and positioning. Key clue: Head tilts toward the tight SCM and rotates away; check for hip dysplasia. PT move: Start PT early; tummy time, stretching, positioning and family education. Exam trap: Do not wait and see: later treatment takes longer.",
+  "word_count": 48,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-072.svg",
+   "alt": "Figure of Congenital muscular torticollis: Right SCM tightness; Early stretching; Positioning."
+  },
+  "source": {
+   "guideline": "APTA Pediatrics CPG: PT Management of Congenital Muscular Torticollis",
+   "year": "2018",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8568067/",
+   "alt_url": null,
+   "recommendation": "Torticollis CPG: early PT intervention, parent education and referral if not improving."
+  },
+  "verified": "Fetched: pmc.ncbi.nlm.nih.gov; key terms found on the cited page"
+ },
+ {
+  "id": "npte-073",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Developmental hip dysplasia",
+  "front": "Newborn with a clunk on adduction and posterior hip pressure: which tests and what is next?",
+  "bottom": "Barlow dislocates a reduced hip; Ortolani reduces a dislocated hip; refer for ultrasound.",
+  "bullets": {
+   "clue": "Asymmetric thigh skin folds, limited abduction, and a short limb (Galeazzi).",
+   "treat": "Orthopedics decides on a Pavlik harness (infants under 6 months).",
+   "trap": "Do not force abduction or swaddle with legs straight."
+  },
+  "back": "Barlow dislocates a reduced hip; Ortolani reduces a dislocated hip; refer for ultrasound. Key clue: Asymmetric thigh skin folds, limited abduction, and a short limb (Galeazzi). PT move: Orthopedics decides on a Pavlik harness (infants under 6 months). Exam trap: Do not force abduction or swaddle with legs straight.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-073.svg",
+   "alt": "Figure of Developmental hip dysplasia: Barlow; Ortolani; Dislocates hip; Reduces hip."
+  },
+  "source": {
+   "guideline": "Evaluation and Referral for Developmental Dysplasia of the Hip in Infants | Pediatrics | American Academy of Pediatrics",
+   "year": "2016",
+   "url": "https://publications.aap.org/pediatrics/article/138/6/e20163107/52541",
+   "alt_url": null,
+   "recommendation": "Ortolani and Barlow tests screen for DDH."
+  },
+  "verified": "Fetched: publications.aap.org (2016): Ortolani, Barlow definitions found"
+ },
+ {
+  "id": "npte-074",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Gross motor milestones",
+  "front": "By what ages does a typical child sit without support, pull to stand and walk?",
+  "bottom": "Textbook: sits ~6–8 mo, pulls to stand ~9–10, walks alone ~12. CDC 2022 checkpoints run later.",
+  "bullets": {
+   "clue": "CDC 2022: 75% of children sit at 9 mo, pull to stand at 12, walk by 18 mo.",
+   "treat": "Refer if not walking by 18 months or if skills are lost.",
+   "trap": "State the norm set: textbook ages are typical; CDC 2022 checkpoints are 75th percentile."
+  },
+  "back": "Textbook: sits ~6–8 mo, pulls to stand ~9–10, walks alone ~12. CDC 2022 checkpoints run later. Key clue: CDC 2022: 75% of children sit at 9 mo, pull to stand at 12, walk by 18 mo. PT move: Refer if not walking by 18 months or if skills are lost. Exam trap: State the norm set: textbook ages are typical; CDC 2022 checkpoints are 75th percentile.",
+  "word_count": 66,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-074.svg",
+   "alt": "Figure of Gross motor milestones: Sits; 6-8 mo; Pulls to stand; ~9-10 mo; Walks alone; ~12 mo; Textbook."
+  },
+  "source": {
+   "guideline": "CDC Developmental Milestones (AAP/CDC evidence-informed update)",
+   "year": "2022",
+   "url": "https://www.cdc.gov/ncbddd/actearly/milestones/",
+   "alt_url": null,
+   "recommendation": "CDC milestones: checkpoints at 9, 12, 15 and 18 months for gross motor skills."
+  },
+  "verified": "Textbook: typical motor ages (Denver/standard texts) vs CDC 2022 checkpoints; norm sets labeled on the card"
+ },
+ {
+  "id": "npte-075",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Primitive reflexes",
+  "front": "When do the Moro, ATNR and palmar grasp reflexes integrate, and when do protective reactions appear?",
+  "bottom": "Moro, ATNR and palmar grasp integrate by about 4 to 6 months; parachute reactions appear about 6 to 9 months.",
+  "bullets": {
+   "clue": "Persistent reflexes past their window suggest upper motor neuron involvement.",
+   "treat": "Reflex integration supports rolling and reaching, so position to inhibit them.",
+   "trap": "Parachute reactions persist for life; do not call them primitive."
+  },
+  "back": "Moro, ATNR and palmar grasp integrate by about 4 to 6 months; parachute reactions appear about 6 to 9 months. Key clue: Persistent reflexes past their window suggest upper motor neuron involvement. PT move: Reflex integration supports rolling and reaching, so position to inhibit them. Exam trap: Parachute reactions persist for life; do not call them primitive.",
+  "word_count": 57,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-075.svg",
+   "alt": "Figure of Primitive reflexes: Moro; Moro integrate; ATNR; ATNR integrate; Grasp; Palmar grasp; P; Parachute reactions."
+  },
+  "source": {
+   "guideline": "StatPearls: Primitive Reflexes",
+   "year": "2024",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK554606/",
+   "alt_url": null,
+   "recommendation": "Primitive reflexes emerge in infancy and integrate as the nervous system matures."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ }
+]

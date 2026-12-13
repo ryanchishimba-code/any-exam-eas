@@ -1,0 +1,727 @@
+[
+ {
+  "id": "npte-176",
+  "system": "Research & Evidence-Based Practice",
+  "blueprint_weight": "2%",
+  "task_area": "Nonsystem: Research & Evidence-Based Practice",
+  "topic": "Reliability and responsiveness",
+  "front": "How do you interpret ICC values, and how do MDC and MCID differ?",
+  "bottom": "ICC under 0.5 poor, 0.5–0.75 moderate, 0.75–0.9 good, over 0.9 excellent; MDC is error-based.",
+  "bullets": {
+   "clue": "MDC is the smallest change beyond measurement error.",
+   "treat": "Use MDC to decide if change is real; use MCID to decide if it matters.",
+   "trap": "A change can exceed MDC and still be below MCID."
+  },
+  "back": "ICC under 0.5 poor, 0.5–0.75 moderate, 0.75–0.9 good, over 0.9 excellent; MDC is error-based. Key clue: MDC is the smallest change beyond measurement error. PT move: Use MDC to decide if change is real; use MCID to decide if it matters. Exam trap: A change can exceed MDC and still be below MCID.",
+  "word_count": 53,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-176.svg",
+   "alt": "Figure of Reliability and responsiveness: Poor; ICC under 0.5; Mod; Moderate; Good; 0.75 to 0.9; Exc; Excellent."
+  },
+  "source": {
+   "guideline": "Koo & Li: Guideline for Selecting and Reporting Intraclass Correlation Coefficients",
+   "year": "2016",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4913118/",
+   "alt_url": null,
+   "recommendation": "Koo & Li: ICC below 0.5 poor, 0.5 to 0.75 moderate, 0.75 to 0.9 good, above 0.9 excellent."
+  },
+  "verified": "Fetched: pmc.ncbi.nlm.nih.gov; key terms found on the cited page"
+ },
+ {
+  "id": "npte-177",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Interventions",
+  "topic": "Osteoarthritis exercise",
+  "front": "Hip or knee osteoarthritis: what is the core PT intervention?",
+  "bottom": "Exercise (strengthening, aerobic, ROM) with education and weight management.",
+  "bullets": {
+   "clue": "Morning stiffness under 30 minutes; pain with activity relieved by rest.",
+   "treat": "Add manual therapy, walking aids and weight loss per protocol or plan of care.",
+   "trap": "Joint pain with exercise is not harm; progress load gradually."
+  },
+  "back": "Exercise (strengthening, aerobic, ROM) with education and weight management. Key clue: Morning stiffness under 30 minutes; pain with activity relieved by rest. PT move: Add manual therapy, walking aids and weight loss per protocol or plan of care. Exam trap: Joint pain with exercise is not harm; progress load gradually.",
+  "word_count": 50,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-177.svg",
+   "alt": "Figure of Osteoarthritis exercise: Weight management; Strengthening; Aerobic exercise."
+  },
+  "source": {
+   "guideline": "2026 Update of the American College of Rheumatology Recommendations for the Management of Osteoarthritis of the Knee, Hip, and Hand",
+   "year": "2026",
+   "url": "https://assets.contentstack.io/v3/assets/bltee37abb6b278ab2c/bltb3d12c34020da842/oa-guideline-summary-2026.pdf",
+   "alt_url": "https://www.the-rheumatologist.org/article/beyond-drugs-acr-af-guideline-update-for-hand-knee-hip-oa-emphasizes-exercise/?singlepage=1",
+   "recommendation": "ACR 2026: exercise is strongly recommended for knee and hip osteoarthritis, and weight loss is strongly recommended when overweight or obese."
+  },
+  "verified": "Fetched: ACR 2026 osteoarthritis summary strongly recommends exercise for knee and hip OA, strongly recommends weight loss when overweight or obese, and says clinicians should refer to physical therapy."
+ },
+ {
+  "id": "npte-178",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Rheumatoid arthritis",
+  "front": "Symmetric MCP and PIP swelling with morning stiffness over an hour: which arthritis and which joint rules?",
+  "bottom": "Rheumatoid arthritis: joint protection, energy conservation and gentle ROM; avoid vigorous exercise in flares.",
+  "bullets": {
+   "clue": "DIP joints are spared; OA affects DIP and PIP with Heberden and Bouchard nodes.",
+   "treat": "Use pain-free ROM, splints, and strengthening between flares.",
+   "trap": "Do not stretch or load inflamed joints during a flare."
+  },
+  "back": "Rheumatoid arthritis: joint protection, energy conservation and gentle ROM; avoid vigorous exercise in flares. Key clue: DIP joints are spared; OA affects DIP and PIP with Heberden and Bouchard nodes. PT move: Use pain-free ROM, splints, and strengthening between flares. Exam trap: Do not stretch or load inflamed joints during a flare.",
+  "word_count": 52,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-178.svg",
+   "alt": "Figure of Rheumatoid arthritis: Energy conservation; Gentle ROM; Joint protection."
+  },
+  "source": {
+   "guideline": "2022 American College of Rheumatology (ACR) Guideline for Exercise, Rehabilitation, Diet, and Additional Integrative Interventions for Rheumatoid Arth",
+   "year": "2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10947582/",
+   "alt_url": null,
+   "recommendation": "RA presents with symmetric small-joint inflammation and prolonged morning stiffness."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-179",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Compartment syndrome",
+  "front": "Severe pain out of proportion after a tibial fracture with tense swelling: what is the diagnosis and action?",
+  "bottom": "Compartment syndrome: surgical emergency; stop activity and call for help.",
+  "bullets": {
+   "clue": "Pain on passive stretch, pallor, paresthesia, paralysis, pulselessness (late).",
+   "treat": "Do not elevate above heart or apply ice; notify the physician immediately.",
+   "trap": "Pulselessness is a late sign; do not wait for it."
+  },
+  "back": "Compartment syndrome: surgical emergency; stop activity and call for help. Key clue: Pain on passive stretch, pallor, paresthesia, paralysis, pulselessness (late). PT move: Do not elevate above heart or apply ice; notify the physician immediately. Exam trap: Pulselessness is a late sign; do not wait for it.",
+  "word_count": 47,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-179.svg",
+   "alt": "Figure of Compartment syndrome: Call for help; Stop activity."
+  },
+  "source": {
+   "guideline": "Acute Compartment Syndrome",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448124/",
+   "alt_url": null,
+   "recommendation": "Compartment syndrome is a surgical emergency."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-180",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Cervical myelopathy",
+  "front": "Clumsy hands, gait imbalance and hyperreflexia with neck pain: what do you suspect and what tests?",
+  "bottom": "Cervical spondylotic myelopathy: refer for MRI and surgical evaluation.",
+  "bullets": {
+   "clue": "Hoffmann sign, inverted supinator sign, clonus, Babinski and a wide-based gait.",
+   "treat": "Avoid cervical manipulation and aggressive traction; refer urgently.",
+   "trap": "Do not mistake it for carpal tunnel or peripheral neuropathy."
+  },
+  "back": "Cervical spondylotic myelopathy: refer for MRI and surgical evaluation. Key clue: Hoffmann sign, inverted supinator sign, clonus, Babinski and a wide-based gait. PT move: Avoid cervical manipulation and aggressive traction; refer urgently. Exam trap: Do not mistake it for carpal tunnel or peripheral neuropathy.",
+  "word_count": 44,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-180.svg",
+   "alt": "Figure of Cervical myelopathy: Refer for MRI."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Neck Pain",
+   "year": "2017",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2017.0302",
+   "alt_url": null,
+   "recommendation": "Neck pain CPG: screen for myelopathy and refer when upper motor neuron signs are present."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-181",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Spondylolysis in athletes",
+  "front": "Adolescent gymnast with low back pain on extension and single-leg hyperextension: diagnosis and plan?",
+  "bottom": "Spondylolysis (pars fracture): relative rest, avoid extension, then core stabilization.",
+  "bullets": {
+   "clue": "The stork test reproduces pain; a Scotty dog collar appears on oblique X-ray.",
+   "treat": "Brace or activity modification, then neutral-spine core stabilization and gradual return.",
+   "trap": "Do not ignore persistent extension-based pain in a young athlete."
+  },
+  "back": "Spondylolysis (pars fracture): relative rest, avoid extension, then core stabilization. Key clue: The stork test reproduces pain; a Scotty dog collar appears on oblique X-ray. PT move: Brace or activity modification, then neutral-spine core stabilization and gradual return. Exam trap: Do not ignore persistent extension-based pain in a young athlete.",
+  "word_count": 50,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-181.svg",
+   "alt": "Figure of Spondylolysis in athletes: Pars fracture; Avoid extension; Core stabilization."
+  },
+  "source": {
+   "guideline": "REHABILITATION CONSIDERATIONS FOR SPONDYLOLYSIS IN THE YOUTH ATHLETE",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7134351/",
+   "alt_url": null,
+   "recommendation": "Spondylolysis causes extension-based pain in young athletes."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-182",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Interventions",
+  "topic": "Centralization and directional preference",
+  "front": "Back pain with leg symptoms that move closer to the spine with repeated extension: what is this and what next?",
+  "bottom": "Centralization with directional preference: continue the movement that centralizes.",
+  "bullets": {
+   "clue": "Peripheralization means symptoms spread away from the spine: stop that movement.",
+   "treat": "Use repeated movements, exercise and education per protocol or plan of care.",
+   "trap": "Do not force the motion that peripheralizes symptoms."
+  },
+  "back": "Centralization with directional preference: continue the movement that centralizes. Key clue: Peripheralization means symptoms spread away from the spine: stop that movement. PT move: Use repeated movements, exercise and education per protocol or plan of care. Exam trap: Do not force the motion that peripheralizes symptoms.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-182.svg",
+   "alt": "Figure of Centralization and directional preference: Centralization; Directional; Preference; Continue movement."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Interventions for Acute and Chronic Low Back Pain",
+   "year": "2021",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2021.0304",
+   "alt_url": null,
+   "recommendation": "LBP CPG: movement-based classification and directional preference guide exercise selection."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-183",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Myositis ossificans",
+  "front": "Quadriceps contusion that becomes hard, painful and swollen weeks later: what is the complication and what must you avoid?",
+  "bottom": "Myositis ossificans (heterotopic bone): avoid deep massage, heat and aggressive stretching early.",
+  "bullets": {
+   "clue": "Painful palpable mass with loss of ROM after a contusion.",
+   "treat": "Protect, ice and gentle pain-free ROM; refer if suspicious.",
+   "trap": "Do not apply deep heat or vigorous massage over a fresh contusion."
+  },
+  "back": "Myositis ossificans (heterotopic bone): avoid deep massage, heat and aggressive stretching early. Key clue: Painful palpable mass with loss of ROM after a contusion. PT move: Protect, ice and gentle pain-free ROM; refer if suspicious. Exam trap: Do not apply deep heat or vigorous massage over a fresh contusion.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-183.svg",
+   "alt": "Figure of Myositis ossificans: Heterotopic bone; No early heat; No deep massage."
+  },
+  "source": {
+   "guideline": "Myositis Ossificans: Physiotherapy Assessment & Management (Arcane Physio)",
+   "year": "",
+   "url": "https://arcanephysio.com/conditions/myositis-ossificans-traumatic-myositis-ossificans/",
+   "alt_url": null,
+   "recommendation": "Myositis ossificans follows deep contusion."
+  },
+  "verified": "Fetched: arcanephysio.com: avoid massage, passive stretching and heat in the acute phase found"
+ },
+ {
+  "id": "npte-184",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Syndesmotic sprain",
+  "front": "Ankle pain above the joint after external rotation with a positive squeeze test: which injury?",
+  "bottom": "High ankle (syndesmotic) sprain: slower recovery and often needs protection.",
+  "bullets": {
+   "clue": "Squeeze test and external rotation (Kleiger) test are positive.",
+   "treat": "Protected weight bearing, then progressive exercise; refer if unstable.",
+   "trap": "Treating it like a lateral sprain risks chronic instability."
+  },
+  "back": "High ankle (syndesmotic) sprain: slower recovery and often needs protection. Key clue: Squeeze test and external rotation (Kleiger) test are positive. PT move: Protected weight bearing, then progressive exercise; refer if unstable. Exam trap: Treating it like a lateral sprain risks chronic instability.",
+  "word_count": 43,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-184.svg",
+   "alt": "Figure of Syndesmotic sprain: High ankle; Needs protection; Slower recovery."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Lateral Ankle Ligament Sprains",
+   "year": "2021",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2021.0302",
+   "alt_url": null,
+   "recommendation": "Ankle CPG: distinguish lateral ankle sprains from syndesmotic injuries and fractures."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-185",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Hip labral and FAI tests",
+  "front": "Groin pain with flexion, adduction and internal rotation: which test is positive and what condition?",
+  "bottom": "FADIR (impingement) test: femoroacetabular impingement or labral tear.",
+  "bullets": {
+   "clue": "FABER also provokes anterior or posterior hip pain.",
+   "treat": "Activity modification, hip and core strengthening, and avoiding deep flexion with rotation.",
+   "trap": "A positive test is not specific; combine with imaging and history."
+  },
+  "back": "FADIR (impingement) test: femoroacetabular impingement or labral tear. Key clue: FABER also provokes anterior or posterior hip pain. PT move: Activity modification, hip and core strengthening, and avoiding deep flexion with rotation. Exam trap: A positive test is not specific; combine with imaging and history.",
+  "word_count": 45,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-185.svg",
+   "alt": "Figure of Hip labral and FAI tests: Labral tear; FADIR test; Impingement."
+  },
+  "source": {
+   "guideline": "Diagnostic accuracy of clinical tests for cam or pincer morphology (systematic review)",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7213881/",
+   "alt_url": null,
+   "recommendation": "Hip pain CPG: use a cluster of findings; imaging helps classification."
+  },
+  "verified": "Fetched: pmc7213881: FADIR high sensitivity, low specificity found"
+ },
+ {
+  "id": "npte-186",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Thoracic outlet syndrome tests",
+  "front": "Arm numbness and cold hands overhead: which tests assess thoracic outlet syndrome?",
+  "bottom": "Roos (EAST), Adson and Wright tests; loss of radial pulse is positive for vascular compromise.",
+  "bullets": {
+   "clue": "Compression of the brachial plexus and subclavian vessels at the outlet.",
+   "treat": "Postural correction, stretching and strengthening; refer for vascular signs.",
+   "trap": "False positives are common; do not diagnose from a single test."
+  },
+  "back": "Roos (EAST), Adson and Wright tests; loss of radial pulse is positive for vascular compromise. Key clue: Compression of the brachial plexus and subclavian vessels at the outlet. PT move: Postural correction, stretching and strengthening; refer for vascular signs. Exam trap: False positives are common; do not diagnose from a single test.",
+  "word_count": 52,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-186.svg",
+   "alt": "Figure of Thoracic outlet syndrome tests: Roos; EAST; Adson; Wr; Wright; Pulse; Radial pulse."
+  },
+  "source": {
+   "guideline": "Thoracic outlet syndrome: a controversial clinical condition. Part 1: anatomy, and clinical examination/diagnosis",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3101069/",
+   "alt_url": null,
+   "recommendation": "Thoracic outlet tests include Roos, Adson and Wright."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-187",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Complex regional pain syndrome",
+  "front": "Severe burning pain, swelling, skin color change and stiffness weeks after a wrist fracture: diagnosis and PT approach?",
+  "bottom": "CRPS: early graded motor imagery, desensitization and active use.",
+  "bullets": {
+   "clue": "Budapest criteria: sensory, vasomotor, sudomotor and motor/trophic changes.",
+   "treat": "Graded exposure, mirror therapy and edema control, with physician co-management.",
+   "trap": "Avoid immobilization and painful forced ROM."
+  },
+  "back": "CRPS: early graded motor imagery, desensitization and active use. Key clue: Budapest criteria: sensory, vasomotor, sudomotor and motor/trophic changes. PT move: Graded exposure, mirror therapy and edema control, with physician co-management. Exam trap: Avoid immobilization and painful forced ROM.",
+  "word_count": 39,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-187.svg",
+   "alt": "Figure of Complex regional pain syndrome: 1; Graded motor imagery; 2; Desensitization; 3; Active use."
+  },
+  "source": {
+   "guideline": "Complex Regional Pain Syndrome: Practical Diagnostic and Treatment Guidelines, 5th Edition",
+   "year": "2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9186375/",
+   "alt_url": null,
+   "recommendation": "CRPS involves pain, vasomotor and trophic changes after injury."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-188",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Balance strategies",
+  "front": "Small perturbation, then moderate, then large: which balance strategy is used in order?",
+  "bottom": "Ankle strategy, then hip strategy, then stepping strategy.",
+  "bullets": {
+   "clue": "Ankle strategy: small, slow sway on a firm surface; hip strategy: larger or on narrow surfaces.",
+   "treat": "Train progressively harder postural challenges with safety.",
+   "trap": "Stepping strategy is the last defense against a fall."
+  },
+  "back": "Ankle strategy, then hip strategy, then stepping strategy. Key clue: Ankle strategy: small, slow sway on a firm surface; hip strategy: larger or on narrow surfaces. PT move: Train progressively harder postural challenges with safety. Exam trap: Stepping strategy is the last defense against a fall.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-188.svg",
+   "alt": "Figure of Balance strategies: 1; Ankle strategy; 2; Hip strategy; 3; Stepping strategy."
+  },
+  "source": {
+   "guideline": "Balance Recovery Prediction with Multiple Strategies for Standing Humans",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4790971/",
+   "alt_url": null,
+   "recommendation": "Balance strategies scale with perturbation size."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-189",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Interventions",
+  "topic": "Falls prevention exercise",
+  "front": "Which exercise program has strong evidence for reducing falls in older adults?",
+  "bottom": "Multicomponent exercise with balance and strength training, such as the Otago program.",
+  "bullets": {
+   "clue": "Balance training at least 3 hours per week offers the greatest benefit.",
+   "treat": "Prescribe progressive balance, strength and gait training and screen for medications.",
+   "trap": "Walking alone has not been shown to reduce falls."
+  },
+  "back": "Multicomponent exercise with balance and strength training, such as the Otago program. Key clue: Balance training at least 3 hours per week offers the greatest benefit. PT move: Prescribe progressive balance, strength and gait training and screen for medications. Exam trap: Walking alone has not been shown to reduce falls.",
+  "word_count": 50,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-189.svg",
+   "alt": "Figure of Falls prevention exercise: Balance training; Otago program; Strength training."
+  },
+  "source": {
+   "guideline": "World Guidelines for Falls Prevention and Management for Older Adults",
+   "year": "2022",
+   "url": "https://academic.oup.com/ageing/article/51/9/afac205/6730755",
+   "alt_url": null,
+   "recommendation": "World falls guidelines: balance and functional exercise training reduces falls."
+  },
+  "verified": "Fetched: academic.oup.com; key terms found on the cited page"
+ },
+ {
+  "id": "npte-190",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Lateral medullary syndrome",
+  "front": "Vertigo, hoarseness, ipsilateral facial pain and contralateral body temperature loss: which stroke?",
+  "bottom": "Lateral medullary (Wallenberg) syndrome: PICA or vertebral artery.",
+  "bullets": {
+   "clue": "Dysphagia, Horner syndrome and ataxia are common.",
+   "treat": "Swallow and aspiration precautions, balance and gait training.",
+   "trap": "Do not mistake this for a peripheral vestibular disorder."
+  },
+  "back": "Lateral medullary (Wallenberg) syndrome: PICA or vertebral artery. Key clue: Dysphagia, Horner syndrome and ataxia are common. PT move: Swallow and aspiration precautions, balance and gait training. Exam trap: Do not mistake this for a peripheral vestibular disorder.",
+  "word_count": 38,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-190.svg",
+   "alt": "Figure of Lateral medullary syndrome: Wallenberg; Lateral medullary; PICA."
+  },
+  "source": {
+   "guideline": "Ischemic posterior circulation stroke: review of anatomy and clinical presentations",
+   "year": "2013",
+   "url": "https://ncbi.nlm.nih.gov/pmc/articles/PMC3985033/",
+   "alt_url": null,
+   "recommendation": "Posterior circulation stroke review: lateral medullary syndrome is a characteristic brainstem stroke pattern."
+  },
+  "verified": "Fetched: ncbi.nlm.nih.gov; key terms found on the cited page"
+ },
+ {
+  "id": "npte-191",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Normal pressure hydrocephalus",
+  "front": "Older adult with magnetic gait, urinary incontinence and dementia: which diagnosis?",
+  "bottom": "Normal pressure hydrocephalus: shunt can improve gait and symptoms.",
+  "bullets": {
+   "clue": "Wet, wobbly and wacky: incontinence, gait disturbance, cognitive decline.",
+   "treat": "Refer to the physician; gait and balance training after treatment.",
+   "trap": "Do not assume Parkinson disease."
+  },
+  "back": "Normal pressure hydrocephalus: shunt can improve gait and symptoms. Key clue: Wet, wobbly and wacky: incontinence, gait disturbance, cognitive decline. PT move: Refer to the physician; gait and balance training after treatment. Exam trap: Do not assume Parkinson disease.",
+  "word_count": 39,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-191.svg",
+   "alt": "Figure of Normal pressure hydrocephalus: Improve gait; Normal pressure; Hydrocephalus; Shunt can improve."
+  },
+  "source": {
+   "guideline": "Idiopathic Normal Pressure Hydrocephalus",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK542247/",
+   "alt_url": null,
+   "recommendation": "NPH presents with gait, urinary and cognitive changes."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-192",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Interventions",
+  "topic": "Spasticity management",
+  "front": "Which measures reduce spasticity in the early rehabilitation setting?",
+  "bottom": "Positioning, sustained stretching, active movement, and medication such as baclofen.",
+  "bullets": {
+   "clue": "Avoid noxious stimuli: infection, tight clothes and pressure injuries can trigger spasticity.",
+   "treat": "Use serial casting, splinting and botulinum toxin when focal and prescribed.",
+   "trap": "Spasticity is not always bad; some patients use it for transfers."
+  },
+  "back": "Positioning, sustained stretching, active movement, and medication such as baclofen. Key clue: Avoid noxious stimuli: infection, tight clothes and pressure injuries can trigger spasticity. PT move: Use serial casting, splinting and botulinum toxin when focal and prescribed. Exam trap: Spasticity is not always bad; some patients use it for transfers.",
+  "word_count": 50,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-192.svg",
+   "alt": "Figure of Spasticity management: Positioning; Baclofen; Sustained stretching."
+  },
+  "source": {
+   "guideline": "The management of spasticity in adults",
+   "year": "2014",
+   "url": "https://www.bmj.com/bmj/section-pdf/762346?path=%2Fbmj%2F349%2F7970%2FClinical_Review.full.pdf",
+   "alt_url": null,
+   "recommendation": "Spasticity management combines stretching, positioning and medications."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-193",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Interventions",
+  "topic": "Very early stroke mobilization",
+  "front": "Acute stroke: is very early high-dose mobilization recommended?",
+  "bottom": "Avoid high-dose, very intense mobilization in the first 24 hours; use gradual progression at 24–48 hours.",
+  "bullets": {
+   "clue": "AVERT trial found worse outcomes with very early high-intensity mobilization.",
+   "treat": "Use gradual position changes and mobilization within 24–48 hours, guided by the team and vital signs.",
+   "trap": "High-dose very intense exertion under 24 hours is higher risk with severe impairment, intracerebral hemorrhage, or altered mental status."
+  },
+  "back": "Avoid high-dose, very intense mobilization in the first 24 hours; use gradual progression at 24–48 hours. Key clue: AVERT trial found worse outcomes with very early high-intensity mobilization. PT move: Use gradual position changes and mobilization within 24–48 hours, guided by the team and vital signs. Exam trap: High-dose very intense exertion under 24 hours is higher risk with severe impairment, intracerebral hemorrhage, or altered mental status.",
+  "word_count": 67,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-193.svg",
+   "alt": "Figure of Very early stroke mobilization: Avoid; Use; High-dose intense; First 24 hours; Gradual 24-48 h."
+  },
+  "source": {
+   "guideline": "2026 AHA/ASA Guideline for Adult Stroke Rehabilitation and Recovery: top take-home messages for physical therapists",
+   "year": "2026",
+   "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2026/Top-Take-Home-Messages-Stroke-Rehab-Physical-Therapists.pdf",
+   "alt_url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736%2815%2960690-0/fulltext",
+   "recommendation": "AHA/ASA 2026: use gradual mobilization at 24–48 hours and avoid high-dose very intense exertion in the first 24 hours."
+  },
+  "verified": "Fetched: AHA 2026 PT take-home, adapted from the adult stroke rehabilitation guideline: gradual progression of mobilization at 24–48 hours; avoid high-dose very intense exertion under 24 hours, especially with severe impairment, intracerebral hemorrhage, or altered mental status. The AVERT trial is not named in that take-home."
+ },
+ {
+  "id": "npte-194",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Spinal shock",
+  "front": "After acute SCI, there is flaccid paralysis with absent reflexes below the lesion: what is this and what ends it?",
+  "bottom": "Spinal shock: temporary loss of reflexes; return of reflexes (e.g., bulbocavernosus) marks its end.",
+  "bullets": {
+   "clue": "It can last days to weeks; prognosis is unclear until it resolves.",
+   "treat": "Maintain ROM and positioning; monitor BP and bradycardia.",
+   "trap": "Do not classify the injury as complete before spinal shock resolves."
+  },
+  "back": "Spinal shock: temporary loss of reflexes; return of reflexes (e.g., bulbocavernosus) marks its end. Key clue: It can last days to weeks; prognosis is unclear until it resolves. PT move: Maintain ROM and positioning; monitor BP and bradycardia. Exam trap: Do not classify the injury as complete before spinal shock resolves.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-194.svg",
+   "alt": "Figure of Spinal shock: Loss of reflexes; Reflexes return."
+  },
+  "source": {
+   "guideline": "Ditunno et al. Spinal shock revisited: a four-phase model, Spinal Cord",
+   "year": "2004",
+   "url": "https://doi.org/10.1038/sj.sc.3101603",
+   "alt_url": null,
+   "recommendation": "Spinal shock confounds early SCI classification."
+  },
+  "verified": "Fetched: nature.com table: four phases (areflexia 0-1 d, reflex return, hyperreflexia) found; bulbocavernosus return is textbook"
+ },
+ {
+  "id": "npte-195",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Borg RPE scale",
+  "front": "On the 6–20 Borg scale, which RPE range is moderate and what does 13 mean?",
+  "bottom": "12–13 moderate; 14–17 vigorous; 13 means somewhat hard.",
+  "bullets": {
+   "clue": "RPE × 10 roughly estimates HR in healthy young adults; not for beta-blocked patients.",
+   "treat": "Use RPE, with HR and BP, for patients on beta-blockers.",
+   "trap": "The 0–10 scale is different: do not mix scales."
+  },
+  "back": "12–13 moderate; 14–17 vigorous; 13 means somewhat hard. Key clue: RPE × 10 roughly estimates HR in healthy young adults; not for beta-blocked patients. PT move: Use RPE, with HR and BP, for patients on beta-blockers. Exam trap: The 0–10 scale is different: do not mix scales.",
+  "word_count": 47,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-195.svg",
+   "alt": "Figure of Borg RPE scale: 13; Somewhat hard; 12-13 moderate; 14-17 vigorous."
+  },
+  "source": {
+   "guideline": "ACSM exercise intensity categories (Table 6, reproduced in Hypertens Res)",
+   "year": "2019",
+   "url": "https://www.nature.com/articles/s41440-019-0344-1/tables/6",
+   "alt_url": null,
+   "recommendation": "The Borg RPE scale measures perceived exertion from 6 to 20."
+  },
+  "verified": "Fetched: nature.com ACSM table: RPE 12-13 moderate, 14-17 vigorous found; 'somewhat hard' = 13 is the Borg anchor (textbook)"
+ },
+ {
+  "id": "npte-196",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Blood pressure response to exercise",
+  "front": "What is the expected BP response to graded aerobic exercise, and which pattern is abnormal?",
+  "bottom": "SBP rises with workload; DBP stays about the same; a flat or falling SBP is abnormal.",
+  "bullets": {
+   "clue": "Stop for SBP over 250 or DBP over 115 mmHg during testing (ACSM/AHA).",
+   "treat": "Stop exercise with an SBP drop of 10 mmHg or more with increasing load.",
+   "trap": "Do not call a small DBP change abnormal; DBP normally changes by under 10 mmHg."
+  },
+  "back": "SBP rises with workload; DBP stays about the same; a flat or falling SBP is abnormal. Key clue: Stop for SBP over 250 or DBP over 115 mmHg during testing (ACSM/AHA). PT move: Stop exercise with an SBP drop of 10 mmHg or more with increasing load. Exam trap: Do not call a small DBP change abnormal; DBP normally changes by under 10 mmHg.",
+  "word_count": 64,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-196.svg",
+   "alt": "Figure of Blood pressure response to exercise: SBP; DBP; Workload rises; Stays about same."
+  },
+  "source": {
+   "guideline": "AHA Scientific Statement: Exercise Standards for Testing and Training",
+   "year": "2013",
+   "url": "https://www.ahajournals.org/doi/full/10.1161/CIR.0b013e31829b5b44",
+   "alt_url": null,
+   "recommendation": "AHA exercise standards: SBP normally increases with workload; falling SBP is a stop criterion."
+  },
+  "verified": "Textbook: ACSM/AHA stop rules (SBP >250, DBP >115, SBP fall ≥10) confirmed by search snippet only; AHA page timed out"
+ },
+ {
+  "id": "npte-197",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Interventions",
+  "topic": "Pulmonary rehabilitation",
+  "front": "Which elements make up pulmonary rehabilitation for chronic lung disease?",
+  "bottom": "Supervised exercise training, education and self-management, tailored to the patient.",
+  "bullets": {
+   "clue": "Benefits: less dyspnea, better exercise capacity and quality of life.",
+   "treat": "Combine endurance and resistance training with breathing strategies.",
+   "trap": "Do not wait for a hospitalization; refer when symptomatic and stable."
+  },
+  "back": "Supervised exercise training, education and self-management, tailored to the patient. Key clue: Benefits: less dyspnea, better exercise capacity and quality of life. PT move: Combine endurance and resistance training with breathing strategies. Exam trap: Do not wait for a hospitalization; refer when symptomatic and stable.",
+  "word_count": 45,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-197.svg",
+   "alt": "Figure of Pulmonary rehabilitation: Self-management; Exercise training; Education."
+  },
+  "source": {
+   "guideline": "GOLD Global Strategy for the Diagnosis, Management and Prevention of COPD",
+   "year": "2026",
+   "url": "https://goldcopd.org/2026-gold-report/",
+   "alt_url": null,
+   "recommendation": "GOLD: pulmonary rehabilitation improves dyspnea and exercise capacity in COPD."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-198",
+  "system": "Lymphatic",
+  "blueprint_weight": "3%",
+  "task_area": "Interventions",
+  "topic": "Lymphedema risk reduction",
+  "front": "After axillary node dissection, which advice reduces lymphedema risk?",
+  "bottom": "Skin care, avoid infection, arm-measurement screening, and supervised progressive exercise.",
+  "bullets": {
+   "clue": "Screen with symptoms plus objective arm measurements.",
+   "treat": "Teach skin hygiene and sunburn caution; treat infection urgently.",
+   "trap": "Supervised exercise does not incite lymphedema, and a blood pressure check may be done on the limb at risk."
+  },
+  "back": "Skin care, avoid infection, arm-measurement screening, and supervised progressive exercise. Key clue: Screen with symptoms plus objective arm measurements. PT move: Teach skin hygiene and sunburn caution; treat infection urgently. Exam trap: Supervised exercise does not incite lymphedema, and a blood pressure check may be done on the limb at risk.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-198.svg",
+   "alt": "Figure of Lymphedema risk reduction: Skin care; Progressive exercise; Avoid infection."
+  },
+  "source": {
+   "guideline": "NLN Position Paper: Evidence-Based Practices for Lymphedema Risk Reduction",
+   "year": "2026",
+   "url": "https://lymphnet.org/education/risk-reduction-practices/",
+   "alt_url": "https://lymphnet.org/wp-content/uploads/2026/04/Lymphedema_Risk_Reduction_Position_Paper_v03.2.pdf",
+   "recommendation": "NLN risk-reduction paper: skin hygiene, urgent treatment of infection, measurement screening, and supervised progressive exercise."
+  },
+  "verified": "Fetched: NLN risk-reduction position paper, March 2026. Skin hygiene, urgent treatment of infection, prospective measurement screening, and supervised progressive exercise that does not incite lymphedema. Blood pressure measurement on the limb at risk has not been associated with more swelling. The paper does not say to avoid constriction."
+ },
+ {
+  "id": "npte-199",
+  "system": "Lymphatic",
+  "blueprint_weight": "3%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Cellulitis in lymphedema",
+  "front": "A lymphedematous leg is suddenly red, hot and painful with fever. What do you do?",
+  "bottom": "Suspect cellulitis: stop compression and drainage, and refer for urgent antibiotics.",
+  "bullets": {
+   "clue": "Lymphedema is the most significant risk factor for recurrent cellulitis.",
+   "treat": "Resume decongestive therapy only after infection resolves.",
+   "trap": "Do not apply compression or massage to an infected limb."
+  },
+  "back": "Suspect cellulitis: stop compression and drainage, and refer for urgent antibiotics. Key clue: Lymphedema is the most significant risk factor for recurrent cellulitis. PT move: Resume decongestive therapy only after infection resolves. Exam trap: Do not apply compression or massage to an infected limb.",
+  "word_count": 44,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-199.svg",
+   "alt": "Figure of Cellulitis in lymphedema: Suspect cellulitis; Urgent antibiotics; Stop compression."
+  },
+  "source": {
+   "guideline": "NLN Position Paper: Lymphedema Diagnosis and Treatment, v9.25",
+   "year": "2025",
+   "url": "https://lymphnet.org/wp-content/uploads/2026/05/WITH_References_-_Lymph_Diagnosis_and_Treatmen.pdf",
+   "alt_url": "https://lymphnet.org/clinicians/position-papers/",
+   "recommendation": "NLN v9.25: acute infection contraindicates both manual lymph drainage and compression bandaging. Lymphedema is the most significant risk factor for recurrent cellulitis."
+  },
+  "verified": "Fetched: NLN v9.25. Acute infection is a contraindication to MLD and to compression bandaging. The most significant risk factor for recurrent erysipelas and cellulitis is lymphedema."
+ },
+ {
+  "id": "npte-200",
+  "system": "Lymphatic",
+  "blueprint_weight": "3%",
+  "task_area": "Interventions",
+  "topic": "Manual lymph drainage sequence",
+  "front": "In manual lymph drainage, which area is cleared first and in which direction do you work?",
+  "bottom": "Clear proximal/central areas first, then progress distally; strokes always move toward functioning nodes.",
+  "bullets": {
+   "clue": "Use light, slow, skin-stretch strokes; avoid deep pressure.",
+   "treat": "Reroute fluid to healthy lymph territories, then apply compression.",
+   "trap": "Do not start with the swollen distal limb; it will not drain."
+  },
+  "back": "Clear proximal/central areas first, then progress distally; strokes always move toward functioning nodes. Key clue: Use light, slow, skin-stretch strokes; avoid deep pressure. PT move: Reroute fluid to healthy lymph territories, then apply compression. Exam trap: Do not start with the swollen distal limb; it will not drain.",
+  "word_count": 48,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-200.svg",
+   "alt": "Figure of Manual lymph drainage sequence: 1; Clear proximal first; 2; Then go distal; 3; Toward the nodes."
+  },
+  "source": {
+   "guideline": "NLN Position Paper: Lymphedema Diagnosis and Treatment, v9.25",
+   "year": "2025",
+   "url": "https://lymphnet.org/wp-content/uploads/2026/05/WITH_References_-_Lymph_Diagnosis_and_Treatmen.pdf",
+   "alt_url": "https://lymphnet.org/clinicians/position-papers/",
+   "recommendation": "NLN v9.25: manual lymph drainage begins proximally and progresses distally, toward viable lymphatic pathways."
+  },
+  "verified": "Fetched: NLN v9.25. The treatment sequence begins proximally and progresses distally, promoting flow from areas of stasis into viable lymphatic pathways."
+ }
+]

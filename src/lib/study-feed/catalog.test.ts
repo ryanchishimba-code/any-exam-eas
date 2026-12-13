@@ -7,13 +7,16 @@ describe("study feed catalog", () => {
     vi.unstubAllEnvs();
   });
 
-  it("gives NCLEX, NAPLEX, and FNP their own feed paths", () => {
+  it("gives NCLEX, NAPLEX, FNP, and NPTE-PT their own feed paths", () => {
     expect(studyFeedForExam("nclex")?.label).toBe("NCLEX Feed");
     expect(studyFeedForExam("naplex")?.href).toBe("/study-tools/naplex/feed");
     expect(studyFeedForExam("aanp-fnp")?.label).toBe("FNP Feed");
     expect(studyFeedForExam("aanp-fnp")?.idPrefix).toBe("fnp");
+    expect(studyFeedForExam("npte-pt")?.label).toBe("NPTE-PT Feed");
+    expect(studyFeedForExam("npte-pt")?.href).toBe("/study-tools/npte-pt/feed");
+    expect(studyFeedForExam("npte-pt")?.idPrefix).toBe("npte");
+    expect(studyFeedApiBoard("npte-pt")?.contentDir).toBe("npte-feed");
     expect(studyFeedForExam("usmle")).toBeNull();
-    expect(studyFeedForExam("npte-pt")).toBeNull();
   });
 
   it("keeps the USMLE feed out of student links until the public flag is on", () => {
@@ -36,6 +39,7 @@ describe("study feed catalog", () => {
 
   it("recognizes a feed return URL", () => {
     expect(isStudyFeedPath("/study-tools/aanp-fnp/feed")).toBe(true);
+    expect(isStudyFeedPath("/study-tools/npte-pt/feed")).toBe(true);
     expect(isStudyFeedPath("/study-tools/nclex/feed?x=1")).toBe(true);
     expect(isStudyFeedPath("/dashboard")).toBe(false);
   });

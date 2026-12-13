@@ -1,0 +1,727 @@
+[
+ {
+  "id": "npte-026",
+  "system": "Professional Responsibilities",
+  "blueprint_weight": "3%",
+  "task_area": "Nonsystem: Professional Responsibilities",
+  "topic": "Supervision of PTA",
+  "front": "Which tasks cannot be delegated to a physical therapist assistant?",
+  "bottom": "Evaluation, diagnosis, prognosis, plan of care and discharge decisions stay with the PT.",
+  "bullets": {
+   "clue": "The PT must be available per state law and provide direction and supervision.",
+   "treat": "Delegate interventions the PTA is competent to perform, per protocol or plan of care.",
+   "trap": "Never delegate the interpretation of examination findings."
+  },
+  "back": "Evaluation, diagnosis, prognosis, plan of care and discharge decisions stay with the PT. Key clue: The PT must be available per state law and provide direction and supervision. PT move: Delegate interventions the PTA is competent to perform, per protocol or plan of care. Exam trap: Never delegate the interpretation of examination findings.",
+  "word_count": 53,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-026.svg",
+   "alt": "Figure of Supervision of PTA: With the PT; Decisions; Evaluation; Diagnosis; Prognosis; Plan of care; Discharge."
+  },
+  "source": {
+   "guideline": "APTA Direction and Supervision of the Physical Therapist Assistant",
+   "year": "2009",
+   "url": "https://www.apta.org/apta-and-you/leadership-and-governance/policies/direction-supervision-pta",
+   "alt_url": null,
+   "recommendation": "APTA policy: the physical therapist directs and supervises the PTA and retains responsibility for evaluation and plan of care."
+  },
+  "verified": "Fetched: www.apta.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-027",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Straight leg raise and slump",
+  "front": "Back and leg pain: what do a positive straight leg raise and slump test suggest, and what is the angle?",
+  "bottom": "Reproduced leg pain between roughly 30 and 70° suggests lumbar nerve root irritation (L4–S1).",
+  "bullets": {
+   "clue": "Crossed SLR (pain in the symptomatic leg when raising the well leg) is more specific.",
+   "treat": "Use directional preference or neural mobilization per protocol or plan of care.",
+   "trap": "Hamstring tightness gives back-of-thigh stretch only, not radiating leg pain."
+  },
+  "back": "Reproduced leg pain between roughly 30 and 70° suggests lumbar nerve root irritation (L4–S1). Key clue: Crossed SLR (pain in the symptomatic leg when raising the well leg) is more specific. PT move: Use directional preference or neural mobilization per protocol or plan of care. Exam trap: Hamstring tightness gives back-of-thigh stretch only, not radiating leg pain.",
+  "word_count": 57,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-027.svg",
+   "alt": "Figure of Straight leg raise and slump: Leg pain 30-70; L4-S1; Nerve root."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Interventions for Acute and Chronic Low Back Pain",
+   "year": "2021",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2021.0304",
+   "alt_url": null,
+   "recommendation": "LBP CPG: neurological exam and neural tension tests help classify radiating pain."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-028",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "SI joint provocation cluster",
+  "front": "Which cluster best identifies sacroiliac joint pain, and how many tests must be positive?",
+  "bottom": "Three or more positives of five provocation tests: distraction, thigh thrust, compression, sacral thrust, Gaenslen.",
+  "bullets": {
+   "clue": "Use when the lumbar exam finds no centralization; pain near the PSIS, below L5.",
+   "treat": "Treat with stabilization exercise, manual therapy and a belt if needed.",
+   "trap": "One positive test is not enough; the cluster is what counts."
+  },
+  "back": "Three or more positives of five provocation tests: distraction, thigh thrust, compression, sacral thrust, Gaenslen. Key clue: Use when the lumbar exam finds no centralization; pain near the PSIS, below L5. PT move: Treat with stabilization exercise, manual therapy and a belt if needed. Exam trap: One positive test is not enough; the cluster is what counts.",
+  "word_count": 57,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-028.svg",
+   "alt": "Figure of SI joint provocation cluster: 1; Distraction; 2; Thigh thrust; 3; Compression; 4; Sacral thrust; 5; Gaenslen."
+  },
+  "source": {
+   "guideline": "Diagnosis of sacroiliac joint pain: validity of individual provocation tests and composites of tests",
+   "year": "",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16038856/",
+   "alt_url": null,
+   "recommendation": "Laslett cluster: 3 of 5 positive provocation tests identify SI joint pain."
+  },
+  "verified": "Textbook: Laslett SI cluster (abstract page; thigh thrust not listed there)"
+ },
+ {
+  "id": "npte-029",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Meniscal tear tests",
+  "front": "Joint line tenderness, a locked knee and pain with squat: which special tests screen for a meniscal tear?",
+  "bottom": "McMurray and Thessaly; joint line tenderness and a mechanical block add weight.",
+  "bullets": {
+   "clue": "Twisting injury, catching, locking, effusion that appears over hours.",
+   "treat": "Meniscal repair or partial meniscectomy: protect per surgeon protocol; early ROM and weight bearing as allowed.",
+   "trap": "McMurray alone has modest accuracy; combine with history and exam."
+  },
+  "back": "McMurray and Thessaly; joint line tenderness and a mechanical block add weight. Key clue: Twisting injury, catching, locking, effusion that appears over hours. PT move: Meniscal repair or partial meniscectomy: protect per surgeon protocol; early ROM and weight bearing as allowed. Exam trap: McMurray alone has modest accuracy; combine with history and exam.",
+  "word_count": 53,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-029.svg",
+   "alt": "Figure of Meniscal tear tests: Joint line; McMurray; Thessaly; Mechanical block."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Meniscal and Articular Cartilage Lesions",
+   "year": "2018",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2018.0301",
+   "alt_url": null,
+   "recommendation": "Meniscal lesions CPG: diagnosis rests on history plus clinical exam clusters, including joint line tenderness and Thessaly."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-030",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Anterior shoulder instability tests",
+  "front": "Which test and which response suggest anterior shoulder instability: apprehension or relocation?",
+  "bottom": "Apprehension at 90° abduction and external rotation, relieved by a posterior-directed force (relocation).",
+  "bullets": {
+   "clue": "Relief of apprehension with the relocation test is the key sign.",
+   "treat": "Initial care: strengthen rotator cuff and scapular muscles; refer for recurrent dislocation.",
+   "trap": "Pain without apprehension suggests impingement, not instability."
+  },
+  "back": "Apprehension at 90° abduction and external rotation, relieved by a posterior-directed force (relocation). Key clue: Relief of apprehension with the relocation test is the key sign. PT move: Initial care: strengthen rotator cuff and scapular muscles; refer for recurrent dislocation. Exam trap: Pain without apprehension suggests impingement, not instability.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-030.svg",
+   "alt": "Figure of Anterior shoulder instability tests: 90 abduction; Apprehension; Relocation."
+  },
+  "source": {
+   "guideline": "Hegedus et al.: Physical examination tests of the shoulder, systematic review, Br J Sports Med",
+   "year": "2012",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22773322/",
+   "alt_url": null,
+   "recommendation": "Systematic review: apprehension and relocation tests have strong specificity for anterior instability."
+  },
+  "verified": "Fetched: pubmed.ncbi.nlm.nih.gov; key terms found on the cited page"
+ },
+ {
+  "id": "npte-031",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Capsular patterns",
+  "front": "What are the capsular patterns of the shoulder, hip and knee?",
+  "bottom": "Per Magee: shoulder ER > ABD > IR; hip IR > flexion > abduction; knee flexion > extension.",
+  "bullets": {
+   "clue": "A capsular pattern means a joint capsule problem, such as arthritis or capsulitis.",
+   "treat": "Treat with graded mobilization and stretching based on irritability.",
+   "trap": "Capsular-pattern validity is limited; a noncapsular pattern suggests ligament, loose body or muscle."
+  },
+  "back": "Per Magee: shoulder ER > ABD > IR; hip IR > flexion > abduction; knee flexion > extension. Key clue: A capsular pattern means a joint capsule problem, such as arthritis or capsulitis. PT move: Treat with graded mobilization and stretching based on irritability. Exam trap: Capsular-pattern validity is limited; a noncapsular pattern suggests ligament, loose body or muscle.",
+  "word_count": 59,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-031.svg",
+   "alt": "Figure of Capsular patterns: ER; Shoulder ER; ABD; Abduction; IR; Hip IR; Flx; Knee flexion; Ext; Extension."
+  },
+  "source": {
+   "guideline": "Validity of Cyriax's concept capsular pattern for the diagnosis of osteoarthritis of hip and/or knee",
+   "year": "",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9808397/",
+   "alt_url": null,
+   "recommendation": "Capsular patterns describe a proportional ROM loss in a characteristic order for each joint."
+  },
+  "verified": "Textbook: Magee capsular patterns (cited paper questions their validity); hip order varies by author"
+ },
+ {
+  "id": "npte-032",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Adhesive capsulitis",
+  "front": "Gradual shoulder pain, then stiffness with loss of external rotation: what is the likely diagnosis and treatment?",
+  "bottom": "Adhesive capsulitis: loss of external rotation first, in a capsular pattern.",
+  "bullets": {
+   "clue": "Stages: freezing (painful), frozen (stiff), thawing (recovery); more common with diabetes.",
+   "treat": "Mobilization and stretching with exercise; match intensity to irritability.",
+   "trap": "Aggressive stretching in the painful stage can flare symptoms."
+  },
+  "back": "Adhesive capsulitis: loss of external rotation first, in a capsular pattern. Key clue: Stages: freezing (painful), frozen (stiff), thawing (recovery); more common with diabetes. PT move: Mobilization and stretching with exercise; match intensity to irritability. Exam trap: Aggressive stretching in the painful stage can flare symptoms.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-032.svg",
+   "alt": "Figure of Adhesive capsulitis: Rotation first; External rotation; Capsular pattern."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Adhesive Capsulitis",
+   "year": "2013",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2013.0302",
+   "alt_url": null,
+   "recommendation": "Adhesive capsulitis CPG: stage-based mobilization and stretching improve motion and function."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-033",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Plantar fasciitis",
+  "front": "First-step heel pain that improves after a few steps: which test and which treatments?",
+  "bottom": "Plantar heel pain; windlass test positive. Manual therapy, stretching, taping and foot orthoses help.",
+  "bullets": {
+   "clue": "Pain at the medial calcaneal tubercle; worse after rest.",
+   "treat": "Calf and plantar fascia stretching, taping and foot orthoses; consider rigid night splints.",
+   "trap": "Heel spurs on X-ray do not equal the diagnosis."
+  },
+  "back": "Plantar heel pain; windlass test positive. Manual therapy, stretching, taping and foot orthoses help. Key clue: Pain at the medial calcaneal tubercle; worse after rest. PT move: Calf and plantar fascia stretching, taping and foot orthoses; consider rigid night splints. Exam trap: Heel spurs on X-ray do not equal the diagnosis.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-033.svg",
+   "alt": "Figure of Plantar fasciitis: Plantar heel pain; Orthoses help; Windlass positive."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Heel Pain, Plantar Fasciitis",
+   "year": "2023",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2023.0303",
+   "alt_url": null,
+   "recommendation": "Heel pain CPG: stretching, taping and orthoses for plantar heel pain; windlass test aids diagnosis."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-034",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Interventions",
+  "topic": "Achilles tendinopathy",
+  "front": "Midportion Achilles pain 4 cm above the calcaneus: what is the best exercise approach?",
+  "bottom": "Tendon-loading exercise, loads as high as tolerated, at least 3 times a week (progressive, such as eccentric or heavy slow resistance).",
+  "bullets": {
+   "clue": "Arc sign and Royal London Hospital test are for tendinopathy. Thompson calf squeeze tests rupture: sensitivity 0.96, specificity 0.93.",
+   "treat": "Load the tendon at least 3 times a week, as high as tolerated.",
+   "trap": "Complete rest is not indicated; continue activity within pain tolerance."
+  },
+  "back": "Tendon-loading exercise, loads as high as tolerated, at least 3 times a week (progressive, such as eccentric or heavy slow resistance). Key clue: Arc sign and Royal London Hospital test are for tendinopathy. Thompson calf squeeze tests rupture: sensitivity 0.96, specificity 0.93. PT move: Load the tendon at least 3 times a week, as high as tolerated. Exam trap: Complete rest is not indicated; continue activity within pain tolerance.",
+  "word_count": 69,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-034.svg",
+   "alt": "Figure of Achilles tendinopathy: Tendon loading; High as tolerated; 3 times a week."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Midportion Achilles Tendinopathy, 2024 revision",
+   "year": "2024",
+   "url": "https://www.orthopt.org/uploads/content_files/files/chimenti_et_al_2024_achilles_pain_stiffness_and_muscle_power_deficits_midportion_achilles_tendinopathy_revision_2024.pdf",
+   "alt_url": "https://pubmed.ncbi.nlm.nih.gov/9548122/",
+   "recommendation": "2024 CPG: tendon loading as high as tolerated, at least 3 times a week. Maffulli 1998: calf-squeeze (Thompson) sensitivity 0.96, specificity 0.93 for rupture."
+  },
+  "verified": "Fetched: 2024 Achilles CPG includes the arc sign and Royal London Hospital test for tendinopathy, and says complete rest is not indicated. PubMed 9548122: calf squeeze sensitivity 0.96 and specificity 0.93. ACFAS links that calf-squeeze test to Thompson and Simmonds."
+ },
+ {
+  "id": "npte-035",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Carpal tunnel tests",
+  "front": "Night paresthesias in the thumb, index and middle fingers: which tests and splint position?",
+  "bottom": "Phalen, Tinel and carpal compression (Durkan) tests; Katz hand diagram; neutral forearm-based night orthosis.",
+  "bullets": {
+   "clue": "Numbness of median distribution, sparing the thenar eminence skin (palmar cutaneous branch).",
+   "treat": "Neutral forearm-based night orthosis for mild to moderate CTS, plus nerve and tendon gliding and activity modification.",
+   "trap": "Thenar atrophy signals advanced compression; refer for surgical opinion."
+  },
+  "back": "Phalen, Tinel and carpal compression (Durkan) tests; Katz hand diagram; neutral forearm-based night orthosis. Key clue: Numbness of median distribution, sparing the thenar eminence skin (palmar cutaneous branch). PT move: Neutral forearm-based night orthosis for mild to moderate CTS, plus nerve and tendon gliding and activity modification. Exam trap: Thenar atrophy signals advanced compression; refer for surgical opinion.",
+  "word_count": 58,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-035.svg",
+   "alt": "Figure of Carpal tunnel tests: Night orthosis; Tinel; Durkan; Phalen; Katz diagram."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Hand Pain and Sensory Deficits, Carpal Tunnel Syndrome, 2026 revision",
+   "year": "2026",
+   "url": "https://www.orthopt.org/uploads/content_files/files/Hand_Pain_CTS_jospt.2026.0301_new.pdf",
+   "alt_url": "https://www.jospt.org/doi/10.2519/jospt.2019.0301",
+   "recommendation": "2026 CPG: use Phalen, Tinel, and carpal compression (Durkan) tests, the Katz hand diagram, and a forearm-based night orthosis near neutral for mild to moderate CTS."
+  },
+  "verified": "Fetched: JOSPT 2026 carpal tunnel CPG (doi 10.2519/jospt.2026.0301): Phalen, Tinel, Durkan, Katz hand diagram, and a forearm-based wrist orthosis near neutral worn at night."
+ },
+ {
+  "id": "npte-036",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Interventions",
+  "topic": "Lateral epicondylalgia",
+  "front": "Pain over the lateral epicondyle with gripping: what are the best-supported interventions?",
+  "bottom": "Exercise and manual therapy; avoid relying on corticosteroid injection alone.",
+  "bullets": {
+   "clue": "Cozen test or resisted wrist extension reproduces pain.",
+   "treat": "Progressive loading of wrist extensors with elbow manual therapy; counterforce brace for short-term relief.",
+   "trap": "Do not rely on injection or rest alone; load the wrist extensors progressively."
+  },
+  "back": "Exercise and manual therapy; avoid relying on corticosteroid injection alone. Key clue: Cozen test or resisted wrist extension reproduces pain. PT move: Progressive loading of wrist extensors with elbow manual therapy; counterforce brace for short-term relief. Exam trap: Do not rely on injection or rest alone; load the wrist extensors progressively.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-036.svg",
+   "alt": "Figure of Lateral epicondylalgia: Exercise; Not injection alone; Manual therapy."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Lateral Elbow Pain",
+   "year": "2022",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2022.0302",
+   "alt_url": null,
+   "recommendation": "Lateral elbow pain CPG: exercise, manual therapy and education; corticosteroid injection is not first-line."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-037",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Interventions",
+  "topic": "Patellofemoral pain",
+  "front": "Anterior knee pain with stairs and squatting: what combination is best supported?",
+  "bottom": "Combined hip and knee strengthening, with patellar taping or foot orthoses as adjuncts.",
+  "bullets": {
+   "clue": "Pain with squatting, stairs, prolonged sitting; patellar compression tenderness.",
+   "treat": "Exercise first; consider taping or orthoses and load management.",
+   "trap": "Do not skip the hip: knee-only exercise is a common wrong answer."
+  },
+  "back": "Combined hip and knee strengthening, with patellar taping or foot orthoses as adjuncts. Key clue: Pain with squatting, stairs, prolonged sitting; patellar compression tenderness. PT move: Exercise first; consider taping or orthoses and load management. Exam trap: Do not skip the hip: knee-only exercise is a common wrong answer.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-037.svg",
+   "alt": "Figure of Patellofemoral pain: Taping adjuncts; Hip strengthening; Knee strengthening."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Patellofemoral Pain",
+   "year": "2019",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2019.0302",
+   "alt_url": null,
+   "recommendation": "Patellofemoral pain CPG: combined hip and knee exercise plus taping or orthoses are recommended."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-038",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Interventions",
+  "topic": "Total knee arthroplasty rehab",
+  "front": "Post total knee arthroplasty: what PT priorities are recommended?",
+  "bottom": "Start early: mobilize day of or after surgery, with progressive strengthening and ROM work.",
+  "bullets": {
+   "clue": "Goals: full extension, flexion at least 90° by discharge to 2 weeks, independent walking.",
+   "treat": "Early mobilization, quadriceps strengthening, NMES for quad inhibition, and home exercise.",
+   "trap": "Do not delay weight bearing on a cemented implant without orders."
+  },
+  "back": "Start early: mobilize day of or after surgery, with progressive strengthening and ROM work. Key clue: Goals: full extension, flexion at least 90° by discharge to 2 weeks, independent walking. PT move: Early mobilization, quadriceps strengthening, NMES for quad inhibition, and home exercise. Exam trap: Do not delay weight bearing on a cemented implant without orders.",
+  "word_count": 56,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-038.svg",
+   "alt": "Figure of Total knee arthroplasty rehab: 1; Mobilize early; 2; Day of surgery; 3; Strengthening; 4; ROM work."
+  },
+  "source": {
+   "guideline": "APTA CPG: Physical Therapist Management of Total Knee Arthroplasty",
+   "year": "2020",
+   "url": "https://academic.oup.com/ptj/article/100/9/1603/5852777",
+   "alt_url": null,
+   "recommendation": "TKA CPG: early mobilization, progressive resistance and neuromuscular electrical stimulation improve outcomes."
+  },
+  "verified": "Fetched: academic.oup.com; key terms found on the cited page"
+ },
+ {
+  "id": "npte-039",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Interventions",
+  "topic": "Total hip arthroplasty precautions",
+  "front": "Posterior-approach THA: what do traditional precautions limit?",
+  "bottom": "No hip flexion over 90°, adduction past midline, or internal rotation, per surgeon protocol.",
+  "bullets": {
+   "clue": "Use raised seat, abduction pillow, reacher and long-handled shoehorn.",
+   "treat": "Follow the surgeon's protocol; evidence suggests precautions may not lower dislocation risk.",
+   "trap": "Do not drop precautions without surgeon approval."
+  },
+  "back": "No hip flexion over 90°, adduction past midline, or internal rotation, per surgeon protocol. Key clue: Use raised seat, abduction pillow, reacher and long-handled shoehorn. PT move: Follow the surgeon's protocol; evidence suggests precautions may not lower dislocation risk. Exam trap: Do not drop precautions without surgeon approval.",
+  "word_count": 48,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-039.svg",
+   "alt": "Figure of Total hip arthroplasty precautions: No internal rotation; No flexion over 90; No adduction."
+  },
+  "source": {
+   "guideline": "Systematic review: hip precautions after posterior-approach THA",
+   "year": "2024",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651519/",
+   "alt_url": null,
+   "recommendation": "Systematic review: restrictive hip precautions did not reduce dislocation after posterior-approach THA."
+  },
+  "verified": "Fetched: pmc.ncbi.nlm.nih.gov; key terms found on the cited page"
+ },
+ {
+  "id": "npte-040",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Interventions",
+  "topic": "Hip fracture rehab",
+  "front": "Older adult after hip fracture surgery: which rehab approach has the best support?",
+  "bottom": "Early mobilization with progressive resistance training and weight bearing as tolerated.",
+  "bullets": {
+   "clue": "Start the day after surgery; monitor orthostasis, pain and delirium.",
+   "treat": "Gait training, strengthening, balance and home safety planning.",
+   "trap": "Prolonged bed rest worsens function and increases complications."
+  },
+  "back": "Early mobilization with progressive resistance training and weight bearing as tolerated. Key clue: Start the day after surgery; monitor orthostasis, pain and delirium. PT move: Gait training, strengthening, balance and home safety planning. Exam trap: Prolonged bed rest worsens function and increases complications.",
+  "word_count": 43,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-040.svg",
+   "alt": "Figure of Hip fracture rehab: 1; Early mobilization; 2; Resistance training; 3; Weight bearing."
+  },
+  "source": {
+   "guideline": "APTA Geriatrics CPG: PT Management of Older Adults With Hip Fracture",
+   "year": "2021",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2021.0301",
+   "alt_url": null,
+   "recommendation": "Hip fracture CPG: early mobilization and progressive resistance exercise improve function."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-041",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Interventions",
+  "topic": "ACL return to sport",
+  "front": "Post ACL reconstruction: what criteria should be met before return to sport?",
+  "bottom": "Limb symmetry of 90% or more on strength and hop tests, plus psychological readiness, typically 9+ months.",
+  "bullets": {
+   "clue": "Use quadriceps strength, single-leg hop, and a readiness scale.",
+   "treat": "Criterion-based progression, not time alone, per protocol or plan of care.",
+   "trap": "Returning before 9 months has higher re-injury risk."
+  },
+  "back": "Limb symmetry of 90% or more on strength and hop tests, plus psychological readiness, typically 9+ months. Key clue: Use quadriceps strength, single-leg hop, and a readiness scale. PT move: Criterion-based progression, not time alone, per protocol or plan of care. Exam trap: Returning before 9 months has higher re-injury risk.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-041.svg",
+   "alt": "Figure of ACL return to sport: 90%; Limb symmetry; Hop tests; 9+ months."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Knee Ligament Sprain",
+   "year": "2017",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2017.0303",
+   "alt_url": null,
+   "recommendation": "Knee ligament sprain CPG: base return to sport on strength, hop testing and readiness, not time alone."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-042",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Interventions",
+  "topic": "Lateral ankle sprain",
+  "front": "Grade II lateral ankle sprain: which interventions are recommended early?",
+  "bottom": "Early protected weight bearing, bracing or taping, exercise and manual therapy.",
+  "bullets": {
+   "clue": "Anterior drawer and talar tilt test the ATFL and CFL.",
+   "treat": "Protect with a brace, progress ROM, strength and balance training.",
+   "trap": "Prolonged immobilization delays recovery."
+  },
+  "back": "Early protected weight bearing, bracing or taping, exercise and manual therapy. Key clue: Anterior drawer and talar tilt test the ATFL and CFL. PT move: Protect with a brace, progress ROM, strength and balance training. Exam trap: Prolonged immobilization delays recovery.",
+  "word_count": 41,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-042.svg",
+   "alt": "Figure of Lateral ankle sprain: 1; Protected bearing; 2; Bracing or taping; 3; Exercise; 4; Manual therapy."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Lateral Ankle Ligament Sprains",
+   "year": "2021",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2021.0302",
+   "alt_url": null,
+   "recommendation": "Lateral ankle sprain CPG: early weight bearing, external support and exercise."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-043",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Interventions",
+  "topic": "Cervical manipulation screening",
+  "front": "Before cervical manipulation, what must you screen for?",
+  "bottom": "Cervical artery dysfunction and red flags; if present, do not manipulate.",
+  "bullets": {
+   "clue": "5 Ds: dizzy, diplopia, dysarthria, dysphagia, drop attacks; 3 Ns: nausea, numbness, nystagmus.",
+   "treat": "If positive: no manipulation, check BP and cranial nerves, refer (emergency if acute); else low-risk care.",
+   "trap": "A negative screen does not ensure safety; monitor symptoms."
+  },
+  "back": "Cervical artery dysfunction and red flags; if present, do not manipulate. Key clue: 5 Ds: dizzy, diplopia, dysarthria, dysphagia, drop attacks; 3 Ns: nausea, numbness, nystagmus. PT move: If positive: no manipulation, check BP and cranial nerves, refer (emergency if acute); else low-risk care. Exam trap: A negative screen does not ensure safety; monitor symptoms.",
+  "word_count": 55,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-043.svg",
+   "alt": "Figure of Cervical manipulation screening: Artery dysfunction; Red flags; Do not manipulate."
+  },
+  "source": {
+   "guideline": "International Framework for Examination of the Cervical Region for Potential of Vascular Pathologies of the Neck Prior to Musculoskeletal Intervention",
+   "year": "",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2022.11147",
+   "alt_url": null,
+   "recommendation": "IFOMPT framework: screen for vascular risk before cervical manual therapy."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-044",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Scoliosis screening",
+  "front": "Adolescent with a rib hump on forward bending: what do you measure and when do you refer?",
+  "bottom": "Scoliometer angle of 7° or more, or a Cobb angle above 10° on X-ray, warrants referral.",
+  "bullets": {
+   "clue": "Adams forward bend test; screen at ages 10 to 14.",
+   "treat": "Bracing for Cobb 25 to 40° in a growing child; surgery for large curves.",
+   "trap": "Observe curves under 25° while growing, or under 45–50° at skeletal maturity."
+  },
+  "back": "Scoliometer angle of 7° or more, or a Cobb angle above 10° on X-ray, warrants referral. Key clue: Adams forward bend test; screen at ages 10 to 14. PT move: Bracing for Cobb 25 to 40° in a growing child; surgery for large curves. Exam trap: Observe curves under 25° while growing, or under 45–50° at skeletal maturity.",
+  "word_count": 58,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-044.svg",
+   "alt": "Figure of Scoliosis screening: 7; Scoliometer angle; Cobb above 10; Refer."
+  },
+  "source": {
+   "guideline": "Screening for adolescent idiopathic scoliosis: an information statement by the scoliosis research society international task force",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3835138/",
+   "alt_url": null,
+   "recommendation": "Scoliosis screening uses Adams test and scoliometer; Cobb angle guides bracing and surgery."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-045",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Gait cycle phases",
+  "front": "What percentage of normal walking is stance and swing, and what is the double support?",
+  "bottom": "Stance 60%, swing 40%; double support is about 20% of the cycle.",
+  "bullets": {
+   "clue": "Initial contact, loading response, mid stance, terminal stance, pre-swing, then swing phases.",
+   "treat": "Normal step length and cadence help judge deviations.",
+   "trap": "Running has no double support phase."
+  },
+  "back": "Stance 60%, swing 40%; double support is about 20% of the cycle. Key clue: Initial contact, loading response, mid stance, terminal stance, pre-swing, then swing phases. PT move: Normal step length and cadence help judge deviations. Exam trap: Running has no double support phase.",
+  "word_count": 44,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-045.svg",
+   "alt": "Figure of Gait cycle phases: 60%; Stance phase; Swing 40%; Double support 20%."
+  },
+  "source": {
+   "guideline": "Present and future of gait assessment in clinical practice: Towards the application of novel trends and technologies",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9800936/",
+   "alt_url": null,
+   "recommendation": "The normal gait cycle is about 60% stance and 40% swing."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-046",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Common gait deviations",
+  "front": "Foot drop with excessive hip and knee flexion in swing: which gait deviation and which muscle?",
+  "bottom": "Steppage gait from weak dorsiflexors (tibialis anterior, deep peroneal nerve).",
+  "bullets": {
+   "clue": "Foot slap at initial contact; high stepping to clear the toe.",
+   "treat": "AFO or dorsiflexion assist; strengthen tibialis anterior; electrical stimulation.",
+   "trap": "Circumduction clears the foot by swinging the leg outward; vaulting by rising on the stance toes."
+  },
+  "back": "Steppage gait from weak dorsiflexors (tibialis anterior, deep peroneal nerve). Key clue: Foot slap at initial contact; high stepping to clear the toe. PT move: AFO or dorsiflexion assist; strengthen tibialis anterior; electrical stimulation. Exam trap: Circumduction clears the foot by swinging the leg outward; vaulting by rising on the stance toes.",
+  "word_count": 52,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-046.svg",
+   "alt": "Figure of Common gait deviations: Steppage gait; Tibialis anterior; Weak dorsiflexors."
+  },
+  "source": {
+   "guideline": "StatPearls: Gait Disturbances",
+   "year": "2023",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560610/",
+   "alt_url": null,
+   "recommendation": "Gait disturbance review: steppage gait is caused by foot drop."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-047",
+  "system": "Safety & Protection",
+  "blueprint_weight": "3%",
+  "task_area": "Nonsystem: Safety & Protection",
+  "topic": "Timed Up and Go",
+  "front": "What TUG time suggests increased fall risk in community-dwelling older adults?",
+  "bottom": "12 seconds or more.",
+  "bullets": {
+   "clue": "STEADI uses the TUG as a mobility screen.",
+   "treat": "Add the 30-second chair stand and 4-stage balance test.",
+   "trap": "TUG predicts fall risk, but cutoffs vary by population."
+  },
+  "back": "12 seconds or more. Key clue: STEADI uses the TUG as a mobility screen. PT move: Add the 30-second chair stand and 4-stage balance test. Exam trap: TUG predicts fall risk, but cutoffs vary by population.",
+  "word_count": 36,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-047.svg",
+   "alt": "Figure of Timed Up and Go: 12 s; Seconds or more; Fall risk."
+  },
+  "source": {
+   "guideline": "CDC STEADI: Assessment - Timed Up & Go (TUG)",
+   "year": "",
+   "url": "https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-TUG-508.pdf",
+   "alt_url": null,
+   "recommendation": "CDC STEADI: TUG of 12 seconds or more indicates fall risk."
+  },
+  "verified": "Fetched: cdc.gov STEADI TUG pdf: 12 seconds or more at risk found"
+ },
+ {
+  "id": "npte-048",
+  "system": "Equipment, Devices & Technologies",
+  "blueprint_weight": "3%",
+  "task_area": "Nonsystem: Equipment, Devices & Technologies",
+  "topic": "Weight-bearing status",
+  "front": "What do NWB, TTWB, PWB, WBAT and FWB mean?",
+  "bottom": "NWB none; TTWB toe touch for balance; PWB set percentage; WBAT as tolerated; FWB full.",
+  "bullets": {
+   "clue": "Check the order and any percentage limit before gait training.",
+   "treat": "Use scales or verbal cues to teach partial weight bearing.",
+   "trap": "Patients often overload the limb; verify with a scale."
+  },
+  "back": "NWB none; TTWB toe touch for balance; PWB set percentage; WBAT as tolerated; FWB full. Key clue: Check the order and any percentage limit before gait training. PT move: Use scales or verbal cues to teach partial weight bearing. Exam trap: Patients often overload the limb; verify with a scale.",
+  "word_count": 50,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-048.svg",
+   "alt": "Figure of Weight-bearing status: NWB; None; TTWB; Toe touch; PWB; Set percentage; WBAT; As tolerated; FWB; Full."
+  },
+  "source": {
+   "guideline": "How do orthopaedic surgeons and rehabilitation professionals interpret and assess ‘toe touch’ weight bearing and ‘partial’ weight bearing status in th",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5884344/",
+   "alt_url": null,
+   "recommendation": "Weight bearing orders range from none to full; follow the physician's order."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-049",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "MCA stroke",
+  "front": "Contralateral arm and face weakness, aphasia, and gaze preference: which artery?",
+  "bottom": "Middle cerebral artery: arm and face more than leg; aphasia on the left, neglect on the right.",
+  "bullets": {
+   "clue": "Gaze toward the lesion; contralateral homonymous hemianopia.",
+   "treat": "Task-specific training, language therapy and neglect strategies.",
+   "trap": "ACA stroke weakens the leg more than the arm."
+  },
+  "back": "Middle cerebral artery: arm and face more than leg; aphasia on the left, neglect on the right. Key clue: Gaze toward the lesion; contralateral homonymous hemianopia. PT move: Task-specific training, language therapy and neglect strategies. Exam trap: ACA stroke weakens the leg more than the arm.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-049.svg",
+   "alt": "Figure of MCA stroke: Arm and face; Aphasia on left; Neglect on right."
+  },
+  "source": {
+   "guideline": "Neuroanatomy, Middle Cerebral Artery",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK526002/",
+   "alt_url": null,
+   "recommendation": "MCA infarcts cause contralateral face and arm weakness with aphasia or neglect."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-050",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Interventions",
+  "topic": "Rancho level IV",
+  "front": "Traumatic brain injury, Rancho level IV: confused, agitated and restless. What is the best approach?",
+  "bottom": "Low-stimulation environment with short, consistent, structured sessions.",
+  "bullets": {
+   "clue": "Bizarre behavior, short attention, may be aggressive; not yet following commands reliably.",
+   "treat": "Use a quiet room, one therapist, familiar items and simple cues; allow safe movement.",
+   "trap": "Do not restrain or argue; avoid overstimulation and long sessions."
+  },
+  "back": "Low-stimulation environment with short, consistent, structured sessions. Key clue: Bizarre behavior, short attention, may be aggressive; not yet following commands reliably. PT move: Use a quiet room, one therapist, familiar items and simple cues; allow safe movement. Exam trap: Do not restrain or argue; avoid overstimulation and long sessions.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-050.svg",
+   "alt": "Figure of Rancho level IV: Low stimulation; Structured; Short sessions."
+  },
+  "source": {
+   "guideline": "StatPearls: Ranchos Los Amigos",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448151/",
+   "alt_url": null,
+   "recommendation": "Rancho Los Amigos scale: level IV is confused-agitated; manage with reduced stimulation."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ }
+]

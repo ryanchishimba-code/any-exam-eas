@@ -112,6 +112,7 @@ describe("resolvePostLoginDestination", () => {
   it("returns a learner to a board feed after sign-in", () => {
     for (const path of [
       "/study-tools/pance/feed",
+      "/study-tools/npte-pt/feed",
       "/study-tools/nclex/feed",
       "/study-tools/naplex/feed",
       "/study-tools/aanp-fnp/feed",
