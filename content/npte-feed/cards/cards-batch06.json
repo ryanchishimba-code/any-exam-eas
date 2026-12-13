@@ -180,27 +180,27 @@
   "task_area": "Physical Therapy Examination",
   "topic": "Glucose before exercise",
   "front": "A patient with type 1 diabetes has a glucose of 80 mg/dL before exercise. What is the plan?",
-  "bottom": "Glucose under 90 mg/dL: take 15–30 g of fast-acting carbohydrate before exercise, then recheck.",
+  "bottom": "On insulin or a secretagogue, glucose under 90 mg/dL is the pre-exercise alert: take about 10–30 g fast-acting carbohydrate (amount depends on insulin on board), then recheck.",
   "bullets": {
    "clue": "Hold when glucose is above 250 mg/dL with ketones; avoid when under 70 and symptomatic.",
    "treat": "Monitor glucose before, during and after exercise; keep fast carbohydrate on hand.",
    "trap": "Do not exercise with ketones present; insulin deficiency worsens ketosis."
   },
-  "back": "Glucose under 90 mg/dL: take 15–30 g of fast-acting carbohydrate before exercise, then recheck. Key clue: Hold when glucose is above 250 mg/dL with ketones; avoid when under 70 and symptomatic. PT move: Monitor glucose before, during and after exercise; keep fast carbohydrate on hand. Exam trap: Do not exercise with ketones present; insulin deficiency worsens ketosis.",
-  "word_count": 57,
+  "back": "On insulin or a secretagogue, glucose under 90 mg/dL is the pre-exercise alert: take about 10–30 g fast-acting carbohydrate (amount depends on insulin on board), then recheck. Key clue: Hold when glucose is above 250 mg/dL with ketones; avoid when under 70 and symptomatic. PT move: Monitor glucose before, during and after exercise; keep fast carbohydrate on hand. Exam trap: Do not exercise with ketones present; insulin deficiency worsens ketosis..",
+  "word_count": 70,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-132.svg",
    "alt": "Diagram for Glucose before exercise: key clue, PT move and exam trap."
   },
   "source": {
-   "guideline": "ADA Standards of Care in Diabetes 2026: physical activity guidance",
-   "year": "2026",
-   "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/6-Glycemic-Goals-Hypoglycemia-and-Hyperglycemic",
-   "alt_url": null,
-   "recommendation": "ADA: carbohydrate before exercise if pre-exercise glucose is low; avoid exercise with ketosis."
+   "guideline": "ADA Clinical Diabetes 2025, Random Blood Glucose Episode 1, and Riddell 2017 exercise consensus",
+   "year": "2025",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12018998/",
+   "alt_url": "https://mriddell.lab.yorku.ca/2017/02/nutrition-and-insulin-management-guidelines-for-exercise-in-type-1-diabetes/",
+   "recommendation": "Under 90 mg/dL is the pre-exercise alert on insulin or a secretagogue; carbohydrate before exercise is about 10–30 g depending on insulin on board."
   },
-  "verified": "Textbook: ADA pre-exercise carbohydrate rule (Standards PDF and Spectrum article could not confirm the 90 mg/dL figure)"
+  "verified": "Fetched: PMC12018998 states glucose under 90 mg/dL is the pre-exercise alert on insulin or a secretagogue and that carbohydrate may be needed. The Riddell 2017 summary states 10–20 g with low insulin on board and 20–30 g with high insulin when glucose is under 90 mg/dL. Holding exercise above 250 mg/dL with ketones was not in either fetched text."
  },
  {
   "id": "npte-133",
@@ -563,7 +563,7 @@
    "treat": "Complete decongestive therapy for stages I to III.",
    "trap": "Stage I improves overnight with elevation; stage II does not."
   },
-  "back": "Stage 0 latent; I reversible with elevation; II and III are not (late II fibrosis, III elephantiasis). Key clue: Pitting is early; stage II may still pit, and fibrosis builds in late II. PT move: Complete decongestive therapy for stages I to III. Exam trap: Stage I improves overnight with elevation; stage II does not.",
+  "back": "Stage 0 latent; I reversible with elevation; II and III are not (late II fibrosis, III elephantiasis). Key clue: Pitting is early; stage II may still pit, and fibrosis builds in late II. PT move: Complete decongestive therapy for stages I to III. Exam trap: Stage I improves overnight with elevation; stage II does not..",
   "word_count": 55,
   "mnemonic": null,
   "diagram": {
@@ -571,13 +571,13 @@
    "alt": "Diagram for Lymphedema staging: key clue, PT move and exam trap."
   },
   "source": {
-   "guideline": "International Society of Lymphology: Diagnosis and Treatment of Peripheral Lymphedema, 2020 Consensus",
-   "year": "2020",
-   "url": "https://isl.arizona.edu/sites/default/files/2021-09/Consensus%20Document-SM.pdf",
-   "alt_url": null,
-   "recommendation": "ISL consensus: staging 0 to III describes reversibility and tissue change."
+   "guideline": "International Society of Lymphology: The Diagnosis and Treatment of Peripheral Lymphedema, 2023 Consensus Document",
+   "year": "2023",
+   "url": "https://www.isl.arizona.edu/sites/default/files/2024-11/THE-DIAGNOSIS-AND-TREATMENT-OF-PERIPHERAL-LYMPHEDEMA-2023-CONSENSUS-DOCUMENT-OF-THE-INTERNATIONAL-SOCIETY-OF-LYMPHOLOGY.pdf",
+   "alt_url": "https://isl.arizona.edu/sites/default/files/2021-09/Consensus%20Document-SM.pdf",
+   "recommendation": "ISL 2023: stage 0 is latent; stage I subsides with elevation and may pit; stage II is a permanent solid change and later may not pit; stage III is lymphostatic elephantiasis."
   },
-  "verified": "Fetched: isl.arizona.edu; key terms found on the cited page"
+  "verified": "Fetched: ISL 2023 consensus staging section matches stage 0 latent, stage I subsiding with elevation, stage II permanent solids with late loss of pitting, and stage III elephantiasis. The card's word overnight is not in that paragraph."
  },
  {
   "id": "npte-146",
@@ -592,7 +592,7 @@
    "treat": "Short-stretch bandages and compression garments after reduction.",
    "trap": "Compression without MLD in phase 1 does not meet CDT."
   },
-  "back": "Manual lymph drainage, compression bandaging, exercise and skin care. Key clue: Phase 1 reduces volume; phase 2 maintains with garments. PT move: Short-stretch bandages and compression garments after reduction. Exam trap: Compression without MLD in phase 1 does not meet CDT.",
+  "back": "Manual lymph drainage, compression bandaging, exercise and skin care. Key clue: Phase 1 reduces volume; phase 2 maintains with garments. PT move: Short-stretch bandages and compression garments after reduction. Exam trap: Compression without MLD in phase 1 does not meet CDT..",
   "word_count": 41,
   "mnemonic": null,
   "diagram": {
@@ -600,13 +600,13 @@
    "alt": "Diagram for Complete decongestive therapy: key clue, PT move and exam trap."
   },
   "source": {
-   "guideline": "International Society of Lymphology: Diagnosis and Treatment of Peripheral Lymphedema, 2020 Consensus",
-   "year": "2020",
-   "url": "https://isl.arizona.edu/sites/default/files/2021-09/Consensus%20Document-SM.pdf",
-   "alt_url": null,
-   "recommendation": "ISL: complete decongestive therapy is the standard treatment for lymphedema."
+   "guideline": "International Society of Lymphology: The Diagnosis and Treatment of Peripheral Lymphedema, 2023 Consensus Document",
+   "year": "2023",
+   "url": "https://www.isl.arizona.edu/sites/default/files/2024-11/THE-DIAGNOSIS-AND-TREATMENT-OF-PERIPHERAL-LYMPHEDEMA-2023-CONSENSUS-DOCUMENT-OF-THE-INTERNATIONAL-SOCIETY-OF-LYMPHOLOGY.pdf",
+   "alt_url": "https://isl.arizona.edu/sites/default/files/2021-09/Consensus%20Document-SM.pdf",
+   "recommendation": "ISL 2023: complete decongestive therapy uses skin care, manual lymph drainage, exercise, and compression, in a reduction phase then a maintenance phase."
   },
-  "verified": "Fetched: isl.arizona.edu; key terms found on the cited page"
+  "verified": "Fetched: ISL 2023 describes phase 1 as skin care, manual lymph drainage, muscle-pumping exercise, and multilayer compression, and phase 2 as garment compression, skin care, exercise, and drainage as needed."
  },
  {
   "id": "npte-147",

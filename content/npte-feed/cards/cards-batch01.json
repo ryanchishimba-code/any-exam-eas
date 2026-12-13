@@ -182,25 +182,25 @@
   "front": "During a 6-minute walk test, which findings mean stop the test?",
   "bottom": "Chest pain, intolerable dyspnea, leg cramps, staggering, diaphoresis, or a pale or ashen look.",
   "bullets": {
-   "clue": "Also stop for SpO2 below the threshold set by the order or facility protocol.",
+   "clue": "Also stop if SpO2 falls below 80% (may restart at 85% or higher), or at the order's threshold.",
    "treat": "Stop the test, have the patient sit, check vitals, and notify the physician.",
    "trap": "Encourage only with the standard phrases and never past symptoms; stop means stop."
   },
-  "back": "Chest pain, intolerable dyspnea, leg cramps, staggering, diaphoresis, or a pale or ashen look. Key clue: Also stop for SpO2 below the threshold set by the order or facility protocol. PT move: Stop the test, have the patient sit, check vitals, and notify the physician. Exam trap: Encourage only with the standard phrases and never past symptoms; stop means stop.",
-  "word_count": 60,
+  "back": "Chest pain, intolerable dyspnea, leg cramps, staggering, diaphoresis, or a pale or ashen look. Key clue: Also stop if SpO2 falls below 80% (may restart at 85% or higher), or at the order's threshold. PT move: Stop the test, have the patient sit, check vitals, and notify the physician. Exam trap: Encourage only with the standard phrases and never past symptoms; stop means stop..",
+  "word_count": 64,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-007.svg",
    "alt": "Diagram for 6MWT stop criteria: key clue, PT move and exam trap."
   },
   "source": {
-   "guideline": "ATS Statement: Guidelines for the Six-Minute Walk Test",
-   "year": "2002",
-   "url": "https://geriatrictoolkit.missouri.edu/cv/ATS_Guidelines_6MW_2002.pdf",
-   "alt_url": "https://academic.oup.com/ajrccm/article-abstract/166/1/111/8515833",
-   "recommendation": "ATS: stop the 6MWT for chest pain, intolerable dyspnea, leg cramps, staggering, diaphoresis or pallor."
+   "guideline": "ERS/ATS Technical Standard: Field Walking Tests in Chronic Respiratory Disease",
+   "year": "2014",
+   "url": "https://www.thoracic.org/statements/resources/copd/FWT-Tech-Std.pdf",
+   "alt_url": "https://geriatrictoolkit.missouri.edu/cv/ATS_Guidelines_6MW_2002.pdf",
+   "recommendation": "ERS/ATS 2014: stop the 6MWT if SpO2 falls below 80% and restart if it recovers to 85% or higher; also stop for chest pain, intolerable dyspnea, leg cramps, staggering, diaphoresis, or a pale or ashen look."
   },
-  "verified": "Fetched: geriatrictoolkit.missouri.edu; key terms found on the cited page"
+  "verified": "Fetched: thoracic.org FWT technical standard 2014: stop when SpO2 falls below 80%; the patient may restart if SpO2 recovers to 85% or higher. Symptom stop criteria are in the same section."
  },
  {
   "id": "npte-008",
@@ -209,27 +209,27 @@
   "task_area": "Physical Therapy Examination",
   "topic": "6MWT contraindications",
   "front": "Before a 6-minute walk test: which findings are absolute and which are relative contraindications?",
-  "bottom": "Absolute: unstable angina or MI in the past month. Relative: resting HR >120, SBP >180 or DBP >100 mmHg.",
+  "bottom": "Absolute: acute MI (3–5 days), unstable angina, uncontrolled symptomatic arrhythmia, syncope, acute PE, uncontrolled heart failure, resting SpO2 85% or less on room air. Relative: severe untreated resting hypertension (200/120 mmHg), left main stenosis, high-degree AV block.",
   "bullets": {
-   "clue": "Relative contraindications need physician clearance before testing.",
-   "treat": "Check resting vitals first; if a relative criterion is met, get physician clearance.",
-   "trap": "Do not confuse these pre-test contraindications with the stop criteria during the test."
+   "clue": "Relative contraindications need physician clearance.",
+   "treat": "Check resting vitals and symptoms first; if any criterion is present, get physician clearance before testing.",
+   "trap": "The older ATS 2002 list (MI in past month; HR >120, SBP >180, DBP >100) is superseded; do not confuse pre-test contraindications with stop criteria."
   },
-  "back": "Absolute: unstable angina or MI in the past month. Relative: resting HR >120, SBP >180 or DBP >100 mmHg. Key clue: Relative contraindications need physician clearance before testing. PT move: Check resting vitals first; if a relative criterion is met, get physician clearance. Exam trap: Do not confuse these pre-test contraindications with the stop criteria during the test.",
-  "word_count": 58,
+  "back": "Absolute: acute MI (3–5 days), unstable angina, uncontrolled symptomatic arrhythmia, syncope, acute PE, uncontrolled heart failure, resting SpO2 85% or less on room air. Relative: severe untreated resting hypertension (200/120 mmHg), left main stenosis, high-degree AV block. Key clue: Relative contraindications need physician clearance. PT move: Check resting vitals and symptoms first; if any criterion is present, get physician clearance before testing. Exam trap: The older ATS 2002 list (MI in past month; HR >120, SBP >180, DBP >100) is superseded; do not confuse pre-test contraindications with stop criteria..",
+  "word_count": 89,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-008.svg",
    "alt": "Diagram for 6MWT contraindications: key clue, PT move and exam trap."
   },
   "source": {
-   "guideline": "ATS Statement: Guidelines for the Six-Minute Walk Test",
-   "year": "2002",
-   "url": "https://geriatrictoolkit.missouri.edu/cv/ATS_Guidelines_6MW_2002.pdf",
-   "alt_url": "https://academic.oup.com/ajrccm/article-abstract/166/1/111/8515833",
-   "recommendation": "ATS: stop the 6MWT for chest pain, intolerable dyspnea, leg cramps, staggering, diaphoresis or pallor."
+   "guideline": "ERS/ATS Technical Standard: Field Walking Tests in Chronic Respiratory Disease",
+   "year": "2014",
+   "url": "https://www.thoracic.org/statements/resources/copd/FWT-Tech-Std.pdf",
+   "alt_url": "https://geriatrictoolkit.missouri.edu/cv/ATS_Guidelines_6MW_2002.pdf",
+   "recommendation": "ERS/ATS 2014 Table 4 adopts CPET contraindications: absolute acute MI within 3–5 days; relative severe untreated resting hypertension (200/120 mmHg)."
   },
-  "verified": "Fetched: ATS 2002 6MWT statement (geriatrictoolkit.missouri.edu): contraindication values found; same values in ERS/ATS 2014"
+  "verified": "Fetched: thoracic.org FWT technical standard 2014, Table 4: acute myocardial infarction (3–5 days); severe untreated arterial hypertension at rest (200 mmHg systolic, 120 mmHg diastolic); room-air SpO2 at rest 85% or less."
  },
  {
   "id": "npte-009",
@@ -470,27 +470,27 @@
   "task_area": "Interventions",
   "topic": "Phase I cardiac rehab limits",
   "front": "Post-MI inpatient: what exercise limits keep the patient safe?",
-  "bottom": "Keep HR within about 20 bpm of rest after MI (30 after CABG) and RPE 13 or less; stop for symptoms.",
+  "bottom": "Traditional ACSM 11th-edition limits: HR within about 20 bpm of rest after MI (30 after CABG) and RPE 13 or less.",
   "bullets": {
-   "clue": "Inpatient phase: light ADLs, short walks, monitored; RPE 12–13 is moderate.",
+   "clue": "These inpatient limits were removed from the 12th edition; follow facility protocol.",
    "treat": "Stop for chest pain, SBP drop over 10 mmHg despite more work, new arrhythmia or dyspnea; follow protocol.",
    "trap": "Do not use a target-HR formula; beta-blockers blunt the HR response."
   },
-  "back": "Keep HR within about 20 bpm of rest after MI (30 after CABG) and RPE 13 or less; stop for symptoms. Key clue: Inpatient phase: light ADLs, short walks, monitored; RPE 12–13 is moderate. PT move: Stop for chest pain, SBP drop over 10 mmHg despite more work, new arrhythmia or dyspnea; follow protocol. Exam trap: Do not use a target-HR formula; beta-blockers blunt the HR response.",
-  "word_count": 67,
+  "back": "Traditional ACSM 11th-edition limits: HR within about 20 bpm of rest after MI (30 after CABG) and RPE 13 or less. Key clue: These inpatient limits were removed from the 12th edition; follow facility protocol. PT move: Stop for chest pain, SBP drop over 10 mmHg despite more work, new arrhythmia or dyspnea; follow protocol. Exam trap: Do not use a target-HR formula; beta-blockers blunt the HR response..",
+  "word_count": 68,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-017.svg",
    "alt": "Diagram for Phase I cardiac rehab limits: key clue, PT move and exam trap."
   },
   "source": {
-   "guideline": "Inpatient Cardiac Rehab: Phase I (Cardiac Rehabilitation for the Clinician, GVSU Pressbooks)",
-   "year": "",
-   "url": "https://pressbooks.gvsu.edu/cardiacrehab/chapter/inpatient-cardiac-rehab-phase-i/",
-   "alt_url": null,
-   "recommendation": "AHA cardiac rehabilitation statement: early mobilization with symptom and hemodynamic monitoring."
+   "guideline": "ACSM Guidelines for Exercise Testing and Prescription, 11th edition inpatient cardiac rehabilitation FITT (removed in the 12th)",
+   "year": "2021",
+   "url": "https://acsm.org/wp-content/uploads/2025/03/GETP11-12-crosswalk.pdf",
+   "alt_url": "https://pressbooks.gvsu.edu/cardiacrehab/chapter/inpatient-cardiac-rehab-phase-i/",
+   "recommendation": "The 12th-edition crosswalk removes the 11th-edition inpatient cardiac rehabilitation FITT (11th ed p. 231). The 20 bpm, 30 bpm, and RPE 13 figures are the traditional limits."
   },
-  "verified": "Fetched: pressbooks.gvsu.edu Phase I: 20 bpm (MI), 30 bpm (CABG), RPE 13 or less, SBP drop over 10 mmHg found"
+  "verified": "Fetched: ACSM GETP 11–12 crosswalk removes the inpatient cardiac rehabilitation FITT (11th edition, page 231). The crosswalk does not reprint 20 bpm, 30 bpm, or RPE 13; those figures remain from the previously fetched Phase I page. Eleventh edition publication year 2021 is the publisher record."
  },
  {
   "id": "npte-018",

@@ -41,7 +41,7 @@
    "treat": "Add manual therapy, walking aids and weight loss per protocol or plan of care.",
    "trap": "Joint pain with exercise is not harm; progress load gradually."
   },
-  "back": "Exercise (strengthening, aerobic, ROM) with education and weight management. Key clue: Morning stiffness under 30 minutes; pain with activity relieved by rest. PT move: Add manual therapy, walking aids and weight loss per protocol or plan of care. Exam trap: Joint pain with exercise is not harm; progress load gradually.",
+  "back": "Exercise (strengthening, aerobic, ROM) with education and weight management. Key clue: Morning stiffness under 30 minutes; pain with activity relieved by rest. PT move: Add manual therapy, walking aids and weight loss per protocol or plan of care. Exam trap: Joint pain with exercise is not harm; progress load gradually..",
   "word_count": 50,
   "mnemonic": null,
   "diagram": {
@@ -49,13 +49,13 @@
    "alt": "Diagram for Osteoarthritis exercise: key clue, PT move and exam trap."
   },
   "source": {
-   "guideline": "2019 ACR/Arthritis Foundation Guideline for OA of the Hand, Hip, and Knee",
-   "year": "2019",
-   "url": "https://www.the-rheumatologist.org/article/beyond-drugs-acr-af-guideline-update-for-hand-knee-hip-oa-emphasizes-exercise/?singlepage=1",
-   "alt_url": null,
-   "recommendation": "Hip OA CPG: exercise, manual therapy and education improve pain and function."
+   "guideline": "2026 Update of the American College of Rheumatology Recommendations for the Management of Osteoarthritis of the Knee, Hip, and Hand",
+   "year": "2026",
+   "url": "https://assets.contentstack.io/v3/assets/bltee37abb6b278ab2c/bltb3d12c34020da842/oa-guideline-summary-2026.pdf",
+   "alt_url": "https://www.the-rheumatologist.org/article/beyond-drugs-acr-af-guideline-update-for-hand-knee-hip-oa-emphasizes-exercise/?singlepage=1",
+   "recommendation": "ACR 2026: exercise is strongly recommended for knee and hip osteoarthritis, and weight loss is strongly recommended when overweight or obese."
   },
-  "verified": "Fetched: the-rheumatologist.org report: exercise was the only strong recommendation for all OA found; guideline itself timed out"
+  "verified": "Fetched: ACR 2026 osteoarthritis summary strongly recommends exercise for knee and hip OA, strongly recommends weight loss when overweight or obese, and says clinicians should refer to physical therapy."
  },
  {
   "id": "npte-178",
@@ -499,27 +499,27 @@
   "task_area": "Interventions",
   "topic": "Very early stroke mobilization",
   "front": "Acute stroke: is very early high-dose mobilization recommended?",
-  "bottom": "No: avoid high-dose very early mobilization within 24 hours; use standard early mobilization.",
+  "bottom": "Avoid high-dose, very intense mobilization in the first 24 hours; use gradual progression at 24–48 hours.",
   "bullets": {
    "clue": "AVERT trial found worse outcomes with very early high-intensity mobilization.",
-   "treat": "Begin mobilization after the first day, guided by the team and vital signs.",
-   "trap": "Do not mobilize unstable patients with BP or neurological changes."
+   "treat": "Use gradual position changes and mobilization within 24–48 hours, guided by the team and vital signs.",
+   "trap": "High-dose very intense exertion under 24 hours is higher risk with severe impairment, intracerebral hemorrhage, or altered mental status."
   },
-  "back": "No: avoid high-dose very early mobilization within 24 hours; use standard early mobilization. Key clue: AVERT trial found worse outcomes with very early high-intensity mobilization. PT move: Begin mobilization after the first day, guided by the team and vital signs. Exam trap: Do not mobilize unstable patients with BP or neurological changes.",
-  "word_count": 52,
+  "back": "Avoid high-dose, very intense mobilization in the first 24 hours; use gradual progression at 24–48 hours. Key clue: AVERT trial found worse outcomes with very early high-intensity mobilization. PT move: Use gradual position changes and mobilization within 24–48 hours, guided by the team and vital signs. Exam trap: High-dose very intense exertion under 24 hours is higher risk with severe impairment, intracerebral hemorrhage, or altered mental status..",
+  "word_count": 67,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-193.svg",
    "alt": "Diagram for Very early stroke mobilization: key clue, PT move and exam trap."
   },
   "source": {
-   "guideline": "Efficacy and safety of very early mobilisation within 24 h of stroke onset (AVERT): a randomised controlled trial - The Lancet",
-   "year": "",
-   "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736%2815%2960690-0/fulltext",
-   "alt_url": null,
-   "recommendation": "Very early high-dose mobilization after stroke was not beneficial."
+   "guideline": "2026 AHA/ASA Guideline for Adult Stroke Rehabilitation and Recovery: top take-home messages for physical therapists",
+   "year": "2026",
+   "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2026/Top-Take-Home-Messages-Stroke-Rehab-Physical-Therapists.pdf",
+   "alt_url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736%2815%2960690-0/fulltext",
+   "recommendation": "AHA/ASA 2026: use gradual mobilization at 24–48 hours and avoid high-dose very intense exertion in the first 24 hours."
   },
-  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+  "verified": "Fetched: AHA 2026 PT take-home, adapted from the adult stroke rehabilitation guideline: gradual progression of mobilization at 24–48 hours; avoid high-dose very intense exertion under 24 hours, especially with severe impairment, intracerebral hemorrhage, or altered mental status. The AVERT trial is not named in that take-home."
  },
  {
   "id": "npte-194",

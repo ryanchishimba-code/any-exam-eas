@@ -39,23 +39,23 @@
   "bullets": {
    "clue": "SIRS: temp over 38 or under 36 °C, HR over 90, RR over 20, WBC over 12,000 or under 4,000.",
    "treat": "Do not mobilize; monitor and escalate per protocol.",
-   "trap": "qSOFA: RR 22+, altered mentation, SBP 100 or less; SSC 2021 advises against qSOFA alone."
+   "trap": "qSOFA: RR 22+, altered mentation, SBP 100 or less; SSC 2026 advises NEWS, NEWS2, MEWS or SIRS over qSOFA as a single screen."
   },
-  "back": "Suspect sepsis: stop therapy and alert the nurse or physician urgently. Key clue: SIRS: temp over 38 or under 36 °C, HR over 90, RR over 20, WBC over 12,000 or under 4,000. PT move: Do not mobilize; monitor and escalate per protocol. Exam trap: qSOFA: RR 22+, altered mentation, SBP 100 or less; SSC 2021 advises against qSOFA alone.",
-  "word_count": 60,
+  "back": "Suspect sepsis: stop therapy and alert the nurse or physician urgently. Key clue: SIRS: temp over 38 or under 36 °C, HR over 90, RR over 20, WBC over 12,000 or under 4,000. PT move: Do not mobilize; monitor and escalate per protocol. Exam trap: qSOFA: RR 22+, altered mentation, SBP 100 or less; SSC 2026 advises NEWS, NEWS2, MEWS or SIRS over qSOFA as a single screen..",
+  "word_count": 68,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-152.svg",
    "alt": "Diagram for Sepsis recognition: key clue, PT move and exam trap."
   },
   "source": {
-   "guideline": "Surviving Sepsis Campaign 2021; Singer et al. Sepsis-3 (JAMA 2016)",
-   "year": "2021",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/",
-   "alt_url": null,
-   "recommendation": "Sepsis is a medical emergency with SIRS or qSOFA signs."
+   "guideline": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026",
+   "year": "2026",
+   "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+   "alt_url": "https://www.infectiousdiseaseadvisor.com/features/surviving-sepsis-campaign-guidelines-2026/",
+   "recommendation": "SSC 2026 recommends NEWS, NEWS2, MEWS, or SIRS over qSOFA as a single tool to screen for sepsis."
   },
-  "verified": "Fetched: pmc8486643 (SSC 2021 recommends against qSOFA alone) and pmc4968574 (Sepsis-3 qSOFA criteria) found; SIRS cutoffs textbook"
+  "verified": "Fetched: SCCM 2026 guideline page recommends NEWS, NEW2, MEWS, or SIRS over qSOFA as a single screening tool. qSOFA cutoffs remain from the earlier Sepsis-3 citation and were not restated on that page."
  },
  {
   "id": "npte-153",
@@ -441,14 +441,14 @@
   "task_area": "Nonsystem: Safety & Protection",
   "topic": "CPR basics",
   "front": "What are the adult CPR compression rate and depth, and the compression-to-breath ratio?",
-  "bottom": "100–120 compressions per minute, at least 2 inches deep, 30 compressions to 2 breaths.",
+  "bottom": "100–120 compressions per minute, at least 2 inches (5 cm) and not more than 2.4 inches (6 cm), 30 compressions to 2 breaths.",
   "bullets": {
    "clue": "Allow full chest recoil; limit interruptions.",
    "treat": "Call for help, get the AED and start compressions immediately.",
    "trap": "Do not pause for pulse checks longer than 10 seconds."
   },
-  "back": "100–120 compressions per minute, at least 2 inches deep, 30 compressions to 2 breaths. Key clue: Allow full chest recoil; limit interruptions. PT move: Call for help, get the AED and start compressions immediately. Exam trap: Do not pause for pulse checks longer than 10 seconds.",
-  "word_count": 46,
+  "back": "100–120 compressions per minute, at least 2 inches (5 cm) and not more than 2.4 inches (6 cm), 30 compressions to 2 breaths. Key clue: Allow full chest recoil; limit interruptions. PT move: Call for help, get the AED and start compressions immediately. Exam trap: Do not pause for pulse checks longer than 10 seconds..",
+  "word_count": 55,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-166.svg",
@@ -459,9 +459,9 @@
    "year": "2025",
    "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support",
    "alt_url": null,
-   "recommendation": "AHA CPR: rate 100–120/min, depth at least 2 in, and 30:2."
+   "recommendation": "AHA 2025 adult BLS: rate 100–120/min, depth at least 2 inches (5 cm) and not more than 2.4 inches (6 cm), and 30 compressions to 2 breaths."
   },
-  "verified": "Fetched: cited page; key terms found"
+  "verified": "Fetched: AHA 2025 Part 7 adult basic life support: compression rate 100 to 120/min, depth at least 2 inches (5 cm) while avoiding more than 2.4 inches (6 cm), and cycles of 30 compressions and 2 breaths."
  },
  {
   "id": "npte-167",

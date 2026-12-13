@@ -238,27 +238,27 @@
   "task_area": "Interventions",
   "topic": "Achilles tendinopathy",
   "front": "Midportion Achilles pain 4 cm above the calcaneus: what is the best exercise approach?",
-  "bottom": "Progressive loading of the Achilles tendon, such as eccentric or heavy slow resistance training.",
+  "bottom": "Tendon-loading exercise, loads as high as tolerated, at least 3 times a week (progressive, such as eccentric or heavy slow resistance).",
   "bullets": {
    "clue": "Painful arc sign and Royal London Hospital test; Thompson test for rupture.",
-   "treat": "Load the tendon progressively; allow mild pain during exercise.",
-   "trap": "Rest alone and stretching alone do not restore tendon capacity."
+   "treat": "Load the tendon at least 3 times a week, as high as tolerated.",
+   "trap": "Complete rest is not indicated; continue activity within pain tolerance."
   },
-  "back": "Progressive loading of the Achilles tendon, such as eccentric or heavy slow resistance training. Key clue: Painful arc sign and Royal London Hospital test; Thompson test for rupture. PT move: Load the tendon progressively; allow mild pain during exercise. Exam trap: Rest alone and stretching alone do not restore tendon capacity.",
-  "word_count": 51,
+  "back": "Tendon-loading exercise, loads as high as tolerated, at least 3 times a week (progressive, such as eccentric or heavy slow resistance). Key clue: Painful arc sign and Royal London Hospital test; Thompson test for rupture. PT move: Load the tendon at least 3 times a week, as high as tolerated. Exam trap: Complete rest is not indicated; continue activity within pain tolerance..",
+  "word_count": 62,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-034.svg",
    "alt": "Diagram for Achilles tendinopathy: key clue, PT move and exam trap."
   },
   "source": {
-   "guideline": "APTA Orthopaedic Academy CPG: Midportion Achilles Tendinopathy",
-   "year": "2018",
-   "url": "https://www.jospt.org/doi/10.2519/jospt.2018.0302",
-   "alt_url": null,
-   "recommendation": "Achilles tendinopathy CPG: loading exercise is recommended; modalities support but do not replace it."
+   "guideline": "APTA Orthopaedic Academy CPG: Midportion Achilles Tendinopathy, 2024 revision",
+   "year": "2024",
+   "url": "https://www.orthopt.org/uploads/content_files/files/chimenti_et_al_2024_achilles_pain_stiffness_and_muscle_power_deficits_midportion_achilles_tendinopathy_revision_2024.pdf",
+   "alt_url": "https://www.jospt.org/doi/10.2519/jospt.2024.0302",
+   "recommendation": "2024 CPG: tendon-loading exercise, loads as high as tolerated, at least 3 times a week; complete rest is not indicated."
   },
-  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+  "verified": "Fetched: 2024 Achilles CPG (JOSPT 2024;54(12), doi 10.2519/jospt.2024.0302): tendon loading as high as tolerated, at least 3 times a week; complete rest is not indicated. Arc sign and Royal London Hospital test are in the examination section. Thompson test was not in the fetched text."
  },
  {
   "id": "npte-035",
@@ -267,27 +267,27 @@
   "task_area": "Physical Therapy Examination",
   "topic": "Carpal tunnel tests",
   "front": "Night paresthesias in the thumb, index and middle fingers: which tests and splint position?",
-  "bottom": "Phalen, Tinel and median nerve compression tests; neutral wrist night splint.",
+  "bottom": "Phalen, Tinel and carpal compression (Durkan) tests; Katz hand diagram; neutral forearm-based night orthosis.",
   "bullets": {
    "clue": "Numbness of median distribution, sparing the thenar eminence skin (palmar cutaneous branch).",
-   "treat": "Neutral wrist splint at night, nerve and tendon gliding, activity modification.",
+   "treat": "Neutral forearm-based night orthosis for mild to moderate CTS, plus nerve and tendon gliding and activity modification.",
    "trap": "Thenar atrophy signals advanced compression; refer for surgical opinion."
   },
-  "back": "Phalen, Tinel and median nerve compression tests; neutral wrist night splint. Key clue: Numbness of median distribution, sparing the thenar eminence skin (palmar cutaneous branch). PT move: Neutral wrist splint at night, nerve and tendon gliding, activity modification. Exam trap: Thenar atrophy signals advanced compression; refer for surgical opinion.",
-  "word_count": 49,
+  "back": "Phalen, Tinel and carpal compression (Durkan) tests; Katz hand diagram; neutral forearm-based night orthosis. Key clue: Numbness of median distribution, sparing the thenar eminence skin (palmar cutaneous branch). PT move: Neutral forearm-based night orthosis for mild to moderate CTS, plus nerve and tendon gliding and activity modification. Exam trap: Thenar atrophy signals advanced compression; refer for surgical opinion..",
+  "word_count": 58,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-035.svg",
    "alt": "Diagram for Carpal tunnel tests: key clue, PT move and exam trap."
   },
   "source": {
-   "guideline": "APTA Orthopaedic Academy CPG: Carpal Tunnel Syndrome",
-   "year": "2019",
-   "url": "https://www.jospt.org/doi/10.2519/jospt.2019.0301",
-   "alt_url": null,
-   "recommendation": "Carpal tunnel CPG: use a cluster of findings; night splinting and exercise are conservative options."
+   "guideline": "APTA Orthopaedic Academy CPG: Hand Pain and Sensory Deficits, Carpal Tunnel Syndrome, 2026 revision",
+   "year": "2026",
+   "url": "https://www.orthopt.org/uploads/content_files/files/Hand_Pain_CTS_jospt.2026.0301_new.pdf",
+   "alt_url": "https://www.jospt.org/doi/10.2519/jospt.2019.0301",
+   "recommendation": "2026 CPG: use Phalen, Tinel, and carpal compression (Durkan) tests, the Katz hand diagram, and a forearm-based night orthosis near neutral for mild to moderate CTS."
   },
-  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+  "verified": "Fetched: JOSPT 2026 carpal tunnel CPG (doi 10.2519/jospt.2026.0301): Phalen, Tinel, Durkan, Katz hand diagram, and a forearm-based wrist orthosis near neutral worn at night."
  },
  {
   "id": "npte-036",

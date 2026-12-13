@@ -12,7 +12,7 @@
    "treat": "Add cervical and vestibular rehab if neck or dizziness findings persist.",
    "trap": "Prolonged strict rest delays recovery."
   },
-  "back": "Brief relative rest (24–48 h), then gradual symptom-limited aerobic activity and stepwise return. Key clue: Symptoms guide progress: raise load if symptoms do not worsen more than mildly. PT move: Add cervical and vestibular rehab if neck or dizziness findings persist. Exam trap: Prolonged strict rest delays recovery.",
+  "back": "Brief relative rest (24–48 h), then gradual symptom-limited aerobic activity and stepwise return. Key clue: Symptoms guide progress: raise load if symptoms do not worsen more than mildly. PT move: Add cervical and vestibular rehab if neck or dizziness findings persist. Exam trap: Prolonged strict rest delays recovery..",
   "word_count": 48,
   "mnemonic": null,
   "diagram": {
@@ -20,13 +20,13 @@
    "alt": "Diagram for Concussion return to activity: key clue, PT move and exam trap."
   },
   "source": {
-   "guideline": "Concussion in Sport: Recommendations From the 6th International Conference on Concussion in Sport | AFP",
-   "year": "2024",
-   "url": "https://www.aafp.org/afp/2024/1000/practice-guidelines-concussion-in-sport",
-   "alt_url": null,
-   "recommendation": "Amsterdam 2022 consensus: avoid prolonged rest; use early symptom-limited activity."
+   "guideline": "Consensus statement on concussion in sport: the 6th International Conference on Concussion in Sport, Amsterdam 2022",
+   "year": "2023",
+   "url": "https://bjsm.bmj.com/content/57/11/695",
+   "alt_url": "https://www.aafp.org/afp/2024/1000/practice-guidelines-concussion-in-sport",
+   "recommendation": "Amsterdam 2022 consensus (BJSM 2023): relative rest for up to 2 days, light activity within 24–48 hours, then stepwise symptom-limited return."
   },
-  "verified": "Fetched: cited page; key terms found"
+  "verified": "Fetched: BJSM page doi 10.1136/bjsports-2023-106898: relative (not strict) rest for up to 2 days; light activity in the first 24–48 hours; stepwise return if symptoms increase no more than mildly and briefly."
  },
  {
   "id": "npte-052",
