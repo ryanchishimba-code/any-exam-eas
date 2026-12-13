@@ -17,7 +17,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-176.svg",
-   "alt": "Diagram for Reliability and responsiveness: key clue, PT move and exam trap."
+   "alt": "Figure of Reliability and responsiveness: Poor; ICC under 0.5; Mod; Moderate; Good; 0.75 to 0.9; Exc; Excellent."
   },
   "source": {
    "guideline": "Koo & Li: Guideline for Selecting and Reporting Intraclass Correlation Coefficients",
@@ -41,12 +41,12 @@
    "treat": "Add manual therapy, walking aids and weight loss per protocol or plan of care.",
    "trap": "Joint pain with exercise is not harm; progress load gradually."
   },
-  "back": "Exercise (strengthening, aerobic, ROM) with education and weight management. Key clue: Morning stiffness under 30 minutes; pain with activity relieved by rest. PT move: Add manual therapy, walking aids and weight loss per protocol or plan of care. Exam trap: Joint pain with exercise is not harm; progress load gradually..",
+  "back": "Exercise (strengthening, aerobic, ROM) with education and weight management. Key clue: Morning stiffness under 30 minutes; pain with activity relieved by rest. PT move: Add manual therapy, walking aids and weight loss per protocol or plan of care. Exam trap: Joint pain with exercise is not harm; progress load gradually.",
   "word_count": 50,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-177.svg",
-   "alt": "Diagram for Osteoarthritis exercise: key clue, PT move and exam trap."
+   "alt": "Figure of Osteoarthritis exercise: Weight management; Strengthening; Aerobic exercise."
   },
   "source": {
    "guideline": "2026 Update of the American College of Rheumatology Recommendations for the Management of Osteoarthritis of the Knee, Hip, and Hand",
@@ -75,7 +75,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-178.svg",
-   "alt": "Diagram for Rheumatoid arthritis: key clue, PT move and exam trap."
+   "alt": "Figure of Rheumatoid arthritis: Energy conservation; Gentle ROM; Joint protection."
   },
   "source": {
    "guideline": "2022 American College of Rheumatology (ACR) Guideline for Exercise, Rehabilitation, Diet, and Additional Integrative Interventions for Rheumatoid Arth",
@@ -104,7 +104,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-179.svg",
-   "alt": "Diagram for Compartment syndrome: key clue, PT move and exam trap."
+   "alt": "Figure of Compartment syndrome: Call for help; Stop activity."
   },
   "source": {
    "guideline": "Acute Compartment Syndrome",
@@ -133,7 +133,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-180.svg",
-   "alt": "Diagram for Cervical myelopathy: key clue, PT move and exam trap."
+   "alt": "Figure of Cervical myelopathy: Refer for MRI."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Neck Pain",
@@ -162,7 +162,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-181.svg",
-   "alt": "Diagram for Spondylolysis in athletes: key clue, PT move and exam trap."
+   "alt": "Figure of Spondylolysis in athletes: Pars fracture; Avoid extension; Core stabilization."
   },
   "source": {
    "guideline": "REHABILITATION CONSIDERATIONS FOR SPONDYLOLYSIS IN THE YOUTH ATHLETE",
@@ -191,7 +191,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-182.svg",
-   "alt": "Diagram for Centralization and directional preference: key clue, PT move and exam trap."
+   "alt": "Figure of Centralization and directional preference: Centralization; Directional; Preference; Continue movement."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Interventions for Acute and Chronic Low Back Pain",
@@ -220,7 +220,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-183.svg",
-   "alt": "Diagram for Myositis ossificans: key clue, PT move and exam trap."
+   "alt": "Figure of Myositis ossificans: Heterotopic bone; No early heat; No deep massage."
   },
   "source": {
    "guideline": "Myositis Ossificans: Physiotherapy Assessment & Management (Arcane Physio)",
@@ -249,7 +249,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-184.svg",
-   "alt": "Diagram for Syndesmotic sprain: key clue, PT move and exam trap."
+   "alt": "Figure of Syndesmotic sprain: High ankle; Needs protection; Slower recovery."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Lateral Ankle Ligament Sprains",
@@ -278,7 +278,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-185.svg",
-   "alt": "Diagram for Hip labral and FAI tests: key clue, PT move and exam trap."
+   "alt": "Figure of Hip labral and FAI tests: Labral tear; FADIR test; Impingement."
   },
   "source": {
    "guideline": "Diagnostic accuracy of clinical tests for cam or pincer morphology (systematic review)",
@@ -307,7 +307,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-186.svg",
-   "alt": "Diagram for Thoracic outlet syndrome tests: key clue, PT move and exam trap."
+   "alt": "Figure of Thoracic outlet syndrome tests: Roos; EAST; Adson; Wr; Wright; Pulse; Radial pulse."
   },
   "source": {
    "guideline": "Thoracic outlet syndrome: a controversial clinical condition. Part 1: anatomy, and clinical examination/diagnosis",
@@ -336,7 +336,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-187.svg",
-   "alt": "Diagram for Complex regional pain syndrome: key clue, PT move and exam trap."
+   "alt": "Figure of Complex regional pain syndrome: 1; Graded motor imagery; 2; Desensitization; 3; Active use."
   },
   "source": {
    "guideline": "Complex Regional Pain Syndrome: Practical Diagnostic and Treatment Guidelines, 5th Edition",
@@ -365,7 +365,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-188.svg",
-   "alt": "Diagram for Balance strategies: key clue, PT move and exam trap."
+   "alt": "Figure of Balance strategies: 1; Ankle strategy; 2; Hip strategy; 3; Stepping strategy."
   },
   "source": {
    "guideline": "Balance Recovery Prediction with Multiple Strategies for Standing Humans",
@@ -394,7 +394,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-189.svg",
-   "alt": "Diagram for Falls prevention exercise: key clue, PT move and exam trap."
+   "alt": "Figure of Falls prevention exercise: Balance training; Otago program; Strength training."
   },
   "source": {
    "guideline": "World Guidelines for Falls Prevention and Management for Older Adults",
@@ -423,7 +423,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-190.svg",
-   "alt": "Diagram for Lateral medullary syndrome: key clue, PT move and exam trap."
+   "alt": "Figure of Lateral medullary syndrome: Wallenberg; Lateral medullary; PICA."
   },
   "source": {
    "guideline": "Ischemic posterior circulation stroke: review of anatomy and clinical presentations",
@@ -452,7 +452,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-191.svg",
-   "alt": "Diagram for Normal pressure hydrocephalus: key clue, PT move and exam trap."
+   "alt": "Figure of Normal pressure hydrocephalus: Improve gait; Normal pressure; Hydrocephalus; Shunt can improve."
   },
   "source": {
    "guideline": "Idiopathic Normal Pressure Hydrocephalus",
@@ -481,7 +481,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-192.svg",
-   "alt": "Diagram for Spasticity management: key clue, PT move and exam trap."
+   "alt": "Figure of Spasticity management: Positioning; Baclofen; Sustained stretching."
   },
   "source": {
    "guideline": "The management of spasticity in adults",
@@ -505,12 +505,12 @@
    "treat": "Use gradual position changes and mobilization within 24–48 hours, guided by the team and vital signs.",
    "trap": "High-dose very intense exertion under 24 hours is higher risk with severe impairment, intracerebral hemorrhage, or altered mental status."
   },
-  "back": "Avoid high-dose, very intense mobilization in the first 24 hours; use gradual progression at 24–48 hours. Key clue: AVERT trial found worse outcomes with very early high-intensity mobilization. PT move: Use gradual position changes and mobilization within 24–48 hours, guided by the team and vital signs. Exam trap: High-dose very intense exertion under 24 hours is higher risk with severe impairment, intracerebral hemorrhage, or altered mental status..",
+  "back": "Avoid high-dose, very intense mobilization in the first 24 hours; use gradual progression at 24–48 hours. Key clue: AVERT trial found worse outcomes with very early high-intensity mobilization. PT move: Use gradual position changes and mobilization within 24–48 hours, guided by the team and vital signs. Exam trap: High-dose very intense exertion under 24 hours is higher risk with severe impairment, intracerebral hemorrhage, or altered mental status.",
   "word_count": 67,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-193.svg",
-   "alt": "Diagram for Very early stroke mobilization: key clue, PT move and exam trap."
+   "alt": "Figure of Very early stroke mobilization: Avoid; Use; High-dose intense; First 24 hours; Gradual 24-48 h."
   },
   "source": {
    "guideline": "2026 AHA/ASA Guideline for Adult Stroke Rehabilitation and Recovery: top take-home messages for physical therapists",
@@ -539,7 +539,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-194.svg",
-   "alt": "Diagram for Spinal shock: key clue, PT move and exam trap."
+   "alt": "Figure of Spinal shock: Loss of reflexes; Reflexes return."
   },
   "source": {
    "guideline": "Ditunno et al. Spinal shock revisited: a four-phase model, Spinal Cord",
@@ -568,7 +568,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-195.svg",
-   "alt": "Diagram for Borg RPE scale: key clue, PT move and exam trap."
+   "alt": "Figure of Borg RPE scale: 13; Somewhat hard; 12-13 moderate; 14-17 vigorous."
   },
   "source": {
    "guideline": "ACSM exercise intensity categories (Table 6, reproduced in Hypertens Res)",
@@ -597,7 +597,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-196.svg",
-   "alt": "Diagram for Blood pressure response to exercise: key clue, PT move and exam trap."
+   "alt": "Figure of Blood pressure response to exercise: SBP; DBP; Workload rises; Stays about same."
   },
   "source": {
    "guideline": "AHA Scientific Statement: Exercise Standards for Testing and Training",
@@ -626,7 +626,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-197.svg",
-   "alt": "Diagram for Pulmonary rehabilitation: key clue, PT move and exam trap."
+   "alt": "Figure of Pulmonary rehabilitation: Self-management; Exercise training; Education."
   },
   "source": {
    "guideline": "GOLD Global Strategy for the Diagnosis, Management and Prevention of COPD",
@@ -644,27 +644,27 @@
   "task_area": "Interventions",
   "topic": "Lymphedema risk reduction",
   "front": "After axillary node dissection, which advice reduces lymphedema risk?",
-  "bottom": "Maintain skin care, avoid infection, gradual exercise and avoid constriction; follow oncology guidance.",
+  "bottom": "Skin care, avoid infection, arm-measurement screening, and supervised progressive exercise.",
   "bullets": {
-   "clue": "Early surveillance with arm measurements helps detect swelling.",
-   "treat": "Teach skin hygiene, avoiding sunburn and cuts, and gradual progressive activity.",
-   "trap": "Strict avoidance of arm use is outdated; supervised exercise is safe."
+   "clue": "Screen with symptoms plus objective arm measurements.",
+   "treat": "Teach skin hygiene and sunburn caution; treat infection urgently.",
+   "trap": "Supervised exercise does not incite lymphedema, and a blood pressure check may be done on the limb at risk."
   },
-  "back": "Maintain skin care, avoid infection, gradual exercise and avoid constriction; follow oncology guidance. Key clue: Early surveillance with arm measurements helps detect swelling. PT move: Teach skin hygiene, avoiding sunburn and cuts, and gradual progressive activity. Exam trap: Strict avoidance of arm use is outdated; supervised exercise is safe.",
-  "word_count": 49,
+  "back": "Skin care, avoid infection, arm-measurement screening, and supervised progressive exercise. Key clue: Screen with symptoms plus objective arm measurements. PT move: Teach skin hygiene and sunburn caution; treat infection urgently. Exam trap: Supervised exercise does not incite lymphedema, and a blood pressure check may be done on the limb at risk.",
+  "word_count": 51,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-198.svg",
-   "alt": "Diagram for Lymphedema risk reduction: key clue, PT move and exam trap."
+   "alt": "Figure of Lymphedema risk reduction: Skin care; Progressive exercise; Avoid infection."
   },
   "source": {
-   "guideline": "International Society of Lymphology: Diagnosis and Treatment of Peripheral Lymphedema, 2020 Consensus",
-   "year": "2020",
-   "url": "https://isl.arizona.edu/sites/default/files/2021-09/Consensus%20Document-SM.pdf",
-   "alt_url": null,
-   "recommendation": "ISL consensus: risk reduction includes skin care, infection prevention and graded exercise."
+   "guideline": "NLN Position Paper: Evidence-Based Practices for Lymphedema Risk Reduction",
+   "year": "2026",
+   "url": "https://lymphnet.org/education/risk-reduction-practices/",
+   "alt_url": "https://lymphnet.org/wp-content/uploads/2026/04/Lymphedema_Risk_Reduction_Position_Paper_v03.2.pdf",
+   "recommendation": "NLN risk-reduction paper: skin hygiene, urgent treatment of infection, measurement screening, and supervised progressive exercise."
   },
-  "verified": "Fetched: isl.arizona.edu; key terms found on the cited page"
+  "verified": "Fetched: NLN risk-reduction position paper, March 2026. Skin hygiene, urgent treatment of infection, prospective measurement screening, and supervised progressive exercise that does not incite lymphedema. Blood pressure measurement on the limb at risk has not been associated with more swelling. The paper does not say to avoid constriction."
  },
  {
   "id": "npte-199",
@@ -675,25 +675,25 @@
   "front": "A lymphedematous leg is suddenly red, hot and painful with fever. What do you do?",
   "bottom": "Suspect cellulitis: stop compression and drainage, and refer for urgent antibiotics.",
   "bullets": {
-   "clue": "Cellulitis is the most common complication of lymphedema.",
+   "clue": "Lymphedema is the most significant risk factor for recurrent cellulitis.",
    "treat": "Resume decongestive therapy only after infection resolves.",
    "trap": "Do not apply compression or massage to an infected limb."
   },
-  "back": "Suspect cellulitis: stop compression and drainage, and refer for urgent antibiotics. Key clue: Cellulitis is the most common complication of lymphedema. PT move: Resume decongestive therapy only after infection resolves. Exam trap: Do not apply compression or massage to an infected limb.",
-  "word_count": 42,
+  "back": "Suspect cellulitis: stop compression and drainage, and refer for urgent antibiotics. Key clue: Lymphedema is the most significant risk factor for recurrent cellulitis. PT move: Resume decongestive therapy only after infection resolves. Exam trap: Do not apply compression or massage to an infected limb.",
+  "word_count": 44,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-199.svg",
-   "alt": "Diagram for Cellulitis in lymphedema: key clue, PT move and exam trap."
+   "alt": "Figure of Cellulitis in lymphedema: Suspect cellulitis; Urgent antibiotics; Stop compression."
   },
   "source": {
-   "guideline": "International Society of Lymphology: Diagnosis and Treatment of Peripheral Lymphedema, 2020 Consensus",
-   "year": "2020",
-   "url": "https://isl.arizona.edu/sites/default/files/2021-09/Consensus%20Document-SM.pdf",
-   "alt_url": null,
-   "recommendation": "ISL consensus: acute infection is a contraindication to decongestive therapy."
+   "guideline": "NLN Position Paper: Lymphedema Diagnosis and Treatment, v9.25",
+   "year": "2025",
+   "url": "https://lymphnet.org/wp-content/uploads/2026/05/WITH_References_-_Lymph_Diagnosis_and_Treatmen.pdf",
+   "alt_url": "https://lymphnet.org/clinicians/position-papers/",
+   "recommendation": "NLN v9.25: acute infection contraindicates both manual lymph drainage and compression bandaging. Lymphedema is the most significant risk factor for recurrent cellulitis."
   },
-  "verified": "Fetched: isl.arizona.edu; key terms found on the cited page"
+  "verified": "Fetched: NLN v9.25. Acute infection is a contraindication to MLD and to compression bandaging. The most significant risk factor for recurrent erysipelas and cellulitis is lymphedema."
  },
  {
   "id": "npte-200",
@@ -713,15 +713,15 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-200.svg",
-   "alt": "Diagram for Manual lymph drainage sequence: key clue, PT move and exam trap."
+   "alt": "Figure of Manual lymph drainage sequence: 1; Clear proximal first; 2; Then go distal; 3; Toward the nodes."
   },
   "source": {
-   "guideline": "International Society of Lymphology: Diagnosis and Treatment of Peripheral Lymphedema, 2020 Consensus",
-   "year": "2020",
-   "url": "https://isl.arizona.edu/sites/default/files/2021-09/Consensus%20Document-SM.pdf",
-   "alt_url": null,
-   "recommendation": "ISL consensus: manual lymph drainage directs fluid toward functioning lymph node regions."
+   "guideline": "NLN Position Paper: Lymphedema Diagnosis and Treatment, v9.25",
+   "year": "2025",
+   "url": "https://lymphnet.org/wp-content/uploads/2026/05/WITH_References_-_Lymph_Diagnosis_and_Treatmen.pdf",
+   "alt_url": "https://lymphnet.org/clinicians/position-papers/",
+   "recommendation": "NLN v9.25: manual lymph drainage begins proximally and progresses distally, toward viable lymphatic pathways."
   },
-  "verified": "Fetched: isl.arizona.edu; key terms found on the cited page"
+  "verified": "Fetched: NLN v9.25. The treatment sequence begins proximally and progresses distally, promoting flow from areas of stasis into viable lymphatic pathways."
  }
 ]

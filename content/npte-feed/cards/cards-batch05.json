@@ -17,7 +17,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-101.svg",
-   "alt": "Diagram for Joint mobilization rules: key clue, PT move and exam trap."
+   "alt": "Figure of Joint mobilization rules: I small, early; II large, mid-range; III large, to limit; IV small, at limit; V thrust."
   },
   "source": {
    "guideline": "Maitland/Kaltenborn manual therapy texts (grades); Sueki et al., Convex-Concave Rules of Arthrokinematics (evidence is mixed)",
@@ -46,7 +46,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-102.svg",
-   "alt": "Diagram for Hip flexor and ITB length tests: key clue, PT move and exam trap."
+   "alt": "Figure of Hip flexor and ITB length tests: Thomas; Ober; Hip flexors; Iliotibial band."
   },
   "source": {
    "guideline": "Normative and Critical Criteria for Iliotibial Band and Iliopsoas Muscle Flexibility",
@@ -75,7 +75,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-103.svg",
-   "alt": "Diagram for PCL and collateral ligament tests: key clue, PT move and exam trap."
+   "alt": "Figure of PCL and collateral ligament tests: PCL; Posterior drawer; Sag; Posterior sag; MCL; Valgus stress; LCL; Varus stress."
   },
   "source": {
    "guideline": "StatPearls: Posterior Cruciate Ligament Knee Injuries",
@@ -104,7 +104,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-104.svg",
-   "alt": "Diagram for Biceps and labrum tests: key clue, PT move and exam trap."
+   "alt": "Figure of Biceps and labrum tests: Spd; Speed; Y; Yergason; Slap; SLAP lesion."
   },
   "source": {
    "guideline": "Hegedus et al.: Physical examination tests of the shoulder, systematic review, Br J Sports Med",
@@ -133,7 +133,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-105.svg",
-   "alt": "Diagram for Scaphoid fracture: key clue, PT move and exam trap."
+   "alt": "Figure of Scaphoid fracture: Thumb spica; Repeat imaging."
   },
   "source": {
    "guideline": "Fractures of the scaphoid | The BMJ",
@@ -162,7 +162,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-106.svg",
-   "alt": "Diagram for De Quervain tenosynovitis: key clue, PT move and exam trap."
+   "alt": "Figure of De Quervain tenosynovitis: Abductor pollicis; Extensor pollicis; Finkelstein test."
   },
   "source": {
    "guideline": "Finkelstein's Test Is Superior to Eichhoff's Test in the Investigation of de Quervain's Disease",
@@ -191,7 +191,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-107.svg",
-   "alt": "Diagram for Pediatric hip disorders: key clue, PT move and exam trap."
+   "alt": "Figure of Pediatric hip disorders: Perthes; SCFE; Age 4-8; Adolescent."
   },
   "source": {
    "guideline": "Clinical practice: the hip from birth to adolescence",
@@ -220,7 +220,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-108.svg",
-   "alt": "Diagram for Osgood-Schlatter: key clue, PT move and exam trap."
+   "alt": "Figure of Osgood-Schlatter: Stretching; Tibial tubercle; Modification."
   },
   "source": {
    "guideline": "Osgood-Schlatter Disease",
@@ -249,7 +249,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-109.svg",
-   "alt": "Diagram for Osteoporosis: key clue, PT move and exam trap."
+   "alt": "Figure of Osteoporosis: -2.5; T-score or lower; Weight-bearing; Balance exercise."
   },
   "source": {
    "guideline": "BHOF: The clinician's guide to prevention and treatment of osteoporosis",
@@ -278,7 +278,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-110.svg",
-   "alt": "Diagram for Lumbar spinal stenosis: key clue, PT move and exam trap."
+   "alt": "Figure of Lumbar spinal stenosis: Flexion; Extension; Relieved; Aggravated."
   },
   "source": {
    "guideline": "Whitman et al.: A comparison between two physical therapy treatment programs for lumbar spinal stenosis, Spine",
@@ -307,7 +307,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-111.svg",
-   "alt": "Diagram for Glasgow Coma Scale: key clue, PT move and exam trap."
+   "alt": "Figure of Glasgow Coma Scale: E; Eye 1-4; V; Verbal 1-5; M; Motor 1-6; 8; Severe if 8 or less."
   },
   "source": {
    "guideline": "Glasgow Coma Scale",
@@ -336,7 +336,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-112.svg",
-   "alt": "Diagram for Bell palsy: key clue, PT move and exam trap."
+   "alt": "Figure of Bell palsy: Facial nerve; Protect the eye."
   },
   "source": {
    "guideline": "Bell Palsy: Rapid Evidence Review | AFP",
@@ -365,7 +365,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-113.svg",
-   "alt": "Diagram for Amyotrophic lateral sclerosis: key clue, PT move and exam trap."
+   "alt": "Figure of Amyotrophic lateral sclerosis: Upper motor signs; Avoid overwork; Lower motor signs."
   },
   "source": {
    "guideline": "Exercise with Amyotrophic Lateral Sclerosis (ALS)",
@@ -394,7 +394,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-114.svg",
-   "alt": "Diagram for Seizure first aid: key clue, PT move and exam trap."
+   "alt": "Figure of Seizure first aid: 1; Protect the head; 2; Turn on the side; 3; Time the seizure; 4; Help if over 5 min."
   },
   "source": {
    "guideline": "First Aid for Seizures | Epilepsy | CDC",
@@ -423,7 +423,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-115.svg",
-   "alt": "Diagram for Spina bifida and latex: key clue, PT move and exam trap."
+   "alt": "Figure of Spina bifida and latex: Latex-free gloves; Latex allergy; Latex-free bands."
   },
   "source": {
    "guideline": "Latex allergy guidelines for people with spina bifida",
@@ -452,7 +452,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-116.svg",
-   "alt": "Diagram for Cranial nerve testing: key clue, PT move and exam trap."
+   "alt": "Figure of Cranial nerve testing: VII; Smile; XI; Shrug; XII; Tongue; IX; Gag."
   },
   "source": {
    "guideline": "Cranial Nerve Testing",
@@ -481,7 +481,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-117.svg",
-   "alt": "Diagram for Spirometry patterns: key clue, PT move and exam trap."
+   "alt": "Figure of Spirometry patterns: Obstructive; Restrictive; Low FEV1/FVC; Low FVC and TLC."
   },
   "source": {
    "guideline": "GOLD Global Strategy for the Diagnosis, Management and Prevention of COPD",
@@ -510,7 +510,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-118.svg",
-   "alt": "Diagram for Breath sounds: key clue, PT move and exam trap."
+   "alt": "Figure of Breath sounds: Cr; Crackles, fluid; Wh; Wheezes; St; Stridor."
   },
   "source": {
    "guideline": "StatPearls: Lung Sounds",
@@ -539,7 +539,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-119.svg",
-   "alt": "Diagram for Oxygen delivery devices: key clue, PT move and exam trap."
+   "alt": "Figure of Oxygen delivery devices: NC; Nasal cannula; Mask; Simple mask; NRB; Non-rebreather."
   },
   "source": {
    "guideline": "Appropriate Use of Oxygen Delivery Devices (Open Anesthesiol J)",
@@ -568,7 +568,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-120.svg",
-   "alt": "Diagram for ECG arrhythmias during exercise: key clue, PT move and exam trap."
+   "alt": "Figure of ECG arrhythmias during exercise: Ventricular tachycardia; Ventricular fibrillation; Multifocal PVCs."
   },
   "source": {
    "guideline": "2020 ESC Guidelines on sports cardiology and exercise in patients with cardiovascular disease | European Heart Journal | Oxford Academic",
@@ -597,7 +597,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-121.svg",
-   "alt": "Diagram for Pulmonary embolism signs: key clue, PT move and exam trap."
+   "alt": "Figure of Pulmonary embolism signs: Emergency response; Pulmonary embolism; Stop activity."
   },
   "source": {
    "guideline": "APTA Cardiopulmonary: Role of PTs in Individuals at Risk for or Diagnosed With Venous Thromboembolism",
@@ -626,7 +626,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-122.svg",
-   "alt": "Diagram for Heart transplant exercise response: key clue, PT move and exam trap."
+   "alt": "Figure of Heart transplant exercise response: Slow rise; Higher resting HR; Use RPE."
   },
   "source": {
    "guideline": "Exercise after heart transplantation: An overview",
@@ -655,7 +655,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-123.svg",
-   "alt": "Diagram for Pacemaker exercise limits: key clue, PT move and exam trap."
+   "alt": "Figure of Pacemaker exercise limits: Arm below shoulder; Upper rate limit; Early after implant."
   },
   "source": {
    "guideline": "Pacing and ICD Considerations in Cardiac Rehab (NCCRA)",
@@ -684,7 +684,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-124.svg",
-   "alt": "Diagram for Burn depth and rule of nines: key clue, PT move and exam trap."
+   "alt": "Figure of Burn depth and rule of nines: Head; Head 9; Arm; Each arm 9; Leg; Each leg 18; Trunk; Trunk 18+18; 1; Perineum 1."
   },
   "source": {
    "guideline": "Rule of Nines",
@@ -713,7 +713,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-125.svg",
-   "alt": "Diagram for Burn positioning: key clue, PT move and exam trap."
+   "alt": "Figure of Burn positioning: Neck extension; Intrinsic-plus; Shoulder abduction."
   },
   "source": {
    "guideline": "The Rehabilitation of Severely Burned Patients: Prevention and Treatment of Scarring",

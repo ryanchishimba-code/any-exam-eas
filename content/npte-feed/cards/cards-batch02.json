@@ -17,7 +17,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-026.svg",
-   "alt": "Diagram for Supervision of PTA: key clue, PT move and exam trap."
+   "alt": "Figure of Supervision of PTA: With the PT; Decisions; Evaluation; Diagnosis; Prognosis; Plan of care; Discharge."
   },
   "source": {
    "guideline": "APTA Direction and Supervision of the Physical Therapist Assistant",
@@ -46,7 +46,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-027.svg",
-   "alt": "Diagram for Straight leg raise and slump: key clue, PT move and exam trap."
+   "alt": "Figure of Straight leg raise and slump: Leg pain 30-70; L4-S1; Nerve root."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Interventions for Acute and Chronic Low Back Pain",
@@ -75,7 +75,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-028.svg",
-   "alt": "Diagram for SI joint provocation cluster: key clue, PT move and exam trap."
+   "alt": "Figure of SI joint provocation cluster: 1; Distraction; 2; Thigh thrust; 3; Compression; 4; Sacral thrust; 5; Gaenslen."
   },
   "source": {
    "guideline": "Diagnosis of sacroiliac joint pain: validity of individual provocation tests and composites of tests",
@@ -104,7 +104,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-029.svg",
-   "alt": "Diagram for Meniscal tear tests: key clue, PT move and exam trap."
+   "alt": "Figure of Meniscal tear tests: Joint line; McMurray; Thessaly; Mechanical block."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Meniscal and Articular Cartilage Lesions",
@@ -133,7 +133,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-030.svg",
-   "alt": "Diagram for Anterior shoulder instability tests: key clue, PT move and exam trap."
+   "alt": "Figure of Anterior shoulder instability tests: 90 abduction; Apprehension; Relocation."
   },
   "source": {
    "guideline": "Hegedus et al.: Physical examination tests of the shoulder, systematic review, Br J Sports Med",
@@ -162,7 +162,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-031.svg",
-   "alt": "Diagram for Capsular patterns: key clue, PT move and exam trap."
+   "alt": "Figure of Capsular patterns: ER; Shoulder ER; ABD; Abduction; IR; Hip IR; Flx; Knee flexion; Ext; Extension."
   },
   "source": {
    "guideline": "Validity of Cyriax's concept capsular pattern for the diagnosis of osteoarthritis of hip and/or knee",
@@ -191,7 +191,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-032.svg",
-   "alt": "Diagram for Adhesive capsulitis: key clue, PT move and exam trap."
+   "alt": "Figure of Adhesive capsulitis: Rotation first; External rotation; Capsular pattern."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Adhesive Capsulitis",
@@ -220,7 +220,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-033.svg",
-   "alt": "Diagram for Plantar fasciitis: key clue, PT move and exam trap."
+   "alt": "Figure of Plantar fasciitis: Plantar heel pain; Orthoses help; Windlass positive."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Heel Pain, Plantar Fasciitis",
@@ -240,25 +240,25 @@
   "front": "Midportion Achilles pain 4 cm above the calcaneus: what is the best exercise approach?",
   "bottom": "Tendon-loading exercise, loads as high as tolerated, at least 3 times a week (progressive, such as eccentric or heavy slow resistance).",
   "bullets": {
-   "clue": "Painful arc sign and Royal London Hospital test; Thompson test for rupture.",
+   "clue": "Arc sign and Royal London Hospital test are for tendinopathy. Thompson calf squeeze tests rupture: sensitivity 0.96, specificity 0.93.",
    "treat": "Load the tendon at least 3 times a week, as high as tolerated.",
    "trap": "Complete rest is not indicated; continue activity within pain tolerance."
   },
-  "back": "Tendon-loading exercise, loads as high as tolerated, at least 3 times a week (progressive, such as eccentric or heavy slow resistance). Key clue: Painful arc sign and Royal London Hospital test; Thompson test for rupture. PT move: Load the tendon at least 3 times a week, as high as tolerated. Exam trap: Complete rest is not indicated; continue activity within pain tolerance..",
-  "word_count": 62,
+  "back": "Tendon-loading exercise, loads as high as tolerated, at least 3 times a week (progressive, such as eccentric or heavy slow resistance). Key clue: Arc sign and Royal London Hospital test are for tendinopathy. Thompson calf squeeze tests rupture: sensitivity 0.96, specificity 0.93. PT move: Load the tendon at least 3 times a week, as high as tolerated. Exam trap: Complete rest is not indicated; continue activity within pain tolerance.",
+  "word_count": 69,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-034.svg",
-   "alt": "Diagram for Achilles tendinopathy: key clue, PT move and exam trap."
+   "alt": "Figure of Achilles tendinopathy: Tendon loading; High as tolerated; 3 times a week."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Midportion Achilles Tendinopathy, 2024 revision",
    "year": "2024",
    "url": "https://www.orthopt.org/uploads/content_files/files/chimenti_et_al_2024_achilles_pain_stiffness_and_muscle_power_deficits_midportion_achilles_tendinopathy_revision_2024.pdf",
-   "alt_url": "https://www.jospt.org/doi/10.2519/jospt.2024.0302",
-   "recommendation": "2024 CPG: tendon-loading exercise, loads as high as tolerated, at least 3 times a week; complete rest is not indicated."
+   "alt_url": "https://pubmed.ncbi.nlm.nih.gov/9548122/",
+   "recommendation": "2024 CPG: tendon loading as high as tolerated, at least 3 times a week. Maffulli 1998: calf-squeeze (Thompson) sensitivity 0.96, specificity 0.93 for rupture."
   },
-  "verified": "Fetched: 2024 Achilles CPG (JOSPT 2024;54(12), doi 10.2519/jospt.2024.0302): tendon loading as high as tolerated, at least 3 times a week; complete rest is not indicated. Arc sign and Royal London Hospital test are in the examination section. Thompson test was not in the fetched text."
+  "verified": "Fetched: 2024 Achilles CPG includes the arc sign and Royal London Hospital test for tendinopathy, and says complete rest is not indicated. PubMed 9548122: calf squeeze sensitivity 0.96 and specificity 0.93. ACFAS links that calf-squeeze test to Thompson and Simmonds."
  },
  {
   "id": "npte-035",
@@ -273,12 +273,12 @@
    "treat": "Neutral forearm-based night orthosis for mild to moderate CTS, plus nerve and tendon gliding and activity modification.",
    "trap": "Thenar atrophy signals advanced compression; refer for surgical opinion."
   },
-  "back": "Phalen, Tinel and carpal compression (Durkan) tests; Katz hand diagram; neutral forearm-based night orthosis. Key clue: Numbness of median distribution, sparing the thenar eminence skin (palmar cutaneous branch). PT move: Neutral forearm-based night orthosis for mild to moderate CTS, plus nerve and tendon gliding and activity modification. Exam trap: Thenar atrophy signals advanced compression; refer for surgical opinion..",
+  "back": "Phalen, Tinel and carpal compression (Durkan) tests; Katz hand diagram; neutral forearm-based night orthosis. Key clue: Numbness of median distribution, sparing the thenar eminence skin (palmar cutaneous branch). PT move: Neutral forearm-based night orthosis for mild to moderate CTS, plus nerve and tendon gliding and activity modification. Exam trap: Thenar atrophy signals advanced compression; refer for surgical opinion.",
   "word_count": 58,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-035.svg",
-   "alt": "Diagram for Carpal tunnel tests: key clue, PT move and exam trap."
+   "alt": "Figure of Carpal tunnel tests: Night orthosis; Tinel; Durkan; Phalen; Katz diagram."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Hand Pain and Sensory Deficits, Carpal Tunnel Syndrome, 2026 revision",
@@ -307,7 +307,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-036.svg",
-   "alt": "Diagram for Lateral epicondylalgia: key clue, PT move and exam trap."
+   "alt": "Figure of Lateral epicondylalgia: Exercise; Not injection alone; Manual therapy."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Lateral Elbow Pain",
@@ -336,7 +336,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-037.svg",
-   "alt": "Diagram for Patellofemoral pain: key clue, PT move and exam trap."
+   "alt": "Figure of Patellofemoral pain: Taping adjuncts; Hip strengthening; Knee strengthening."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Patellofemoral Pain",
@@ -365,7 +365,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-038.svg",
-   "alt": "Diagram for Total knee arthroplasty rehab: key clue, PT move and exam trap."
+   "alt": "Figure of Total knee arthroplasty rehab: 1; Mobilize early; 2; Day of surgery; 3; Strengthening; 4; ROM work."
   },
   "source": {
    "guideline": "APTA CPG: Physical Therapist Management of Total Knee Arthroplasty",
@@ -394,7 +394,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-039.svg",
-   "alt": "Diagram for Total hip arthroplasty precautions: key clue, PT move and exam trap."
+   "alt": "Figure of Total hip arthroplasty precautions: No internal rotation; No flexion over 90; No adduction."
   },
   "source": {
    "guideline": "Systematic review: hip precautions after posterior-approach THA",
@@ -423,7 +423,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-040.svg",
-   "alt": "Diagram for Hip fracture rehab: key clue, PT move and exam trap."
+   "alt": "Figure of Hip fracture rehab: 1; Early mobilization; 2; Resistance training; 3; Weight bearing."
   },
   "source": {
    "guideline": "APTA Geriatrics CPG: PT Management of Older Adults With Hip Fracture",
@@ -452,7 +452,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-041.svg",
-   "alt": "Diagram for ACL return to sport: key clue, PT move and exam trap."
+   "alt": "Figure of ACL return to sport: 90%; Limb symmetry; Hop tests; 9+ months."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Knee Ligament Sprain",
@@ -481,7 +481,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-042.svg",
-   "alt": "Diagram for Lateral ankle sprain: key clue, PT move and exam trap."
+   "alt": "Figure of Lateral ankle sprain: 1; Protected bearing; 2; Bracing or taping; 3; Exercise; 4; Manual therapy."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Lateral Ankle Ligament Sprains",
@@ -510,7 +510,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-043.svg",
-   "alt": "Diagram for Cervical manipulation screening: key clue, PT move and exam trap."
+   "alt": "Figure of Cervical manipulation screening: Artery dysfunction; Red flags; Do not manipulate."
   },
   "source": {
    "guideline": "International Framework for Examination of the Cervical Region for Potential of Vascular Pathologies of the Neck Prior to Musculoskeletal Intervention",
@@ -539,7 +539,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-044.svg",
-   "alt": "Diagram for Scoliosis screening: key clue, PT move and exam trap."
+   "alt": "Figure of Scoliosis screening: 7; Scoliometer angle; Cobb above 10; Refer."
   },
   "source": {
    "guideline": "Screening for adolescent idiopathic scoliosis: an information statement by the scoliosis research society international task force",
@@ -568,7 +568,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-045.svg",
-   "alt": "Diagram for Gait cycle phases: key clue, PT move and exam trap."
+   "alt": "Figure of Gait cycle phases: 60%; Stance phase; Swing 40%; Double support 20%."
   },
   "source": {
    "guideline": "Present and future of gait assessment in clinical practice: Towards the application of novel trends and technologies",
@@ -597,7 +597,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-046.svg",
-   "alt": "Diagram for Common gait deviations: key clue, PT move and exam trap."
+   "alt": "Figure of Common gait deviations: Steppage gait; Tibialis anterior; Weak dorsiflexors."
   },
   "source": {
    "guideline": "StatPearls: Gait Disturbances",
@@ -626,7 +626,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-047.svg",
-   "alt": "Diagram for Timed Up and Go: key clue, PT move and exam trap."
+   "alt": "Figure of Timed Up and Go: 12 s; Seconds or more; Fall risk."
   },
   "source": {
    "guideline": "CDC STEADI: Assessment - Timed Up & Go (TUG)",
@@ -655,7 +655,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-048.svg",
-   "alt": "Diagram for Weight-bearing status: key clue, PT move and exam trap."
+   "alt": "Figure of Weight-bearing status: NWB; None; TTWB; Toe touch; PWB; Set percentage; WBAT; As tolerated; FWB; Full."
   },
   "source": {
    "guideline": "How do orthopaedic surgeons and rehabilitation professionals interpret and assess ‘toe touch’ weight bearing and ‘partial’ weight bearing status in th",
@@ -684,7 +684,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-049.svg",
-   "alt": "Diagram for MCA stroke: key clue, PT move and exam trap."
+   "alt": "Figure of MCA stroke: Arm and face; Aphasia on left; Neglect on right."
   },
   "source": {
    "guideline": "Neuroanatomy, Middle Cerebral Artery",
@@ -713,7 +713,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-050.svg",
-   "alt": "Diagram for Rancho level IV: key clue, PT move and exam trap."
+   "alt": "Figure of Rancho level IV: Low stimulation; Structured; Short sessions."
   },
   "source": {
    "guideline": "StatPearls: Ranchos Los Amigos",

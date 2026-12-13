@@ -12,12 +12,12 @@
    "treat": "Add cervical and vestibular rehab if neck or dizziness findings persist.",
    "trap": "Prolonged strict rest delays recovery."
   },
-  "back": "Brief relative rest (24–48 h), then gradual symptom-limited aerobic activity and stepwise return. Key clue: Symptoms guide progress: raise load if symptoms do not worsen more than mildly. PT move: Add cervical and vestibular rehab if neck or dizziness findings persist. Exam trap: Prolonged strict rest delays recovery..",
+  "back": "Brief relative rest (24–48 h), then gradual symptom-limited aerobic activity and stepwise return. Key clue: Symptoms guide progress: raise load if symptoms do not worsen more than mildly. PT move: Add cervical and vestibular rehab if neck or dizziness findings persist. Exam trap: Prolonged strict rest delays recovery.",
   "word_count": 48,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-051.svg",
-   "alt": "Diagram for Concussion return to activity: key clue, PT move and exam trap."
+   "alt": "Figure of Concussion return to activity: 1; Relative rest; 2; 24-48 h; 3; Aerobic activity; 4; Stepwise return."
   },
   "source": {
    "guideline": "Consensus statement on concussion in sport: the 6th International Conference on Concussion in Sport, Amsterdam 2022",
@@ -46,7 +46,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-052.svg",
-   "alt": "Diagram for Vestibular hypofunction exercises: key clue, PT move and exam trap."
+   "alt": "Figure of Vestibular hypofunction exercises: VOR x1 viewing; Gaze stabilization; Balance training."
   },
   "source": {
    "guideline": "APTA Neurology CPG: Vestibular Rehabilitation for Peripheral Vestibular Hypofunction (2021 update)",
@@ -75,7 +75,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-053.svg",
-   "alt": "Diagram for Parkinson disease staging and cueing: key clue, PT move and exam trap."
+   "alt": "Figure of Parkinson disease staging and cueing: Stage 3; Still independent; Postural instability."
   },
   "source": {
    "guideline": "APTA CPG: Physical Therapist Management of Parkinson Disease",
@@ -104,7 +104,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-054.svg",
-   "alt": "Diagram for Peripheral nerve injuries hand: key clue, PT move and exam trap."
+   "alt": "Figure of Peripheral nerve injuries hand: R; Radial wrist drop; U; Ulnar claw hand; M; Median ape hand."
   },
   "source": {
    "guideline": "Examination of the Peripheral Nerves of the Hand and Upper Limb (OrthoFracs)",
@@ -133,7 +133,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-055.svg",
-   "alt": "Diagram for Brachial plexus injuries: key clue, PT move and exam trap."
+   "alt": "Figure of Brachial plexus injuries: Erb C5-6; Waiter tip; Klumpke C8-T1; Claw hand."
   },
   "source": {
    "guideline": "The evaluation and management of neonatal brachial plexus palsy",
@@ -162,7 +162,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-056.svg",
-   "alt": "Diagram for Constraint-induced movement therapy: key clue, PT move and exam trap."
+   "alt": "Figure of Constraint-induced movement therapy: MCP extension; All digits; 20 wrist extension."
   },
   "source": {
    "guideline": "Effect of Constraint-Induced Movement Therapy on Upper Extremity Function 3 to 9 Months After Stroke: The EXCITE Randomized Clinical Trial | Cerebrova",
@@ -191,7 +191,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-057.svg",
-   "alt": "Diagram for Modified Ashworth Scale: key clue, PT move and exam trap."
+   "alt": "Figure of Modified Ashworth Scale: Slight catch; Less than half ROM; Minimal resistance."
   },
   "source": {
    "guideline": "Modified Ashworth Scale (MAS) for Multiple Sclerosis (MS) | APTA",
@@ -220,7 +220,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-058.svg",
-   "alt": "Diagram for Guillain-Barre syndrome: key clue, PT move and exam trap."
+   "alt": "Figure of Guillain-Barre syndrome: Ascending weakness; Avoid overfatigue; Absent reflexes."
   },
   "source": {
    "guideline": "European Academy of Neurology/Peripheral Nerve Society Guideline on diagnosis and treatment of <fc>Guillain–Barré</fc> syndrome - Doorn - 2023 - Europ",
@@ -249,7 +249,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-059.svg",
-   "alt": "Diagram for Multiple sclerosis: key clue, PT move and exam trap."
+   "alt": "Figure of Multiple sclerosis: Uhthoff phenomenon; Temporary worsening; Heat-related."
   },
   "source": {
    "guideline": "Multiple Sclerosis and Exercise",
@@ -278,7 +278,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-060.svg",
-   "alt": "Diagram for Orthostatic hypotension: key clue, PT move and exam trap."
+   "alt": "Figure of Orthostatic hypotension: 20; SBP drop, mmHg; DBP drop of 10; Within 3 minutes."
   },
   "source": {
    "guideline": "Orthostatic hypotension - Symptoms, diagnosis and treatment | BMJ Best Practice US",
@@ -307,7 +307,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-061.svg",
-   "alt": "Diagram for Karvonen heart rate: key clue, PT move and exam trap."
+   "alt": "Figure of Karvonen heart rate: THR; HRmax and HRrest; Intensity; 220 and age."
   },
   "source": {
    "guideline": "ACSM exercise intensity categories (Table 6, reproduced in Hypertens Res)",
@@ -336,7 +336,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-062.svg",
-   "alt": "Diagram for Arterial blood gas interpretation: key clue, PT move and exam trap."
+   "alt": "Figure of Arterial blood gas interpretation: pH; Low pH; CO2; High PaCO2; Dx; Respiratory acidosis."
   },
   "source": {
    "guideline": "Fundamentals of Arterial Blood Gas Interpretation : Kidney360",
@@ -365,7 +365,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-063.svg",
-   "alt": "Diagram for Oxygen saturation during exercise: key clue, PT move and exam trap."
+   "alt": "Figure of Oxygen saturation during exercise: 1; Stop or pause; 2; Rest; 3; Pursed-lip breathing; 4; Oxygen per order."
   },
   "source": {
    "guideline": "ESSA position statement: exercise for chronic obstructive pulmonary disease",
@@ -394,7 +394,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-064.svg",
-   "alt": "Diagram for Ankle-brachial index: key clue, PT move and exam trap."
+   "alt": "Figure of Ankle-brachial index: 1.0; Normal 1.0-1.4; 0.90; PAD at 0.90; 0.4; Severe; 1.4; Stiff vessels."
   },
   "source": {
    "guideline": "StatPearls: Ankle Brachial Index",
@@ -423,7 +423,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-065.svg",
-   "alt": "Diagram for Sternal precautions: key clue, PT move and exam trap."
+   "alt": "Figure of Sternal precautions: No pushing; No lifting; 6 to 8 weeks."
   },
   "source": {
    "guideline": "Sternal Precautions: Is It Time for Change? Precautions versus Restrictions – A Review of Literature and Recommendations for Revision",
@@ -452,7 +452,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-066.svg",
-   "alt": "Diagram for Wound healing phases: key clue, PT move and exam trap."
+   "alt": "Figure of Wound healing phases: 1; Hemostasis; 2; Inflammation; 3; Proliferation; 4; Remodeling."
   },
   "source": {
    "guideline": "Wound Healing Phases",
@@ -481,7 +481,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-067.svg",
-   "alt": "Diagram for Ulcer types: key clue, PT move and exam trap."
+   "alt": "Figure of Ulcer types: Venous ulcer; Use compression; Medial malleolus."
   },
   "source": {
    "guideline": "Venous, Arterial, and Neuropathic Leg Ulcers With Emphasis on the Geriatric Population",
@@ -510,7 +510,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-068.svg",
-   "alt": "Diagram for Therapeutic ultrasound: key clue, PT move and exam trap."
+   "alt": "Figure of Therapeutic ultrasound: 3 MHz superficial; Reaches 1-2 cm; 1 MHz deep; Reaches 2-5 cm."
   },
   "source": {
    "guideline": "StatPearls: Ultrasound Therapy",
@@ -539,7 +539,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-069.svg",
-   "alt": "Diagram for TENS parameters: key clue, PT move and exam trap."
+   "alt": "Figure of TENS parameters: High frequency; Short pulse width; Sensory level."
   },
   "source": {
    "guideline": "StatPearls: Transcutaneous Electrical Nerve Stimulation",
@@ -568,7 +568,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-070.svg",
-   "alt": "Diagram for Cryotherapy and heat: key clue, PT move and exam trap."
+   "alt": "Figure of Cryotherapy and heat: Cold; Contraindications; Acute injury; Cold urticaria; Raynaud."
   },
   "source": {
    "guideline": "Contraindications for superficial heat and therapeutic ultrasound: do sources agree?",
@@ -597,7 +597,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-071.svg",
-   "alt": "Diagram for Electrical stimulation polarity: key clue, PT move and exam trap."
+   "alt": "Figure of Electrical stimulation polarity: Negative cathode; Dexamethasone; Negatively charged."
   },
   "source": {
    "guideline": "In Vitro Optimization of Dexamethasone Phosphate Delivery by Iontophoresis",
@@ -626,7 +626,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-072.svg",
-   "alt": "Diagram for Congenital muscular torticollis: key clue, PT move and exam trap."
+   "alt": "Figure of Congenital muscular torticollis: Right SCM tightness; Early stretching; Positioning."
   },
   "source": {
    "guideline": "APTA Pediatrics CPG: PT Management of Congenital Muscular Torticollis",
@@ -655,7 +655,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-073.svg",
-   "alt": "Diagram for Developmental hip dysplasia: key clue, PT move and exam trap."
+   "alt": "Figure of Developmental hip dysplasia: Barlow; Ortolani; Dislocates hip; Reduces hip."
   },
   "source": {
    "guideline": "Evaluation and Referral for Developmental Dysplasia of the Hip in Infants | Pediatrics | American Academy of Pediatrics",
@@ -684,7 +684,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-074.svg",
-   "alt": "Diagram for Gross motor milestones: key clue, PT move and exam trap."
+   "alt": "Figure of Gross motor milestones: Sits; 6-8 mo; Pulls to stand; ~9-10 mo; Walks alone; ~12 mo; Textbook."
   },
   "source": {
    "guideline": "CDC Developmental Milestones (AAP/CDC evidence-informed update)",
@@ -713,7 +713,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-075.svg",
-   "alt": "Diagram for Primitive reflexes: key clue, PT move and exam trap."
+   "alt": "Figure of Primitive reflexes: Moro; Moro integrate; ATNR; ATNR integrate; Grasp; Palmar grasp; P; Parachute reactions."
   },
   "source": {
    "guideline": "StatPearls: Primitive Reflexes",

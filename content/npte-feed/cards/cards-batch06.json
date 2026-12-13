@@ -17,7 +17,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-126.svg",
-   "alt": "Diagram for Wound debridement: key clue, PT move and exam trap."
+   "alt": "Figure of Wound debridement: Selective; Nonselective; Sharp; Enzymatic; Autolytic; Wet-to-dry; Whirlpool."
   },
   "source": {
    "guideline": "Wound Debridement",
@@ -46,7 +46,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-127.svg",
-   "alt": "Diagram for Dressing selection: key clue, PT move and exam trap."
+   "alt": "Figure of Dressing selection: Foam; Heavy exudate; Gel; Hydrogel if dry; Film; Superficial wounds."
   },
   "source": {
    "guideline": "Wound Dressings",
@@ -75,7 +75,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-128.svg",
-   "alt": "Diagram for Diabetic foot ulcer offloading: key clue, PT move and exam trap."
+   "alt": "Figure of Diabetic foot ulcer offloading: Plantar forefoot; Non-removable; Knee-high."
   },
   "source": {
    "guideline": "Guidelines on offloading foot ulcers in persons with diabetes (IWGDF 2023 update) - Bus - 2024 - Diabetes/Metabolism Research and Reviews - Wiley Onli",
@@ -104,7 +104,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-129.svg",
-   "alt": "Diagram for Braden Scale: key clue, PT move and exam trap."
+   "alt": "Figure of Braden Scale: 18; Indicates risk; Sensory perception; Moisture."
   },
   "source": {
    "guideline": "International Guideline: Prevention and Treatment of Pressure Ulcers/Injuries",
@@ -133,7 +133,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-130.svg",
-   "alt": "Diagram for Negative pressure wound therapy: key clue, PT move and exam trap."
+   "alt": "Figure of Negative pressure wound therapy: Eschar; Osteomyelitis; Exposed vessels."
   },
   "source": {
    "guideline": "Negative Pressure Wound Therapy",
@@ -162,7 +162,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-131.svg",
-   "alt": "Diagram for Melanoma screening ABCDE: key clue, PT move and exam trap."
+   "alt": "Figure of Melanoma screening ABCDE: A; Asymmetry; B; Border; C; Color variation; D; Diameter; E; Evolving."
   },
   "source": {
    "guideline": "What to look for: ABCDEs of melanoma",
@@ -180,27 +180,27 @@
   "task_area": "Physical Therapy Examination",
   "topic": "Glucose before exercise",
   "front": "A patient with type 1 diabetes has a glucose of 80 mg/dL before exercise. What is the plan?",
-  "bottom": "On insulin or a secretagogue, glucose under 90 mg/dL is the pre-exercise alert: take about 10–30 g fast-acting carbohydrate (amount depends on insulin on board), then recheck.",
+  "bottom": "Glucose under 90 mg/dL: give 15–30 g fast-acting carbohydrate before exercise, then recheck.",
   "bullets": {
-   "clue": "Hold when glucose is above 250 mg/dL with ketones; avoid when under 70 and symptomatic.",
+   "clue": "At 250 mg/dL or above, test ketones. Do not exercise with moderate-to-large ketones.",
    "treat": "Monitor glucose before, during and after exercise; keep fast carbohydrate on hand.",
-   "trap": "Do not exercise with ketones present; insulin deficiency worsens ketosis."
+   "trap": "Intense exercise above 250 mg/dL can exaggerate hyperglycemia."
   },
-  "back": "On insulin or a secretagogue, glucose under 90 mg/dL is the pre-exercise alert: take about 10–30 g fast-acting carbohydrate (amount depends on insulin on board), then recheck. Key clue: Hold when glucose is above 250 mg/dL with ketones; avoid when under 70 and symptomatic. PT move: Monitor glucose before, during and after exercise; keep fast carbohydrate on hand. Exam trap: Do not exercise with ketones present; insulin deficiency worsens ketosis..",
-  "word_count": 70,
+  "back": "Glucose under 90 mg/dL: give 15–30 g fast-acting carbohydrate before exercise, then recheck. Key clue: At 250 mg/dL or above, test ketones. Do not exercise with moderate-to-large ketones. PT move: Monitor glucose before, during and after exercise; keep fast carbohydrate on hand. Exam trap: Intense exercise above 250 mg/dL can exaggerate hyperglycemia.",
+  "word_count": 52,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-132.svg",
-   "alt": "Diagram for Glucose before exercise: key clue, PT move and exam trap."
+   "alt": "Figure of Glucose before exercise: 90; Glucose under 90; Fast-acting; Then recheck."
   },
   "source": {
-   "guideline": "ADA Clinical Diabetes 2025, Random Blood Glucose Episode 1, and Riddell 2017 exercise consensus",
-   "year": "2025",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12018998/",
-   "alt_url": "https://mriddell.lab.yorku.ca/2017/02/nutrition-and-insulin-management-guidelines-for-exercise-in-type-1-diabetes/",
-   "recommendation": "Under 90 mg/dL is the pre-exercise alert on insulin or a secretagogue; carbohydrate before exercise is about 10–30 g depending on insulin on board."
+   "guideline": "ADA Physical Activity/Exercise and Diabetes position statement, Table 1",
+   "year": "2016",
+   "url": "https://diabetesjournals.org/care/article/39/11/2065/37249/Physical-Activity-Exercise-and-Diabetes-A-Position",
+   "alt_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12018998/",
+   "recommendation": "Diabetes Care 2016;39:2065 Table 1: under 90 mg/dL, ingest 15–30 g carbohydrate; at 250 mg/dL or above, test ketones and do not exercise with moderate-to-large ketones."
   },
-  "verified": "Fetched: PMC12018998 states glucose under 90 mg/dL is the pre-exercise alert on insulin or a secretagogue and that carbohydrate may be needed. The Riddell 2017 summary states 10–20 g with low insulin on board and 20–30 g with high insulin when glucose is under 90 mg/dL. Holding exercise above 250 mg/dL with ketones was not in either fetched text."
+  "verified": "Fetched: Diabetes Care 2016;39:2065 Table 1. Under 90 mg/dL: ingest 15–30 g fast-acting carbohydrate. At 250–350 and at or above 350: test for ketones and do not exercise if moderate-to-large ketones are present."
  },
  {
   "id": "npte-133",
@@ -220,7 +220,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-133.svg",
-   "alt": "Diagram for Hypoglycemia treatment: key clue, PT move and exam trap."
+   "alt": "Figure of Hypoglycemia treatment: 15 g; Fast-acting; Recheck 15 minutes."
   },
   "source": {
    "guideline": "Treatment of Low Blood Sugar (Hypoglycemia) | Diabetes | CDC",
@@ -249,7 +249,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-134.svg",
-   "alt": "Diagram for Diabetic peripheral neuropathy care: key clue, PT move and exam trap."
+   "alt": "Figure of Diabetic peripheral neuropathy care: 1; Inspect feet daily; 2; Protective shoes; 3; Low-impact exercise."
   },
   "source": {
    "guideline": "12. Retinopathy, Neuropathy, and Foot Care: Standards of Care in Diabetes—2026 | Diabetes Care | American Diabetes Association",
@@ -278,7 +278,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-135.svg",
-   "alt": "Diagram for Thyroid disorders: key clue, PT move and exam trap."
+   "alt": "Figure of Thyroid disorders: Hyperthyroidism; Tremor; Tachycardia; Anxiety; Hypothyroidism; Weight gain; Bradycardia; Slow reflexes."
   },
   "source": {
    "guideline": "Table 1, Symptoms and signs of overt thyroid dysfunction - Screening and Treatment of Subclinical Hypothyroidism or Hyperthyroidism",
@@ -307,7 +307,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-136.svg",
-   "alt": "Diagram for Corticosteroid effects: key clue, PT move and exam trap."
+   "alt": "Figure of Corticosteroid effects: Bone loss; Thin skin; Tendon rupture; Muscle weakness."
   },
   "source": {
    "guideline": "Corticosteroid Induced Myopathy",
@@ -336,7 +336,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-137.svg",
-   "alt": "Diagram for Visceral referred pain: key clue, PT move and exam trap."
+   "alt": "Figure of Visceral referred pain: Gallbladder; Cholecystitis. Murphy sign.."
   },
   "source": {
    "guideline": "Cholelithiasis: Presentation and Management",
@@ -365,7 +365,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-138.svg",
-   "alt": "Diagram for Appendicitis: key clue, PT move and exam trap."
+   "alt": "Figure of Appendicitis: McBurney point; Appendicitis. Refer urgently.."
   },
   "source": {
    "guideline": "Appendicitis",
@@ -394,7 +394,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-139.svg",
-   "alt": "Diagram for Abdominal surgery mobilization: key clue, PT move and exam trap."
+   "alt": "Figure of Abdominal surgery mobilization: 1; Splint incision; 2; Log roll to sit; 3; Avoid Valsalva."
   },
   "source": {
    "guideline": "Reaching consensus on the physiotherapeutic management of patients following upper abdominal surgery: a pragmatic approach to interpret equivocal evid",
@@ -423,7 +423,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-140.svg",
-   "alt": "Diagram for Cirrhosis and exercise: key clue, PT move and exam trap."
+   "alt": "Figure of Cirrhosis and exercise: Gentle exercise; Bleeding risk; Fatigue."
   },
   "source": {
    "guideline": "Management of decompensated cirrhosis (Clin Med)",
@@ -452,7 +452,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-141.svg",
-   "alt": "Diagram for Urinary incontinence types: key clue, PT move and exam trap."
+   "alt": "Figure of Urinary incontinence types: Stress; Urge; Incontinence; Pelvic floor; Urge incontinence."
   },
   "source": {
    "guideline": "Diagnosis and Non-Surgical Management of Urinary Incontinence – A Literature Review with Recommendations for Practice",
@@ -481,7 +481,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-142.svg",
-   "alt": "Diagram for Dialysis and AV fistula: key clue, PT move and exam trap."
+   "alt": "Figure of Dialysis and AV fistula: Fistula arm; Heavy lifting; Avoid BP."
   },
   "source": {
    "guideline": "Arteriovenous Access for Hemodialysis: A Review",
@@ -510,7 +510,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-143.svg",
-   "alt": "Diagram for Pregnancy exercise precautions: key clue, PT move and exam trap."
+   "alt": "Figure of Pregnancy exercise precautions: Bleeding; Fluid leak; Contractions."
   },
   "source": {
    "guideline": "Exercise During Pregnancy | ACOG",
@@ -539,7 +539,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-144.svg",
-   "alt": "Diagram for Pelvic organ prolapse: key clue, PT move and exam trap."
+   "alt": "Figure of Pelvic organ prolapse: Lifestyle changes; Organ prolapse; Pelvic floor."
   },
   "source": {
    "guideline": "Pelvic Organ Prolapse",
@@ -563,12 +563,12 @@
    "treat": "Complete decongestive therapy for stages I to III.",
    "trap": "Stage I improves overnight with elevation; stage II does not."
   },
-  "back": "Stage 0 latent; I reversible with elevation; II and III are not (late II fibrosis, III elephantiasis). Key clue: Pitting is early; stage II may still pit, and fibrosis builds in late II. PT move: Complete decongestive therapy for stages I to III. Exam trap: Stage I improves overnight with elevation; stage II does not..",
+  "back": "Stage 0 latent; I reversible with elevation; II and III are not (late II fibrosis, III elephantiasis). Key clue: Pitting is early; stage II may still pit, and fibrosis builds in late II. PT move: Complete decongestive therapy for stages I to III. Exam trap: Stage I improves overnight with elevation; stage II does not.",
   "word_count": 55,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-145.svg",
-   "alt": "Diagram for Lymphedema staging: key clue, PT move and exam trap."
+   "alt": "Figure of Lymphedema staging: 0; Latent; I; Reversible; II; Not reversible; III; Elephantiasis."
   },
   "source": {
    "guideline": "International Society of Lymphology: The Diagnosis and Treatment of Peripheral Lymphedema, 2023 Consensus Document",
@@ -592,12 +592,12 @@
    "treat": "Short-stretch bandages and compression garments after reduction.",
    "trap": "Compression without MLD in phase 1 does not meet CDT."
   },
-  "back": "Manual lymph drainage, compression bandaging, exercise and skin care. Key clue: Phase 1 reduces volume; phase 2 maintains with garments. PT move: Short-stretch bandages and compression garments after reduction. Exam trap: Compression without MLD in phase 1 does not meet CDT..",
+  "back": "Manual lymph drainage, compression bandaging, exercise and skin care. Key clue: Phase 1 reduces volume; phase 2 maintains with garments. PT move: Short-stretch bandages and compression garments after reduction. Exam trap: Compression without MLD in phase 1 does not meet CDT.",
   "word_count": 41,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-146.svg",
-   "alt": "Diagram for Complete decongestive therapy: key clue, PT move and exam trap."
+   "alt": "Figure of Complete decongestive therapy: 1; Manual drainage; 2; Compression; 3; Exercise; 4; Skin care."
   },
   "source": {
    "guideline": "International Society of Lymphology: The Diagnosis and Treatment of Peripheral Lymphedema, 2023 Consensus Document",
@@ -615,27 +615,27 @@
   "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
   "topic": "Lymphedema contraindications",
   "front": "Which conditions are contraindications to manual lymph drainage and compression?",
-  "bottom": "Acute infection or cellulitis, acute DVT, decompensated heart failure and severe arterial disease.",
+  "bottom": "No massage with acute infection, decompensated heart failure, or acute DVT. No compression with acute infection, decompensated heart failure, or arterial insufficiency.",
   "bullets": {
    "clue": "Cellulitis signs: redness, warmth, fever.",
    "treat": "Treat the infection first, then resume lymphedema care.",
-   "trap": "Do not massage over a malignant lesion without oncologist clearance."
+   "trap": "Acute DVT holds massage. Arterial insufficiency holds compression."
   },
-  "back": "Acute infection or cellulitis, acute DVT, decompensated heart failure and severe arterial disease. Key clue: Cellulitis signs: redness, warmth, fever. PT move: Treat the infection first, then resume lymphedema care. Exam trap: Do not massage over a malignant lesion without oncologist clearance.",
-  "word_count": 42,
+  "back": "No massage with acute infection, decompensated heart failure, or acute DVT. No compression with acute infection, decompensated heart failure, or arterial insufficiency. Key clue: Cellulitis signs: redness, warmth, fever. PT move: Treat the infection first, then resume lymphedema care. Exam trap: Acute DVT holds massage. Arterial insufficiency holds compression.",
+  "word_count": 49,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-147.svg",
-   "alt": "Diagram for Lymphedema contraindications: key clue, PT move and exam trap."
+   "alt": "Figure of Lymphedema contraindications: Acute DVT; Acute infection; Heart failure."
   },
   "source": {
-   "guideline": "International Society of Lymphology: Diagnosis and Treatment of Peripheral Lymphedema, 2020 Consensus",
-   "year": "2020",
-   "url": "https://isl.arizona.edu/sites/default/files/2021-09/Consensus%20Document-SM.pdf",
-   "alt_url": null,
-   "recommendation": "ISL: contraindications to decongestive therapy include acute infection, DVT, and decompensated heart failure."
+   "guideline": "NLN Position Paper: Lymphedema Diagnosis and Treatment, v9.25",
+   "year": "2025",
+   "url": "https://lymphnet.org/wp-content/uploads/2026/05/WITH_References_-_Lymph_Diagnosis_and_Treatmen.pdf",
+   "alt_url": "https://lymphnet.org/clinicians/position-papers/",
+   "recommendation": "NLN v9.25: no manual lymph drainage with acute infection, decompensated heart failure, or acute DVT. No compression bandaging with acute infection, decompensated heart failure, or arterial insufficiency."
   },
-  "verified": "Fetched: isl.arizona.edu; key terms found on the cited page"
+  "verified": "Fetched: NLN v9.25. MLD contraindications are acute infection, decompensated congestive heart failure, and acute DVT. Compression bandaging is contraindicated for acute infection, arterial insufficiency (ABI 0.8 or less), arterial wounds, and decompensated heart failure. Acute DVT is not on the compression list."
  },
  {
   "id": "npte-148",
@@ -655,7 +655,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-148.svg",
-   "alt": "Diagram for Beta-blockers and exercise: key clue, PT move and exam trap."
+   "alt": "Figure of Beta-blockers and exercise: 12-13; Moderate RPE; 14-17 vigorous; Use the talk test."
   },
   "source": {
    "guideline": "Among Patients Taking Beta-Adrenergic Blockade Therapy, Use Measured (not Predicted) Maximal Heart Rate to Calculate a Target Heart Rate for Cardiac R",
@@ -684,7 +684,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-149.svg",
-   "alt": "Diagram for Diuretics and electrolytes: key clue, PT move and exam trap."
+   "alt": "Figure of Diuretics and electrolytes: 3.5-5; Potassium mEq/L; Arrhythmia risk; Weakness risk."
   },
   "source": {
    "guideline": "APTA Acute Care Laboratory Values Interpretation Resource",
@@ -713,7 +713,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-150.svg",
-   "alt": "Diagram for Warfarin and INR: key clue, PT move and exam trap."
+   "alt": "Figure of Warfarin and INR: 2-3; Typical INR target; Bleeding risk; Avoid falls."
   },
   "source": {
    "guideline": "Guideline summary: 2020 ACC/AHA Valvular Heart Disease (Wolters Kluwer)",

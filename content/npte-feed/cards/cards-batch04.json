@@ -17,7 +17,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-076.svg",
-   "alt": "Diagram for GMFCS levels: key clue, PT move and exam trap."
+   "alt": "Figure of GMFCS levels: I; Walks, no limits; II; Walks with limits; III; Hand-held device; IV; Self-mobility; V; Transported."
   },
   "source": {
    "guideline": "CanChild GMFCS-E&R",
@@ -46,7 +46,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-077.svg",
-   "alt": "Diagram for Duchenne muscular dystrophy: key clue, PT move and exam trap."
+   "alt": "Figure of Duchenne muscular dystrophy: Gowers sign; Avoid eccentric; Submaximal exercise."
   },
   "source": {
    "guideline": "Management of motor rehabilitation in individuals with muscular dystrophies. 1st Consensus Conference report from UILDM - Italian Muscular Dystrophy A",
@@ -75,7 +75,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-078.svg",
-   "alt": "Diagram for Down syndrome atlantoaxial instability: key clue, PT move and exam trap."
+   "alt": "Figure of Down syndrome atlantoaxial instability: Atlantoaxial; Cord compression; Stop and refer."
   },
   "source": {
    "guideline": "Atlantoaxial Instability",
@@ -104,7 +104,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-079.svg",
-   "alt": "Diagram for SCI functional outcomes: key clue, PT move and exam trap."
+   "alt": "Figure of SCI functional outcomes: Manual wheelchair; Level surfaces; Tenodesis grasp."
   },
   "source": {
    "guideline": "PVA Consortium for Spinal Cord Medicine: Outcomes Following Traumatic Spinal Cord Injury (CPG)",
@@ -133,7 +133,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-080.svg",
-   "alt": "Diagram for Incomplete SCI syndromes: key clue, PT move and exam trap."
+   "alt": "Figure of Incomplete SCI syndromes: Hemisection; Central cord; Arms weaker; than legs; Anterior cord; Loses motor; Pain, temperature."
   },
   "source": {
    "guideline": "Spinal Cord Injuries",
@@ -162,7 +162,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-081.svg",
-   "alt": "Diagram for Cerebellar signs: key clue, PT move and exam trap."
+   "alt": "Figure of Cerebellar signs: Ataxia; Dysmetria; Same side."
   },
   "source": {
    "guideline": "Neuroanatomy, Cerebellar Dysfunction",
@@ -180,27 +180,27 @@
   "task_area": "Physical Therapy Examination",
   "topic": "UMN versus LMN",
   "front": "Hyperreflexia, spasticity and a positive Babinski: upper or lower motor neuron?",
-  "bottom": "Upper motor neuron lesion.",
+  "bottom": "Upper motor neuron lesion: hyperreflexia, clonus, and a positive Babinski.",
   "bullets": {
    "clue": "LMN: flaccid weakness, atrophy, fasciculations, hyporeflexia.",
    "treat": "Spasticity management and stretching; strengthening with caution.",
    "trap": "Spinal shock after acute SCI looks like LMN with absent reflexes."
   },
-  "back": "Upper motor neuron lesion. Key clue: LMN: flaccid weakness, atrophy, fasciculations, hyporeflexia. PT move: Spasticity management and stretching; strengthening with caution. Exam trap: Spinal shock after acute SCI looks like LMN with absent reflexes.",
-  "word_count": 34,
+  "back": "Upper motor neuron lesion: hyperreflexia, clonus, and a positive Babinski. Key clue: LMN: flaccid weakness, atrophy, fasciculations, hyporeflexia. PT move: Spasticity management and stretching; strengthening with caution. Exam trap: Spinal shock after acute SCI looks like LMN with absent reflexes.",
+  "word_count": 40,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-082.svg",
-   "alt": "Diagram for UMN versus LMN: key clue, PT move and exam trap."
+   "alt": "Figure of UMN versus LMN: UMN; Hyperreflexia; Clonus; Babinski; Spasticity; LMN; Flaccid weakness; Atrophy; Fasciculations; Hyporeflexia."
   },
   "source": {
    "guideline": "How to Localize Neurologic Lesions by Physical Examination",
    "year": "2022",
    "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK493159/",
-   "alt_url": null,
-   "recommendation": "UMN signs include spasticity and hyperreflexia; LMN signs include flaccidity and atrophy."
+   "alt_url": "https://www.ncbi.nlm.nih.gov/books/NBK541082/",
+   "recommendation": "UMN signs include hyperreflexia, clonus, and a positive Babinski; LMN signs include flaccidity, atrophy, and hyporeflexia."
   },
-  "verified": "Fetched: cited page; key terms found"
+  "verified": "Fetched: StatPearls NBK541082 lists hyperreflexia, clonus, spasticity, and the Babinski sign as upper motor neuron signs. The card's StatPearls localization page (NBK493159) lists the same UMN pattern: hyperreflexia, clonus, and an extensor plantar response."
  },
  {
   "id": "npte-083",
@@ -220,7 +220,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-083.svg",
-   "alt": "Diagram for Motor learning: key clue, PT move and exam trap."
+   "alt": "Figure of Motor learning: Random; Blocked; Improves retention; Improves transfer; Early performance."
   },
   "source": {
    "guideline": "Shea & Morgan: Contextual interference effects on acquisition, retention and transfer of a motor skill, J Exp Psychol Hum Learn Mem",
@@ -249,7 +249,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-084.svg",
-   "alt": "Diagram for Brunnstrom stages: key clue, PT move and exam trap."
+   "alt": "Figure of Brunnstrom stages: Marked spasticity; Only in synergy."
   },
   "source": {
    "guideline": "Improving the utility of the Brunnstrom recovery stages in patients with stroke: Validation and quantification",
@@ -278,7 +278,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-085.svg",
-   "alt": "Diagram for Aphasia and neglect: key clue, PT move and exam trap."
+   "alt": "Figure of Aphasia and neglect: Wernicke aphasia; Temporal lobe."
   },
   "source": {
    "guideline": "StatPearls: Aphasia",
@@ -307,7 +307,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-086.svg",
-   "alt": "Diagram for Hemiplegic shoulder: key clue, PT move and exam trap."
+   "alt": "Figure of Hemiplegic shoulder: Avoid pulling; Support the arm; No overhead pulleys."
   },
   "source": {
    "guideline": "2. Shoulder Pain and Complex Regional Pain Syndrome (CRPS) following Stroke | Canadian Stroke Best Practices",
@@ -336,7 +336,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-087.svg",
-   "alt": "Diagram for Dynamic Gait Index cutoffs: key clue, PT move and exam trap."
+   "alt": "Figure of Dynamic Gait Index cutoffs: 19; DGI or less; FGA 22 or less."
   },
   "source": {
    "guideline": "APTA Neurology CPG: Core Outcome Measures for Adults With Neurologic Conditions",
@@ -365,7 +365,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-088.svg",
-   "alt": "Diagram for Dermatomes: key clue, PT move and exam trap."
+   "alt": "Figure of Dermatomes: Umbilicus T10; Thumb C6; Middle finger C7; Little finger C8; Medial malleolus L4."
   },
   "source": {
    "guideline": "Anatomy, Skin, Dermatomes",
@@ -394,7 +394,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-089.svg",
-   "alt": "Diagram for NYHA heart failure classes: key clue, PT move and exam trap."
+   "alt": "Figure of NYHA heart failure classes: Slight limitation; Class II; Comfortable at rest."
   },
   "source": {
    "guideline": "Classification of Functional Capacity and Objective Assessment - Professional Heart Daily | American Heart Association",
@@ -423,7 +423,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-090.svg",
-   "alt": "Diagram for METs: key clue, PT move and exam trap."
+   "alt": "Figure of METs: 1 MET; 3.5 mL/kg/min; Light under 3; Vigorous 6 or more."
   },
   "source": {
    "guideline": "Physical Activity Guidelines for Americans, 2nd ed.",
@@ -452,7 +452,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-091.svg",
-   "alt": "Diagram for Resting vital sign hold limits: key clue, PT move and exam trap."
+   "alt": "Figure of Resting vital sign hold limits: DBP over 110; SBP over 200; Hold exercise."
   },
   "source": {
    "guideline": "Blood Pressure Screening by Outpatient Physical Therapists: A Call to Action and Clinical Recommendations | Physical Therapy | Oxford Academic",
@@ -481,7 +481,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-092.svg",
-   "alt": "Diagram for Chest pain and nitroglycerin: key clue, PT move and exam trap."
+   "alt": "Figure of Chest pain and nitroglycerin: 1; Stop and sit; 2; Check vitals; 3; Own nitroglycerin; 4; Call 911 if no relief."
   },
   "source": {
    "guideline": "Acute Coronary Syndromes: Diagnosis and Management, Part I (Mayo Clin Proc)",
@@ -510,7 +510,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-093.svg",
-   "alt": "Diagram for Postural drainage: key clue, PT move and exam trap."
+   "alt": "Figure of Postural drainage: Trendelenburg; Prone; Head down."
   },
   "source": {
    "guideline": "Postural Drainage and Vibration",
@@ -539,7 +539,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-094.svg",
-   "alt": "Diagram for Hypertension categories: key clue, PT move and exam trap."
+   "alt": "Figure of Hypertension categories: N; Under 120/80; E; Elevated; 1; Stage 1; 2; Stage 2."
   },
   "source": {
    "guideline": "2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation and Management of High Blood Press",
@@ -568,7 +568,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-095.svg",
-   "alt": "Diagram for Myasthenia gravis: key clue, PT move and exam trap."
+   "alt": "Figure of Myasthenia gravis: Fatigable weakness; Peak medication; Short bouts."
   },
   "source": {
    "guideline": "Exercise and Physical Therapy for Myasthenia Gravis (EuMGA)",
@@ -597,7 +597,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-096.svg",
-   "alt": "Diagram for Cystic fibrosis airway clearance: key clue, PT move and exam trap."
+   "alt": "Figure of Cystic fibrosis airway clearance: Oscillating PEP; Postural drainage; Percussion."
   },
   "source": {
    "guideline": "Airway Clearance Techniques (ACTs) | Cystic Fibrosis Foundation",
@@ -626,7 +626,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-097.svg",
-   "alt": "Diagram for Exercise-induced bronchoconstriction: key clue, PT move and exam trap."
+   "alt": "Figure of Exercise-induced bronchoconstriction: 1; Warm up; 2; Bronchodilator; 3; Interval exercise."
   },
   "source": {
    "guideline": "Official American Thoracic Society Clinical Practice Guideline: Exercise-induced Bronchoconstriction | American Journal of Respiratory and Critical Ca",
@@ -655,7 +655,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-098.svg",
-   "alt": "Diagram for Hip ROM norms: key clue, PT move and exam trap."
+   "alt": "Figure of Hip ROM norms: Flexion 120; Extension 30; Abduction 45; Adduction 30; IR and ER 45."
   },
   "source": {
    "guideline": "AAOS joint motion norms (goniometer.io AAOS chart); Norkin & White norms differ slightly",
@@ -684,7 +684,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-099.svg",
-   "alt": "Diagram for Upper limb ROM norms: key clue, PT move and exam trap."
+   "alt": "Figure of Upper limb ROM norms: Flexion 180; Abduction 180; ER 90; IR 70; Elbow flexion 150."
   },
   "source": {
    "guideline": "AAOS joint motion norms (goniometer.io AAOS chart); Norkin & White norms differ slightly",
@@ -713,7 +713,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-100.svg",
-   "alt": "Diagram for Lower limb ROM norms: key clue, PT move and exam trap."
+   "alt": "Figure of Lower limb ROM norms: Knee flexion 135; Dorsiflexion 20; Plantarflexion 50; Inversion 35; Eversion 15."
   },
   "source": {
    "guideline": "AAOS joint motion norms (goniometer.io AAOS chart); Norkin & White norms differ slightly",

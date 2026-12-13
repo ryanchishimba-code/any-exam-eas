@@ -17,7 +17,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-151.svg",
-   "alt": "Diagram for Complete blood count and exercise: key clue, PT move and exam trap."
+   "alt": "Figure of Complete blood count and exercise: Hgb; Low values; Plt; Platelets; WBC; WBC 5-10k."
   },
   "source": {
    "guideline": "APTA Acute Care Laboratory Values Interpretation Resource",
@@ -41,12 +41,12 @@
    "treat": "Do not mobilize; monitor and escalate per protocol.",
    "trap": "qSOFA: RR 22+, altered mentation, SBP 100 or less; SSC 2026 advises NEWS, NEWS2, MEWS or SIRS over qSOFA as a single screen."
   },
-  "back": "Suspect sepsis: stop therapy and alert the nurse or physician urgently. Key clue: SIRS: temp over 38 or under 36 °C, HR over 90, RR over 20, WBC over 12,000 or under 4,000. PT move: Do not mobilize; monitor and escalate per protocol. Exam trap: qSOFA: RR 22+, altered mentation, SBP 100 or less; SSC 2026 advises NEWS, NEWS2, MEWS or SIRS over qSOFA as a single screen..",
+  "back": "Suspect sepsis: stop therapy and alert the nurse or physician urgently. Key clue: SIRS: temp over 38 or under 36 °C, HR over 90, RR over 20, WBC over 12,000 or under 4,000. PT move: Do not mobilize; monitor and escalate per protocol. Exam trap: qSOFA: RR 22+, altered mentation, SBP 100 or less; SSC 2026 advises NEWS, NEWS2, MEWS or SIRS over qSOFA as a single screen.",
   "word_count": 68,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-152.svg",
-   "alt": "Diagram for Sepsis recognition: key clue, PT move and exam trap."
+   "alt": "Figure of Sepsis recognition: SSC 2026; NEWS; NEWS2; MEWS; SIRS; Over qSOFA as a single screen; Stop therapy; Alert the nurse."
   },
   "source": {
    "guideline": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026",
@@ -75,7 +75,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-153.svg",
-   "alt": "Diagram for Fluoroquinolone tendon risk: key clue, PT move and exam trap."
+   "alt": "Figure of Fluoroquinolone tendon risk: Tendinopathy; Refer; Stop loading."
   },
   "source": {
    "guideline": "Fluoroquinolone-Related Tendinitis and Tendon Rupture | NEJM Clinician",
@@ -104,7 +104,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-154.svg",
-   "alt": "Diagram for Cancer bone metastasis red flags: key clue, PT move and exam trap."
+   "alt": "Figure of Cancer bone metastasis red flags: Spinal metastasis; Refer urgently; Avoid loading."
   },
   "source": {
    "guideline": "Spinal Metastasis",
@@ -133,7 +133,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-155.svg",
-   "alt": "Diagram for Delirium and falls in older adults: key clue, PT move and exam trap."
+   "alt": "Figure of Delirium and falls in older adults: Acute confusion; Notify the team; Fluctuating."
   },
   "source": {
    "guideline": "NICE CG103: Delirium - prevention, diagnosis and management",
@@ -162,7 +162,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-156.svg",
-   "alt": "Diagram for Opioid and sedative effects: key clue, PT move and exam trap."
+   "alt": "Figure of Opioid and sedative effects: Sedation; Call for help; Depression; Respiratory."
   },
   "source": {
    "guideline": "American Society for Pain Management Nursing Guidelines on Monitoring for Opioid-Induced Advancing Sedation and Respiratory Depression: Revisions",
@@ -191,7 +191,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-157.svg",
-   "alt": "Diagram for Troponin and cardiac enzymes: key clue, PT move and exam trap."
+   "alt": "Figure of Troponin and cardiac enzymes: I or T; Cardiac troponin; Myocardial injury."
   },
   "source": {
    "guideline": "APTA Acute Care Laboratory Values Interpretation Resource",
@@ -220,7 +220,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-158.svg",
-   "alt": "Diagram for Cane use: key clue, PT move and exam trap."
+   "alt": "Figure of Cane use: Opposite weak leg; Greater trochanter; Moves with weak leg."
   },
   "source": {
    "guideline": "How To Use a Cane: Sizing, Safety, Training, Use & Stairs (Cleveland Clinic)",
@@ -249,7 +249,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-159.svg",
-   "alt": "Diagram for Crutch gaits: key clue, PT move and exam trap."
+   "alt": "Figure of Crutch gaits: 1 Together; Crutches and involved leg; 2 Steps through; Uninvolved leg."
   },
   "source": {
    "guideline": "Walking Crutches (physiotherapy-treatment.com)",
@@ -278,7 +278,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-160.svg",
-   "alt": "Diagram for Wheelchair fitting: key clue, PT move and exam trap."
+   "alt": "Figure of Wheelchair fitting: Hips plus 1-2; Depth minus 2; Footplate height."
   },
   "source": {
    "guideline": "Wheelchair Fitting and Measurement Guide - Part 1",
@@ -307,7 +307,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-161.svg",
-   "alt": "Diagram for Lower limb prosthesis: key clue, PT move and exam trap."
+   "alt": "Figure of Lower limb prosthesis: Use a shrinker; Knee extended; Hip neutral."
   },
   "source": {
    "guideline": "VA/DoD CPG: Rehabilitation of Lower Limb Amputation",
@@ -336,7 +336,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-162.svg",
-   "alt": "Diagram for Orthoses and AFOs: key clue, PT move and exam trap."
+   "alt": "Figure of Orthoses and AFOs: AFO; Check the skin; Dorsiflexion."
   },
   "source": {
    "guideline": "Commonly Used Types and Recent Development of Ankle-Foot Orthosis: A Narrative Review",
@@ -365,7 +365,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-163.svg",
-   "alt": "Diagram for Walker use and stairs: key clue, PT move and exam trap."
+   "alt": "Figure of Walker use and stairs: Up with the good; Walker waits; Down with the bad."
   },
   "source": {
    "guideline": "Clinical Practice Guideline for Postoperative Rehabilitation in Older Patients With Hip Fractures",
@@ -394,7 +394,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-164.svg",
-   "alt": "Diagram for Neuromuscular electrical stimulation: key clue, PT move and exam trap."
+   "alt": "Figure of Neuromuscular electrical stimulation: About 50 Hz; Duty cycle 1:2; Biphasic current."
   },
   "source": {
    "guideline": "Systematic review: NMES parameters for postoperative quadriceps strength",
@@ -423,7 +423,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-165.svg",
-   "alt": "Diagram for Mechanical traction: key clue, PT move and exam trap."
+   "alt": "Figure of Mechanical traction: About 10% weight; Neck flexed 15-25; 15-25 min."
   },
   "source": {
    "guideline": "Cervical Radiculopathy: Effectiveness of Adding Traction to Physical Therapy (systematic review), Phys Ther",
@@ -447,12 +447,12 @@
    "treat": "Call for help, get the AED and start compressions immediately.",
    "trap": "Do not pause for pulse checks longer than 10 seconds."
   },
-  "back": "100–120 compressions per minute, at least 2 inches (5 cm) and not more than 2.4 inches (6 cm), 30 compressions to 2 breaths. Key clue: Allow full chest recoil; limit interruptions. PT move: Call for help, get the AED and start compressions immediately. Exam trap: Do not pause for pulse checks longer than 10 seconds..",
+  "back": "100–120 compressions per minute, at least 2 inches (5 cm) and not more than 2.4 inches (6 cm), 30 compressions to 2 breaths. Key clue: Allow full chest recoil; limit interruptions. PT move: Call for help, get the AED and start compressions immediately. Exam trap: Do not pause for pulse checks longer than 10 seconds.",
   "word_count": 55,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-166.svg",
-   "alt": "Diagram for CPR basics: key clue, PT move and exam trap."
+   "alt": "Figure of CPR basics: 100-120; per minute; At least 2 inches; Not more than 2.4 inches; 30 compressions to 2 breaths."
   },
   "source": {
    "guideline": "Part 7: Adult Basic Life Support | American Heart Association CPR & First Aid",
@@ -481,7 +481,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-167.svg",
-   "alt": "Diagram for PPE sequence: key clue, PT move and exam trap."
+   "alt": "Figure of PPE sequence: 1; Gown; 2; Mask; 3; Eye protection; 4; Gloves."
   },
   "source": {
    "guideline": "SEQUENCE FOR PUTTING ON PERSONAL PROTECTIVE EQUIPMENT (PPE)",
@@ -510,7 +510,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-168.svg",
-   "alt": "Diagram for Transmission-based precautions: key clue, PT move and exam trap."
+   "alt": "Figure of Transmission-based precautions: Cd; Contact plus soap; Flu; Droplet; TB; Airborne."
   },
   "source": {
    "guideline": "CDC Isolation Precautions Guideline",
@@ -539,7 +539,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-169.svg",
-   "alt": "Diagram for Lines, tubes and drains: key clue, PT move and exam trap."
+   "alt": "Figure of Lines, tubes and drains: Chest; Below the chest; Foley; Below bladder; Art; Limb straight."
   },
   "source": {
    "guideline": "Chest Drains (Physiopedia)",
@@ -568,7 +568,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-170.svg",
-   "alt": "Diagram for Patient autonomy and refusal: key clue, PT move and exam trap."
+   "alt": "Figure of Patient autonomy and refusal: 1; Explain risks; 2; Document refusal; 3; Notify clinician."
   },
   "source": {
    "guideline": "APTA Code of Ethics for the Physical Therapy Profession",
@@ -597,7 +597,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-171.svg",
-   "alt": "Diagram for Mandatory reporting: key clue, PT move and exam trap."
+   "alt": "Figure of Mandatory reporting: Certainty; State law; Child abuse; Not required."
   },
   "source": {
    "guideline": "Mandatory Reporting Laws",
@@ -626,7 +626,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-172.svg",
-   "alt": "Diagram for Medicare timed-code billing: key clue, PT move and exam trap."
+   "alt": "Figure of Medicare timed-code billing: 1; 8-22 min; 2; 23-37 min; 3; 38-52 min; 4; 53-67 min."
   },
   "source": {
    "guideline": "CMS MLN: Complying with Outpatient Rehabilitation Therapy Documentation Requirements",
@@ -655,7 +655,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-173.svg",
-   "alt": "Diagram for Documentation basics: key clue, PT move and exam trap."
+   "alt": "Figure of Documentation basics: Skilled care; Date and signature; Measurable data."
   },
   "source": {
    "guideline": "GUIDELINES: PHYSICAL THERAPY DOCUMENTATION OF PATIENT/CLIENT MANAGEMENT BOD G03-05-16-41",
@@ -684,7 +684,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-174.svg",
-   "alt": "Diagram for Levels of evidence: key clue, PT move and exam trap."
+   "alt": "Figure of Levels of evidence: Systematic review; Randomized trials."
   },
   "source": {
    "guideline": "OCEBM Levels of Evidence — Centre for Evidence-Based Medicine (CEBM), University of Oxford",
@@ -713,7 +713,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-175.svg",
-   "alt": "Diagram for Choosing statistical tests: key clue, PT move and exam trap."
+   "alt": "Figure of Choosing statistical tests: t; 2 groups; ANOVA; 3 or more groups; Chi; Categories."
   },
   "source": {
    "guideline": "Choosing Statistical Tests: Part 12 of a Series on Evaluation of Scientific Publications",

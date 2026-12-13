@@ -17,7 +17,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-001.svg",
-   "alt": "Diagram for Ottawa ankle rules: key clue, PT move and exam trap."
+   "alt": "Figure of Ottawa ankle rules: X-ray; Posterior edge; Malleolar tip; No 4-step weight bearing."
   },
   "source": {
    "guideline": "Stiell et al. Ottawa Ankle Rules, JAMA",
@@ -46,7 +46,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-002.svg",
-   "alt": "Diagram for Ottawa knee rule: key clue, PT move and exam trap."
+   "alt": "Figure of Ottawa knee rule: Age 55+; Isolated patellar tenderness; No flexion to 90; Fibular head; No 4-step weight bearing."
   },
   "source": {
    "guideline": "Stiell et al. Ottawa Knee Rule, JAMA",
@@ -75,7 +75,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-003.svg",
-   "alt": "Diagram for ISNCSCI key muscles C5-T1: key clue, PT move and exam trap."
+   "alt": "Figure of ISNCSCI key muscles C5-T1: C5 elbow flexors; C6 wrist extensors; C7 elbow extensors; C8 finger flexors; T1 finger abductors."
   },
   "source": {
    "guideline": "ISNCSCI 9th edition (Rupp et al., Top Spinal Cord Inj Rehabil 32(4):141-168)",
@@ -104,7 +104,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-004.svg",
-   "alt": "Diagram for ISNCSCI key muscles L2-S1: key clue, PT move and exam trap."
+   "alt": "Figure of ISNCSCI key muscles L2-S1: L2 hip flexors; L3 knee extensors; L4 ankle dorsiflexors; L5 long toe extensors; S1 plantar flexors."
   },
   "source": {
    "guideline": "ISNCSCI 9th edition (Rupp et al., Top Spinal Cord Inj Rehabil 32(4):141-168)",
@@ -133,7 +133,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-005.svg",
-   "alt": "Diagram for ASIA Impairment Scale: key clue, PT move and exam trap."
+   "alt": "Figure of ASIA Impairment Scale: A; No S4-5 function; B; Sensory, no motor; C; Under half are 3/5; D; Half or more are 3/5; C and D: motor incomplete."
   },
   "source": {
    "guideline": "ISNCSCI 9th edition (Rupp et al., Top Spinal Cord Inj Rehabil 32(4):141-168)",
@@ -162,7 +162,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-006.svg",
-   "alt": "Diagram for Autonomic dysreflexia: key clue, PT move and exam trap."
+   "alt": "Figure of Autonomic dysreflexia: 1; Sit upright; 2; Lower the legs; 3; Loosen clothing; 4; Bladder, then bowel."
   },
   "source": {
    "guideline": "PVA Consortium for Spinal Cord Medicine: Acute Management of Autonomic Dysreflexia, 2nd ed.",
@@ -186,12 +186,12 @@
    "treat": "Stop the test, have the patient sit, check vitals, and notify the physician.",
    "trap": "Encourage only with the standard phrases and never past symptoms; stop means stop."
   },
-  "back": "Chest pain, intolerable dyspnea, leg cramps, staggering, diaphoresis, or a pale or ashen look. Key clue: Also stop if SpO2 falls below 80% (may restart at 85% or higher), or at the order's threshold. PT move: Stop the test, have the patient sit, check vitals, and notify the physician. Exam trap: Encourage only with the standard phrases and never past symptoms; stop means stop..",
+  "back": "Chest pain, intolerable dyspnea, leg cramps, staggering, diaphoresis, or a pale or ashen look. Key clue: Also stop if SpO2 falls below 80% (may restart at 85% or higher), or at the order's threshold. PT move: Stop the test, have the patient sit, check vitals, and notify the physician. Exam trap: Encourage only with the standard phrases and never past symptoms; stop means stop.",
   "word_count": 64,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-007.svg",
-   "alt": "Diagram for 6MWT stop criteria: key clue, PT move and exam trap."
+   "alt": "Figure of 6MWT stop criteria: Pale or ashen; Intolerable dyspnea; Chest pain; Leg cramps; Staggering; SpO2 below 80%; Restart at 85% or higher."
   },
   "source": {
    "guideline": "ERS/ATS Technical Standard: Field Walking Tests in Chronic Respiratory Disease",
@@ -209,18 +209,18 @@
   "task_area": "Physical Therapy Examination",
   "topic": "6MWT contraindications",
   "front": "Before a 6-minute walk test: which findings are absolute and which are relative contraindications?",
-  "bottom": "Absolute: acute MI (3–5 days), unstable angina, uncontrolled symptomatic arrhythmia, syncope, acute PE, uncontrolled heart failure, resting SpO2 85% or less on room air. Relative: severe untreated resting hypertension (200/120 mmHg), left main stenosis, high-degree AV block.",
+  "bottom": "Absolute: acute MI (3–5 days), unstable angina, uncontrolled symptomatic arrhythmia, acute PE, uncontrolled heart failure, resting SpO2 85% or less. Relative: resting hypertension 200/120, left main stenosis, high-degree AV block.",
   "bullets": {
    "clue": "Relative contraindications need physician clearance.",
-   "treat": "Check resting vitals and symptoms first; if any criterion is present, get physician clearance before testing.",
-   "trap": "The older ATS 2002 list (MI in past month; HR >120, SBP >180, DBP >100) is superseded; do not confuse pre-test contraindications with stop criteria."
+   "treat": "Check resting vitals first; get clearance if any criterion is present.",
+   "trap": "The 2002 list (MI in the past month; HR >120, SBP >180, DBP >100) is superseded"
   },
-  "back": "Absolute: acute MI (3–5 days), unstable angina, uncontrolled symptomatic arrhythmia, syncope, acute PE, uncontrolled heart failure, resting SpO2 85% or less on room air. Relative: severe untreated resting hypertension (200/120 mmHg), left main stenosis, high-degree AV block. Key clue: Relative contraindications need physician clearance. PT move: Check resting vitals and symptoms first; if any criterion is present, get physician clearance before testing. Exam trap: The older ATS 2002 list (MI in past month; HR >120, SBP >180, DBP >100) is superseded; do not confuse pre-test contraindications with stop criteria..",
-  "word_count": 89,
+  "back": "Absolute: acute MI (3–5 days), unstable angina, uncontrolled symptomatic arrhythmia, acute PE, uncontrolled heart failure, resting SpO2 85% or less. Relative: resting hypertension 200/120, left main stenosis, high-degree AV block. Key clue: Relative contraindications need physician clearance. PT move: Check resting vitals first; get clearance if any criterion is present. Exam trap: The 2002 list (MI in the past month; HR >120, SBP >180, DBP >100) is superseded.",
+  "word_count": 68,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-008.svg",
-   "alt": "Diagram for 6MWT contraindications: key clue, PT move and exam trap."
+   "alt": "Figure of 6MWT contraindications: Absolute; Unstable angina; Acute MI, 3-5 days; Resting SpO2 85% or less; Relative; Resting HTN 200/120; Left main stenosis; High-degree AV block."
   },
   "source": {
    "guideline": "ERS/ATS Technical Standard: Field Walking Tests in Chronic Respiratory Disease",
@@ -249,7 +249,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-009.svg",
-   "alt": "Diagram for Cauda equina red flags: key clue, PT move and exam trap."
+   "alt": "Figure of Cauda equina red flags: Saddle numbness; Urinary retention; Emergency referral."
   },
   "source": {
    "guideline": "Guidelines for cauda equina syndrome: red flags and white flags, systematic review",
@@ -278,7 +278,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-010.svg",
-   "alt": "Diagram for ACL special tests: key clue, PT move and exam trap."
+   "alt": "Figure of ACL special tests: Knee 20-30 flexion; Lachman most sensitive; Pivot shift most specific."
   },
   "source": {
    "guideline": "Diagnostic accuracy of clinical tests for ACL injury, systematic review",
@@ -307,7 +307,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-011.svg",
-   "alt": "Diagram for Trendelenburg gait: key clue, PT move and exam trap."
+   "alt": "Figure of Trendelenburg gait: R; L; Right gluteus medius; Left pelvis drops; Right stance leg."
   },
   "source": {
    "guideline": "StatPearls: Trendelenburg Gait",
@@ -336,7 +336,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-012.svg",
-   "alt": "Diagram for Manual muscle test grades: key clue, PT move and exam trap."
+   "alt": "Figure of Manual muscle test grades: 2 gravity-eliminated; 3 against gravity; 0; None; 1; Trace; 4; Some resistance; 5; Normal."
   },
   "source": {
    "guideline": "StatPearls: Muscle Strength Grading",
@@ -365,7 +365,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-013.svg",
-   "alt": "Diagram for Deep tendon reflex roots: key clue, PT move and exam trap."
+   "alt": "Figure of Deep tendon reflex roots: Triceps C7; Biceps C5-6; Brachioradialis C6; Patellar L3-4; Achilles S1."
   },
   "source": {
    "guideline": "StatPearls: Physiology, Deep Tendon Reflexes",
@@ -394,7 +394,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-014.svg",
-   "alt": "Diagram for Berg Balance Scale: key clue, PT move and exam trap."
+   "alt": "Figure of Berg Balance Scale: 56; Max score; Under about 45; Fall risk."
   },
   "source": {
    "guideline": "APTA Academy of Neurologic PT Core Measure: Berg Balance Scale",
@@ -423,7 +423,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-015.svg",
-   "alt": "Diagram for Hand hygiene: key clue, PT move and exam trap."
+   "alt": "Figure of Hand hygiene: Visibly soiled; C. difficile; Alcohol-based rub."
   },
   "source": {
    "guideline": "CDC Core Infection Prevention and Control Practices for Safe Healthcare Delivery",
@@ -452,7 +452,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-016.svg",
-   "alt": "Diagram for ACA stroke: key clue, PT move and exam trap."
+   "alt": "Figure of ACA stroke: Leg more than arm; Abulia; Anterior cerebral."
   },
   "source": {
    "guideline": "Anterior Cerebral Artery Stroke",
@@ -472,23 +472,23 @@
   "front": "Post-MI inpatient: what exercise limits keep the patient safe?",
   "bottom": "Traditional ACSM 11th-edition limits: HR within about 20 bpm of rest after MI (30 after CABG) and RPE 13 or less.",
   "bullets": {
-   "clue": "These inpatient limits were removed from the 12th edition; follow facility protocol.",
+   "clue": "The 12th edition dropped the inpatient FITT table; follow facility protocol.",
    "treat": "Stop for chest pain, SBP drop over 10 mmHg despite more work, new arrhythmia or dyspnea; follow protocol.",
    "trap": "Do not use a target-HR formula; beta-blockers blunt the HR response."
   },
-  "back": "Traditional ACSM 11th-edition limits: HR within about 20 bpm of rest after MI (30 after CABG) and RPE 13 or less. Key clue: These inpatient limits were removed from the 12th edition; follow facility protocol. PT move: Stop for chest pain, SBP drop over 10 mmHg despite more work, new arrhythmia or dyspnea; follow protocol. Exam trap: Do not use a target-HR formula; beta-blockers blunt the HR response..",
-  "word_count": 68,
+  "back": "Traditional ACSM 11th-edition limits: HR within about 20 bpm of rest after MI (30 after CABG) and RPE 13 or less. Key clue: The 12th edition dropped the inpatient FITT table; follow facility protocol. PT move: Stop for chest pain, SBP drop over 10 mmHg despite more work, new arrhythmia or dyspnea; follow protocol. Exam trap: Do not use a target-HR formula; beta-blockers blunt the HR response.",
+  "word_count": 67,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-017.svg",
-   "alt": "Diagram for Phase I cardiac rehab limits: key clue, PT move and exam trap."
+   "alt": "Figure of Phase I cardiac rehab limits: 20 bpm after MI; Traditional 11th ed; 30 bpm after CABG; RPE 13 or less."
   },
   "source": {
-   "guideline": "ACSM Guidelines for Exercise Testing and Prescription, 11th edition inpatient cardiac rehabilitation FITT (removed in the 12th)",
+   "guideline": "ACSM Guidelines for Exercise Testing and Prescription, 11th edition inpatient FITT (12th edition dropped that table)",
    "year": "2021",
    "url": "https://acsm.org/wp-content/uploads/2025/03/GETP11-12-crosswalk.pdf",
    "alt_url": "https://pressbooks.gvsu.edu/cardiacrehab/chapter/inpatient-cardiac-rehab-phase-i/",
-   "recommendation": "The 12th-edition crosswalk removes the 11th-edition inpatient cardiac rehabilitation FITT (11th ed p. 231). The 20 bpm, 30 bpm, and RPE 13 figures are the traditional limits."
+   "recommendation": "The 12th-edition crosswalk says the inpatient cardiac rehabilitation FITT was removed (11th edition, page 231)."
   },
   "verified": "Fetched: ACSM GETP 11–12 crosswalk removes the inpatient cardiac rehabilitation FITT (11th edition, page 231). The crosswalk does not reprint 20 bpm, 30 bpm, or RPE 13; those figures remain from the previously fetched Phase I page. Eleventh edition publication year 2021 is the publisher record."
  },
@@ -510,7 +510,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-018.svg",
-   "alt": "Diagram for Shoulder special-test cluster: key clue, PT move and exam trap."
+   "alt": "Figure of Shoulder special-test cluster: Drop arm; Cuff tear; Painful arc; ER weakness."
   },
   "source": {
    "guideline": "Park et al. Diagnostic accuracy of clinical tests for the different degrees of subacromial impingement, J Bone Joint Surg Am",
@@ -539,7 +539,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-019.svg",
-   "alt": "Diagram for Cervical radiculopathy cluster: key clue, PT move and exam trap."
+   "alt": "Figure of Cervical radiculopathy cluster: 1; Spurling; 2; Distraction; 3; ULTT; 4; Rotation under 60."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Neck Pain",
@@ -568,7 +568,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-020.svg",
-   "alt": "Diagram for Low back pain red flags: key clue, PT move and exam trap."
+   "alt": "Figure of Low back pain red flags: Cancer history; Weight loss; Night pain; Neuro deficit."
   },
   "source": {
    "guideline": "APTA Orthopaedic Academy CPG: Interventions for Acute and Chronic Low Back Pain",
@@ -597,7 +597,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-021.svg",
-   "alt": "Diagram for Dix-Hallpike: key clue, PT move and exam trap."
+   "alt": "Figure of Dix-Hallpike: Torsional; Upbeating nystagmus; Toward the down ear."
   },
   "source": {
    "guideline": "AAO-HNSF CPG Update: Benign Paroxysmal Positional Vertigo",
@@ -626,7 +626,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-022.svg",
-   "alt": "Diagram for Pursed-lip breathing: key clue, PT move and exam trap."
+   "alt": "Figure of Pursed-lip breathing: Prolongs exhalation; Reduces air trapping."
   },
   "source": {
    "guideline": "GOLD Global Strategy for the Diagnosis, Management and Prevention of COPD",
@@ -655,7 +655,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-023.svg",
-   "alt": "Diagram for DVT screening: key clue, PT move and exam trap."
+   "alt": "Figure of DVT screening: Wells criteria; Refer for imaging; Hold exercise."
   },
   "source": {
    "guideline": "APTA Cardiopulmonary: Role of PTs in Individuals at Risk for or Diagnosed With Venous Thromboembolism",
@@ -684,7 +684,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-024.svg",
-   "alt": "Diagram for Pressure injury stages: key clue, PT move and exam trap."
+   "alt": "Figure of Pressure injury stages: 1; Intact, non-blanchable; 2; Partial thickness; 3; Fat visible."
   },
   "source": {
    "guideline": "International Guideline: Prevention and Treatment of Pressure Ulcers/Injuries",
@@ -713,7 +713,7 @@
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-025.svg",
-   "alt": "Diagram for Sensitivity and specificity: key clue, PT move and exam trap."
+   "alt": "Figure of Sensitivity and specificity: SnNout; SpPin; Sensitive test; Negative result; Specific test; Positive result."
   },
   "source": {
    "guideline": "SpPin and SnNout Are Not Enough. It’s Time to Fully Embrace Likelihood Ratios and Probabilistic Reasoning to Achieve Diagnostic Excellence",
