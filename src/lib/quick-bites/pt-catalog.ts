@@ -7,12 +7,14 @@ import type { QuickBiteEpisode } from "@/lib/quick-bites/catalog";
 import { adjacentPlayableEpisode } from "@/lib/quick-bites/adjacent-playable";
 
 export const PT_QUICK_BITES_MEDIA_VERSION = "v1-20261213";
+export const PT_QUICK_BITES_MEDIA_VERSION_V2 = "v2-20261213";
 
 type EpisodeSeed = {
   slug: string;
   number: number;
   title: string;
   duration: string;
+  mediaVersion?: string;
 };
 
 const EPISODES: EpisodeSeed[] = [
@@ -23,16 +25,37 @@ const EPISODES: EpisodeSeed[] = [
     duration: "2:59",
   },
   {
+    slug: "quick-bites-pt-ep02-acl",
+    number: 2,
+    title: "ACL Injury and Rehab",
+    duration: "2:37",
+    mediaVersion: PT_QUICK_BITES_MEDIA_VERSION_V2,
+  },
+  {
     slug: "quick-bites-pt-ep03-low-back-pain",
     number: 3,
     title: "Low Back Pain and Red Flags",
     duration: "3:00",
   },
   {
+    slug: "quick-bites-pt-ep04-stroke-rehab",
+    number: 4,
+    title: "Stroke Rehab",
+    duration: "3:03",
+    mediaVersion: PT_QUICK_BITES_MEDIA_VERSION_V2,
+  },
+  {
     slug: "quick-bites-pt-ep05-sci-levels",
     number: 5,
     title: "Spinal Cord Injury Levels",
     duration: "3:21",
+  },
+  {
+    slug: "quick-bites-pt-ep06-vitals-exercise-termination",
+    number: 6,
+    title: "Vitals and When to Stop Exercise",
+    duration: "3:03",
+    mediaVersion: PT_QUICK_BITES_MEDIA_VERSION_V2,
   },
   {
     slug: "quick-bites-pt-ep07-parkinson-disease",
@@ -107,6 +130,13 @@ const EPISODES: EpisodeSeed[] = [
     duration: "3:11",
   },
   {
+    slug: "quick-bites-pt-ep19-falls-prevention",
+    number: 19,
+    title: "Falls Prevention: Risk and Exercise",
+    duration: "2:59",
+    mediaVersion: PT_QUICK_BITES_MEDIA_VERSION_V2,
+  },
+  {
     slug: "quick-bites-pt-ep20-pediatrics",
     number: 20,
     title: "Pediatric PT: Torticollis and Early CP",
@@ -141,7 +171,7 @@ const EPISODES: EpisodeSeed[] = [
 export const PT_QUICK_BITE_EPISODES: QuickBiteEpisode[] = EPISODES.map((episode) => ({
   ...episode,
   group: "NPTE-PT",
-  mediaVersion: PT_QUICK_BITES_MEDIA_VERSION,
+  mediaVersion: episode.mediaVersion ?? PT_QUICK_BITES_MEDIA_VERSION,
 }));
 
 const BY_SLUG = new Map(PT_QUICK_BITE_EPISODES.map((episode) => [episode.slug, episode]));
@@ -183,16 +213,17 @@ export function previousPlayablePtQuickBite(
   );
 }
 
-function ptMediaFolder(): string {
-  return `quick-bites-pt/${PT_QUICK_BITES_MEDIA_VERSION}`;
+function ptMediaFolder(slug: string): string {
+  const version = BY_SLUG.get(slug)?.mediaVersion ?? PT_QUICK_BITES_MEDIA_VERSION;
+  return `quick-bites-pt/${version}`;
 }
 
 export function ptQuickBiteVideoPath(slug: string): string {
-  return `${ptMediaFolder()}/${slug}-web.mp4`;
+  return `${ptMediaFolder(slug)}/${slug}-web.mp4`;
 }
 
 export function ptQuickBiteCaptionsPath(slug: string): string {
-  return `${ptMediaFolder()}/${slug}.vtt`;
+  return `${ptMediaFolder(slug)}/${slug}.vtt`;
 }
 
 export function ptQuickBitePoster(slug: string): { webp: string; jpg: string } {

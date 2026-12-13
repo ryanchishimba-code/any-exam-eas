@@ -1,0 +1,287 @@
+{
+ "episode": "ep04-stroke-rehab",
+ "title": "Stroke Rehab",
+ "video": "quick-bites-pt-ep04-stroke-rehab-web.mp4",
+ "questions": [
+  {
+   "id": "ep04-stroke-rehab-q01",
+   "type": "single_best_answer",
+   "stem": "A middle cerebral artery stroke usually weakens:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Leg more than arm"
+    },
+    {
+     "id": "B",
+     "text": "Face and arm more than leg"
+    },
+    {
+     "id": "C",
+     "text": "Both legs equally"
+    },
+    {
+     "id": "D",
+     "text": "Trunk and hips more than arms"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Face and arm over leg, opposite side.",
+   "videoTimestamp": "0:17"
+  },
+  {
+   "id": "ep04-stroke-rehab-q02",
+   "type": "single_best_answer",
+   "stem": "An anterior cerebral artery stroke usually weakens:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Arm more than leg"
+    },
+    {
+     "id": "B",
+     "text": "Face more than leg"
+    },
+    {
+     "id": "C",
+     "text": "Leg more than arm"
+    },
+    {
+     "id": "D",
+     "text": "Speech and swallowing"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Leg over arm.",
+   "videoTimestamp": "0:24"
+  },
+  {
+   "id": "ep04-stroke-rehab-q03",
+   "type": "single_best_answer",
+   "stem": "Left neglect and impulsivity suggest a stroke in the:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Left hemisphere"
+    },
+    {
+     "id": "B",
+     "text": "Right hemisphere"
+    },
+    {
+     "id": "C",
+     "text": "Cerebellum"
+    },
+    {
+     "id": "D",
+     "text": "Brainstem"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Right hemisphere.",
+   "videoTimestamp": "0:29"
+  },
+  {
+   "id": "ep04-stroke-rehab-q04",
+   "type": "single_best_answer",
+   "stem": "High-dose, very early mobilization should be avoided within:",
+   "options": [
+    {
+     "id": "A",
+     "text": "24 hours after onset"
+    },
+    {
+     "id": "B",
+     "text": "72 hours after onset"
+    },
+    {
+     "id": "C",
+     "text": "7 days after onset"
+    },
+    {
+     "id": "D",
+     "text": "2 weeks after onset"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Avoid it in the first 24 hours.",
+   "videoTimestamp": "0:38"
+  },
+  {
+   "id": "ep04-stroke-rehab-q05",
+   "type": "single_best_answer",
+   "stem": "A gradual mobilization protocol after stroke starts at:",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 to 4 hours"
+    },
+    {
+     "id": "B",
+     "text": "3 to 5 days"
+    },
+    {
+     "id": "C",
+     "text": "7 to 14 days"
+    },
+    {
+     "id": "D",
+     "text": "24 to 48 hours"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "24 to 48 hours.",
+   "videoTimestamp": "0:44"
+  },
+  {
+   "id": "ep04-stroke-rehab-q06",
+   "type": "single_best_answer",
+   "stem": "For a person who can walk after stroke, which approach is recommended?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Robot-assisted gait"
+    },
+    {
+     "id": "B",
+     "text": "Body-weight supported treadmill"
+    },
+    {
+     "id": "C",
+     "text": "Task-specific walking practice"
+    },
+    {
+     "id": "D",
+     "text": "Static standing balance"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Task-specific overground walking; robots and treadmill training are not recommended over it.",
+   "videoTimestamp": "0:52"
+  },
+  {
+   "id": "ep04-stroke-rehab-q07",
+   "type": "single_best_answer",
+   "stem": "Which scale measures spasticity?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Berg Balance Scale"
+    },
+    {
+     "id": "B",
+     "text": "Modified Ashworth"
+    },
+    {
+     "id": "C",
+     "text": "Fugl-Meyer"
+    },
+    {
+     "id": "D",
+     "text": "Functional Reach"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Modified Ashworth Scale.",
+   "videoTimestamp": "1:25"
+  },
+  {
+   "id": "ep04-stroke-rehab-q08",
+   "type": "single_best_answer",
+   "stem": "Weekly aerobic goal after stroke:",
+   "options": [
+    {
+     "id": "A",
+     "text": "60 minutes"
+    },
+    {
+     "id": "B",
+     "text": "90 minutes"
+    },
+    {
+     "id": "C",
+     "text": "150 minutes"
+    },
+    {
+     "id": "D",
+     "text": "300 minutes"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "At least 150 minutes of moderate activity.",
+   "videoTimestamp": "1:36"
+  },
+  {
+   "id": "ep04-stroke-rehab-q09",
+   "type": "single_best_answer",
+   "stem": "For foot drop, FES compared with an ankle-foot orthosis gives:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Worse walking function"
+    },
+    {
+     "id": "B",
+     "text": "Higher fall risk"
+    },
+    {
+     "id": "C",
+     "text": "Better gains at 1 year"
+    },
+    {
+     "id": "D",
+     "text": "Similar walking gains"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Similar walking gains.",
+   "videoTimestamp": "1:15"
+  },
+  {
+   "id": "ep04-stroke-rehab-q10",
+   "type": "single_best_answer",
+   "stem": "Focal arm spasticity limits dressing and hygiene. Recommended treatment?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Botulinum toxin injection"
+    },
+    {
+     "id": "B",
+     "text": "Rigid splint worn daily"
+    },
+    {
+     "id": "C",
+     "text": "Ice massage twice daily"
+    },
+    {
+     "id": "D",
+     "text": "Heat wraps twice daily"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Targeted botulinum toxin injection.",
+   "videoTimestamp": "1:46"
+  }
+ ]
+}
