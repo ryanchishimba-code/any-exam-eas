@@ -209,14 +209,14 @@
   "task_area": "Physical Therapy Examination",
   "topic": "6MWT contraindications",
   "front": "Before a 6-minute walk test: which findings are absolute and which are relative contraindications?",
-  "bottom": "Absolute: acute MI (3–5 days), unstable angina, uncontrolled symptomatic arrhythmia, acute PE, uncontrolled heart failure, resting SpO2 85% or less. Relative: resting hypertension 200/120, left main stenosis, high-degree AV block.",
+  "bottom": "Absolute: acute MI (3–5 days), unstable angina, uncontrolled symptomatic arrhythmia, syncope, acute PE, uncontrolled heart failure, resting SpO2 85% or less. Relative: resting hypertension 200/120, left main stenosis, high-degree AV block.",
   "bullets": {
    "clue": "Relative contraindications need physician clearance.",
    "treat": "Check resting vitals first; get clearance if any criterion is present.",
-   "trap": "The 2002 list (MI in the past month; HR >120, SBP >180, DBP >100) is superseded"
+   "trap": "The 2002 list (MI in the past month; HR >120, SBP >180, DBP >100) is superseded."
   },
-  "back": "Absolute: acute MI (3–5 days), unstable angina, uncontrolled symptomatic arrhythmia, acute PE, uncontrolled heart failure, resting SpO2 85% or less. Relative: resting hypertension 200/120, left main stenosis, high-degree AV block. Key clue: Relative contraindications need physician clearance. PT move: Check resting vitals first; get clearance if any criterion is present. Exam trap: The 2002 list (MI in the past month; HR >120, SBP >180, DBP >100) is superseded.",
-  "word_count": 68,
+  "back": "Absolute: acute MI (3–5 days), unstable angina, uncontrolled symptomatic arrhythmia, syncope, acute PE, uncontrolled heart failure, resting SpO2 85% or less. Relative: resting hypertension 200/120, left main stenosis, high-degree AV block. Key clue: Relative contraindications need physician clearance. PT move: Check resting vitals first; get clearance if any criterion is present. Exam trap: The 2002 list (MI in the past month; HR >120, SBP >180, DBP >100) is superseded.",
+  "word_count": 69,
   "mnemonic": null,
   "diagram": {
    "file": "svg/npte-008.svg",
