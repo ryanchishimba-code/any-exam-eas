@@ -1,0 +1,287 @@
+{
+ "episode": "ep13-concussion",
+ "title": "Concussion: Examination and Exertional Testing",
+ "video": "quick-bites-pt-ep13-concussion-web.mp4",
+ "questions": [
+  {
+   "id": "ep13-concussion-q01",
+   "type": "single_best_answer",
+   "stem": "A patient 8 days after a concussion has exertional dizziness, neck pain and an abnormal smooth-pursuit test. Which exertional testing method does the guideline favor?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Stationary bicycle with periodic heart rate and blood pressure checks"
+    },
+    {
+     "id": "B",
+     "text": "Treadmill protocol, since it best matches running demands and speed goals"
+    },
+    {
+     "id": "C",
+     "text": "Overground jogging on a track with symptom reports each lap"
+    },
+    {
+     "id": "D",
+     "text": "Rowing ergometer intervals at maximal effort with brief rests"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: With vestibulo-oculomotor or cervical impairments, a stationary bicycle limits provocation and protects test validity, with periodic vital signs. B: A treadmill adds head motion that can provoke neck and eye-movement symptoms and undermine the test. C: Free jogging is uncontrolled and more provocative. D: Maximal-effort intervals are not a symptom-guided graded test.",
+   "videoTimestamp": "1:05"
+  },
+  {
+   "id": "ep13-concussion-q02",
+   "type": "single_best_answer",
+   "stem": "A patient with concussion rates headache 7 of 10 at rest and asks to be tested before returning to sport. What is the best timing for the graded exertional test?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Run it today to define the exertion limit for sport clearance"
+    },
+    {
+     "id": "B",
+     "text": "Skip exertional testing until four weeks have passed since the injury"
+    },
+    {
+     "id": "C",
+     "text": "Skip testing and begin sport-specific drills at low intensity"
+    },
+    {
+     "id": "D",
+     "text": "Delay it until symptoms are more stable and tolerable at rest"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "D is correct: With high symptoms at rest, graded testing is delayed until symptoms are more stable and tolerable at rest. A: Testing while highly symptomatic at rest is not advised. B: A fixed four-week wait is not required; testing waits for symptom stability, not a calendar date. C: Sport drills follow graded exertional testing and progression.",
+   "videoTimestamp": "1:03"
+  },
+  {
+   "id": "ep13-concussion-q03",
+   "type": "single_best_answer",
+   "stem": "A patient with concussion has high neck pain irritability, dizziness and headache, with no signs of serious pathology. What is the best sequence?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Start with vestibulo-oculomotor testing because dizziness is the dominant complaint"
+    },
+    {
+     "id": "B",
+     "text": "Begin with a graded exertional test to set a safe heart rate limit first"
+    },
+    {
+     "id": "C",
+     "text": "Examine and treat the cervical and thoracic spine first, then continue as tolerated"
+    },
+    {
+     "id": "D",
+     "text": "Defer examination until the neck pain has resolved, then test the other systems"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: Dizziness is triaged after neck pain irritability, and head-motion testing could aggravate the neck. B: Exertional testing comes later in the sequence. C is correct: With high neck pain irritability and no serious pathology, address the cervical and thoracic spine first to relieve symptoms and support tolerance of the rest of the examination. D: Deferring examination delays care; the guideline favors treating the neck and moving on.",
+   "videoTimestamp": "2:04"
+  },
+  {
+   "id": "ep13-concussion-q04",
+   "type": "single_best_answer",
+   "stem": "Which orthostatic testing result best supports autonomic dysfunction after concussion?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Blood pressure that holds steady across supine, sitting and standing"
+    },
+    {
+     "id": "B",
+     "text": "Heart rate that climbs quickly when moving from supine to standing"
+    },
+    {
+     "id": "C",
+     "text": "Heart rate that drifts down after standing"
+    },
+    {
+     "id": "D",
+     "text": "Respiratory rate that rises when sitting up"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: Stable blood pressure is a normal response. B is correct: The guideline describes postural tachycardia or a fast heart-rate rise with positional change as a sign of autonomic dysfunction. C: A falling heart rate is the opposite of the described pattern. D: Respiratory rate is not the measure used for this screen.",
+   "videoTimestamp": "0:50"
+  },
+  {
+   "id": "ep13-concussion-q05",
+   "type": "single_best_answer",
+   "stem": "During a walking program, a patient's symptoms rise by 2 points on a 0 to 10 scale and settle within 30 minutes. What does the international consensus support?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Continue the program but jump straight to the next level the same day"
+    },
+    {
+     "id": "B",
+     "text": "Rest until symptom-free at rest for a full week before resuming"
+    },
+    {
+     "id": "C",
+     "text": "Mild, brief increase, so the program continues and advances gradually"
+    },
+    {
+     "id": "D",
+     "text": "Return to strict rest until symptoms resolve, then restart"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "C is correct: A rise of up to 2 points for under an hour is mild and brief, so the program continues and advances gradually. A: Jumping levels outpaces the gradual progression. B: A week of rest is not required for a mild, brief rise. D: Strict rest is not advised after a mild, brief rise.",
+   "videoTimestamp": "2:52"
+  },
+  {
+   "id": "ep13-concussion-q06",
+   "type": "single_best_answer",
+   "stem": "Which advice matches the physical therapy guideline's education recommendation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rest in a dark room for several days, then resume"
+    },
+    {
+     "id": "B",
+     "text": "Expect a slow recovery lasting many months for most patients"
+    },
+    {
+     "id": "C",
+     "text": "Avoid daytime sleep, since it slows recovery"
+    },
+    {
+     "id": "D",
+     "text": "Rest as needed, then re-engage in activity progressively"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "D is correct: Patients are advised to rest as needed and then re-engage in activity progressively. A: Prolonged dark-room rest is not advised. B: Most patients recover relatively quickly. C: Avoiding daytime sleep is not an evidence-based recovery step.",
+   "videoTimestamp": "1:10"
+  },
+  {
+   "id": "ep13-concussion-q07",
+   "type": "single_best_answer",
+   "stem": "After a concussion, a patient has brief spinning vertigo with upbeating, torsional nystagmus on a right Dix-Hallpike test. What is the intervention of choice?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Canalith repositioning procedure"
+    },
+    {
+     "id": "B",
+     "text": "Gaze stabilization exercises three times daily"
+    },
+    {
+     "id": "C",
+     "text": "A visual-motion habituation program"
+    },
+    {
+     "id": "D",
+     "text": "Cervical traction with head-turning drills"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: If benign paroxysmal positional vertigo is identified, the guideline advises canalith repositioning. B: Gaze exercises treat vestibular hypofunction, not a positional canal problem. C: Habituation targets visual-motion sensitivity. D: Traction and head turning do not treat canal debris and may worsen the neck.",
+   "videoTimestamp": "1:23"
+  },
+  {
+   "id": "ep13-concussion-q08",
+   "type": "single_best_answer",
+   "stem": "What should determine when physical therapy begins after a concussion?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Days elapsed since the injury, counted from the first visit"
+    },
+    {
+     "id": "B",
+     "text": "A fixed waiting period of two weeks before referral begins"
+    },
+    {
+     "id": "C",
+     "text": "Identified impairments and the irritability of symptoms"
+    },
+    {
+     "id": "D",
+     "text": "A normal computed tomography result from the emergency visit"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: Elapsed time is not the main criterion. B: A fixed wait has no support in the guideline. C is correct: Time since injury should not be the primary determinant; early therapy is safe and may speed recovery. D: Imaging does not decide when therapy starts.",
+   "videoTimestamp": "1:15"
+  },
+  {
+   "id": "ep13-concussion-q09",
+   "type": "single_best_answer",
+   "stem": "Which patient is the best candidate for a symptom-guided progressive aerobic program now?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Exertional intolerance, symptoms at a moderate or lower irritability, hoping to resume running"
+    },
+    {
+     "id": "B",
+     "text": "New confusion and repeated vomiting beginning after the injury, with worsening headache"
+    },
+    {
+     "id": "C",
+     "text": "Severe symptoms at rest that spike with the slightest movement and limit sitting"
+    },
+    {
+     "id": "D",
+     "text": "Isolated hearing loss on one side, with normal tolerance of exertion and without a plan to run"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: The guideline supports aerobic training for exertional intolerance or return to vigorous activity, starting when symptoms have stabilized to a moderate or lower irritability level. B: Signs of a more serious brain injury need emergency referral first. C: Highly symptomatic at rest means wait for stability. D: Isolated hearing loss without exertional symptoms is a referral concern, not an aerobic indication.",
+   "videoTimestamp": "0:22"
+  },
+  {
+   "id": "ep13-concussion-q10",
+   "type": "single_best_answer",
+   "stem": "An athlete still has symptoms 6 weeks after a concussion. Which approach is supported by the consensus?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Another week of strict rest before reassessing the athlete"
+    },
+    {
+     "id": "B",
+     "text": "Multimodal clinical assessment with standardized symptom scales"
+    },
+    {
+     "id": "C",
+     "text": "Reassurance that the symptoms will fade over several weeks"
+    },
+    {
+     "id": "D",
+     "text": "Neuroimaging as the next step before further assessment"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: Strict rest is not supported. B is correct: Symptoms lasting more than 4 weeks call for a multimodal clinical assessment including validated symptom rating scales. C: Reassurance skips the recommended assessment. D: Imaging is not the stated next step.",
+   "videoTimestamp": "1:46"
+  }
+ ]
+}

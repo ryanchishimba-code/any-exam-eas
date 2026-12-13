@@ -1,0 +1,287 @@
+{
+ "episode": "ep03-low-back-pain",
+ "title": "Low Back Pain and Red Flags",
+ "video": "quick-bites-pt-ep03-low-back-pain-web.mp4",
+ "questions": [
+  {
+   "id": "ep03-low-back-pain-q01",
+   "type": "single_best_answer",
+   "stem": "Back pain with saddle numbness and new urinary retention. Next step?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Emergency referral"
+    },
+    {
+     "id": "B",
+     "text": "Lumbar stabilization"
+    },
+    {
+     "id": "C",
+     "text": "Spinal manipulation"
+    },
+    {
+     "id": "D",
+     "text": "Heat and rest"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Possible cauda equina syndrome.",
+   "videoTimestamp": "0:47"
+  },
+  {
+   "id": "ep03-low-back-pain-q02",
+   "type": "single_best_answer",
+   "stem": "Using the common definition, chronic low back pain lasts more than:",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 weeks"
+    },
+    {
+     "id": "B",
+     "text": "6 weeks"
+    },
+    {
+     "id": "C",
+     "text": "12 weeks"
+    },
+    {
+     "id": "D",
+     "text": "1 year"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Chronic: more than 12 weeks.",
+   "videoTimestamp": "0:26"
+  },
+  {
+   "id": "ep03-low-back-pain-q03",
+   "type": "single_best_answer",
+   "stem": "With repeated extension, leg pain moves toward the spine. This is:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Peripheralization"
+    },
+    {
+     "id": "B",
+     "text": "Centralization, a good sign"
+    },
+    {
+     "id": "C",
+     "text": "Worsening nerve compression"
+    },
+    {
+     "id": "D",
+     "text": "Hip joint pain"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Centralization: keep that direction.",
+   "videoTimestamp": "0:57"
+  },
+  {
+   "id": "ep03-low-back-pain-q04",
+   "type": "single_best_answer",
+   "stem": "In the manipulation rule, symptom duration is under:",
+   "options": [
+    {
+     "id": "A",
+     "text": "6 weeks"
+    },
+    {
+     "id": "B",
+     "text": "3 months"
+    },
+    {
+     "id": "C",
+     "text": "48 hours"
+    },
+    {
+     "id": "D",
+     "text": "16 days"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Less than 16 days.",
+   "videoTimestamp": "1:05"
+  },
+  {
+   "id": "ep03-low-back-pain-q05",
+   "type": "single_best_answer",
+   "stem": "In the manipulation rule, at least one hip has internal rotation over:",
+   "options": [
+    {
+     "id": "A",
+     "text": "15 degrees"
+    },
+    {
+     "id": "B",
+     "text": "25 degrees"
+    },
+    {
+     "id": "C",
+     "text": "35 degrees"
+    },
+    {
+     "id": "D",
+     "text": "45 degrees"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "More than 35 degrees.",
+   "videoTimestamp": "1:17"
+  },
+  {
+   "id": "ep03-low-back-pain-q06",
+   "type": "single_best_answer",
+   "stem": "Fear-avoidance work score in the manipulation rule:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Under 19"
+    },
+    {
+     "id": "B",
+     "text": "Over 19"
+    },
+    {
+     "id": "C",
+     "text": "Under 9"
+    },
+    {
+     "id": "D",
+     "text": "Over 29"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Under 19.",
+   "videoTimestamp": "1:09"
+  },
+  {
+   "id": "ep03-low-back-pain-q07",
+   "type": "single_best_answer",
+   "stem": "Back pain with fever and injection drug use suggests:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Compression fracture"
+    },
+    {
+     "id": "B",
+     "text": "Spinal infection"
+    },
+    {
+     "id": "C",
+     "text": "Lumbar spinal stenosis"
+    },
+    {
+     "id": "D",
+     "text": "Paraspinal muscle strain"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Possible infection.",
+   "videoTimestamp": "0:42"
+  },
+  {
+   "id": "ep03-low-back-pain-q08",
+   "type": "single_best_answer",
+   "stem": "Back pain with long-term steroid use raises concern for:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Vertebral fracture"
+    },
+    {
+     "id": "B",
+     "text": "Spinal tumor"
+    },
+    {
+     "id": "C",
+     "text": "Disc herniation"
+    },
+    {
+     "id": "D",
+     "text": "Spondylolisthesis"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Steroids, osteoporosis or trauma: possible fracture.",
+   "videoTimestamp": "0:42"
+  },
+  {
+   "id": "ep03-low-back-pain-q09",
+   "type": "single_best_answer",
+   "stem": "For acute low back pain, the guideline supports:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Bed rest for a week"
+    },
+    {
+     "id": "B",
+     "text": "Joint mobilization"
+    },
+    {
+     "id": "C",
+     "text": "Routine imaging"
+    },
+    {
+     "id": "D",
+     "text": "A lumbar brace"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Thrust or nonthrust joint mobilization, and stay active.",
+   "videoTimestamp": "1:25"
+  },
+  {
+   "id": "ep03-low-back-pain-q10",
+   "type": "single_best_answer",
+   "stem": "For chronic low back pain, pain neuroscience education should be:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Given by itself"
+    },
+    {
+     "id": "B",
+     "text": "Saved until after spinal surgery"
+    },
+    {
+     "id": "C",
+     "text": "Replaced by rest"
+    },
+    {
+     "id": "D",
+     "text": "Combined with other treatment"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Alongside exercise or manual therapy, not by itself.",
+   "videoTimestamp": "1:29"
+  }
+ ]
+}

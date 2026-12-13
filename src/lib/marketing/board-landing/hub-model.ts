@@ -250,7 +250,9 @@ export function buildHubLandingModel(input: {
       ? openBoardQuickBite("pance")
       : input.examKey === "aanp-fnp"
         ? openBoardQuickBite("fnp")
-        : null;
+        : input.examKey === "npte-pt"
+          ? openBoardQuickBite("pt")
+          : null;
   const features = boardFeatureCardsForExam(input.examKey, {
     degraded: input.degraded,
     units,

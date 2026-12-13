@@ -1,0 +1,287 @@
+{
+ "episode": "ep01-rotator-cuff",
+ "title": "Rotator Cuff and Shoulder Tests",
+ "video": "quick-bites-pt-ep01-rotator-cuff-web.mp4",
+ "questions": [
+  {
+   "id": "ep01-rotator-cuff-q01",
+   "type": "single_best_answer",
+   "stem": "Which rotator cuff tendon is torn most often?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Subscapularis"
+    },
+    {
+     "id": "B",
+     "text": "Teres minor"
+    },
+    {
+     "id": "C",
+     "text": "Supraspinatus"
+    },
+    {
+     "id": "D",
+     "text": "Infraspinatus"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Supraspinatus is the tendon torn most often.",
+   "videoTimestamp": "0:22"
+  },
+  {
+   "id": "ep01-rotator-cuff-q02",
+   "type": "single_best_answer",
+   "stem": "Which test helps confirm rotator cuff tendinopathy?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Painful arc"
+    },
+    {
+     "id": "B",
+     "text": "Speed's test"
+    },
+    {
+     "id": "C",
+     "text": "Apprehension test"
+    },
+    {
+     "id": "D",
+     "text": "Load and shift test"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A painful arc helps confirm it.",
+   "videoTimestamp": "1:05"
+  },
+  {
+   "id": "ep01-rotator-cuff-q03",
+   "type": "single_best_answer",
+   "stem": "A negative result on which test helps rule out rotator cuff tendinopathy?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Drop arm"
+    },
+    {
+     "id": "B",
+     "text": "Hawkins-Kennedy"
+    },
+    {
+     "id": "C",
+     "text": "Lift-off"
+    },
+    {
+     "id": "D",
+     "text": "Hornblower sign"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A negative Hawkins-Kennedy helps rule it out.",
+   "videoTimestamp": "1:08"
+  },
+  {
+   "id": "ep01-rotator-cuff-q04",
+   "type": "single_best_answer",
+   "stem": "Weak lift-off and belly press tests point to which muscle?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Teres minor"
+    },
+    {
+     "id": "B",
+     "text": "Supraspinatus"
+    },
+    {
+     "id": "C",
+     "text": "Infraspinatus"
+    },
+    {
+     "id": "D",
+     "text": "Subscapularis"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Both test subscapularis.",
+   "videoTimestamp": "0:48"
+  },
+  {
+   "id": "ep01-rotator-cuff-q05",
+   "type": "single_best_answer",
+   "stem": "The empty can test targets which muscle?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Infraspinatus"
+    },
+    {
+     "id": "B",
+     "text": "Supraspinatus"
+    },
+    {
+     "id": "C",
+     "text": "Teres minor"
+    },
+    {
+     "id": "D",
+     "text": "Subscapularis"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Empty can or full can: supraspinatus.",
+   "videoTimestamp": "0:41"
+  },
+  {
+   "id": "ep01-rotator-cuff-q06",
+   "type": "single_best_answer",
+   "stem": "An external rotation lag sign points to which muscle?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Infraspinatus"
+    },
+    {
+     "id": "B",
+     "text": "Subscapularis"
+    },
+    {
+     "id": "C",
+     "text": "Supraspinatus"
+    },
+    {
+     "id": "D",
+     "text": "Deltoid"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "External rotation lag sign: infraspinatus.",
+   "videoTimestamp": "0:45"
+  },
+  {
+   "id": "ep01-rotator-cuff-q07",
+   "type": "single_best_answer",
+   "stem": "Which nerve supplies teres minor?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Suprascapular"
+    },
+    {
+     "id": "B",
+     "text": "Axillary"
+    },
+    {
+     "id": "C",
+     "text": "Long thoracic"
+    },
+    {
+     "id": "D",
+     "text": "Upper subscapular"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "The axillary nerve.",
+   "videoTimestamp": "0:36"
+  },
+  {
+   "id": "ep01-rotator-cuff-q08",
+   "type": "single_best_answer",
+   "stem": "The arm drops as the patient tries to lower it slowly from 90 degrees of abduction. Suspect:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Adhesive capsulitis"
+    },
+    {
+     "id": "B",
+     "text": "Biceps tendinopathy"
+    },
+    {
+     "id": "C",
+     "text": "Full-thickness cuff tear"
+    },
+    {
+     "id": "D",
+     "text": "Labral tear"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Positive drop arm test.",
+   "videoTimestamp": "0:55"
+  },
+  {
+   "id": "ep01-rotator-cuff-q09",
+   "type": "single_best_answer",
+   "stem": "Initial treatment for rotator cuff tendinopathy?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Active exercise program"
+    },
+    {
+     "id": "B",
+     "text": "Rest in a sling"
+    },
+    {
+     "id": "C",
+     "text": "Corticosteroid injection"
+    },
+    {
+     "id": "D",
+     "text": "Ultrasound therapy"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Start with active exercise: motor control and resistance training.",
+   "videoTimestamp": "1:17"
+  },
+  {
+   "id": "ep01-rotator-cuff-q10",
+   "type": "single_best_answer",
+   "stem": "Early after a cuff repair, which motion comes first?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Resisted rotation"
+    },
+    {
+     "id": "B",
+     "text": "Active elevation"
+    },
+    {
+     "id": "C",
+     "text": "Plyometric drills"
+    },
+    {
+     "id": "D",
+     "text": "Passive range of motion"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Sling and passive motion first, then active, then strengthening.",
+   "videoTimestamp": "1:34"
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "episode": "ep15-ankle-sprain",
+ "title": "Lateral Ankle Sprain: Rules, Exam and Rehab",
+ "video": "quick-bites-pt-ep15-ankle-sprain-web.mp4",
+ "questions": [
+  {
+   "id": "ep15-ankle-sprain-q01",
+   "type": "single_best_answer",
+   "stem": "Which tool serves as the gold-standard decision rule for deciding whether radiographs are needed after an acute ankle injury?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Star Excursion Balance Test, applied to dynamic balance"
+    },
+    {
+     "id": "B",
+     "text": "Cumberland Ankle Instability Tool, applied to chronic symptoms"
+    },
+    {
+     "id": "C",
+     "text": "Weight-bearing lunge test, applied to dorsiflexion range"
+    },
+    {
+     "id": "D",
+     "text": "Ottawa ankle rules, applied to the ankle and midfoot"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: This test measures dynamic balance, not fracture risk. B: This questionnaire identifies chronic instability. C: This test measures dorsiflexion, not fracture risk. D is correct: The Ottawa ankle rules are the gold-standard decision rules for excluding ankle and midfoot fracture.",
+   "videoTimestamp": "0:20"
+  },
+  {
+   "id": "ep15-ankle-sprain-q02",
+   "type": "single_best_answer",
+   "stem": "Which combination does the guideline advise to help diagnose an acute lateral ankle sprain?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Talar tilt, Thompson squeeze test and palpation of the Achilles tendon insertion"
+    },
+    {
+     "id": "B",
+     "text": "Anterior drawer, reverse anterolateral drawer and anterolateral talar palpation"
+    },
+    {
+     "id": "C",
+     "text": "Syndesmosis squeeze test, external rotation stress and a single-leg heel raise"
+    },
+    {
+     "id": "D",
+     "text": "Anterior drawer, Lachman test and a posterior sag sign assessment of the ligament"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: The Thompson test checks the Achilles tendon. B is correct: The guideline advises the reverse anterolateral drawer test and anterolateral talar palpation in addition to the traditional anterior drawer test. C: These tests target the syndesmosis, not the lateral ligaments. D: The Lachman test and posterior sag sign are knee tests.",
+   "videoTimestamp": "0:35"
+  },
+  {
+   "id": "ep15-ankle-sprain-q03",
+   "type": "single_best_answer",
+   "stem": "A patient on day 3 after an acute lateral sprain wants to avoid weight bearing. Which advice matches the guideline?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Stay non-weight-bearing in a cast until swelling resolves"
+    },
+    {
+     "id": "B",
+     "text": "Rest and elevate until pain-free, then begin loading"
+    },
+    {
+     "id": "C",
+     "text": "Use a brace or tape and progressively bear weight on the limb"
+    },
+    {
+     "id": "D",
+     "text": "Delay weight bearing until a repeat drawer test is negative"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: Prolonged immobilization is not advised. B: Waiting for pain-free status delays loading. C is correct: Acute sprains call for external support and progressive weight bearing, with the support matched to severity and healing phase. D: A repeat drawer test is not a criterion for loading.",
+   "videoTimestamp": "0:57"
+  },
+  {
+   "id": "ep15-ankle-sprain-q04",
+   "type": "single_best_answer",
+   "stem": "Which treatment does the guideline advise against for acute ankle sprains?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Therapeutic ultrasound to reduce swelling and pain"
+    },
+    {
+     "id": "B",
+     "text": "Intermittent ice applied with an exercise program"
+    },
+    {
+     "id": "C",
+     "text": "Manual therapy performed within pain-free movement"
+    },
+    {
+     "id": "D",
+     "text": "Low-level laser therapy for early pain management"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Clinicians should not use ultrasound for acute ankle sprains. B: Ice with exercise may be used, with weaker evidence. C: Manual therapy with exercise is recommended. D: Low-level laser may be used for early pain.",
+   "videoTimestamp": "1:08"
+  },
+  {
+   "id": "ep15-ankle-sprain-q05",
+   "type": "single_best_answer",
+   "stem": "A volleyball player had a first lateral sprain 4 weeks ago and is returning to play. Which regimen best reduces recurrence?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Prophylactic bracing plus calf stretching before and after each game"
+    },
+    {
+     "id": "B",
+     "text": "Calf stretching plus ultrasound before each game and after practice"
+    },
+    {
+     "id": "C",
+     "text": "Hip abductor strengthening plus daily cryotherapy after each practice"
+    },
+    {
+     "id": "D",
+     "text": "Prophylactic bracing plus proprioceptive and balance-focused exercise"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "D is correct: After a first sprain, prophylactic bracing plus proprioceptive and balance-focused exercise reduces recurrence. A: Stretching does not replace the balance-focused exercise. B: Ultrasound is advised against for sprains. C: Strengthening and cryotherapy do not replace bracing and balance work.",
+   "videoTimestamp": "1:22"
+  },
+  {
+   "id": "ep15-ankle-sprain-q06",
+   "type": "single_best_answer",
+   "stem": "Which approach best identifies chronic ankle instability?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Cumberland Ankle Instability Tool plus functional performance tests"
+    },
+    {
+     "id": "B",
+     "text": "Ottawa ankle rules plus plain radiographs of the ankle and foot"
+    },
+    {
+     "id": "C",
+     "text": "Anterior drawer test plus graded talar tilt laxity at the ankle"
+    },
+    {
+     "id": "D",
+     "text": "Foot and Ankle Ability Measure plus swelling girth at the malleoli"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: The guideline advises a reliable, valid discriminative instrument such as the Cumberland Ankle Instability Tool plus functional performance tests. B: The Ottawa rules screen for fracture. C: Laxity testing is not the recommended identification method. D: These are outcome measures, not discriminative instability tools.",
+   "videoTimestamp": "1:33"
+  },
+  {
+   "id": "ep15-ankle-sprain-q07",
+   "type": "single_best_answer",
+   "stem": "A runner with chronic ankle instability wears a brace but still reports giving way and poor balance. Which change is best supported?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Replace the brace with tape and continue the usual activity"
+    },
+    {
+     "id": "B",
+     "text": "Continue bracing and add static calf stretching each day"
+    },
+    {
+     "id": "C",
+     "text": "Add ultrasound over the lateral ligaments before activity"
+    },
+    {
+     "id": "D",
+     "text": "Add proprioceptive and neuromuscular exercise to the brace"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: Tape is another external support and does not address balance. B: Stretching does not target stability or balance. C: Ultrasound has no role in this plan. D is correct: External support should not be the stand-alone treatment for balance in chronic instability; proprioceptive and neuromuscular exercise is recommended.",
+   "videoTimestamp": "1:04"
+  },
+  {
+   "id": "ep15-ankle-sprain-q08",
+   "type": "single_best_answer",
+   "stem": "A clinician wants a patient-reported outcome for a patient 6 weeks after a lateral ankle sprain. Which measure fits?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Star Excursion Balance Test"
+    },
+    {
+     "id": "B",
+     "text": "Weight-bearing lunge test"
+    },
+    {
+     "id": "C",
+     "text": "Foot and Ankle Ability Measure"
+    },
+    {
+     "id": "D",
+     "text": "Single-limb hop for time"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: This is a performance measure of dynamic balance. B: This is a performance measure of dorsiflexion. C is correct: The Foot and Ankle Ability Measure is a validated patient-reported outcome measure named in the guideline. D: This is a performance measure of activity limitation.",
+   "videoTimestamp": "0:48"
+  },
+  {
+   "id": "ep15-ankle-sprain-q09",
+   "type": "single_best_answer",
+   "stem": "Which pairing of test and impairment is correct?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Weight-bearing lunge test with dorsiflexion range"
+    },
+    {
+     "id": "B",
+     "text": "Star Excursion Balance Test with talar translation"
+    },
+    {
+     "id": "C",
+     "text": "Anterior drawer test with dynamic balance"
+    },
+    {
+     "id": "D",
+     "text": "Single-limb hop with ankle swelling"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: The weight-bearing lunge test measures dorsiflexion; the Star Excursion Balance Test measures dynamic balance. B: The reach test measures dynamic balance, not translation. C: The drawer test measures translation, not balance. D: Hop testing measures function, not swelling.",
+   "videoTimestamp": "0:45"
+  },
+  {
+   "id": "ep15-ankle-sprain-q10",
+   "type": "single_best_answer",
+   "stem": "An athlete with risk factors for sprain asks how to lower the chance of a first sprain this season. Which step has the strongest recommendation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Calf stretching as the main preventive step before games"
+    },
+    {
+     "id": "B",
+     "text": "Prophylactic bracing to reduce the risk of a first sprain"
+    },
+    {
+     "id": "C",
+     "text": "Ultrasound treatments before each practice and competition"
+    },
+    {
+     "id": "D",
+     "text": "Daily cryotherapy sessions after practice and games"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: Stretching is not the main preventive measure. B is correct: The guideline recommends prophylactic bracing to reduce the risk of a first-time lateral sprain, particularly for those with risk factors. C: Ultrasound is advised against for sprains. D: Cryotherapy is not a preventive recommendation.",
+   "videoTimestamp": "1:15"
+  }
+ ]
+}

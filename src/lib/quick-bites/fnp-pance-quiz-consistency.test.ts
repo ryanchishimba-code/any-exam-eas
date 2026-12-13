@@ -5,6 +5,8 @@ import { FNP_QUICK_BITE_EPISODES } from "@/lib/quick-bites/fnp-catalog";
 import { getFnpQuickBiteQuiz } from "@/lib/quick-bites/fnp-quiz-data";
 import { getPanceQuickBiteQuiz } from "@/lib/quick-bites/pance-quiz-data";
 import { PANCE_QUICK_BITE_EPISODES } from "@/lib/quick-bites/pance-catalog";
+import { getPtQuickBiteQuiz } from "@/lib/quick-bites/pt-quiz-data";
+import { PT_QUICK_BITE_EPISODES } from "@/lib/quick-bites/pt-catalog";
 import { gradeQuickBiteAnswer } from "@/lib/quick-bites/quiz-data";
 
 type RawQuiz = {
@@ -42,6 +44,14 @@ describe("FNP and PANCE Quick Bites quiz consistency", () => {
         expect(gradeQuickBiteAnswer(question, question.keys)).toMatchObject({ correct: true });
       }
     }
+    for (const episode of PT_QUICK_BITE_EPISODES) {
+      const quiz = getPtQuickBiteQuiz(episode.slug);
+      expect(quiz?.questions).toHaveLength(10);
+      for (const question of quiz!.questions) {
+        expect(gradeQuickBiteAnswer(question, question.keys)).toMatchObject({ correct: true });
+        expect(question.videoTimestamp).not.toMatch(/set from captions|placeholder/i);
+      }
+    }
   });
 
   it("does not shuffle USPSTF grade letters in served explanations", () => {
@@ -68,6 +78,7 @@ describe("FNP and PANCE Quick Bites quiz consistency", () => {
     const dirs = [
       path.join(process.cwd(), "src/lib/quick-bites/quizzes-fnp"),
       path.join(process.cwd(), "src/lib/quick-bites/quizzes-pance"),
+      path.join(process.cwd(), "src/lib/quick-bites/quizzes-pt"),
     ];
     const violations: string[] = [];
     for (const dir of dirs) {

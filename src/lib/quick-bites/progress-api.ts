@@ -5,6 +5,7 @@ import { canPlayQuickBites } from "@/lib/quick-bites/access";
 import { isOpenQuickBite } from "@/lib/quick-bites/catalog";
 import { isOpenFnpQuickBite } from "@/lib/quick-bites/fnp-catalog";
 import { isOpenPanceQuickBite } from "@/lib/quick-bites/pance-catalog";
+import { isOpenPtQuickBite } from "@/lib/quick-bites/pt-catalog";
 import { isOpenPharmacyQuickBite } from "@/lib/quick-bites/pharmacy-catalog";
 import { listQuickBiteProgressForUser } from "@/lib/quick-bites/progress-server";
 
@@ -66,4 +67,13 @@ export function canReadFnpQuickBiteProgress(access: UserAccess, slugs: readonly 
 
 export function canReadPanceQuickBiteProgress(access: UserAccess, slugs: readonly string[]): boolean {
   return slugs.some((slug) => panceQuickBiteProgressAccess(access, slug));
+}
+
+export function ptQuickBiteProgressAccess(access: UserAccess, slug: string): boolean {
+  if (isOpenPtQuickBite(slug)) return true;
+  return canPlayQuickBites(access);
+}
+
+export function canReadPtQuickBiteProgress(access: UserAccess, slugs: readonly string[]): boolean {
+  return slugs.some((slug) => ptQuickBiteProgressAccess(access, slug));
 }

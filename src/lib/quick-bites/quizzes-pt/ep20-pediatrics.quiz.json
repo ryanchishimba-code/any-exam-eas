@@ -1,0 +1,287 @@
+{
+ "episode": "ep20-pediatrics",
+ "title": "Pediatric PT: Torticollis and Early CP",
+ "video": "quick-bites-pt-ep20-pediatrics-web.mp4",
+ "questions": [
+  {
+   "id": "ep20-pediatrics-q01",
+   "type": "single_best_answer",
+   "stem": "An infant has a persistent head tilt, reduced neck rotation and a neck mass. What is the recommended response?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Wait until the child is 6 months old to see if the head tilt resolves"
+    },
+    {
+     "id": "B",
+     "text": "Refer to the primary care provider and an infant PT as soon as noticed"
+    },
+    {
+     "id": "C",
+     "text": "Refer after a home positioning trial has failed for about 2 months"
+    },
+    {
+     "id": "D",
+     "text": "Order cervical radiographs first, then refer if they are abnormal"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "B is correct: Infants with postural preference, reduced cervical motion, a sternocleidomastoid mass or craniofacial asymmetry should be referred to the primary care provider and a PT with infant expertise as soon as noticed (Action Statement 3). A: Waiting delays care. C: A trial of home positioning delays referral. D: Imaging is not the first step.",
+   "videoTimestamp": "0:28"
+  },
+  {
+   "id": "ep20-pediatrics-q02",
+   "type": "single_best_answer",
+   "stem": "Which set describes the first-choice physical therapy intervention for congenital muscular torticollis?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Kinesiotaping, a soft collar, therapeutic ultrasound, heat and parent teaching"
+    },
+    {
+     "id": "B",
+     "text": "Cervical traction, a molding helmet, bracing, manipulation and parent teaching"
+    },
+    {
+     "id": "C",
+     "text": "Early surgical release, botulinum toxin and a cervical orthosis for infants"
+    },
+    {
+     "id": "D",
+     "text": "Neck stretching, active movement, symmetry, adapted environment, parent education"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: Taping, collars, ultrasound and heat are not the first-choice package. B: Traction, helmets, bracing and manipulation are not the first-choice package. C: Surgery and toxin are escalations, not first choice. D is correct: First-choice care combines neck passive range, neck and trunk active movement, symmetrical development, environmental adaptations and caregiver education.",
+   "videoTimestamp": "0:46"
+  },
+  {
+   "id": "ep20-pediatrics-q03",
+   "type": "single_best_answer",
+   "stem": "How does the torticollis guideline grade supplemental interventions?",
+   "options": [
+    {
+     "id": "A",
+     "text": "They carry a weak recommendation in the guideline"
+    },
+    {
+     "id": "B",
+     "text": "They carry a strong recommendation as first-line care"
+    },
+    {
+     "id": "C",
+     "text": "They replace the first-choice intervention in most infants"
+    },
+    {
+     "id": "D",
+     "text": "They are advised against for infants in this guideline"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Supplemental interventions carry a weak recommendation (Action Statement 14). B: They are weak, not strong, and not first-line. C: They supplement, not replace, first-choice care. D: They are not advised against.",
+   "videoTimestamp": "0:51"
+  },
+  {
+   "id": "ep20-pediatrics-q04",
+   "type": "single_best_answer",
+   "stem": "When should the PT initiate consultation about an infant with torticollis?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Asymmetries persisting after 1 to 2 weeks of a home exercise plan"
+    },
+    {
+     "id": "B",
+     "text": "Asymmetries improving steadily over the first 3 months of care"
+    },
+    {
+     "id": "C",
+     "text": "A family question about equipment arising at the first visit"
+    },
+    {
+     "id": "D",
+     "text": "Asymmetries not resolving after 4 to 6 weeks of comprehensive care"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: This timeline is too short. B: Steady improvement is not a reason for consultation. C: Equipment questions are not the trigger. D is correct: Consultation is started when asymmetries are not starting to resolve after 4 to 6 weeks of comprehensive intervention, or after 6 months with a plateau.",
+   "videoTimestamp": "1:01"
+  },
+  {
+   "id": "ep20-pediatrics-q05",
+   "type": "single_best_answer",
+   "stem": "Which finding supports discharging an infant from direct torticollis services?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Neck motion within 15 degrees of the other side, with a mild tilt"
+    },
+    {
+     "id": "B",
+     "text": "Neck motion within 5 degrees of the other side, with symmetry"
+    },
+    {
+     "id": "C",
+     "text": "Symmetrical movement of the neck while a head tilt remains"
+    },
+    {
+     "id": "D",
+     "text": "Neck motion within 5 degrees of the other side, with motor delay"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: 15 degrees is above the discharge criterion, and a tilt remains. B is correct: Discharge criteria include passive motion within 5 degrees of the other side, symmetrical active movement, age-appropriate motor development, no head tilt and informed caregivers. C: A visible tilt means symmetry is not achieved. D: Motor development must be age-appropriate.",
+   "videoTimestamp": "1:04"
+  },
+  {
+   "id": "ep20-pediatrics-q06",
+   "type": "single_best_answer",
+   "stem": "When should a child discharged from torticollis services be reassessed?",
+   "options": [
+    {
+     "id": "A",
+     "text": "1 month after discharge, or when the child starts crawling"
+    },
+    {
+     "id": "B",
+     "text": "At about age 5 years, or when the child begins school"
+    },
+    {
+     "id": "C",
+     "text": "6 weeks after discharge, or when the child starts sitting"
+    },
+    {
+     "id": "D",
+     "text": "3 to 12 months after discharge, or on starting to walk"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: This is too early, and crawling is not the trigger. B: This is too late. C: This is too early, and sitting is not the trigger. D is correct: Reassessment is advised 3 to 12 months after discontinuation, or when the child initiates walking (Action Statement 17).",
+   "videoTimestamp": "1:14"
+  },
+  {
+   "id": "ep20-pediatrics-q07",
+   "type": "single_best_answer",
+   "stem": "Before 5 months corrected age, which tool has the highest reported sensitivity for predicting cerebral palsy?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Neonatal brain MRI"
+    },
+    {
+     "id": "B",
+     "text": "Hammersmith Infant Neurological Examination"
+    },
+    {
+     "id": "C",
+     "text": "Prechtl General Movements Assessment"
+    },
+    {
+     "id": "D",
+     "text": "Gross Motor Function Classification System"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: MRI sensitivity is 86 to 89 percent. B: The Hammersmith examination is about 90 percent sensitive. C is correct: The General Movements Assessment is about 98 percent sensitive, higher than MRI (86 to 89 percent) and the Hammersmith examination (90 percent). D: This system classifies function after diagnosis.",
+   "videoTimestamp": "2:13"
+  },
+  {
+   "id": "ep20-pediatrics-q08",
+   "type": "single_best_answer",
+   "stem": "An infant at 4 months corrected age has an abnormal general movements assessment and a high-risk Hammersmith score. By what age can cerebral palsy now be diagnosed or predicted?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Before 6 months corrected age"
+    },
+    {
+     "id": "B",
+     "text": "Between 12 and 18 months of age"
+    },
+    {
+     "id": "C",
+     "text": "At about 2 years of age"
+    },
+    {
+     "id": "D",
+     "text": "Not until the child reaches school age"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Cerebral palsy can now be diagnosed or predicted before 6 months corrected age. B: This is later than current practice. C: This is later than current practice. D: This is much later than current practice.",
+   "videoTimestamp": "1:17"
+  },
+  {
+   "id": "ep20-pediatrics-q09",
+   "type": "single_best_answer",
+   "stem": "A high-risk infant has parents who are worried about movement. What is the best next step?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Wait for diagnostic confirmation at about 2 years before starting"
+    },
+    {
+     "id": "B",
+     "text": "Reassure the parents and reassess when the child enters school"
+    },
+    {
+     "id": "C",
+     "text": "Refer to cerebral palsy-specific early intervention at once"
+    },
+    {
+     "id": "D",
+     "text": "Start a generic stretching program and refer after 6 months"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "C is correct: An interim high-risk diagnosis should be followed by referral to cerebral palsy-specific early intervention, and parent concern is a valid trigger. A: Waiting loses the early window. B: Reassurance ignores parent concern. D: Generic stretching with delayed referral is not cerebral palsy-specific early intervention.",
+   "videoTimestamp": "1:40"
+  },
+  {
+   "id": "ep20-pediatrics-q10",
+   "type": "single_best_answer",
+   "stem": "Which is recommended as early intervention for an infant with suspected unilateral cerebral palsy?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Passive, therapist-controlled handling"
+    },
+    {
+     "id": "B",
+     "text": "Constraint-induced or bimanual training"
+    },
+    {
+     "id": "C",
+     "text": "Wait-and-see monitoring until the child reaches age 2"
+    },
+    {
+     "id": "D",
+     "text": "Therapeutic ultrasound to the limbs"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "B is correct: Constraint-induced or bimanual training is strongly recommended for unilateral cerebral palsy (Morgan 2021). A: Passive, therapist-controlled handling is strongly recommended against. C: Wait-and-see is advised against; early intervention starts at suspected diagnosis. D: Ultrasound is not a recommended cerebral palsy intervention.",
+   "videoTimestamp": "1:45"
+  }
+ ]
+}

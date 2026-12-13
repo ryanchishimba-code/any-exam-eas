@@ -1,0 +1,287 @@
+{
+ "episode": "ep10-hip-osteoarthritis",
+ "title": "Hip Osteoarthritis",
+ "video": "quick-bites-pt-ep10-hip-osteoarthritis-web.mp4",
+ "questions": [
+  {
+   "id": "ep10-hip-osteoarthritis-q01",
+   "type": "single_best_answer",
+   "stem": "Which is a self-report measure listed for hip osteoarthritis?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Quebec Back Pain Disability Scale"
+    },
+    {
+     "id": "B",
+     "text": "Shoulder Pain and Disability Index"
+    },
+    {
+     "id": "C",
+     "text": "Oswestry Disability Index"
+    },
+    {
+     "id": "D",
+     "text": "Hip Disability and OA Outcome Score"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "HOOS, WOMAC physical function and PROMIS are the listed self-report measures. The others are for other regions or are performance tools.",
+   "videoTimestamp": "0:24"
+  },
+  {
+   "id": "ep10-hip-osteoarthritis-q02",
+   "type": "single_best_answer",
+   "stem": "Which is a recommended physical performance measure?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Thomas test for hip flexors"
+    },
+    {
+     "id": "B",
+     "text": "30-second chair stand test"
+    },
+    {
+     "id": "C",
+     "text": "Straight leg raise test"
+    },
+    {
+     "id": "D",
+     "text": "Trendelenburg sign testing"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "The 6-minute walk, 30-second chair stand, Timed Up and Go and timed stairs are the listed performance measures.",
+   "videoTimestamp": "0:30"
+  },
+  {
+   "id": "ep10-hip-osteoarthritis-q03",
+   "type": "single_best_answer",
+   "stem": "Which test is used to assess joint irritability in hip OA?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ober test"
+    },
+    {
+     "id": "B",
+     "text": "Thomas test"
+    },
+    {
+     "id": "C",
+     "text": "FABER test"
+    },
+    {
+     "id": "D",
+     "text": "Ely test"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "The FABER test is the listed measure of joint irritability.",
+   "videoTimestamp": "0:37"
+  },
+  {
+   "id": "ep10-hip-osteoarthritis-q04",
+   "type": "single_best_answer",
+   "stem": "Which manual therapy technique is included in the hip OA recommendation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Long-axis hip distraction"
+    },
+    {
+     "id": "B",
+     "text": "Lumbar rotational thrust"
+    },
+    {
+     "id": "C",
+     "text": "Prolonged static stretch"
+    },
+    {
+     "id": "D",
+     "text": "Sacroiliac gapping thrust"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Soft tissue or joint mobilization, including long-axis hip distraction and mobilization with movement, is recommended.",
+   "videoTimestamp": "0:44"
+  },
+  {
+   "id": "ep10-hip-osteoarthritis-q05",
+   "type": "single_best_answer",
+   "stem": "Which exercise dose range does the 2025 hip OA guideline give?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Daily for 1 to 2 weeks, then stop"
+    },
+    {
+     "id": "B",
+     "text": "1 to 2 times a month for 6 months"
+    },
+    {
+     "id": "C",
+     "text": "1 to 5 times a week for 5 to 16 weeks"
+    },
+    {
+     "id": "D",
+     "text": "Seven times a week, with no planned end date"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "The range is 1 to 5 times per week, 30 to 120 minutes each, over 5 to 16 weeks.",
+   "videoTimestamp": "2:35"
+  },
+  {
+   "id": "ep10-hip-osteoarthritis-q06",
+   "type": "single_best_answer",
+   "stem": "How does the guideline treat aquatic therapy?",
+   "options": [
+    {
+     "id": "A",
+     "text": "It is generally avoided in hip OA"
+    },
+    {
+     "id": "B",
+     "text": "It can substitute for gait and balance training"
+    },
+    {
+     "id": "C",
+     "text": "It is mainly used after surgery"
+    },
+    {
+     "id": "D",
+     "text": "It can be part of an individualized exercise program"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "The exercise recommendation says the individualized program can potentially include aquatic therapy.",
+   "videoTimestamp": "0:59"
+  },
+  {
+   "id": "ep10-hip-osteoarthritis-q07",
+   "type": "single_best_answer",
+   "stem": "Which belongs in patient education for hip OA?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Methods of unloading the joint"
+    },
+    {
+     "id": "B",
+     "text": "Complete rest until pain-free"
+    },
+    {
+     "id": "C",
+     "text": "Avoiding weight-bearing exercise"
+    },
+    {
+     "id": "D",
+     "text": "Immediate use of a brace"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Education covers activity modification, exercise, weight reduction when overweight, and unloading methods.",
+   "videoTimestamp": "1:16"
+  },
+  {
+   "id": "ep10-hip-osteoarthritis-q08",
+   "type": "single_best_answer",
+   "stem": "When is gait and balance training with assistive devices recommended?",
+   "options": [
+    {
+     "id": "A",
+     "text": "When gait or balance problems are documented"
+    },
+    {
+     "id": "B",
+     "text": "For patients as soon as they are examined"
+    },
+    {
+     "id": "C",
+     "text": "After hip replacement, during rehab"
+    },
+    {
+     "id": "D",
+     "text": "For bilateral hip OA patients"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "It is for patients with activity, balance or gait limitations documented during history or exam.",
+   "videoTimestamp": "1:26"
+  },
+  {
+   "id": "ep10-hip-osteoarthritis-q09",
+   "type": "single_best_answer",
+   "stem": "When may a brace be considered?",
+   "options": [
+    {
+     "id": "A",
+     "text": "At the first visit, before starting exercise"
+    },
+    {
+     "id": "B",
+     "text": "After a hip replacement, for support"
+    },
+    {
+     "id": "C",
+     "text": "Whenever pain exceeds 5 of 10 at rest"
+    },
+    {
+     "id": "D",
+     "text": "After exercise or manual therapy has failed"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Bracing is not first line; consider it after exercise or manual therapy are unsuccessful, especially for turning and pivoting.",
+   "videoTimestamp": "1:38"
+  },
+  {
+   "id": "ep10-hip-osteoarthritis-q10",
+   "type": "single_best_answer",
+   "stem": "The manual therapy recommendation targets which patients?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Mild-to-moderate hip OA with impairments"
+    },
+    {
+     "id": "B",
+     "text": "Severe end-stage hip OA needing surgery"
+    },
+    {
+     "id": "C",
+     "text": "Acute hip fracture awaiting surgery"
+    },
+    {
+     "id": "D",
+     "text": "Hip pain regardless of the exam findings"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "It applies to mild-to-moderate hip OA with impairments of joint mobility, flexibility and/or pain.",
+   "videoTimestamp": "0:49"
+  }
+ ]
+}

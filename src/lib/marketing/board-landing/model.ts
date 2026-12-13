@@ -22,6 +22,7 @@ import {
 import {
   panceQuickBitePoster,
 } from "@/lib/quick-bites/pance-catalog";
+import { ptQuickBitePoster } from "@/lib/quick-bites/pt-catalog";
 import {
   pharmacyQuickBitePoster,
 } from "@/lib/quick-bites/pharmacy-catalog";
@@ -83,7 +84,7 @@ export type LandingQuestion = {
 };
 
 export type BoardQuickBite = {
-  track: "nursing" | "pharmacy" | "fnp" | "pance";
+  track: "nursing" | "pharmacy" | "fnp" | "pance" | "pt";
   title: string;
   duration: string;
   slug: string;
@@ -378,6 +379,7 @@ const OPEN_TRACK_LABEL: Record<BoardQuickBite["track"], string> = {
   pharmacy: "pharmacy",
   fnp: "AANP FNP",
   pance: "PANCE",
+  pt: "NPTE-PT",
 };
 
 function openEpisodeBite(
@@ -416,7 +418,9 @@ export function openBoardQuickBite(track: QuickBiteBoardTrack): BoardQuickBite |
         ? fnpQuickBitePoster(episode.slug)
         : track === "pance"
           ? panceQuickBitePoster(episode.slug)
-          : quickBitePoster(episode.slug);
+          : track === "pt"
+            ? ptQuickBitePoster(episode.slug)
+            : quickBitePoster(episode.slug);
 
   return openEpisodeBite(
     track,

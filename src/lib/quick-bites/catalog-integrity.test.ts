@@ -23,6 +23,15 @@ import {
   panceQuickBiteVideoPath,
 } from "@/lib/quick-bites/pance-catalog";
 import {
+  OPEN_PT_QUICK_BITE_SLUG,
+  PT_QUICK_BITE_EPISODES,
+  PT_QUICK_BITES_MEDIA_VERSION,
+  ptQuickBiteCaptionsPath,
+  ptQuickBitePoster,
+  ptQuickBiteVideoPath,
+} from "@/lib/quick-bites/pt-catalog";
+import { getPtQuickBiteQuiz } from "@/lib/quick-bites/pt-quiz-data";
+import {
   PHARMACY_QUICK_BITE_EPISODES,
   pharmacyQuickBiteCaptionsPath,
   pharmacyQuickBitePoster,
@@ -39,7 +48,11 @@ import {
   usmleVideoQuickBiteVideoPath,
 } from "@/lib/quick-bites/usmle-video-catalog";
 
-type QuizFile = { episode: string; video: string; questions: { stem: string }[] };
+type QuizFile = {
+  episode: string;
+  video: string;
+  questions: { stem: string; videoTimestamp: string }[];
+};
 
 function normalizeStem(stem: string): string {
   return stem
@@ -115,6 +128,26 @@ describe("Quick Bites catalog integrity", () => {
     expect(panceQuickBiteVideoPath(PANCE_QUICK_BITE_EPISODES[0]!.slug)).toBe(
       `quick-bites-pance/${PANCE_QUICK_BITES_MEDIA_VERSION}/${PANCE_QUICK_BITE_EPISODES[0]!.slug}-web.mp4`
     );
+    expect(duplicates(PT_QUICK_BITE_EPISODES.map((episode) => episode.slug))).toEqual([]);
+    expect(duplicates(PT_QUICK_BITE_EPISODES.map((episode) => episode.title))).toEqual([]);
+    expect(PT_QUICK_BITE_EPISODES.map((episode) => episode.number)).toEqual([
+      1, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24,
+    ]);
+    expect(PT_QUICK_BITE_EPISODES).toHaveLength(20);
+    expect(OPEN_PT_QUICK_BITE_SLUG).toBe("quick-bites-pt-ep01-rotator-cuff");
+    for (const episode of PT_QUICK_BITE_EPISODES) {
+      expect(ptQuickBiteVideoPath(episode.slug)).toBe(
+        `quick-bites-pt/${PT_QUICK_BITES_MEDIA_VERSION}/${episode.slug}-web.mp4`
+      );
+      expect(ptQuickBiteCaptionsPath(episode.slug)).toBe(
+        `quick-bites-pt/${PT_QUICK_BITES_MEDIA_VERSION}/${episode.slug}.vtt`
+      );
+      expect(episode.mediaVersion).toBe(PT_QUICK_BITES_MEDIA_VERSION);
+    }
+    const excluded = ["ep02", "ep04", "ep06", "ep19"];
+    expect(
+      PT_QUICK_BITE_EPISODES.some((episode) => excluded.some((id) => episode.slug.includes(id)))
+    ).toBe(false);
     assertContinuousUniqueCatalog(
       USMLE_VIDEO_QUICK_BITE_EPISODES,
       usmleVideoQuickBiteVideoPath,
@@ -212,20 +245,24 @@ describe("Quick Bites catalog integrity", () => {
     const pharmacyQuizzes = readQuizzes(path.join(root, "quizzes-pharmacy"));
     const fnpQuizzes = readQuizzes(path.join(root, "quizzes-fnp"));
     const panceQuizzes = readQuizzes(path.join(root, "quizzes-pance"));
+    const ptQuizzes = readQuizzes(path.join(root, "quizzes-pt"));
     const usmleQuizzes = readQuizzes(path.join(root, "quizzes-usmle"));
     const nursingSlugs = nursingQuizzes.map((quiz) => `quick-bites-${quiz.episode}`);
     const pharmacySlugs = pharmacyQuizzes.map((quiz) => quiz.video.replace(/-web\.mp4$/, ""));
     const fnpSlugs = fnpQuizzes.map((quiz) => quiz.video.replace(/-web\.mp4$/, ""));
     const panceSlugs = panceQuizzes.map((quiz) => quiz.video.replace(/-web\.mp4$/, ""));
+    const ptSlugs = ptQuizzes.map((quiz) => quiz.video.replace(/-web\.mp4$/, ""));
     const usmleSlugs = usmleQuizzes.map((quiz) => quiz.video.replace(/-web\.mp4$/, ""));
     expect(duplicates(nursingSlugs)).toEqual([]);
     expect(duplicates(pharmacySlugs)).toEqual([]);
     expect(duplicates(fnpSlugs)).toEqual([]);
     expect(duplicates(panceSlugs)).toEqual([]);
+    expect(duplicates(ptSlugs)).toEqual([]);
     expect(nursingSlugs.sort()).toEqual(QUICK_BITE_EPISODES.map((episode) => episode.slug).sort());
     expect(pharmacySlugs.sort()).toEqual(PHARMACY_QUICK_BITE_EPISODES.map((episode) => episode.slug).sort());
     expect(fnpSlugs.sort()).toEqual(FNP_QUICK_BITE_EPISODES.map((episode) => episode.slug).sort());
     expect(panceSlugs.sort()).toEqual(PANCE_QUICK_BITE_EPISODES.map((episode) => episode.slug).sort());
+    expect(ptSlugs.sort()).toEqual(PT_QUICK_BITE_EPISODES.map((episode) => episode.slug).sort());
     expect(duplicates(usmleSlugs)).toEqual([]);
     expect(usmleSlugs.sort()).toEqual(
       USMLE_VIDEO_QUICK_BITE_EPISODES.map((episode) => episode.slug).sort()
@@ -236,6 +273,7 @@ describe("Quick Bites catalog integrity", () => {
       [pharmacyQuizzes, "pharmacy"],
       [fnpQuizzes, "fnp"],
       [panceQuizzes, "pance"],
+      [ptQuizzes, "pt"],
     ] as const) {
       const stems = quizzes.flatMap((quiz) => quiz.questions.map((question) => normalizeStem(question.stem)));
       expect(duplicates(stems), label).toEqual([]);
@@ -252,6 +290,7 @@ describe("Quick Bites catalog integrity", () => {
       ["public/quick-bites-pharmacy", PHARMACY_QUICK_BITE_EPISODES, pharmacyQuickBitePoster],
       ["public/quick-bites-fnp", FNP_QUICK_BITE_EPISODES, fnpQuickBitePoster],
       ["public/quick-bites-pance", PANCE_QUICK_BITE_EPISODES, panceQuickBitePoster],
+      ["public/quick-bites-pt", PT_QUICK_BITE_EPISODES, ptQuickBitePoster],
       ["public/quick-bites-usmle", USMLE_VIDEO_QUICK_BITE_EPISODES, usmleVideoQuickBitePoster],
     ] as const) {
       const onDisk = readdirSync(dir).filter((name) => name.includes("-poster."));
@@ -263,5 +302,27 @@ describe("Quick Bites catalog integrity", () => {
       expect(onDisk.sort()).toEqual([...expected].sort());
       for (const name of expected) expect(existsSync(path.join(dir, name))).toBe(true);
     }
+  });
+
+  it("rejects placeholder PT quiz timestamps and keeps the loader's video suffix", () => {
+    const dir = path.join(process.cwd(), "src/lib/quick-bites/quizzes-pt");
+    const files = readdirSync(dir).filter((name) => name.endsWith(".json"));
+    expect(files).toHaveLength(20);
+    const placeholders: string[] = [];
+    for (const name of files) {
+      const rawText = readFileSync(path.join(dir, name), "utf8");
+      if (/set from captions|placeholder|coming soon/i.test(rawText)) {
+        placeholders.push(name);
+      }
+      const quiz = JSON.parse(rawText) as QuizFile;
+      expect(typeof quiz.episode, name).toBe("string");
+      expect(quiz.video.endsWith("-web.mp4"), quiz.video).toBe(true);
+      const slug = quiz.video.replace(/-web\.mp4$/, "");
+      expect(getPtQuickBiteQuiz(slug)?.questions).toHaveLength(10);
+      for (const question of quiz.questions) {
+        expect(question.videoTimestamp, `${name} ${question.stem}`).toMatch(/^\d{1,2}:[0-5]\d$/);
+      }
+    }
+    expect(placeholders).toEqual([]);
   });
 });

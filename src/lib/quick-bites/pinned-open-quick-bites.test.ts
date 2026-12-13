@@ -22,6 +22,12 @@ import {
   isOpenPanceQuickBite,
 } from "@/lib/quick-bites/pance-catalog";
 import {
+  OPEN_PT_QUICK_BITE_SLUG,
+  PT_QUICK_BITE_EPISODES,
+  getPtQuickBiteBySlug,
+  isOpenPtQuickBite,
+} from "@/lib/quick-bites/pt-catalog";
+import {
   OPEN_PHARMACY_QUICK_BITE_SLUG,
   PHARMACY_QUICK_BITE_EPISODES,
   getPharmacyQuickBiteBySlug,
@@ -40,6 +46,7 @@ const PINNED = {
   pharmacy: OPEN_PHARMACY_QUICK_BITE_SLUG,
   fnp: OPEN_FNP_QUICK_BITE_SLUG,
   pance: OPEN_PANCE_QUICK_BITE_SLUG,
+  pt: OPEN_PT_QUICK_BITE_SLUG,
 } as const;
 
 const BOARD_PAGES: {
@@ -51,6 +58,7 @@ const BOARD_PAGES: {
   { board: "NAPLEX", track: "pharmacy" },
   { board: "PANCE", track: "pance", hubExamKey: "pance" },
   { board: "AANP FNP", track: "fnp", hubExamKey: "aanp-fnp" },
+  { board: "NPTE-PT", track: "pt", hubExamKey: "npte-pt" },
 ];
 
 function assertSlugOnlyInOwnCatalog(track: QuickBiteBoardTrack, slug: string) {
@@ -58,12 +66,14 @@ function assertSlugOnlyInOwnCatalog(track: QuickBiteBoardTrack, slug: string) {
   const inPharmacy = getPharmacyQuickBiteBySlug(slug);
   const inFnp = getFnpQuickBiteBySlug(slug);
   const inPance = getPanceQuickBiteBySlug(slug);
+  const inPt = getPtQuickBiteBySlug(slug);
 
   const hits = {
     nursing: Boolean(inNursing),
     pharmacy: Boolean(inPharmacy),
     fnp: Boolean(inFnp),
     pance: Boolean(inPance),
+    pt: Boolean(inPt),
   };
 
   expect(hits[track], `${slug} must exist in ${track} catalog`).toBe(true);
@@ -88,6 +98,7 @@ describe("pinned open Quick Bite samples", () => {
       pharmacy: "quick-bites-pharm-ep01-anticoagulants",
       fnp: "quick-bites-fnp-ep03-diabetes",
       pance: "quick-bites-pance-ep01-coronary-failure-shock",
+      pt: "quick-bites-pt-ep01-rotator-cuff",
     });
 
     expect(QUICK_BITE_EPISODES.filter((episode) => isOpenQuickBite(episode.slug))).toEqual([
@@ -102,6 +113,10 @@ describe("pinned open Quick Bite samples", () => {
     expect(PANCE_QUICK_BITE_EPISODES.filter((episode) => isOpenPanceQuickBite(episode.slug))).toEqual([
       expect.objectContaining({ slug: PINNED.pance }),
     ]);
+    expect(PT_QUICK_BITE_EPISODES.filter((episode) => isOpenPtQuickBite(episode.slug))).toEqual([
+      expect.objectContaining({ slug: PINNED.pt }),
+    ]);
+    expect(PT_QUICK_BITE_EPISODES[0]!.slug).toBe(PINNED.pt);
 
     // FNP trial sample is ep03, not the first row in the catalog.
     expect(FNP_QUICK_BITE_EPISODES[0]!.slug).not.toBe(PINNED.fnp);
@@ -148,7 +163,7 @@ describe("pinned open Quick Bite samples", () => {
 
       assertSlugOnlyInOwnCatalog(track, bite!.slug);
 
-      if (hubExamKey === "pance" || hubExamKey === "aanp-fnp") {
+      if (hubExamKey === "pance" || hubExamKey === "aanp-fnp" || hubExamKey === "npte-pt") {
         const hub = buildHubLandingModel({
           examKey: hubExamKey,
           degraded: false,

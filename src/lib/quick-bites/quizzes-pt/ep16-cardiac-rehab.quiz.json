@@ -1,0 +1,287 @@
+{
+ "episode": "ep16-cardiac-rehab",
+ "title": "Cardiac Rehabilitation: Heart Attack and Heart Failure",
+ "video": "quick-bites-pt-ep16-cardiac-rehab-web.mp4",
+ "questions": [
+  {
+   "id": "ep16-cardiac-rehab-q01",
+   "type": "single_best_answer",
+   "stem": "A 58-year-old on a beta-blocker after a heart attack has a blunted heart rate response. Which gauge of exercise intensity is supported?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rating of perceived exertion on the Borg 6 to 20 scale"
+    },
+    {
+     "id": "B",
+     "text": "Percent of age-predicted maximum heart rate"
+    },
+    {
+     "id": "C",
+     "text": "Resting heart rate plus a fixed number of beats per minute"
+    },
+    {
+     "id": "D",
+     "text": "Respiratory rate counted at the end of each exercise stage"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Perceived exertion is useful when heart rate is unreliable and has been shown reliable on and off beta-blockers. B: Formula-based maximum heart rate is unreliable when beta-blockers blunt the response. C: A fixed offset from resting rate does not reflect the blunted response. D: Respiratory rate is not the gauge described for intensity prescription.",
+   "videoTimestamp": "0:14"
+  },
+  {
+   "id": "ep16-cardiac-rehab-q02",
+   "type": "single_best_answer",
+   "stem": "Per the 2026 ACC scientific statement, which Borg 6 to 20 range is generally well tolerated and linked to favorable training adaptations in stable heart disease?",
+   "options": [
+    {
+     "id": "A",
+     "text": "8 to 10, very light to light"
+    },
+    {
+     "id": "B",
+     "text": "12 to 14, somewhat hard"
+    },
+    {
+     "id": "C",
+     "text": "16 to 18, hard to very hard"
+    },
+    {
+     "id": "D",
+     "text": "19 to 20, maximal"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "B is correct: Ratings of 12 to 14, somewhat hard, are generally well tolerated and associated with favorable training adaptations in patients with stable cardiovascular disease. A: This range is too light to drive typical training gains. C: 16 to 18 sits at the high end of the scale. D: 19 to 20 is maximal effort.",
+   "videoTimestamp": "1:09"
+  },
+  {
+   "id": "ep16-cardiac-rehab-q03",
+   "type": "single_best_answer",
+   "stem": "Which statement about referral after acute coronary syndrome matches the guideline?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Refer at the first cardiology follow-up visit if the patient asks"
+    },
+    {
+     "id": "B",
+     "text": "Refer after six months once the ejection fraction has been rechecked"
+    },
+    {
+     "id": "C",
+     "text": "Refer when a repeat exercise stress test shows inducible ischemia"
+    },
+    {
+     "id": "D",
+     "text": "Refer to outpatient cardiac rehabilitation before hospital discharge"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: Waiting for a request delays a class 1 intervention. B: A six-month delay misses the early benefit. C: A positive stress test is not the referral trigger. D is correct: Referral to outpatient cardiac rehabilitation prior to discharge is a class 1 recommendation.",
+   "videoTimestamp": "0:22"
+  },
+  {
+   "id": "ep16-cardiac-rehab-q04",
+   "type": "single_best_answer",
+   "stem": "A patient after acute coronary syndrome cannot travel to a center. Which statement is supported?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Home-based programs are a reasonable option after six months of center-based care"
+    },
+    {
+     "id": "B",
+     "text": "Home-based programs are not recommended after an acute coronary event"
+    },
+    {
+     "id": "C",
+     "text": "Home-based rehabilitation is a reasonable alternative to a center program"
+    },
+    {
+     "id": "D",
+     "text": "Home-based programs are a class 1 replacement for center-based care"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "C is correct: A home-based program is a reasonable alternative to a center-based one (class 2a) to improve functional status and quality of life. A: The alternative is not tied to six months of center-based care. B: Home-based delivery is endorsed as a reasonable alternative. D: The grade is 2a, and it is an alternative rather than a replacement.",
+   "videoTimestamp": "0:39"
+  },
+  {
+   "id": "ep16-cardiac-rehab-q05",
+   "type": "single_best_answer",
+   "stem": "In a patient with heart failure who is able to participate, which has the class 1 recommendation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A formal cardiac rehabilitation program"
+    },
+    {
+     "id": "B",
+     "text": "Bed rest until congestion has cleared"
+    },
+    {
+     "id": "C",
+     "text": "Home walking after clearance by echocardiography"
+    },
+    {
+     "id": "D",
+     "text": "Exercise training or regular physical activity"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: Cardiac rehabilitation is graded 2a, a step lower than class 1. B: Rest is not the recommended approach for patients able to participate. C: Echocardiographic clearance is not a stated requirement. D is correct: Exercise training or regular physical activity is class 1; a cardiac rehabilitation program is class 2a.",
+   "videoTimestamp": "0:49"
+  },
+  {
+   "id": "ep16-cardiac-rehab-q06",
+   "type": "single_best_answer",
+   "stem": "When is perceived exertion particularly valuable for setting intensity?",
+   "options": [
+    {
+     "id": "A",
+     "text": "When the patient has a stable sinus rhythm and clean pulse readings"
+    },
+    {
+     "id": "B",
+     "text": "When heart rate is unreliable, as with atrial fibrillation"
+    },
+    {
+     "id": "C",
+     "text": "When a treadmill is unavailable for the exercise session"
+    },
+    {
+     "id": "D",
+     "text": "When blood pressure rises during the first minutes"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: A reliable heart rate lowers the need for this gauge. B is correct: Perceived exertion helps when a reliable exercise heart rate is hard to obtain, such as in atrial fibrillation. C: Equipment availability is not the stated reason. D: Blood pressure trends are monitored separately and do not set intensity.",
+   "videoTimestamp": "1:17"
+  },
+  {
+   "id": "ep16-cardiac-rehab-q07",
+   "type": "single_best_answer",
+   "stem": "Which statement about perceived exertion in patients taking beta-blockers is supported?",
+   "options": [
+    {
+     "id": "A",
+     "text": "It has shown good reliability both on and off beta-blockers"
+    },
+    {
+     "id": "B",
+     "text": "It is not valid in patients who take a beta-blocker"
+    },
+    {
+     "id": "C",
+     "text": "It has not been studied in patients who take beta-blockers"
+    },
+    {
+     "id": "D",
+     "text": "It is reliable off beta-blockers but not while taking them"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Several studies support perceived exertion for effort assessment in cardiac patients on and off beta-blockers. B: This contradicts the supporting studies. C: Studies have examined it in this group. D: The supporting studies include patients taking beta-blockers.",
+   "videoTimestamp": "1:21"
+  },
+  {
+   "id": "ep16-cardiac-rehab-q08",
+   "type": "single_best_answer",
+   "stem": "Per the 2013 EACPR/AACVPR/CACR statement, which value approximates the first ventilatory threshold, the boundary between light-to-moderate and moderate-to-high intensity?",
+   "options": [
+    {
+     "id": "A",
+     "text": "30 to 40 percent of peak heart rate"
+    },
+    {
+     "id": "B",
+     "text": "60 to 70 percent of peak heart rate"
+    },
+    {
+     "id": "C",
+     "text": "80 to 90 percent of peak heart rate"
+    },
+    {
+     "id": "D",
+     "text": "95 to 100 percent of peak heart rate"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: This is below the threshold range. B is correct: The first ventilatory threshold sits at about 60 to 70 percent of peak heart rate, or 50 to 60 percent of peak oxygen uptake. C: This is above the first threshold, nearer maximal effort. D: This is near the maximal effort range.",
+   "videoTimestamp": "1:30"
+  },
+  {
+   "id": "ep16-cardiac-rehab-q09",
+   "type": "single_best_answer",
+   "stem": "A 70-year-old with stable heart failure asks about joining cardiac rehabilitation. Which statement fits?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rehabilitation may be unsafe until the ejection fraction returns to normal"
+    },
+    {
+     "id": "B",
+     "text": "Rehabilitation is advised against in patients who have stable heart failure"
+    },
+    {
+     "id": "C",
+     "text": "Rehabilitation can improve capacity, tolerance and quality of life"
+    },
+    {
+     "id": "D",
+     "text": "Rehabilitation is limited to recent heart attack patients"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: The guideline does not require a normal ejection fraction. B: The guideline supports rehabilitation, not advises against it. C is correct: A cardiac rehabilitation program can be useful in heart failure to improve functional capacity, exercise tolerance and quality of life (class 2a). D: The heart failure guideline endorses rehabilitation directly.",
+   "videoTimestamp": "1:02"
+  },
+  {
+   "id": "ep16-cardiac-rehab-q10",
+   "type": "single_best_answer",
+   "stem": "Cardiac rehabilitation after acute coronary syndrome is recommended to reduce which outcomes?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Resting heart rate, blood pressure and lipid levels at follow-up"
+    },
+    {
+     "id": "B",
+     "text": "Stent thrombosis, bleeding events and acute renal injury events"
+    },
+    {
+     "id": "C",
+     "text": "Arrhythmia burden, valve disease progression and stroke rates"
+    },
+    {
+     "id": "D",
+     "text": "Death, repeat myocardial infarction and hospital readmission rates"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: These risk factors are not the cited outcomes. B: These procedural complications are not cited outcomes. C: These outcomes are not cited for rehabilitation. D is correct: The class 1 recommendation cites reduced death, myocardial infarction and readmission, plus better functional status and quality of life.",
+   "videoTimestamp": "0:31"
+  }
+ ]
+}

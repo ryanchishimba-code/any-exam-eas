@@ -41,6 +41,13 @@ import {
   previousPlayableMedmath,
 } from "@/lib/quick-bites/medmath-catalog";
 import {
+  PT_QUICK_BITE_EPISODES,
+  isPtQuickBitePlayable,
+  nextPlayablePtQuickBite,
+  previousPlayablePtQuickBite,
+  ptQuickBitePoster,
+} from "@/lib/quick-bites/pt-catalog";
+import {
   PHARMACY_QUICK_BITE_EPISODES,
   isPharmacyQuickBitePlayable,
   nextPlayablePharmacyQuickBite,
@@ -161,6 +168,24 @@ const USMLE_SERIES: QuickBiteSeries = {
   isPlayable: isUsmleVideoQuickBitePlayable,
   nextEpisode: nextPlayableUsmleVideoQuickBite,
   previousEpisode: previousPlayableUsmleVideoQuickBite,
+};
+
+const PT_SERIES: QuickBiteSeries = {
+  id: "video-quick-bites-pt",
+  headingId: "video-quick-bites-pt-heading",
+  title: "Quick Bites: PT",
+  subtitle: "Short chalkboard explainers for the physical therapy boards.",
+  note: null,
+  lockedMessage:
+    "Rotator Cuff and Shoulder Tests is free. Paid members can watch every other episode.",
+  groups: [{ title: "", episodes: PT_QUICK_BITE_EPISODES }],
+  poster: ptQuickBitePoster,
+  apiBase: "/api/quick-bites-pt",
+  includeCaptionsTrack: false,
+  captionsNote: "Captions are burned into the video.",
+  isPlayable: isPtQuickBitePlayable,
+  nextEpisode: nextPlayablePtQuickBite,
+  previousEpisode: previousPlayablePtQuickBite,
 };
 
 const MEDMATH_SERIES: QuickBiteSeries = {
@@ -292,7 +317,7 @@ export function VideoQuickBitesSection({
   canPlay: boolean;
   upgradeHref: string;
   upgradeLabel: string;
-  series?: "nursing" | "pharmacy" | "fnp" | "pance" | "usmle" | "medmath";
+  series?: "nursing" | "pharmacy" | "fnp" | "pance" | "usmle" | "medmath" | "pt";
   /** Standalone page uses h1. The old dashboard embed used h2. */
   titleAs?: "h1" | "h2";
   /** USMLE page only. Other boards omit this. */
@@ -313,7 +338,9 @@ export function VideoQuickBitesSection({
             ? USMLE_SERIES
             : series === "medmath"
               ? MEDMATH_SERIES
-              : NURSING_SERIES;
+              : series === "pt"
+                ? PT_SERIES
+                : NURSING_SERIES;
   const TitleTag = titleAs;
   const playable = (episode: QuickBiteEpisode, can: boolean) => {
     if (episode.held && !allowHeld) return false;

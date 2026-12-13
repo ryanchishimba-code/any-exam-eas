@@ -1,0 +1,287 @@
+{
+ "episode": "ep14-knee-osteoarthritis",
+ "title": "Knee Osteoarthritis: Exercise and Self-Management",
+ "video": "quick-bites-pt-ep14-knee-osteoarthritis-web.mp4",
+ "questions": [
+  {
+   "id": "ep14-knee-osteoarthritis-q01",
+   "type": "single_best_answer",
+   "stem": "A 62-year-old with knee osteoarthritis and a body mass index of 34 has pain on stairs. Which pair carries strong recommendations?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Kinesiotaping and balance exercises"
+    },
+    {
+     "id": "B",
+     "text": "Glucosamine and massage therapy"
+    },
+    {
+     "id": "C",
+     "text": "Exercise plus a weight loss program"
+    },
+    {
+     "id": "D",
+     "text": "A patellofemoral brace and acupuncture"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: Balance exercises are not strongly recommended, and taping is conditional. B: Glucosamine is strongly recommended against, and massage is only conditional. C is correct: Exercise and weight loss (for overweight or obese patients) are both strongly recommended. D: A patellofemoral brace and acupuncture are conditional recommendations.",
+   "videoTimestamp": "0:36"
+  },
+  {
+   "id": "ep14-knee-osteoarthritis-q02",
+   "type": "single_best_answer",
+   "stem": "A patient with knee OA asks about yoga and therapeutic taping. How does the 2026 ACR update grade them?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Both strongly recommended for knee OA"
+    },
+    {
+     "id": "B",
+     "text": "Yoga strong; taping conditional for knee OA"
+    },
+    {
+     "id": "C",
+     "text": "Taping strong; yoga conditional for knee OA"
+    },
+    {
+     "id": "D",
+     "text": "Both conditionally recommended for knee OA"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "D is correct: Yoga and therapeutic taping are both conditional recommendations for knee OA. A: Neither is strongly recommended. B: Yoga is conditional, not strong. C: Taping is conditional, not strong.",
+   "videoTimestamp": "0:22"
+  },
+  {
+   "id": "ep14-knee-osteoarthritis-q03",
+   "type": "single_best_answer",
+   "stem": "A patient with knee OA has pain flares and fatigue that limit exercise. Which action is a good practice statement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Refer the patient to occupational therapy"
+    },
+    {
+     "id": "B",
+     "text": "Start radiofrequency ablation right away"
+    },
+    {
+     "id": "C",
+     "text": "Prescribe lateral wedged shoe insoles"
+    },
+    {
+     "id": "D",
+     "text": "Refer the patient to physical therapy"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "D is correct: Clinicians should refer to physical therapy when function is limited or pain or fatigue limits exercise (good practice statement). A: Occupational therapy referral is for upper-extremity and role limitations. B: Radiofrequency ablation is only a conditional option, not a first step. C: Wedged insoles are conditionally recommended against.",
+   "videoTimestamp": "0:46"
+  },
+  {
+   "id": "ep14-knee-osteoarthritis-q04",
+   "type": "single_best_answer",
+   "stem": "How does the 2026 ACR update grade knee braces for knee OA?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Tibiofemoral and patellofemoral braces are both strongly recommended"
+    },
+    {
+     "id": "B",
+     "text": "Tibiofemoral and patellofemoral braces are both conditionally recommended"
+    },
+    {
+     "id": "C",
+     "text": "A tibiofemoral brace is strongly recommended and a patellofemoral brace conditionally"
+    },
+    {
+     "id": "D",
+     "text": "Neither brace type is recommended for people with knee OA"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "B is correct: Both brace types are conditional recommendations, depending on the type of brace. A: Neither is strong. C: The tibiofemoral brace was strong in 2019 but is conditional in 2026. D: Braces are conditionally recommended.",
+   "videoTimestamp": "1:09"
+  },
+  {
+   "id": "ep14-knee-osteoarthritis-q05",
+   "type": "single_best_answer",
+   "stem": "A 74-year-old with knee OA and obesity has pain on stairs. Which is strongly recommended?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Tai chi sessions"
+    },
+    {
+     "id": "B",
+     "text": "A weight loss program"
+    },
+    {
+     "id": "C",
+     "text": "A patellofemoral brace"
+    },
+    {
+     "id": "D",
+     "text": "Massage therapy"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "B is correct: Weight loss is strongly recommended for knee and hip OA with overweight or obesity. A: Tai chi is conditional. C: Braces are conditional. D: Massage is conditional.",
+   "videoTimestamp": "0:36"
+  },
+  {
+   "id": "ep14-knee-osteoarthritis-q06",
+   "type": "single_best_answer",
+   "stem": "Which statement about supplements for knee osteoarthritis is correct?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Glucosamine is strongly recommended for pain"
+    },
+    {
+     "id": "B",
+     "text": "Chondroitin sulfate is conditionally recommended"
+    },
+    {
+     "id": "C",
+     "text": "Glucosamine is strongly recommended against"
+    },
+    {
+     "id": "D",
+     "text": "Glucosamine is conditionally recommended with exercise"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: The direction is reversed. B: Chondroitin sulfate is strongly recommended against for knee and hip. C is correct: Glucosamine is strongly recommended against in knee, hip and hand osteoarthritis. D: No conditional recommendation supports glucosamine for knee disease.",
+   "videoTimestamp": "1:18"
+  },
+  {
+   "id": "ep14-knee-osteoarthritis-q07",
+   "type": "single_best_answer",
+   "stem": "A 70-year-old with knee OA has pain and instability that limit walking. Which statement about a cane is accurate?",
+   "options": [
+    {
+     "id": "A",
+     "text": "It is advised as appropriate, a good practice statement"
+    },
+    {
+     "id": "B",
+     "text": "It is strongly recommended as first-line treatment"
+    },
+    {
+     "id": "C",
+     "text": "It is conditionally recommended against for knee OA patients"
+    },
+    {
+     "id": "D",
+     "text": "It is strongly recommended once a knee brace trial has failed"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: For knee and hip OA with limited walking, clinicians advise canes and other mobility aids as appropriate (good practice statement, ungraded). B: It is ungraded, not a strong recommendation. C: It is advised, not recommended against. D: It is not tied to brace failure.",
+   "videoTimestamp": "1:47"
+  },
+  {
+   "id": "ep14-knee-osteoarthritis-q08",
+   "type": "single_best_answer",
+   "stem": "Which pair is graded correctly for knee OA in the 2026 ACR update?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Tai chi conditional; exercise strong"
+    },
+    {
+     "id": "B",
+     "text": "Tai chi strong; massage therapy strong"
+    },
+    {
+     "id": "C",
+     "text": "Exercise conditional; glucosamine conditional"
+    },
+    {
+     "id": "D",
+     "text": "Tai chi strong; weight loss conditional"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Tai chi is conditional and exercise is strong for knee and hip OA. B: Tai chi and massage are both conditional. C: Exercise is strong and glucosamine is strongly recommended against. D: Tai chi is conditional and weight loss is strong.",
+   "videoTimestamp": "0:52"
+  },
+  {
+   "id": "ep14-knee-osteoarthritis-q09",
+   "type": "single_best_answer",
+   "stem": "How does the 2026 ACR update grade massage therapy for knee and hip OA?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Strongly recommended in knee and hip OA"
+    },
+    {
+     "id": "B",
+     "text": "Conditionally recommended against in knee and hip OA"
+    },
+    {
+     "id": "C",
+     "text": "Conditionally recommended in knee and hip OA"
+    },
+    {
+     "id": "D",
+     "text": "Strongly recommended against in knee and hip OA"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "C is correct: Massage therapy is conditionally recommended, a change in direction from 2019. A: It is conditional, not strong. B: This was the 2019 direction. D: It is not recommended against.",
+   "videoTimestamp": "1:24"
+  },
+  {
+   "id": "ep14-knee-osteoarthritis-q10",
+   "type": "single_best_answer",
+   "stem": "Which statement about exercise in OA is accurate under the 2026 ACR update?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Strong for knee and hip, conditional for hand"
+    },
+    {
+     "id": "B",
+     "text": "Strong for hand, conditional for knee and hip"
+    },
+    {
+     "id": "C",
+     "text": "Strong for knee, hip and hand alike"
+    },
+    {
+     "id": "D",
+     "text": "Conditional for knee, hip and hand alike"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Exercise is strongly recommended for knee and hip OA and conditionally for hand OA. B: This reverses the grades. C: Hand exercise is conditional. D: Knee and hip exercise is strong.",
+   "videoTimestamp": "0:22"
+  }
+ ]
+}

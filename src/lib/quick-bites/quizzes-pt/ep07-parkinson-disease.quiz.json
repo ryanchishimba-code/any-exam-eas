@@ -1,0 +1,287 @@
+{
+ "episode": "ep07-parkinson-disease",
+ "title": "Parkinson Disease: Exercise and Cueing",
+ "video": "quick-bites-pt-ep07-parkinson-disease-web.mp4",
+ "questions": [
+  {
+   "id": "ep07-parkinson-disease-q01",
+   "type": "single_best_answer",
+   "stem": "Which aerobic intensity does the Parkinson disease guideline strongly recommend?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Low to moderate intensity"
+    },
+    {
+     "id": "B",
+     "text": "Moderate to high intensity"
+    },
+    {
+     "id": "C",
+     "text": "High intensity"
+    },
+    {
+     "id": "D",
+     "text": "Light intensity"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Moderate to high intensity aerobic exercise is a strong, high-evidence recommendation. High alone is not the stated range, and light or low-to-moderate is below it.",
+   "videoTimestamp": "0:19"
+  },
+  {
+   "id": "ep07-parkinson-disease-q02",
+   "type": "single_best_answer",
+   "stem": "In the studies, moderate-intensity aerobic exercise was defined as what percent of maximum heart rate?",
+   "options": [
+    {
+     "id": "A",
+     "text": "40% to 55%"
+    },
+    {
+     "id": "B",
+     "text": "75% to 85%"
+    },
+    {
+     "id": "C",
+     "text": "85% to 95%"
+    },
+    {
+     "id": "D",
+     "text": "60% to 75%"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Moderate was 60% to 75% of maximum heart rate. 75% to 85% was the high-intensity range.",
+   "videoTimestamp": "0:25"
+  },
+  {
+   "id": "ep07-parkinson-disease-q03",
+   "type": "single_best_answer",
+   "stem": "Which type of exercise got only a weaker, \"may\" recommendation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Flexibility exercises"
+    },
+    {
+     "id": "B",
+     "text": "Resistance training"
+    },
+    {
+     "id": "C",
+     "text": "Balance training"
+    },
+    {
+     "id": "D",
+     "text": "Gait training"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Flexibility exercises have low-quality evidence and a weak, \"may\" recommendation. The others are strong recommendations.",
+   "videoTimestamp": "1:15"
+  },
+  {
+   "id": "ep07-parkinson-disease-q04",
+   "type": "single_best_answer",
+   "stem": "Which intervention is recommended to reduce freezing of gait?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Passive stretching"
+    },
+    {
+     "id": "B",
+     "text": "Flexibility exercises"
+    },
+    {
+     "id": "C",
+     "text": "External cueing"
+    },
+    {
+     "id": "D",
+     "text": "Heat modalities"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "External cueing reduces freezing of gait and improves gait. The other options are not the recommended freezing strategy.",
+   "videoTimestamp": "1:04"
+  },
+  {
+   "id": "ep07-parkinson-disease-q05",
+   "type": "single_best_answer",
+   "stem": "Which is an example of an external cue for gait?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A weighted vest worn during walking"
+    },
+    {
+     "id": "B",
+     "text": "A resistance band around the knees"
+    },
+    {
+     "id": "C",
+     "text": "A rhythmic auditory beat"
+    },
+    {
+     "id": "D",
+     "text": "A heel lift in the shoe"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Rhythmic auditory cues are one cueing mode, along with visual, verbal and attentional cues.",
+   "videoTimestamp": "1:07"
+  },
+  {
+   "id": "ep07-parkinson-disease-q06",
+   "type": "single_best_answer",
+   "stem": "How did the guideline compare cueing modes?",
+   "options": [
+    {
+     "id": "A",
+     "text": "No one mode was shown to be superior"
+    },
+    {
+     "id": "B",
+     "text": "Visual cues were superior"
+    },
+    {
+     "id": "C",
+     "text": "Rhythmic auditory cues were superior to the other modes"
+    },
+    {
+     "id": "D",
+     "text": "Verbal cues were superior to the other modes"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Studies that compared modes found that no one mode of external cueing is superior.",
+   "videoTimestamp": "1:11"
+  },
+  {
+   "id": "ep07-parkinson-disease-q07",
+   "type": "single_best_answer",
+   "stem": "Why consider starting balance training early in Parkinson disease?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Balance impairment appears late in disease"
+    },
+    {
+     "id": "B",
+     "text": "Later balance training is unsafe"
+    },
+    {
+     "id": "C",
+     "text": "Early balance training replaces aerobic exercise"
+    },
+    {
+     "id": "D",
+     "text": "Falls are common in Parkinson disease"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "The guideline notes the high prevalence of falls, so consider starting balance training early. Balance training does not replace aerobic exercise.",
+   "videoTimestamp": "0:54"
+  },
+  {
+   "id": "ep07-parkinson-disease-q08",
+   "type": "single_best_answer",
+   "stem": "Resistance training for Parkinson disease should be:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Isometric"
+    },
+    {
+     "id": "B",
+     "text": "Progressive"
+    },
+    {
+     "id": "C",
+     "text": "Done at one fixed load"
+    },
+    {
+     "id": "D",
+     "text": "Limited to the upper extremities"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "The guideline recommends progressive resistance training programs.",
+   "videoTimestamp": "0:38"
+  },
+  {
+   "id": "ep07-parkinson-disease-q09",
+   "type": "single_best_answer",
+   "stem": "Most studies behind the guideline included which stages of disease?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Hoehn and Yahr stages 1 to 3"
+    },
+    {
+     "id": "B",
+     "text": "Hoehn and Yahr stages 2 to 4"
+    },
+    {
+     "id": "C",
+     "text": "Hoehn and Yahr stages 3 to 5"
+    },
+    {
+     "id": "D",
+     "text": "Hoehn and Yahr stage 5"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Most studies included early to mid-stage disease, stages 1 to 3, so findings may not generalize to stages 4 to 5.",
+   "videoTimestamp": "1:24"
+  },
+  {
+   "id": "ep07-parkinson-disease-q10",
+   "type": "single_best_answer",
+   "stem": "The guideline says telerehabilitation may be used to improve which outcome?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Freezing of gait"
+    },
+    {
+     "id": "B",
+     "text": "Tremor"
+    },
+    {
+     "id": "C",
+     "text": "Strength and power"
+    },
+    {
+     "id": "D",
+     "text": "Balance"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Telerehabilitation \"may\" be used to improve balance (moderate evidence, weak recommendation).",
+   "videoTimestamp": "0:48"
+  }
+ ]
+}

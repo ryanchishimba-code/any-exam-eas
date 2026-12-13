@@ -1,0 +1,287 @@
+{
+ "episode": "ep11-copd-pulmonary-rehab",
+ "title": "COPD and Pulmonary Rehabilitation",
+ "video": "quick-bites-pt-ep11-copd-pulmonary-rehab-web.mp4",
+ "questions": [
+  {
+   "id": "ep11-copd-pulmonary-rehab-q01",
+   "type": "single_best_answer",
+   "stem": "Which finding confirms COPD?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pre-bronchodilator ratio below 0.9"
+    },
+    {
+     "id": "B",
+     "text": "Post-bronchodilator FEV1/FVC below 0.7"
+    },
+    {
+     "id": "C",
+     "text": "FEV1 above 80% of predicted value"
+    },
+    {
+     "id": "D",
+     "text": "Hyperinflation on a chest radiograph"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A post-bronchodilator FEV1/FVC ratio below 0.7 confirms COPD. Imaging does not.",
+   "videoTimestamp": "0:29"
+  },
+  {
+   "id": "ep11-copd-pulmonary-rehab-q02",
+   "type": "single_best_answer",
+   "stem": "Pulmonary rehabilitation combines which two components?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Oxygen titration plus supervised bed rest"
+    },
+    {
+     "id": "B",
+     "text": "Inspiratory muscle training plus drug therapy"
+    },
+    {
+     "id": "C",
+     "text": "Airway clearance plus chest percussion"
+    },
+    {
+     "id": "D",
+     "text": "Exercise training plus patient education"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Pulmonary rehabilitation is exercise training with disease-specific education.",
+   "videoTimestamp": "0:35"
+  },
+  {
+   "id": "ep11-copd-pulmonary-rehab-q03",
+   "type": "single_best_answer",
+   "stem": "What does pulmonary rehabilitation improve in COPD?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Exercise capacity and quality of life"
+    },
+    {
+     "id": "B",
+     "text": "Resting airway resistance and FEV1"
+    },
+    {
+     "id": "C",
+     "text": "The FEV1/FVC ratio, back to normal values"
+    },
+    {
+     "id": "D",
+     "text": "Inhaler technique requirements"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Rehab improves exercise capacity, symptoms and quality of life across severity grades; it does not reverse airflow limitation.",
+   "videoTimestamp": "0:40"
+  },
+  {
+   "id": "ep11-copd-pulmonary-rehab-q04",
+   "type": "single_best_answer",
+   "stem": "For which condition is pulmonary rehabilitation only a conditional recommendation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Stable COPD"
+    },
+    {
+     "id": "B",
+     "text": "Interstitial lung disease"
+    },
+    {
+     "id": "C",
+     "text": "Pulmonary hypertension"
+    },
+    {
+     "id": "D",
+     "text": "After exacerbation hospitalization"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Pulmonary hypertension is a conditional (suggest) recommendation. The others are strong.",
+   "videoTimestamp": "1:06"
+  },
+  {
+   "id": "ep11-copd-pulmonary-rehab-q05",
+   "type": "single_best_answer",
+   "stem": "Rehabilitation after an exacerbation was studied when it started within how long after discharge?",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 weeks"
+    },
+    {
+     "id": "B",
+     "text": "1 week"
+    },
+    {
+     "id": "C",
+     "text": "3 months"
+    },
+    {
+     "id": "D",
+     "text": "6 months"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "The trials compared PR commenced within 3 weeks of discharge with usual care.",
+   "videoTimestamp": "1:01"
+  },
+  {
+   "id": "ep11-copd-pulmonary-rehab-q06",
+   "type": "single_best_answer",
+   "stem": "What does the ATS guideline say about delivery for stable chronic respiratory disease?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Center-based rehab, with no home option"
+    },
+    {
+     "id": "B",
+     "text": "A home exercise handout in place of rehab"
+    },
+    {
+     "id": "C",
+     "text": "Telerehabilitation for mild disease, not center care"
+    },
+    {
+     "id": "D",
+     "text": "Offer center-based rehab or telerehabilitation"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Offering the choice of center-based PR or telerehabilitation is a strong recommendation.",
+   "videoTimestamp": "3:00"
+  },
+  {
+   "id": "ep11-copd-pulmonary-rehab-q07",
+   "type": "single_best_answer",
+   "stem": "Long-term oxygen may improve survival in which situation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Moderate desaturation with exercise in stable COPD"
+    },
+    {
+     "id": "B",
+     "text": "A resting saturation under 95% on room air"
+    },
+    {
+     "id": "C",
+     "text": "Severe resting hypoxemia, PaO2 55 mmHg or less"
+    },
+    {
+     "id": "D",
+     "text": "Mild breathlessness at rest with no hypoxemia"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "LTOT is not routine for moderate desaturation; it may improve survival with severe resting hypoxemia.",
+   "videoTimestamp": "1:26"
+  },
+  {
+   "id": "ep11-copd-pulmonary-rehab-q08",
+   "type": "single_best_answer",
+   "stem": "According to the 2009 BTS/ACPRC physiotherapy guideline, which breathing strategy is suggested during exertion?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Breath holding"
+    },
+    {
+     "id": "B",
+     "text": "Pursed-lip breathing"
+    },
+    {
+     "id": "C",
+     "text": "Rapid shallow breathing"
+    },
+    {
+     "id": "D",
+     "text": "Diaphragmatic breathing at rest"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "The 2009 BTS/ACPRC guideline suggests pursed-lip breathing during exertion as a potential strategy (Grade C).",
+   "videoTimestamp": "1:39"
+  },
+  {
+   "id": "ep11-copd-pulmonary-rehab-q09",
+   "type": "single_best_answer",
+   "stem": "According to the 2009 BTS/ACPRC physiotherapy guideline, which should NOT be taught routinely to patients with severe COPD?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pursed-lip breathing"
+    },
+    {
+     "id": "B",
+     "text": "Blow as you go"
+    },
+    {
+     "id": "C",
+     "text": "Breathing control at rest"
+    },
+    {
+     "id": "D",
+     "text": "Diaphragmatic breathing"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "The 2009 BTS/ACPRC guideline advises against teaching diaphragmatic breathing routinely to patients with severe COPD (Grade C).",
+   "videoTimestamp": "1:50"
+  },
+  {
+   "id": "ep11-copd-pulmonary-rehab-q10",
+   "type": "single_best_answer",
+   "stem": "Forward lean sitting may help COPD patients by:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Fixing the shoulder girdle to ease dyspnea"
+    },
+    {
+     "id": "B",
+     "text": "Increasing dynamic hyperinflation"
+    },
+    {
+     "id": "C",
+     "text": "Replacing pulmonary rehabilitation"
+    },
+    {
+     "id": "D",
+     "text": "Raising resting oxygen saturation to normal"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Forward lean sitting with the shoulder girdle fixed may relieve breathlessness.",
+   "videoTimestamp": "1:46"
+  }
+ ]
+}
