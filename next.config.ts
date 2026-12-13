@@ -118,18 +118,21 @@ const nextConfig: NextConfig = {
       "./content/naplex-feed/**/*",
       "./content/fnp-feed/**/*",
       "./content/usmle-feed/**/*",
+      "./content/npte-feed/**/*",
     ],
     "/api/study-feed/[exam]/cards/[id]": [
       "./content/nclex-feed/**/*",
       "./content/naplex-feed/**/*",
       "./content/fnp-feed/**/*",
       "./content/usmle-feed/**/*",
+      "./content/npte-feed/**/*",
     ],
     "/api/study-feed/[exam]/progress": [
       "./content/nclex-feed/**/*",
       "./content/naplex-feed/**/*",
       "./content/fnp-feed/**/*",
       "./content/usmle-feed/**/*",
+      "./content/npte-feed/**/*",
     ],
     // Public study guides readdir markdown (and figure headers) on revalidation.
     ...STUDY_GUIDE_SERVER_FILES,

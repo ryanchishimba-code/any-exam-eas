@@ -49,6 +49,8 @@ describe("app-shell routes", () => {
     expect(hideMarketingChrome("/aanp-fnp/quick-bites")).toBe(true);
     expect(isAppShellRoute("/pance/quick-bites")).toBe(true);
     expect(isMinimalChromeRoute("/study-tools/pance/feed")).toBe(true);
+    expect(isMinimalChromeRoute("/study-tools/npte-pt/feed")).toBe(true);
+    expect(hideMarketingChrome("/study-tools/npte-pt/feed")).toBe(true);
     expect(hideMarketingChrome("/study-tools/pance/feed")).toBe(true);
     expect(isMinimalChromeRoute("/study-tools/nclex/feed")).toBe(true);
     expect(isMinimalChromeRoute("/study-tools/naplex/feed")).toBe(true);

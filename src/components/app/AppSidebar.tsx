@@ -133,6 +133,13 @@ const NAV_SECTIONS: NavSection[] = [
         exams: ["pance"],
       },
       {
+        id: "npte-pt-feed",
+        href: STUDY_FEEDS["npte-pt"].href,
+        label: STUDY_FEEDS["npte-pt"].label,
+        icon: Layers,
+        exams: ["npte-pt"],
+      },
+      {
         id: "nclex-feed",
         href: STUDY_FEEDS.nclex.href,
         label: STUDY_FEEDS.nclex.label,

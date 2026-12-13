@@ -1,0 +1,727 @@
+[
+ {
+  "id": "npte-001",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Ottawa ankle rules",
+  "front": "Acute ankle injury: which findings mean an X-ray is needed before loading?",
+  "bottom": "Malleolar pain plus tenderness at the posterior edge or tip of a malleolus, or no 4-step weight bearing: X-ray.",
+  "bullets": {
+   "clue": "Weight bearing means 4 steps, both at the injury and at the visit.",
+   "treat": "Midfoot pain plus tenderness at the 5th metatarsal base or navicular also needs a foot film.",
+   "trap": "Swelling or bruising alone does not trigger imaging."
+  },
+  "back": "Malleolar pain plus tenderness at the posterior edge or tip of a malleolus, or no 4-step weight bearing: X-ray. Key clue: Weight bearing means 4 steps, both at the injury and at the visit. PT move: Midfoot pain plus tenderness at the 5th metatarsal base or navicular also needs a foot film. Exam trap: Swelling or bruising alone does not trigger imaging.",
+  "word_count": 62,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-001.svg",
+   "alt": "Diagram for Ottawa ankle rules: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Stiell et al. Ottawa Ankle Rules, JAMA",
+   "year": "1993",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/8433468/",
+   "alt_url": null,
+   "recommendation": "Ottawa ankle rules: radiography only with malleolar or midfoot pain plus the listed bone tenderness or inability to take 4 steps."
+  },
+  "verified": "Textbook: Ottawa ankle/foot rule criteria (JAMA 1993 abstract fetched; it does not list the criteria or the navicular)"
+ },
+ {
+  "id": "npte-002",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Ottawa knee rule",
+  "front": "Acute knee injury: which five findings call for a knee X-ray?",
+  "bottom": "Age 55+, isolated patellar tenderness, fibular head tenderness, no flexion to 90°, no 4-step weight bearing.",
+  "bullets": {
+   "clue": "Weight bearing means 4 steps, both at injury and at the visit.",
+   "treat": "Any one finding: image before aggressive loading. None: examine and treat.",
+   "trap": "Patellar tenderness counts only when isolated, with no other bony tenderness."
+  },
+  "back": "Age 55+, isolated patellar tenderness, fibular head tenderness, no flexion to 90°, no 4-step weight bearing. Key clue: Weight bearing means 4 steps, both at injury and at the visit. PT move: Any one finding: image before aggressive loading. None: examine and treat. Exam trap: Patellar tenderness counts only when isolated, with no other bony tenderness.",
+  "word_count": 56,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-002.svg",
+   "alt": "Diagram for Ottawa knee rule: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Stiell et al. Ottawa Knee Rule, JAMA",
+   "year": "1996",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/8594242/",
+   "alt_url": null,
+   "recommendation": "Ottawa knee rule: any one of five findings in an acute knee injury prompts radiography."
+  },
+  "verified": "Textbook: Ottawa knee rule criteria; journal corrected to JAMA 1996 per independent read"
+ },
+ {
+  "id": "npte-003",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "ISNCSCI key muscles C5-T1",
+  "front": "SCI myotomes: name the key muscle for C5, C6, C7, C8 and T1.",
+  "bottom": "C5 elbow flexors, C6 wrist extensors, C7 elbow extensors, C8 finger flexors, T1 finger abductors.",
+  "bullets": {
+   "clue": "C8 is flexor digitorum profundus of the middle finger; T1 is the small finger abductor.",
+   "treat": "The motor level is the lowest key muscle graded 3/5 or better, with the level above 5/5.",
+   "trap": "C1 to C4 have no key muscle; use the sensory level there."
+  },
+  "back": "C5 elbow flexors, C6 wrist extensors, C7 elbow extensors, C8 finger flexors, T1 finger abductors. Key clue: C8 is flexor digitorum profundus of the middle finger; T1 is the small finger abductor. PT move: The motor level is the lowest key muscle graded 3/5 or better, with the level above 5/5. Exam trap: C1 to C4 have no key muscle; use the sensory level there.",
+  "word_count": 65,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-003.svg",
+   "alt": "Diagram for ISNCSCI key muscles C5-T1: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "ISNCSCI 9th edition (Rupp et al., Top Spinal Cord Inj Rehabil 32(4):141-168)",
+   "year": "2026",
+   "url": "https://doi.org/10.46292/sci26-00067",
+   "alt_url": null,
+   "recommendation": "ISNCSCI defines ten key muscles per side for motor level; regions without a myotome use the sensory level."
+  },
+  "verified": "Fetched: ISNCSCI 9th ed (curis.ku.dk PDF): T1 key muscle abductor digiti minimi and motor-level rule found; C5-C8 muscle names are textbook"
+ },
+ {
+  "id": "npte-004",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "ISNCSCI key muscles L2-S1",
+  "front": "SCI myotomes: name the key muscle for L2, L3, L4, L5 and S1.",
+  "bottom": "L2 hip flexors, L3 knee extensors, L4 ankle dorsiflexors, L5 long toe extensors, S1 plantar flexors.",
+  "bullets": {
+   "clue": "L5 is extensor hallucis longus; S1 is gastrocnemius-soleus.",
+   "treat": "Grade each muscle 0 to 5 on both sides to find the motor level.",
+   "trap": "Do not mix up root and muscle: L4 is tibialis anterior, not L5."
+  },
+  "back": "L2 hip flexors, L3 knee extensors, L4 ankle dorsiflexors, L5 long toe extensors, S1 plantar flexors. Key clue: L5 is extensor hallucis longus; S1 is gastrocnemius-soleus. PT move: Grade each muscle 0 to 5 on both sides to find the motor level. Exam trap: Do not mix up root and muscle: L4 is tibialis anterior, not L5.",
+  "word_count": 57,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-004.svg",
+   "alt": "Diagram for ISNCSCI key muscles L2-S1: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "ISNCSCI 9th edition (Rupp et al., Top Spinal Cord Inj Rehabil 32(4):141-168)",
+   "year": "2026",
+   "url": "https://doi.org/10.46292/sci26-00067",
+   "alt_url": null,
+   "recommendation": "ISNCSCI lists L2 to S1 key muscles for the lower extremity motor score."
+  },
+  "verified": "Textbook: ISNCSCI key muscles L2-S1 (9th ed. fetched; standard list, no 2026 change)"
+ },
+ {
+  "id": "npte-005",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "ASIA Impairment Scale",
+  "front": "How does the ASIA Impairment Scale separate AIS A, B, C and D?",
+  "bottom": "A: no S4–5 function. B: sensory, no motor below the level. C and D: motor incomplete.",
+  "bullets": {
+   "clue": "Sacral sparing (anal contraction, S4–5 sensation) means the injury is incomplete.",
+   "treat": "C: under half of key muscles below the level are 3/5 or better. D: half or more are.",
+   "trap": "AIS E is normal function after a prior deficit, not 'recovered'."
+  },
+  "back": "A: no S4–5 function. B: sensory, no motor below the level. C and D: motor incomplete. Key clue: Sacral sparing (anal contraction, S4–5 sensation) means the injury is incomplete. PT move: C: under half of key muscles below the level are 3/5 or better. D: half or more are. Exam trap: AIS E is normal function after a prior deficit, not 'recovered'.",
+  "word_count": 62,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-005.svg",
+   "alt": "Diagram for ASIA Impairment Scale: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "ISNCSCI 9th edition (Rupp et al., Top Spinal Cord Inj Rehabil 32(4):141-168)",
+   "year": "2026",
+   "url": "https://doi.org/10.46292/sci26-00067",
+   "alt_url": null,
+   "recommendation": "ISNCSCI: AIS A to E classify completeness using sacral sparing and key muscle grades below the neurological level."
+  },
+  "verified": "Fetched: ISNCSCI 9th ed: motor-incomplete rules and AIS B vs C/D wording found"
+ },
+ {
+  "id": "npte-006",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Interventions",
+  "topic": "Autonomic dysreflexia",
+  "front": "SCI at T4: sudden pounding headache, flushing, BP 180/110. What is your first action?",
+  "bottom": "Sit upright, lower the legs, loosen binders and clothing, then check the bladder, then the bowel.",
+  "bullets": {
+   "clue": "Injury at or above T6; SBP 20–40 mmHg over baseline, often with bradycardia and headache.",
+   "treat": "Recheck BP every 2–5 min; call emergency help if BP stays high (the physician may order a drug).",
+   "trap": "Never lay the patient flat; that raises BP further."
+  },
+  "back": "Sit upright, lower the legs, loosen binders and clothing, then check the bladder, then the bowel. Key clue: Injury at or above T6; SBP 20–40 mmHg over baseline, often with bradycardia and headache. PT move: Recheck BP every 2–5 min; call emergency help if BP stays high (the physician may order a drug). Exam trap: Never lay the patient flat; that raises BP further.",
+  "word_count": 64,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-006.svg",
+   "alt": "Diagram for Autonomic dysreflexia: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "PVA Consortium for Spinal Cord Medicine: Acute Management of Autonomic Dysreflexia, 2nd ed.",
+   "year": "2001",
+   "url": "https://pva.org/wp-content/uploads/2021/09/cpg_autonomic-dysreflexia.pdf",
+   "alt_url": null,
+   "recommendation": "PVA guidance: autonomic dysreflexia is an emergency at or above T6; sit up, remove the noxious stimulus, and monitor BP."
+  },
+  "verified": "Fetched: pva.org AD CPG; loosen, bladder, bowel, 2-5 minutes, 20-40 found"
+ },
+ {
+  "id": "npte-007",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "6MWT stop criteria",
+  "front": "During a 6-minute walk test, which findings mean stop the test?",
+  "bottom": "Chest pain, intolerable dyspnea, leg cramps, staggering, diaphoresis, or a pale or ashen look.",
+  "bullets": {
+   "clue": "Also stop for SpO2 below the threshold set by the order or facility protocol.",
+   "treat": "Stop the test, have the patient sit, check vitals, and notify the physician.",
+   "trap": "Encourage only with the standard phrases and never past symptoms; stop means stop."
+  },
+  "back": "Chest pain, intolerable dyspnea, leg cramps, staggering, diaphoresis, or a pale or ashen look. Key clue: Also stop for SpO2 below the threshold set by the order or facility protocol. PT move: Stop the test, have the patient sit, check vitals, and notify the physician. Exam trap: Encourage only with the standard phrases and never past symptoms; stop means stop.",
+  "word_count": 60,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-007.svg",
+   "alt": "Diagram for 6MWT stop criteria: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "ATS Statement: Guidelines for the Six-Minute Walk Test",
+   "year": "2002",
+   "url": "https://geriatrictoolkit.missouri.edu/cv/ATS_Guidelines_6MW_2002.pdf",
+   "alt_url": "https://academic.oup.com/ajrccm/article-abstract/166/1/111/8515833",
+   "recommendation": "ATS: stop the 6MWT for chest pain, intolerable dyspnea, leg cramps, staggering, diaphoresis or pallor."
+  },
+  "verified": "Fetched: geriatrictoolkit.missouri.edu; key terms found on the cited page"
+ },
+ {
+  "id": "npte-008",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "6MWT contraindications",
+  "front": "Before a 6-minute walk test: which findings are absolute and which are relative contraindications?",
+  "bottom": "Absolute: unstable angina or MI in the past month. Relative: resting HR >120, SBP >180 or DBP >100 mmHg.",
+  "bullets": {
+   "clue": "Relative contraindications need physician clearance before testing.",
+   "treat": "Check resting vitals first; if a relative criterion is met, get physician clearance.",
+   "trap": "Do not confuse these pre-test contraindications with the stop criteria during the test."
+  },
+  "back": "Absolute: unstable angina or MI in the past month. Relative: resting HR >120, SBP >180 or DBP >100 mmHg. Key clue: Relative contraindications need physician clearance before testing. PT move: Check resting vitals first; if a relative criterion is met, get physician clearance. Exam trap: Do not confuse these pre-test contraindications with the stop criteria during the test.",
+  "word_count": 58,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-008.svg",
+   "alt": "Diagram for 6MWT contraindications: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "ATS Statement: Guidelines for the Six-Minute Walk Test",
+   "year": "2002",
+   "url": "https://geriatrictoolkit.missouri.edu/cv/ATS_Guidelines_6MW_2002.pdf",
+   "alt_url": "https://academic.oup.com/ajrccm/article-abstract/166/1/111/8515833",
+   "recommendation": "ATS: stop the 6MWT for chest pain, intolerable dyspnea, leg cramps, staggering, diaphoresis or pallor."
+  },
+  "verified": "Fetched: ATS 2002 6MWT statement (geriatrictoolkit.missouri.edu): contraindication values found; same values in ERS/ATS 2014"
+ },
+ {
+  "id": "npte-009",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Cauda equina red flags",
+  "front": "Back pain with saddle numbness, urinary retention and bilateral leg weakness: what now?",
+  "bottom": "Suspect cauda equina syndrome: urgent emergency referral for imaging and surgical review.",
+  "bullets": {
+   "clue": "Saddle anesthesia, bladder or bowel change, loss of anal tone, bilateral weakness.",
+   "treat": "Stop treatment and send the patient to the emergency department the same day.",
+   "trap": "Do not wait for a trial of care; delay worsens bladder outcomes."
+  },
+  "back": "Suspect cauda equina syndrome: urgent emergency referral for imaging and surgical review. Key clue: Saddle anesthesia, bladder or bowel change, loss of anal tone, bilateral weakness. PT move: Stop treatment and send the patient to the emergency department the same day. Exam trap: Do not wait for a trial of care; delay worsens bladder outcomes.",
+  "word_count": 55,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-009.svg",
+   "alt": "Diagram for Cauda equina red flags: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Guidelines for cauda equina syndrome: red flags and white flags, systematic review",
+   "year": "2017",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28637110/",
+   "alt_url": null,
+   "recommendation": "Review of cauda equina syndrome: urgent imaging and decompression for suspected cases."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-010",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "ACL special tests",
+  "front": "Which knee test is most sensitive for ACL tear, and which is most specific?",
+  "bottom": "Lachman is most sensitive; the pivot shift is most specific.",
+  "bullets": {
+   "clue": "Lachman: knee at 20–30° flexion, anterior tibial glide with a soft or absent end-feel.",
+   "treat": "Anterior drawer at 90° is less sensitive in acute injury because of guarding.",
+   "trap": "A negative pivot shift does not rule out a tear, especially when the patient guards."
+  },
+  "back": "Lachman is most sensitive; the pivot shift is most specific. Key clue: Lachman: knee at 20–30° flexion, anterior tibial glide with a soft or absent end-feel. PT move: Anterior drawer at 90° is less sensitive in acute injury because of guarding. Exam trap: A negative pivot shift does not rule out a tear, especially when the patient guards.",
+  "word_count": 58,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-010.svg",
+   "alt": "Diagram for ACL special tests: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Diagnostic accuracy of clinical tests for ACL injury, systematic review",
+   "year": "2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9464183/",
+   "alt_url": null,
+   "recommendation": "Systematic review: Lachman has the best sensitivity and the pivot shift the best specificity for ACL injury."
+  },
+  "verified": "Fetched: pmc.ncbi.nlm.nih.gov; key terms found on the cited page"
+ },
+ {
+  "id": "npte-011",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Trendelenburg gait",
+  "front": "A patient's pelvis drops on the left when standing on the right leg. Which muscle is weak?",
+  "bottom": "Right gluteus medius: the pelvis drops on the unsupported (left) side.",
+  "bullets": {
+   "clue": "Compensated Trendelenburg: the trunk leans over the weak (right) hip in stance.",
+   "treat": "Strengthen hip abductors; use a cane in the hand opposite the weak hip.",
+   "trap": "Do not call the dropped side weak; the stance-side abductor is the weak one."
+  },
+  "back": "Right gluteus medius: the pelvis drops on the unsupported (left) side. Key clue: Compensated Trendelenburg: the trunk leans over the weak (right) hip in stance. PT move: Strengthen hip abductors; use a cane in the hand opposite the weak hip. Exam trap: Do not call the dropped side weak; the stance-side abductor is the weak one.",
+  "word_count": 56,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-011.svg",
+   "alt": "Diagram for Trendelenburg gait: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "StatPearls: Trendelenburg Gait",
+   "year": "2023",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK541094/",
+   "alt_url": null,
+   "recommendation": "Trendelenburg gait results from weak hip abductors, causing pelvic drop on the swing side."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-012",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Manual muscle test grades",
+  "front": "What do manual muscle test grades 0, 1, 2, 3, 4 and 5 mean?",
+  "bottom": "0 none; 1 trace; 2 moves gravity-eliminated; 3 moves against gravity; 4 against some resistance; 5 normal.",
+  "bullets": {
+   "clue": "Grade 3 is the pivot: full range against gravity with no added resistance.",
+   "treat": "Test grade 3 first, then add resistance for 4 or 5; use gravity-eliminated for 2.",
+   "trap": "A grade 4 is subjective; plus and minus signs are not standardized."
+  },
+  "back": "0 none; 1 trace; 2 moves gravity-eliminated; 3 moves against gravity; 4 against some resistance; 5 normal. Key clue: Grade 3 is the pivot: full range against gravity with no added resistance. PT move: Test grade 3 first, then add resistance for 4 or 5; use gravity-eliminated for 2. Exam trap: A grade 4 is subjective; plus and minus signs are not standardized.",
+  "word_count": 63,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-012.svg",
+   "alt": "Diagram for Manual muscle test grades: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "StatPearls: Muscle Strength Grading",
+   "year": "2023",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK436008/",
+   "alt_url": null,
+   "recommendation": "MRC scale: grade 3 is full movement against gravity; grades 4 and 5 add resistance."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-013",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Deep tendon reflex roots",
+  "front": "Which spinal root does each reflex test: biceps, brachioradialis, triceps, patellar, Achilles?",
+  "bottom": "Biceps C5–6, brachioradialis C6, triceps C7, patellar L3–4, Achilles S1.",
+  "bullets": {
+   "clue": "Grade 0 absent, 1+ reduced, 2+ normal, 3+ brisk, 4+ clonus.",
+   "treat": "Reinforce (Jendrassik) if absent; compare sides before calling a reflex abnormal.",
+   "trap": "Hyperreflexia with clonus signals an upper motor neuron lesion, not a root lesion."
+  },
+  "back": "Biceps C5–6, brachioradialis C6, triceps C7, patellar L3–4, Achilles S1. Key clue: Grade 0 absent, 1+ reduced, 2+ normal, 3+ brisk, 4+ clonus. PT move: Reinforce (Jendrassik) if absent; compare sides before calling a reflex abnormal. Exam trap: Hyperreflexia with clonus signals an upper motor neuron lesion, not a root lesion.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-013.svg",
+   "alt": "Diagram for Deep tendon reflex roots: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "StatPearls: Physiology, Deep Tendon Reflexes",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK507915/",
+   "alt_url": null,
+   "recommendation": "Deep tendon reflex testing maps to spinal root levels; asymmetry or clonus guides localization."
+  },
+  "verified": "Textbook: DTR root levels (NCBI Bookshelf page could not be fetched)"
+ },
+ {
+  "id": "npte-014",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Berg Balance Scale",
+  "front": "Berg Balance Scale: what is the maximum score and what does a low score suggest?",
+  "bottom": "Max 56; scores under about 45 are commonly linked with fall risk (cutoff varies by population).",
+  "bullets": {
+   "clue": "14 items, 0 to 4 each; takes about 15 minutes.",
+   "treat": "Use it with a second tool (TUG, DGI) and track change against the minimal detectable change.",
+   "trap": "A high Berg does not exclude fall risk in higher-level patients (ceiling effect)."
+  },
+  "back": "Max 56; scores under about 45 are commonly linked with fall risk (cutoff varies by population). Key clue: 14 items, 0 to 4 each; takes about 15 minutes. PT move: Use it with a second tool (TUG, DGI) and track change against the minimal detectable change. Exam trap: A high Berg does not exclude fall risk in higher-level patients (ceiling effect).",
+  "word_count": 61,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-014.svg",
+   "alt": "Diagram for Berg Balance Scale: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "APTA Academy of Neurologic PT Core Measure: Berg Balance Scale",
+   "year": "2019",
+   "url": "https://www.neuropt.org/docs/default-source/cpgs/core-outcome-measures/core-measure-berg-balance-scale-(bbs)_final-2019.pdf?sfvrsn=6e845043_0",
+   "alt_url": null,
+   "recommendation": "Academy of Neurologic PT core measure: Berg Balance Scale, 56 points, used to estimate fall risk."
+  },
+  "verified": "Textbook: Berg cutoffs vary by population (core-measure page has no 56 or 45 text)"
+ },
+ {
+  "id": "npte-015",
+  "system": "Safety & Protection",
+  "blueprint_weight": "3%",
+  "task_area": "Nonsystem: Safety & Protection",
+  "topic": "Hand hygiene",
+  "front": "Hands not visibly soiled: what is the preferred method, and when must you use soap and water?",
+  "bottom": "Alcohol-based hand rub, except when hands are visibly soiled or after caring for a patient with C. difficile.",
+  "bullets": {
+   "clue": "Clean hands before and after every patient contact and after removing gloves.",
+   "treat": "Alcohol rub does not kill C. difficile spores; wash with soap and water.",
+   "trap": "Gloves do not replace hand hygiene."
+  },
+  "back": "Alcohol-based hand rub, except when hands are visibly soiled or after caring for a patient with C. difficile. Key clue: Clean hands before and after every patient contact and after removing gloves. PT move: Alcohol rub does not kill C. difficile spores; wash with soap and water. Exam trap: Gloves do not replace hand hygiene.",
+  "word_count": 55,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-015.svg",
+   "alt": "Diagram for Hand hygiene: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "CDC Core Infection Prevention and Control Practices for Safe Healthcare Delivery",
+   "year": "2024",
+   "url": "https://www.cdc.gov/infection-control/hcp/core-practices/index.html",
+   "alt_url": null,
+   "recommendation": "CDC core practices: perform hand hygiene with alcohol-based rub unless soiled; wash with soap and water for spore-forming organisms."
+  },
+  "verified": "Fetched: www.cdc.gov; key terms found on the cited page"
+ },
+ {
+  "id": "npte-016",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "ACA stroke",
+  "front": "Stroke with leg weaker than arm, abulia and urinary incontinence: which artery?",
+  "bottom": "Anterior cerebral artery: contralateral leg weakness greater than arm, plus abulia.",
+  "bullets": {
+   "clue": "Frontal signs: apathy, grasp reflex, urinary incontinence.",
+   "treat": "Focus on lower-extremity motor training, cueing and bladder management.",
+   "trap": "MCA strokes weaken the face and arm more than the leg."
+  },
+  "back": "Anterior cerebral artery: contralateral leg weakness greater than arm, plus abulia. Key clue: Frontal signs: apathy, grasp reflex, urinary incontinence. PT move: Focus on lower-extremity motor training, cueing and bladder management. Exam trap: MCA strokes weaken the face and arm more than the leg.",
+  "word_count": 44,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-016.svg",
+   "alt": "Diagram for ACA stroke: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Anterior Cerebral Artery Stroke",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK537333/",
+   "alt_url": null,
+   "recommendation": "Anterior cerebral artery infarcts cause contralateral leg-predominant weakness and abulia."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-017",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Interventions",
+  "topic": "Phase I cardiac rehab limits",
+  "front": "Post-MI inpatient: what exercise limits keep the patient safe?",
+  "bottom": "Keep HR within about 20 bpm of rest after MI (30 after CABG) and RPE 13 or less; stop for symptoms.",
+  "bullets": {
+   "clue": "Inpatient phase: light ADLs, short walks, monitored; RPE 12–13 is moderate.",
+   "treat": "Stop for chest pain, SBP drop over 10 mmHg despite more work, new arrhythmia or dyspnea; follow protocol.",
+   "trap": "Do not use a target-HR formula; beta-blockers blunt the HR response."
+  },
+  "back": "Keep HR within about 20 bpm of rest after MI (30 after CABG) and RPE 13 or less; stop for symptoms. Key clue: Inpatient phase: light ADLs, short walks, monitored; RPE 12–13 is moderate. PT move: Stop for chest pain, SBP drop over 10 mmHg despite more work, new arrhythmia or dyspnea; follow protocol. Exam trap: Do not use a target-HR formula; beta-blockers blunt the HR response.",
+  "word_count": 67,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-017.svg",
+   "alt": "Diagram for Phase I cardiac rehab limits: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Inpatient Cardiac Rehab: Phase I (Cardiac Rehabilitation for the Clinician, GVSU Pressbooks)",
+   "year": "",
+   "url": "https://pressbooks.gvsu.edu/cardiacrehab/chapter/inpatient-cardiac-rehab-phase-i/",
+   "alt_url": null,
+   "recommendation": "AHA cardiac rehabilitation statement: early mobilization with symptom and hemodynamic monitoring."
+  },
+  "verified": "Fetched: pressbooks.gvsu.edu Phase I: 20 bpm (MI), 30 bpm (CABG), RPE 13 or less, SBP drop over 10 mmHg found"
+ },
+ {
+  "id": "npte-018",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Shoulder special-test cluster",
+  "front": "Painful arc, drop arm and external rotation weakness together: which diagnosis?",
+  "bottom": "All three together give about a 91% post-test probability of a full-thickness cuff tear.",
+  "bullets": {
+   "clue": "Painful arc 60 to 120°; external rotation weakness (lag); drop-arm sign.",
+   "treat": "Refer for imaging and surgical opinion if the cluster is positive with weakness.",
+   "trap": "A single positive test, such as Neer or Hawkins, does not diagnose a tear."
+  },
+  "back": "All three together give about a 91% post-test probability of a full-thickness cuff tear. Key clue: Painful arc 60 to 120°; external rotation weakness (lag); drop-arm sign. PT move: Refer for imaging and surgical opinion if the cluster is positive with weakness. Exam trap: A single positive test, such as Neer or Hawkins, does not diagnose a tear.",
+  "word_count": 58,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-018.svg",
+   "alt": "Diagram for Shoulder special-test cluster: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Park et al. Diagnostic accuracy of clinical tests for the different degrees of subacromial impingement, J Bone Joint Surg Am",
+   "year": "2005",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15995110/",
+   "alt_url": null,
+   "recommendation": "2025 rotator cuff CPG: use clusters of exam findings rather than a single test."
+  },
+  "verified": "Fetched: pubmed abstract: painful arc + drop-arm + infraspinatus test best post-test probability 91% found"
+ },
+ {
+  "id": "npte-019",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Cervical radiculopathy cluster",
+  "front": "Which four findings form the cervical radiculopathy cluster, and how many rule it in?",
+  "bottom": "Spurling, distraction, ULTT A and rotation under 60° to the involved side; 3 of 4 raises the odds, 4 of 4 rules in.",
+  "bullets": {
+   "clue": "Positive Spurling and relief with distraction are key.",
+   "treat": "Treat with mobilization, cervical and scapular strengthening and neural mobilization.",
+   "trap": "One test alone is not enough; use the cluster."
+  },
+  "back": "Spurling, distraction, ULTT A and rotation under 60° to the involved side; 3 of 4 raises the odds, 4 of 4 rules in. Key clue: Positive Spurling and relief with distraction are key. PT move: Treat with mobilization, cervical and scapular strengthening and neural mobilization. Exam trap: One test alone is not enough; use the cluster.",
+  "word_count": 56,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-019.svg",
+   "alt": "Diagram for Cervical radiculopathy cluster: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Neck Pain",
+   "year": "2017",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2017.0302",
+   "alt_url": null,
+   "recommendation": "Neck pain CPG: the cluster of four findings supports a diagnosis of cervical radiculopathy."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-020",
+  "system": "Musculoskeletal",
+  "blueprint_weight": "27%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Low back pain red flags",
+  "front": "Which history findings in back pain need a medical screen before treatment?",
+  "bottom": "Cancer history, unexplained weight loss, fever, trauma, age over 50 with night pain, or progressive neuro deficit.",
+  "bullets": {
+   "clue": "Fracture: trauma, osteoporosis, long-term steroids. Infection: fever, IV drug use.",
+   "treat": "Screen, then refer when red flags are present; otherwise treat per the CPG.",
+   "trap": "Back pain alone is not a red flag; screen the whole picture."
+  },
+  "back": "Cancer history, unexplained weight loss, fever, trauma, age over 50 with night pain, or progressive neuro deficit. Key clue: Fracture: trauma, osteoporosis, long-term steroids. Infection: fever, IV drug use. PT move: Screen, then refer when red flags are present; otherwise treat per the CPG. Exam trap: Back pain alone is not a red flag; screen the whole picture.",
+  "word_count": 58,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-020.svg",
+   "alt": "Diagram for Low back pain red flags: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "APTA Orthopaedic Academy CPG: Interventions for Acute and Chronic Low Back Pain",
+   "year": "2021",
+   "url": "https://www.jospt.org/doi/10.2519/jospt.2021.0304",
+   "alt_url": null,
+   "recommendation": "LBP CPG: screen for serious pathology; most low back pain is nonspecific."
+  },
+  "verified": "Fetched: www.jospt.org; key terms found on the cited page"
+ },
+ {
+  "id": "npte-021",
+  "system": "Neuromuscular & Nervous",
+  "blueprint_weight": "24%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Dix-Hallpike",
+  "front": "Brief spinning vertigo on rolling in bed: which test confirms posterior canal BPPV?",
+  "bottom": "Dix-Hallpike: upbeating, torsional nystagmus toward the down ear.",
+  "bullets": {
+   "clue": "Latency of seconds, fatigues, lasts under a minute.",
+   "treat": "Epley canalith repositioning maneuver for posterior canal BPPV.",
+   "trap": "No imaging or medication first: BPPV is mechanical."
+  },
+  "back": "Dix-Hallpike: upbeating, torsional nystagmus toward the down ear. Key clue: Latency of seconds, fatigues, lasts under a minute. PT move: Epley canalith repositioning maneuver for posterior canal BPPV. Exam trap: No imaging or medication first: BPPV is mechanical.",
+  "word_count": 38,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-021.svg",
+   "alt": "Diagram for Dix-Hallpike: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "AAO-HNSF CPG Update: Benign Paroxysmal Positional Vertigo",
+   "year": "2017",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28248609/",
+   "alt_url": null,
+   "recommendation": "AAO-HNSF: diagnose posterior canal BPPV with Dix-Hallpike; treat with a canalith repositioning maneuver."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-022",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Interventions",
+  "topic": "Pursed-lip breathing",
+  "front": "COPD and dyspnea with exertion: which breathing strategy helps and why?",
+  "bottom": "Pursed-lip breathing prolongs exhalation and reduces air trapping.",
+  "bullets": {
+   "clue": "Inhale through the nose 2 counts, exhale through pursed lips 4 counts.",
+   "treat": "Combine with diaphragmatic breathing, energy conservation and paced walking.",
+   "trap": "Do not force deep breaths; that increases dyspnea and air trapping."
+  },
+  "back": "Pursed-lip breathing prolongs exhalation and reduces air trapping. Key clue: Inhale through the nose 2 counts, exhale through pursed lips 4 counts. PT move: Combine with diaphragmatic breathing, energy conservation and paced walking. Exam trap: Do not force deep breaths; that increases dyspnea and air trapping.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-022.svg",
+   "alt": "Diagram for Pursed-lip breathing: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "GOLD Global Strategy for the Diagnosis, Management and Prevention of COPD",
+   "year": "2026",
+   "url": "https://goldcopd.org/2026-gold-report/",
+   "alt_url": null,
+   "recommendation": "GOLD: pulmonary rehabilitation with breathing strategies improves dyspnea in COPD."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-023",
+  "system": "Cardiovascular & Pulmonary",
+  "blueprint_weight": "14%",
+  "task_area": "Interventions",
+  "topic": "DVT screening",
+  "front": "Calf swelling and tenderness after surgery: what do you do before exercise?",
+  "bottom": "Apply the Wells criteria; if DVT is likely, hold exercise and refer for imaging.",
+  "bullets": {
+   "clue": "Wells items: active cancer, immobilization, calf swelling over 3 cm, pitting edema.",
+   "treat": "Refer for D-dimer and duplex ultrasound; do not massage the limb.",
+   "trap": "Homans sign is unreliable."
+  },
+  "back": "Apply the Wells criteria; if DVT is likely, hold exercise and refer for imaging. Key clue: Wells items: active cancer, immobilization, calf swelling over 3 cm, pitting edema. PT move: Refer for D-dimer and duplex ultrasound; do not massage the limb. Exam trap: Homans sign is unreliable.",
+  "word_count": 47,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-023.svg",
+   "alt": "Diagram for DVT screening: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "APTA Cardiopulmonary: Role of PTs in Individuals at Risk for or Diagnosed With Venous Thromboembolism",
+   "year": "2016",
+   "url": "https://academic.oup.com/ptj/article/96/2/143/2686356",
+   "alt_url": null,
+   "recommendation": "APTA review: use the Wells criteria to estimate DVT likelihood and refer promptly."
+  },
+  "verified": "Fetched: academic.oup.com; key terms found on the cited page"
+ },
+ {
+  "id": "npte-024",
+  "system": "Integumentary",
+  "blueprint_weight": "5%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Pressure injury stages",
+  "front": "Intact skin with non-blanchable redness: which pressure injury stage?",
+  "bottom": "Stage 1: intact skin with non-blanchable erythema.",
+  "bullets": {
+   "clue": "Stage 2 is partial thickness with a pink wound bed; Stage 3 is full thickness with fat visible.",
+   "treat": "Offload pressure, reposition, and manage moisture and nutrition.",
+   "trap": "Blanchable redness is not a pressure injury."
+  },
+  "back": "Stage 1: intact skin with non-blanchable erythema. Key clue: Stage 2 is partial thickness with a pink wound bed; Stage 3 is full thickness with fat visible. PT move: Offload pressure, reposition, and manage moisture and nutrition. Exam trap: Blanchable redness is not a pressure injury.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-024.svg",
+   "alt": "Diagram for Pressure injury stages: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "International Guideline: Prevention and Treatment of Pressure Ulcers/Injuries",
+   "year": "2019",
+   "url": "https://www.internationalguideline.com/2019",
+   "alt_url": null,
+   "recommendation": "International Guideline: staging describes tissue loss; stage 1 is non-blanchable erythema."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-025",
+  "system": "Research & Evidence-Based Practice",
+  "blueprint_weight": "2%",
+  "task_area": "Nonsystem: Research & Evidence-Based Practice",
+  "topic": "Sensitivity and specificity",
+  "front": "A test has high sensitivity: what does a negative result do for you?",
+  "bottom": "SnNout: a negative result on a highly sensitive test helps rule the condition out.",
+  "bullets": {
+   "clue": "SpPin: a positive result on a highly specific test helps rule the condition in.",
+   "treat": "Likelihood ratios combine both: LR+ above 10 or LR– below 0.1 shifts probability strongly.",
+   "trap": "Sn/Sp do not change with prevalence; predictive values do. LRs beat SnNout/SpPin alone."
+  },
+  "back": "SnNout: a negative result on a highly sensitive test helps rule the condition out. Key clue: SpPin: a positive result on a highly specific test helps rule the condition in. PT move: Likelihood ratios combine both: LR+ above 10 or LR– below 0.1 shifts probability strongly. Exam trap: Sn/Sp do not change with prevalence; predictive values do. LRs beat SnNout/SpPin alone.",
+  "word_count": 61,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-025.svg",
+   "alt": "Diagram for Sensitivity and specificity: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "SpPin and SnNout Are Not Enough. It’s Time to Fully Embrace Likelihood Ratios and Probabilistic Reasoning to Achieve Diagnostic Excellence",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10361927/",
+   "alt_url": null,
+   "recommendation": "Standard diagnostic accuracy concepts: reliability is reported separately (ICC) from validity."
+  },
+  "verified": "Fetched: pmc10361927 (independent read): LR >10 / <0.1 heuristic found; SnNout/SpPin caveat"
+ }
+]

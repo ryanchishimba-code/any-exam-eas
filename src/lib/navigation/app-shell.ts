@@ -37,6 +37,7 @@ export const MINIMAL_CHROME_PREFIXES = [
   "/dev/readiness-preview",
   "/dev/home-frames",
   "/study-tools/pance/feed",
+  "/study-tools/npte-pt/feed",
   "/study-tools/nclex/feed",
   "/study-tools/naplex/feed",
   "/study-tools/aanp-fnp/feed",

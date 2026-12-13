@@ -1,0 +1,727 @@
+[
+ {
+  "id": "npte-126",
+  "system": "Integumentary",
+  "blueprint_weight": "5%",
+  "task_area": "Interventions",
+  "topic": "Wound debridement",
+  "front": "Which debridement methods are selective and which are nonselective?",
+  "bottom": "Selective: sharp, enzymatic, autolytic. Nonselective: wet-to-dry gauze, whirlpool, mechanical.",
+  "bullets": {
+   "clue": "PTAs may not perform sharp debridement; the PT must be state-authorized and competent.",
+   "treat": "Choose by tissue type, infection, and patient status; protect healthy tissue.",
+   "trap": "Wet-to-dry dressings remove healthy tissue and are painful."
+  },
+  "back": "Selective: sharp, enzymatic, autolytic. Nonselective: wet-to-dry gauze, whirlpool, mechanical. Key clue: PTAs may not perform sharp debridement; the PT must be state-authorized and competent. PT move: Choose by tissue type, infection, and patient status; protect healthy tissue. Exam trap: Wet-to-dry dressings remove healthy tissue and are painful.",
+  "word_count": 47,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-126.svg",
+   "alt": "Diagram for Wound debridement: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Wound Debridement",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK507882/",
+   "alt_url": null,
+   "recommendation": "Selective debridement removes only necrotic tissue."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-127",
+  "system": "Integumentary",
+  "blueprint_weight": "5%",
+  "task_area": "Interventions",
+  "topic": "Dressing selection",
+  "front": "Which dressing is used for heavily draining wounds and which for dry wounds?",
+  "bottom": "Alginate or foam for heavy exudate; hydrogel for dry wounds; film for superficial wounds.",
+  "bullets": {
+   "clue": "Hydrocolloids suit light-to-moderate exudate and autolysis.",
+   "treat": "Keep the wound moist but not macerated and change at the right interval.",
+   "trap": "Do not use occlusive dressings over infected wounds."
+  },
+  "back": "Alginate or foam for heavy exudate; hydrogel for dry wounds; film for superficial wounds. Key clue: Hydrocolloids suit light-to-moderate exudate and autolysis. PT move: Keep the wound moist but not macerated and change at the right interval. Exam trap: Do not use occlusive dressings over infected wounds.",
+  "word_count": 47,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-127.svg",
+   "alt": "Diagram for Dressing selection: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Wound Dressings",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470199/",
+   "alt_url": null,
+   "recommendation": "Dressings are matched to exudate level and wound characteristics."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-128",
+  "system": "Integumentary",
+  "blueprint_weight": "5%",
+  "task_area": "Interventions",
+  "topic": "Diabetic foot ulcer offloading",
+  "front": "Plantar forefoot neuropathic ulcer in diabetes: what is first-line offloading?",
+  "bottom": "Neuropathic plantar forefoot ulcer without severe infection or ischemia: non-removable knee-high offloading.",
+  "bullets": {
+   "clue": "Plantar, painless, with callus; check pulses and infection.",
+   "treat": "Offload, debride, treat infection and optimize glucose and perfusion.",
+   "trap": "If a non-removable device is contraindicated, use a knee-high removable device."
+  },
+  "back": "Neuropathic plantar forefoot ulcer without severe infection or ischemia: non-removable knee-high offloading. Key clue: Plantar, painless, with callus; check pulses and infection. PT move: Offload, debride, treat infection and optimize glucose and perfusion. Exam trap: If a non-removable device is contraindicated, use a knee-high removable device.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-128.svg",
+   "alt": "Diagram for Diabetic foot ulcer offloading: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Guidelines on offloading foot ulcers in persons with diabetes (IWGDF 2023 update) - Bus - 2024 - Diabetes/Metabolism Research and Reviews - Wiley Onli",
+   "year": "2023",
+   "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/dmrr.3647",
+   "alt_url": null,
+   "recommendation": "IWGDF: use a non-removable knee-high device for neuropathic plantar forefoot ulcers."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-129",
+  "system": "Integumentary",
+  "blueprint_weight": "5%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Braden Scale",
+  "front": "What Braden score indicates pressure injury risk, and what are the six subscales?",
+  "bottom": "18 or lower indicates risk: sensory perception, moisture, activity, mobility, nutrition, friction and shear.",
+  "bullets": {
+   "clue": "Lower scores are higher risk: 10–12 is high and 9 or less is severe.",
+   "treat": "Reposition, support surfaces, heel offloading, and moisture control.",
+   "trap": "A side-lying position at 90° loads the trochanter; use about 30°."
+  },
+  "back": "18 or lower indicates risk: sensory perception, moisture, activity, mobility, nutrition, friction and shear. Key clue: Lower scores are higher risk: 10–12 is high and 9 or less is severe. PT move: Reposition, support surfaces, heel offloading, and moisture control. Exam trap: A side-lying position at 90° loads the trochanter; use about 30°.",
+  "word_count": 53,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-129.svg",
+   "alt": "Diagram for Braden Scale: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "International Guideline: Prevention and Treatment of Pressure Ulcers/Injuries",
+   "year": "2019",
+   "url": "https://www.internationalguideline.com/2019",
+   "alt_url": null,
+   "recommendation": "International Guideline: risk assessment, repositioning and 30° tilt support prevention."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-130",
+  "system": "Integumentary",
+  "blueprint_weight": "5%",
+  "task_area": "Interventions",
+  "topic": "Negative pressure wound therapy",
+  "front": "Which wound conditions are contraindications to negative pressure wound therapy?",
+  "bottom": "Necrotic tissue with eschar, untreated osteomyelitis, malignancy in the wound, and exposed vessels or organs.",
+  "bullets": {
+   "clue": "Typical setting is continuous or intermittent suction around 125 mmHg.",
+   "treat": "Use on clean, debrided wounds as ordered; watch for bleeding.",
+   "trap": "Do not apply over exposed blood vessels or anastomotic sites."
+  },
+  "back": "Necrotic tissue with eschar, untreated osteomyelitis, malignancy in the wound, and exposed vessels or organs. Key clue: Typical setting is continuous or intermittent suction around 125 mmHg. PT move: Use on clean, debrided wounds as ordered; watch for bleeding. Exam trap: Do not apply over exposed blood vessels or anastomotic sites.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-130.svg",
+   "alt": "Diagram for Negative pressure wound therapy: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Negative Pressure Wound Therapy",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK576388/",
+   "alt_url": null,
+   "recommendation": "NPWT contraindications include eschar and untreated osteomyelitis."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-131",
+  "system": "Integumentary",
+  "blueprint_weight": "5%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Melanoma screening ABCDE",
+  "front": "What does the ABCDE rule for melanoma mean, and what should you do?",
+  "bottom": "Asymmetry, Border irregularity, Color variation, Diameter over 6 mm, Evolving; refer for evaluation.",
+  "bullets": {
+   "clue": "Any changing mole is a red flag, especially a new or bleeding lesion.",
+   "treat": "Document, photograph, and refer promptly to a physician.",
+   "trap": "Do not treat or monitor a suspicious lesion yourself."
+  },
+  "back": "Asymmetry, Border irregularity, Color variation, Diameter over 6 mm, Evolving; refer for evaluation. Key clue: Any changing mole is a red flag, especially a new or bleeding lesion. PT move: Document, photograph, and refer promptly to a physician. Exam trap: Do not treat or monitor a suspicious lesion yourself.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-131.svg",
+   "alt": "Diagram for Melanoma screening ABCDE: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "What to look for: ABCDEs of melanoma",
+   "year": "",
+   "url": "https://www.aad.org/public/diseases/skin-cancer/abcdes-melanoma",
+   "alt_url": null,
+   "recommendation": "ABCDE criteria screen pigmented lesions."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-132",
+  "system": "Metabolic & Endocrine",
+  "blueprint_weight": "3%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Glucose before exercise",
+  "front": "A patient with type 1 diabetes has a glucose of 80 mg/dL before exercise. What is the plan?",
+  "bottom": "Glucose under 90 mg/dL: take 15–30 g of fast-acting carbohydrate before exercise, then recheck.",
+  "bullets": {
+   "clue": "Hold when glucose is above 250 mg/dL with ketones; avoid when under 70 and symptomatic.",
+   "treat": "Monitor glucose before, during and after exercise; keep fast carbohydrate on hand.",
+   "trap": "Do not exercise with ketones present; insulin deficiency worsens ketosis."
+  },
+  "back": "Glucose under 90 mg/dL: take 15–30 g of fast-acting carbohydrate before exercise, then recheck. Key clue: Hold when glucose is above 250 mg/dL with ketones; avoid when under 70 and symptomatic. PT move: Monitor glucose before, during and after exercise; keep fast carbohydrate on hand. Exam trap: Do not exercise with ketones present; insulin deficiency worsens ketosis.",
+  "word_count": 57,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-132.svg",
+   "alt": "Diagram for Glucose before exercise: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "ADA Standards of Care in Diabetes 2026: physical activity guidance",
+   "year": "2026",
+   "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/6-Glycemic-Goals-Hypoglycemia-and-Hyperglycemic",
+   "alt_url": null,
+   "recommendation": "ADA: carbohydrate before exercise if pre-exercise glucose is low; avoid exercise with ketosis."
+  },
+  "verified": "Textbook: ADA pre-exercise carbohydrate rule (Standards PDF and Spectrum article could not confirm the 90 mg/dL figure)"
+ },
+ {
+  "id": "npte-133",
+  "system": "Metabolic & Endocrine",
+  "blueprint_weight": "3%",
+  "task_area": "Interventions",
+  "topic": "Hypoglycemia treatment",
+  "front": "Shaky, sweaty patient with insulin-treated diabetes and glucose 62 mg/dL: what do you do?",
+  "bottom": "Rule of 15: give 15 g fast-acting carbohydrate and recheck in 15 minutes.",
+  "bullets": {
+   "clue": "Hypoglycemia is under 70 mg/dL; severe cases cause confusion or seizure.",
+   "treat": "Repeat if still low; follow with a snack; call for help if the patient cannot swallow.",
+   "trap": "Do not give food by mouth to an unconscious patient."
+  },
+  "back": "Rule of 15: give 15 g fast-acting carbohydrate and recheck in 15 minutes. Key clue: Hypoglycemia is under 70 mg/dL; severe cases cause confusion or seizure. PT move: Repeat if still low; follow with a snack; call for help if the patient cannot swallow. Exam trap: Do not give food by mouth to an unconscious patient.",
+  "word_count": 56,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-133.svg",
+   "alt": "Diagram for Hypoglycemia treatment: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Treatment of Low Blood Sugar (Hypoglycemia) | Diabetes | CDC",
+   "year": "",
+   "url": "https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html",
+   "alt_url": null,
+   "recommendation": "The rule of 15 treats hypoglycemia."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-134",
+  "system": "Metabolic & Endocrine",
+  "blueprint_weight": "3%",
+  "task_area": "Physical Therapy Examination",
+  "topic": "Diabetic peripheral neuropathy care",
+  "front": "Loss of protective sensation in diabetes: what foot precautions and exercise guidance apply?",
+  "bottom": "Inspect feet daily, wear protective shoes, and choose low-impact exercise.",
+  "bullets": {
+   "clue": "Test with a 10-g monofilament; a deformity or callus raises ulcer risk.",
+   "treat": "Teach foot care and refer high-risk patients for therapeutic footwear.",
+   "trap": "Avoid barefoot walking and heat modalities on insensate skin."
+  },
+  "back": "Inspect feet daily, wear protective shoes, and choose low-impact exercise. Key clue: Test with a 10-g monofilament; a deformity or callus raises ulcer risk. PT move: Teach foot care and refer high-risk patients for therapeutic footwear. Exam trap: Avoid barefoot walking and heat modalities on insensate skin.",
+  "word_count": 47,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-134.svg",
+   "alt": "Diagram for Diabetic peripheral neuropathy care: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "12. Retinopathy, Neuropathy, and Foot Care: Standards of Care in Diabetes—2026 | Diabetes Care | American Diabetes Association",
+   "year": "2026",
+   "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S261/163919/12-Retinopathy-Neuropathy-and-Foot-Care-Standards",
+   "alt_url": null,
+   "recommendation": "Loss of protective sensation requires daily foot inspection and protective footwear."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-135",
+  "system": "Metabolic & Endocrine",
+  "blueprint_weight": "3%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Thyroid disorders",
+  "front": "Weight loss, tachycardia and heat intolerance versus fatigue, bradycardia and cold intolerance: which thyroid state?",
+  "bottom": "Hyperthyroidism versus hypothyroidism.",
+  "bullets": {
+   "clue": "Hyper: tremor, anxiety, tachycardia. Hypo: weight gain, constipation, slow reflexes.",
+   "treat": "Monitor HR response; keep exercise moderate until the disease is controlled.",
+   "trap": "Hypothyroid patients may have bradycardia and delayed reflex relaxation."
+  },
+  "back": "Hyperthyroidism versus hypothyroidism. Key clue: Hyper: tremor, anxiety, tachycardia. Hypo: weight gain, constipation, slow reflexes. PT move: Monitor HR response; keep exercise moderate until the disease is controlled. Exam trap: Hypothyroid patients may have bradycardia and delayed reflex relaxation.",
+  "word_count": 39,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-135.svg",
+   "alt": "Diagram for Thyroid disorders: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Table 1, Symptoms and signs of overt thyroid dysfunction - Screening and Treatment of Subclinical Hypothyroidism or Hyperthyroidism",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK83492/table/introduction.t1/",
+   "alt_url": null,
+   "recommendation": "Thyroid disease changes heart rate and metabolism."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-136",
+  "system": "Metabolic & Endocrine",
+  "blueprint_weight": "3%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Corticosteroid effects",
+  "front": "Long-term prednisone: which musculoskeletal effects matter for exercise?",
+  "bottom": "Bone loss, proximal muscle weakness, tendon rupture risk and thin skin.",
+  "bullets": {
+   "clue": "Cushing syndrome shows moon face, central obesity and bruising.",
+   "treat": "Progressive resistance, weight bearing and balance training; avoid high impact.",
+   "trap": "Steroid myopathy affects proximal muscles first."
+  },
+  "back": "Bone loss, proximal muscle weakness, tendon rupture risk and thin skin. Key clue: Cushing syndrome shows moon face, central obesity and bruising. PT move: Progressive resistance, weight bearing and balance training; avoid high impact. Exam trap: Steroid myopathy affects proximal muscles first.",
+  "word_count": 42,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-136.svg",
+   "alt": "Diagram for Corticosteroid effects: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Corticosteroid Induced Myopathy",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557731/",
+   "alt_url": null,
+   "recommendation": "Chronic steroids cause bone loss and muscle weakness."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-137",
+  "system": "Gastrointestinal",
+  "blueprint_weight": "2%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Visceral referred pain",
+  "front": "Right shoulder or scapular pain after fatty meals, with nausea and right upper quadrant tenderness: which organ?",
+  "bottom": "Gallbladder (cholecystitis); Murphy sign is positive.",
+  "bullets": {
+   "clue": "Kehr sign is left shoulder pain from splenic injury or rupture.",
+   "treat": "Refer to physician; do not treat as musculoskeletal.",
+   "trap": "Pain not changed by movement or position is a red flag for visceral cause."
+  },
+  "back": "Gallbladder (cholecystitis); Murphy sign is positive. Key clue: Kehr sign is left shoulder pain from splenic injury or rupture. PT move: Refer to physician; do not treat as musculoskeletal. Exam trap: Pain not changed by movement or position is a red flag for visceral cause.",
+  "word_count": 45,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-137.svg",
+   "alt": "Diagram for Visceral referred pain: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Cholelithiasis: Presentation and Management",
+   "year": "",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30908805/",
+   "alt_url": null,
+   "recommendation": "Visceral pain can refer to the shoulder."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-138",
+  "system": "Gastrointestinal",
+  "blueprint_weight": "2%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Appendicitis",
+  "front": "Periumbilical pain that moves to the right lower quadrant with rebound tenderness: what do you suspect?",
+  "bottom": "Appendicitis: McBurney point tenderness; refer urgently.",
+  "bullets": {
+   "clue": "Positive psoas and obturator signs; fever, nausea and anorexia.",
+   "treat": "Send to the emergency department; do not apply heat.",
+   "trap": "Heat can mask symptoms and hasten rupture."
+  },
+  "back": "Appendicitis: McBurney point tenderness; refer urgently. Key clue: Positive psoas and obturator signs; fever, nausea and anorexia. PT move: Send to the emergency department; do not apply heat. Exam trap: Heat can mask symptoms and hasten rupture.",
+  "word_count": 37,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-138.svg",
+   "alt": "Diagram for Appendicitis: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Appendicitis",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+   "alt_url": null,
+   "recommendation": "Appendicitis causes migrating RLQ pain with rebound."
+  },
+  "verified": "Textbook: appendicitis signs (NCBI Bookshelf page could not be fetched)"
+ },
+ {
+  "id": "npte-139",
+  "system": "Gastrointestinal",
+  "blueprint_weight": "2%",
+  "task_area": "Interventions",
+  "topic": "Abdominal surgery mobilization",
+  "front": "After abdominal surgery, how should the patient move and cough?",
+  "bottom": "Splint the incision with a pillow, log roll to sit, and avoid Valsalva.",
+  "bullets": {
+   "clue": "Early ambulation lowers pulmonary and clot complications.",
+   "treat": "Teach splinted coughing, deep breathing and walking per protocol or plan of care.",
+   "trap": "Do not ask for forceful Valsalva with a fresh incision or hernia."
+  },
+  "back": "Splint the incision with a pillow, log roll to sit, and avoid Valsalva. Key clue: Early ambulation lowers pulmonary and clot complications. PT move: Teach splinted coughing, deep breathing and walking per protocol or plan of care. Exam trap: Do not ask for forceful Valsalva with a fresh incision or hernia.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-139.svg",
+   "alt": "Diagram for Abdominal surgery mobilization: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Reaching consensus on the physiotherapeutic management of patients following upper abdominal surgery: a pragmatic approach to interpret equivocal evid",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3395830/",
+   "alt_url": null,
+   "recommendation": "Incisional splinting reduces pain with coughing and mobility."
+  },
+  "verified": "Textbook: early mobilization supported by cited Delphi consensus; splinting, log roll and Valsalva advice are standard teaching"
+ },
+ {
+  "id": "npte-140",
+  "system": "Gastrointestinal",
+  "blueprint_weight": "2%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Cirrhosis and exercise",
+  "front": "Cirrhosis with ascites and asterixis: what is the PT precaution?",
+  "bottom": "Bleeding and bruising risk, fatigue and encephalopathy: use gentle, supervised exercise.",
+  "bullets": {
+   "clue": "Asterixis is a flapping tremor of hepatic encephalopathy; check platelets and INR.",
+   "treat": "Light aerobic and resistance exercise within tolerance; avoid falls.",
+   "trap": "Do not use heavy resistance with varices or very low platelets."
+  },
+  "back": "Bleeding and bruising risk, fatigue and encephalopathy: use gentle, supervised exercise. Key clue: Asterixis is a flapping tremor of hepatic encephalopathy; check platelets and INR. PT move: Light aerobic and resistance exercise within tolerance; avoid falls. Exam trap: Do not use heavy resistance with varices or very low platelets.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-140.svg",
+   "alt": "Diagram for Cirrhosis and exercise: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Management of decompensated cirrhosis (Clin Med)",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6334027/",
+   "alt_url": null,
+   "recommendation": "Cirrhosis carries bleeding and fall risks."
+  },
+  "verified": "Fetched: pmc6334027: asterixis (grade 2+ encephalopathy), coagulopathy and thrombocytopenia common found"
+ },
+ {
+  "id": "npte-141",
+  "system": "Genitourinary",
+  "blueprint_weight": "2%",
+  "task_area": "Interventions",
+  "topic": "Urinary incontinence types",
+  "front": "Leakage with cough and sneeze versus sudden urgency: which types, and what is first-line PT?",
+  "bottom": "Stress versus urge incontinence; pelvic floor muscle training is first-line for stress.",
+  "bullets": {
+   "clue": "Urge incontinence may respond to bladder training and urge suppression.",
+   "treat": "Teach correct pelvic floor contraction, then add to function; add bladder training.",
+   "trap": "Do not assume a Kegel is correct without feedback; many bear down."
+  },
+  "back": "Stress versus urge incontinence; pelvic floor muscle training is first-line for stress. Key clue: Urge incontinence may respond to bladder training and urge suppression. PT move: Teach correct pelvic floor contraction, then add to function; add bladder training. Exam trap: Do not assume a Kegel is correct without feedback; many bear down.",
+  "word_count": 52,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-141.svg",
+   "alt": "Diagram for Urinary incontinence types: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Diagnosis and Non-Surgical Management of Urinary Incontinence – A Literature Review with Recommendations for Practice",
+   "year": "2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378928/",
+   "alt_url": null,
+   "recommendation": "Pelvic floor muscle training is first-line for stress incontinence."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-142",
+  "system": "Genitourinary",
+  "blueprint_weight": "2%",
+  "task_area": "Interventions",
+  "topic": "Dialysis and AV fistula",
+  "front": "A patient on hemodialysis has an AV fistula in the left arm. What do you avoid?",
+  "bottom": "Avoid BP, IVs, blood draws and heavy lifting on the fistula arm.",
+  "bullets": {
+   "clue": "Check the thrill and bruit; schedule therapy on non-dialysis days.",
+   "treat": "Exercise is beneficial; use RPE and watch for hypotension after dialysis.",
+   "trap": "Do not apply a BP cuff to the fistula arm."
+  },
+  "back": "Avoid BP, IVs, blood draws and heavy lifting on the fistula arm. Key clue: Check the thrill and bruit; schedule therapy on non-dialysis days. PT move: Exercise is beneficial; use RPE and watch for hypotension after dialysis. Exam trap: Do not apply a BP cuff to the fistula arm.",
+  "word_count": 49,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-142.svg",
+   "alt": "Diagram for Dialysis and AV fistula: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Arteriovenous Access for Hemodialysis: A Review",
+   "year": "",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38497953/",
+   "alt_url": null,
+   "recommendation": "Protect the fistula limb from compression and injury."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-143",
+  "system": "Genitourinary",
+  "blueprint_weight": "2%",
+  "task_area": "Interventions",
+  "topic": "Pregnancy exercise precautions",
+  "front": "Which signs mean a pregnant patient must stop exercise?",
+  "bottom": "Stop for bleeding, dizziness, dyspnea, headache, chest pain, weakness, calf pain, contractions or fluid leak.",
+  "bullets": {
+   "clue": "After the first trimester, avoid prolonged supine positioning if it causes symptoms.",
+   "treat": "Moderate aerobic and strength exercise; avoid contact sports and scuba.",
+   "trap": "Do not rely on target HR; use the talk test and RPE."
+  },
+  "back": "Stop for bleeding, dizziness, dyspnea, headache, chest pain, weakness, calf pain, contractions or fluid leak. Key clue: After the first trimester, avoid prolonged supine positioning if it causes symptoms. PT move: Moderate aerobic and strength exercise; avoid contact sports and scuba. Exam trap: Do not rely on target HR; use the talk test and RPE.",
+  "word_count": 55,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-143.svg",
+   "alt": "Diagram for Pregnancy exercise precautions: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Exercise During Pregnancy | ACOG",
+   "year": "",
+   "url": "https://www.acog.org/womens-health/faqs/exercise-during-pregnancy",
+   "alt_url": null,
+   "recommendation": "ACOG lists warning signs to stop exercise in pregnancy."
+  },
+  "verified": "Fetched: acog.org (independent read): warning signs list found incl. headache and muscle weakness"
+ },
+ {
+  "id": "npte-144",
+  "system": "Genitourinary",
+  "blueprint_weight": "2%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Pelvic organ prolapse",
+  "front": "Heaviness in the vagina worse at the end of the day with straining: diagnosis and plan?",
+  "bottom": "Pelvic organ prolapse: pelvic floor muscle training and lifestyle changes.",
+  "bullets": {
+   "clue": "Risk: parity, constipation, chronic cough, heavy lifting.",
+   "treat": "Teach pelvic floor training, the knack, and avoid straining; consider a pessary.",
+   "trap": "Avoid heavy Valsalva lifting; exhale with exertion."
+  },
+  "back": "Pelvic organ prolapse: pelvic floor muscle training and lifestyle changes. Key clue: Risk: parity, constipation, chronic cough, heavy lifting. PT move: Teach pelvic floor training, the knack, and avoid straining; consider a pessary. Exam trap: Avoid heavy Valsalva lifting; exhale with exertion.",
+  "word_count": 42,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-144.svg",
+   "alt": "Diagram for Pelvic organ prolapse: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Pelvic Organ Prolapse",
+   "year": "",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+   "alt_url": null,
+   "recommendation": "Pelvic floor muscle training is first-line for mild prolapse."
+  },
+  "verified": "Textbook: standard reference teaching; cited page not opened, blocked, or does not state the figure"
+ },
+ {
+  "id": "npte-145",
+  "system": "Lymphatic",
+  "blueprint_weight": "3%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Lymphedema staging",
+  "front": "What are the ISL stages of lymphedema, and which stages are not reversible with elevation?",
+  "bottom": "Stage 0 latent; I reversible with elevation; II and III are not (late II fibrosis, III elephantiasis).",
+  "bullets": {
+   "clue": "Pitting is early; stage II may still pit, and fibrosis builds in late II.",
+   "treat": "Complete decongestive therapy for stages I to III.",
+   "trap": "Stage I improves overnight with elevation; stage II does not."
+  },
+  "back": "Stage 0 latent; I reversible with elevation; II and III are not (late II fibrosis, III elephantiasis). Key clue: Pitting is early; stage II may still pit, and fibrosis builds in late II. PT move: Complete decongestive therapy for stages I to III. Exam trap: Stage I improves overnight with elevation; stage II does not.",
+  "word_count": 55,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-145.svg",
+   "alt": "Diagram for Lymphedema staging: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "International Society of Lymphology: Diagnosis and Treatment of Peripheral Lymphedema, 2020 Consensus",
+   "year": "2020",
+   "url": "https://isl.arizona.edu/sites/default/files/2021-09/Consensus%20Document-SM.pdf",
+   "alt_url": null,
+   "recommendation": "ISL consensus: staging 0 to III describes reversibility and tissue change."
+  },
+  "verified": "Fetched: isl.arizona.edu; key terms found on the cited page"
+ },
+ {
+  "id": "npte-146",
+  "system": "Lymphatic",
+  "blueprint_weight": "3%",
+  "task_area": "Interventions",
+  "topic": "Complete decongestive therapy",
+  "front": "What are the four components of complete decongestive therapy?",
+  "bottom": "Manual lymph drainage, compression bandaging, exercise and skin care.",
+  "bullets": {
+   "clue": "Phase 1 reduces volume; phase 2 maintains with garments.",
+   "treat": "Short-stretch bandages and compression garments after reduction.",
+   "trap": "Compression without MLD in phase 1 does not meet CDT."
+  },
+  "back": "Manual lymph drainage, compression bandaging, exercise and skin care. Key clue: Phase 1 reduces volume; phase 2 maintains with garments. PT move: Short-stretch bandages and compression garments after reduction. Exam trap: Compression without MLD in phase 1 does not meet CDT.",
+  "word_count": 41,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-146.svg",
+   "alt": "Diagram for Complete decongestive therapy: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "International Society of Lymphology: Diagnosis and Treatment of Peripheral Lymphedema, 2020 Consensus",
+   "year": "2020",
+   "url": "https://isl.arizona.edu/sites/default/files/2021-09/Consensus%20Document-SM.pdf",
+   "alt_url": null,
+   "recommendation": "ISL: complete decongestive therapy is the standard treatment for lymphedema."
+  },
+  "verified": "Fetched: isl.arizona.edu; key terms found on the cited page"
+ },
+ {
+  "id": "npte-147",
+  "system": "Lymphatic",
+  "blueprint_weight": "3%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Lymphedema contraindications",
+  "front": "Which conditions are contraindications to manual lymph drainage and compression?",
+  "bottom": "Acute infection or cellulitis, acute DVT, decompensated heart failure and severe arterial disease.",
+  "bullets": {
+   "clue": "Cellulitis signs: redness, warmth, fever.",
+   "treat": "Treat the infection first, then resume lymphedema care.",
+   "trap": "Do not massage over a malignant lesion without oncologist clearance."
+  },
+  "back": "Acute infection or cellulitis, acute DVT, decompensated heart failure and severe arterial disease. Key clue: Cellulitis signs: redness, warmth, fever. PT move: Treat the infection first, then resume lymphedema care. Exam trap: Do not massage over a malignant lesion without oncologist clearance.",
+  "word_count": 42,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-147.svg",
+   "alt": "Diagram for Lymphedema contraindications: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "International Society of Lymphology: Diagnosis and Treatment of Peripheral Lymphedema, 2020 Consensus",
+   "year": "2020",
+   "url": "https://isl.arizona.edu/sites/default/files/2021-09/Consensus%20Document-SM.pdf",
+   "alt_url": null,
+   "recommendation": "ISL: contraindications to decongestive therapy include acute infection, DVT, and decompensated heart failure."
+  },
+  "verified": "Fetched: isl.arizona.edu; key terms found on the cited page"
+ },
+ {
+  "id": "npte-148",
+  "system": "System Interactions",
+  "blueprint_weight": "5%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Beta-blockers and exercise",
+  "front": "A patient on a beta-blocker has a resting HR of 55 and a flat HR response to exercise. How do you monitor intensity?",
+  "bottom": "Use RPE (12–13 moderate, 14–17 vigorous) and the talk test, not target HR.",
+  "bullets": {
+   "clue": "Beta-blockers lower resting and maximal HR and BP.",
+   "treat": "Warm up and cool down longer; watch for hypotension and dizziness.",
+   "trap": "Do not push to a calculated age-predicted HR."
+  },
+  "back": "Use RPE (12–13 moderate, 14–17 vigorous) and the talk test, not target HR. Key clue: Beta-blockers lower resting and maximal HR and BP. PT move: Warm up and cool down longer; watch for hypotension and dizziness. Exam trap: Do not push to a calculated age-predicted HR.",
+  "word_count": 46,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-148.svg",
+   "alt": "Diagram for Beta-blockers and exercise: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Among Patients Taking Beta-Adrenergic Blockade Therapy, Use Measured (not Predicted) Maximal Heart Rate to Calculate a Target Heart Rate for Cardiac R",
+   "year": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10615658/",
+   "alt_url": null,
+   "recommendation": "Beta-blockers blunt the HR response, so RPE guides intensity."
+  },
+  "verified": "Fetched: cited page; key terms found"
+ },
+ {
+  "id": "npte-149",
+  "system": "System Interactions",
+  "blueprint_weight": "5%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Diuretics and electrolytes",
+  "front": "Patient on a loop diuretic reports cramps and weakness. Which electrolyte problem is likely and what is normal?",
+  "bottom": "Hypokalemia: normal potassium is 3.5–5.0 mEq/L; arrhythmia and weakness risk.",
+  "bullets": {
+   "clue": "Normal sodium is 135–145 mEq/L; low sodium causes confusion and weakness.",
+   "treat": "Hold exercise and notify the physician if values are out of range or symptoms appear.",
+   "trap": "Potassium above 5.0 also risks arrhythmia; check both directions."
+  },
+  "back": "Hypokalemia: normal potassium is 3.5–5.0 mEq/L; arrhythmia and weakness risk. Key clue: Normal sodium is 135–145 mEq/L; low sodium causes confusion and weakness. PT move: Hold exercise and notify the physician if values are out of range or symptoms appear. Exam trap: Potassium above 5.0 also risks arrhythmia; check both directions.",
+  "word_count": 51,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-149.svg",
+   "alt": "Diagram for Diuretics and electrolytes: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "APTA Acute Care Laboratory Values Interpretation Resource",
+   "year": "2023",
+   "url": "https://cdn.ymaws.com/www.aptaacutecare.org/resource/resmgr/uploads_for_links/december_2023_version_lab_va.pdf",
+   "alt_url": null,
+   "recommendation": "APTA Acute Care resource: electrolyte shifts alter neuromuscular and cardiac excitability."
+  },
+  "verified": "Fetched: cdn.ymaws.com; key terms found on the cited page"
+ },
+ {
+  "id": "npte-150",
+  "system": "System Interactions",
+  "blueprint_weight": "5%",
+  "task_area": "Foundations for Evaluation, Differential Diagnosis, & Prognosis",
+  "topic": "Warfarin and INR",
+  "front": "A patient on warfarin has an INR of 3.8. What does that mean for therapy?",
+  "bottom": "INR above the typical 2.0–3.0 target raises bleeding risk: avoid resistance, falls and aggressive manual work.",
+  "bullets": {
+   "clue": "Report any bruising, bleeding or headache to the physician.",
+   "treat": "Check INR trends with the medical team before progressing exercise.",
+   "trap": "Mechanical mitral valve goal INR 3.0 (2.5–3.5); aortic bileaflet without risk factors 2.5 (2.0–3.0)."
+  },
+  "back": "INR above the typical 2.0–3.0 target raises bleeding risk: avoid resistance, falls and aggressive manual work. Key clue: Report any bruising, bleeding or headache to the physician. PT move: Check INR trends with the medical team before progressing exercise. Exam trap: Mechanical mitral valve goal INR 3.0 (2.5–3.5); aortic bileaflet without risk factors 2.5 (2.0–3.0).",
+  "word_count": 55,
+  "mnemonic": null,
+  "diagram": {
+   "file": "svg/npte-150.svg",
+   "alt": "Diagram for Warfarin and INR: key clue, PT move and exam trap."
+  },
+  "source": {
+   "guideline": "Guideline summary: 2020 ACC/AHA Valvular Heart Disease (Wolters Kluwer)",
+   "year": "2020",
+   "url": "https://assets.contenthub.wolterskluwer.com/api/public/content/3526447-gls065-guideline-summary-valvular-heart-disease-aha-acc-2020-e6fc5985e7",
+   "alt_url": null,
+   "recommendation": "APTA Acute Care resource: coagulation values guide risk of bleeding with mobilization."
+  },
+  "verified": "Fetched: ACC/AHA 2020 summary: INR 2.5 (aortic, no risk factors) and 3.0 (mitral, risk factors) found; general 2.0-3.0 warfarin range is textbook"
+ }
+]

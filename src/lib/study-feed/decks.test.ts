@@ -5,7 +5,7 @@ import { loadStudyFeedCards, loadStudyFeedSvg, resetPanceFeedCardCache } from "@
 import { STUDY_FEEDS, type StudyFeedExam } from "./catalog";
 import { USMLE_FEED_STEP_EXAMS, USMLE_STEP_FEEDS } from "./usmle-feed";
 
-const boards: StudyFeedExam[] = ["nclex", "naplex", "aanp-fnp"];
+const boards: StudyFeedExam[] = ["nclex", "naplex", "aanp-fnp", "npte-pt"];
 
 describe("board feed decks", () => {
   it.each(boards)("loads 200 %s cards without rewriting the source text", (exam) => {
@@ -61,6 +61,18 @@ describe("board feed decks", () => {
       expect(promise.test(`${card.front} ${card.bottom} ${card.bullets.clue}`)).toBe(false);
       expect(loadStudyFeedSvg(exam, card.id)).toContain("<svg");
     }
+  });
+
+  it("serves an NPTE graphic for every card", () => {
+    resetPanceFeedCardCache();
+    const cards = loadStudyFeedCards("npte-pt");
+    expect(cards).toHaveLength(200);
+    for (const card of cards) {
+      expect(card.id).toMatch(/^npte-\d{3}$/);
+      expect(loadStudyFeedSvg("npte-pt", card.id)).toContain("<svg");
+    }
+    expect(loadStudyFeedSvg("npte-pt", "pance-001")).toBeNull();
+    expect(loadStudyFeedSvg("npte-pt", "../cards/cards-batch01.json")).toBeNull();
   });
 
   it("serves an FNP graphic and refuses a path escape", () => {
