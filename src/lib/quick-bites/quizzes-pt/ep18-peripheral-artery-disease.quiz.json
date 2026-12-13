@@ -1,0 +1,287 @@
+{
+ "episode": "ep18-peripheral-artery-disease",
+ "title": "Peripheral Artery Disease: ABI and Exercise",
+ "video": "quick-bites-pt-ep18-peripheral-artery-disease-web.mp4",
+ "questions": [
+  {
+   "id": "ep18-peripheral-artery-disease-q01",
+   "type": "single_best_answer",
+   "stem": "A 66-year-old has calf pain on walking and a resting ankle-brachial index of 0.86. How is the resting index reported?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Normal"
+    },
+    {
+     "id": "B",
+     "text": "Borderline"
+    },
+    {
+     "id": "C",
+     "text": "Abnormal"
+    },
+    {
+     "id": "D",
+     "text": "Noncompressible"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: Normal is 1.00 to 1.40. B: Borderline is 0.91 to 0.99. C is correct: A resting ABI of 0.90 or less is abnormal. D: Noncompressible is above 1.40.",
+   "videoTimestamp": "0:25"
+  },
+  {
+   "id": "ep18-peripheral-artery-disease-q02",
+   "type": "single_best_answer",
+   "stem": "A patient with diabetes and leg symptoms has a resting ABI of 1.52. Which next step is recommended?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Toe pressure with a toe-brachial index and waveforms"
+    },
+    {
+     "id": "B",
+     "text": "Repeat the ankle pressure using a higher cuff inflation"
+    },
+    {
+     "id": "C",
+     "text": "Treadmill ABI to look for a drop after walking"
+    },
+    {
+     "id": "D",
+     "text": "Venous duplex of the calf to rule out thrombosis"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: With a resting ABI above 1.40, the vessels are noncompressible, so toe pressure or a toe-brachial index with waveforms is recommended. B: A higher cuff pressure does not overcome noncompressible vessels. C: Treadmill ABI is for normal or borderline resting values. D: Thrombosis testing does not address this question.",
+   "videoTimestamp": "0:38"
+  },
+  {
+   "id": "ep18-peripheral-artery-disease-q03",
+   "type": "single_best_answer",
+   "stem": "A toe-brachial index at or below which value is considered abnormal?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0.40"
+    },
+    {
+     "id": "B",
+     "text": "0.70"
+    },
+    {
+     "id": "C",
+     "text": "0.90"
+    },
+    {
+     "id": "D",
+     "text": "1.00"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: 0.40 is lower than the cutoff. B is correct: A toe-brachial index of 0.70 or less is abnormal. C: 0.90 is the resting ABI cutoff, not the TBI cutoff. D: 1.00 is the lower limit of a normal ABI.",
+   "videoTimestamp": "0:22"
+  },
+  {
+   "id": "ep18-peripheral-artery-disease-q04",
+   "type": "single_best_answer",
+   "stem": "A 64-year-old has calf pain after two blocks that eases with rest, and a resting ABI of 0.95. Which next test is recommended?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Treadmill exercise ABI to look for a post-walking drop"
+    },
+    {
+     "id": "B",
+     "text": "Repeat the resting ABI in about one month with the same cuff"
+    },
+    {
+     "id": "C",
+     "text": "Toe-brachial index with resting waveforms from both great toes"
+    },
+    {
+     "id": "D",
+     "text": "Venous duplex mapping of the great saphenous vein in the thigh"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: With exertional leg symptoms and a normal or borderline resting ABI, an exercise treadmill ABI is recommended. B: A repeat resting value does not test the exertional symptoms. C: A toe-brachial index is for a resting ABI above 1.40. D: Venous mapping does not evaluate arterial disease.",
+   "videoTimestamp": "0:46"
+  },
+  {
+   "id": "ep18-peripheral-artery-disease-q05",
+   "type": "single_best_answer",
+   "stem": "Which prescription describes supervised exercise therapy for claudication?",
+   "options": [
+    {
+     "id": "A",
+     "text": "10 to 15 minutes, once weekly, for 4 weeks, then as tolerated"
+    },
+    {
+     "id": "B",
+     "text": "60 to 90 minutes, daily, for 24 weeks, then twice weekly"
+    },
+    {
+     "id": "C",
+     "text": "20 to 30 minutes, twice weekly, for 6 weeks, then reassess"
+    },
+    {
+     "id": "D",
+     "text": "30 to 45 minutes, at least 3 times weekly, for 12 weeks or more"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: This dose is too brief and infrequent. B: This dose exceeds the stated prescription. C: This frequency and duration are below the minimum. D is correct: Supervised exercise therapy is at least 30 to 45 minutes per 60-minute session, 3 or more times weekly, for at least 12 weeks.",
+   "videoTimestamp": "1:09"
+  },
+  {
+   "id": "ep18-peripheral-artery-disease-q06",
+   "type": "single_best_answer",
+   "stem": "Which walking pattern is used in supervised exercise therapy for claudication?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Stop walking at the first hint of calf discomfort and rest fully"
+    },
+    {
+     "id": "B",
+     "text": "Walk to moderate-to-maximum claudication pain, rest, then repeat"
+    },
+    {
+     "id": "C",
+     "text": "Maintain a comfortable pain-free pace for the entire session"
+    },
+    {
+     "id": "D",
+     "text": "Walk through severe pain until the legs finally give out"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: Stopping at the first hint is below the target pain. B is correct: Sessions use intermittent walking to moderate-to-maximum claudication pain, alternating with rest. C: A pain-free pace does not reach the training stimulus. D: Walking to failure goes beyond the stated pain endpoint.",
+   "videoTimestamp": "1:18"
+  },
+  {
+   "id": "ep18-peripheral-artery-disease-q07",
+   "type": "single_best_answer",
+   "stem": "A patient with claudication cannot reach a supervised center. Which alternative is supported?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Advice to walk when able, without structured follow-up or goals"
+    },
+    {
+     "id": "B",
+     "text": "Cilostazol started in place of a structured exercise program"
+    },
+    {
+     "id": "C",
+     "text": "Referral for revascularization before an exercise trial begins"
+    },
+    {
+     "id": "D",
+     "text": "A structured community program with behavioral change techniques"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: Unstructured advice lacks the supported components. B: Medication does not replace structured exercise in the guideline. C: Exercise therapy comes before revascularization for claudication. D is correct: A structured community-based exercise program with behavioral change techniques is effective for walking performance, function and quality of life.",
+   "videoTimestamp": "1:33"
+  },
+  {
+   "id": "ep18-peripheral-artery-disease-q08",
+   "type": "single_best_answer",
+   "stem": "Which foot care plan fits a patient with peripheral artery disease?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Weekly foot soaks, home callus trimming, and barefoot walking around the house"
+    },
+    {
+     "id": "B",
+     "text": "Foot checks only when symptoms start, with tight firm shoes for support"
+    },
+    {
+     "id": "C",
+     "text": "Self-care education, foot inspection at every visit, therapeutic footwear if high risk"
+    },
+    {
+     "id": "D",
+     "text": "Moisturizer between the toes and overnight compression stockings every night"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "C is correct: Foot self-care education, clinician foot inspection at every visit and therapeutic footwear for high-risk patients are recommended. A: Soaking, home trimming and barefoot walking raise injury risk. B: Infrequent checks and tight shoes raise the risk of unnoticed injury. D: Moisture between the toes and routine compression are not appropriate foot care here.",
+   "videoTimestamp": "1:44"
+  },
+  {
+   "id": "ep18-peripheral-artery-disease-q09",
+   "type": "single_best_answer",
+   "stem": "Which patient is the best candidate for supervised exercise therapy?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A patient with rest pain and tissue loss awaiting revascularization"
+    },
+    {
+     "id": "B",
+     "text": "A patient with an acute limb-threatening ischemic event"
+    },
+    {
+     "id": "C",
+     "text": "A patient with a normal resting ABI and without leg symptoms"
+    },
+    {
+     "id": "D",
+     "text": "A patient with claudication who wants better walking and function"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: Rest pain with tissue loss needs urgent vascular management. B: An acute limb-threatening event is an emergency. C: A normal ABI with no symptoms has no claudication to treat. D is correct: Supervised exercise therapy is recommended for chronic symptomatic PAD to improve walking performance, function and quality of life.",
+   "videoTimestamp": "0:59"
+  },
+  {
+   "id": "ep18-peripheral-artery-disease-q10",
+   "type": "single_best_answer",
+   "stem": "For a patient with chronic symptomatic PAD, supervised exercise therapy carries which recommendation grade?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Class 1, level A"
+    },
+    {
+     "id": "B",
+     "text": "Class 2a, level B-R"
+    },
+    {
+     "id": "C",
+     "text": "Class 2b, level C-LD"
+    },
+    {
+     "id": "D",
+     "text": "Class 3, harm"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Supervised exercise therapy is a class 1, level A recommendation. B: This is a lower class than stated. C: This is a weaker class than stated. D: This class would mean the therapy is harmful.",
+   "videoTimestamp": "1:04"
+  }
+ ]
+}

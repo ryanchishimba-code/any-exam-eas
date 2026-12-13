@@ -1,0 +1,287 @@
+{
+ "episode": "ep23-safety-ethics",
+ "title": "PT Practice: Supervision, Ethics and Infection Control",
+ "video": "quick-bites-pt-ep23-safety-ethics-web.mp4",
+ "questions": [
+  {
+   "id": "ep23-safety-ethics-q01",
+   "type": "single_best_answer",
+   "stem": "Which task is borne solely by the physical therapist?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Progressing an exercise by raising resistance"
+    },
+    {
+     "id": "B",
+     "text": "Collecting data during treatment with a goniometer"
+    },
+    {
+     "id": "C",
+     "text": "Developing or modifying the plan of care"
+    },
+    {
+     "id": "D",
+     "text": "Applying a physical agent as directed"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: The assistant may progress interventions as directed. B: The assistant may collect data. C is correct: Developing or modifying the plan of care is a physical therapist responsibility; assistants carry out directed interventions. D: The assistant may apply interventions as directed.",
+   "videoTimestamp": "0:23"
+  },
+  {
+   "id": "ep23-safety-ethics-q02",
+   "type": "single_best_answer",
+   "stem": "Within the plan of care, which task may the physical therapist assistant perform?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Perform the initial examination and set the diagnosis"
+    },
+    {
+     "id": "B",
+     "text": "Establish the prognosis and the discharge plan"
+    },
+    {
+     "id": "C",
+     "text": "Write a new plan of care after a change in status"
+    },
+    {
+     "id": "D",
+     "text": "Modify an intervention to progress the patient safely"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: Examination and diagnosis are therapist-only. B: Prognosis is therapist-only. C: Plan of care changes are therapist-only. D is correct: The assistant may modify elements of the intervention to progress the patient or ensure safety and comfort, as directed by the therapist.",
+   "videoTimestamp": "0:55"
+  },
+  {
+   "id": "ep23-safety-ethics-q03",
+   "type": "single_best_answer",
+   "stem": "Which description matches general supervision of a physical therapist assistant?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The therapist need not be on site but is reachable remotely"
+    },
+    {
+     "id": "B",
+     "text": "The therapist is present in the room during the treatment"
+    },
+    {
+     "id": "C",
+     "text": "The therapist reviews the chart once a year after discharge"
+    },
+    {
+     "id": "D",
+     "text": "The therapist is reachable via the clinic manager on request"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Under general supervision the physical therapist is not required to be on site but must be available at least by telecommunication. B: This describes direct, in-person supervision. C: This is far less than the supervision required. D: Availability must be to the assistant, not through a manager.",
+   "videoTimestamp": "0:42"
+  },
+  {
+   "id": "ep23-safety-ethics-q04",
+   "type": "single_best_answer",
+   "stem": "Under the APTA position, when the therapist is offsite, how often is a supervisory visit required?",
+   "options": [
+    {
+     "id": "A",
+     "text": "At least once weekly during the first month of care"
+    },
+    {
+     "id": "B",
+     "text": "At least once a quarter, or when the assistant asks"
+    },
+    {
+     "id": "C",
+     "text": "At least once a month, or sooner when patient need dictates"
+    },
+    {
+     "id": "D",
+     "text": "Once at the start of care and again at the time of discharge"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: This is not the stated interval. B: Quarterly is less frequent than required. C is correct: A supervisory visit is required at least once a month, or more often per patient need. D: This is far less frequent than required.",
+   "videoTimestamp": "0:47"
+  },
+  {
+   "id": "ep23-safety-ethics-q05",
+   "type": "single_best_answer",
+   "stem": "A therapist is asked to share a patient's information. When may confidential information be disclosed?",
+   "options": [
+    {
+     "id": "A",
+     "text": "To a relative who asks about the diagnosis and prognosis"
+    },
+    {
+     "id": "B",
+     "text": "To appropriate authorities when allowed or required by law"
+    },
+    {
+     "id": "C",
+     "text": "To an employer who wants a performance report on the case"
+    },
+    {
+     "id": "D",
+     "text": "To a colleague who is curious about how the case turned out"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: A relative's request is not a legal basis. B is correct: Confidential information is disclosed to authorities only when allowed or required by law. C: An employer request is not a legal basis. D: Curiosity is not a legal basis.",
+   "videoTimestamp": "1:02"
+  },
+  {
+   "id": "ep23-safety-ethics-q06",
+   "type": "single_best_answer",
+   "stem": "A therapist begins a sexual relationship with a student they supervise on clinical rotation. Which principle applies?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The code prohibits sexual relationships with students and patients"
+    },
+    {
+     "id": "B",
+     "text": "It is permitted when the student agrees as a consenting adult"
+    },
+    {
+     "id": "C",
+     "text": "It is permitted if the school is informed in advance of dating"
+    },
+    {
+     "id": "D",
+     "text": "It is a matter of employer policy rather than professional ethics"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: The code prohibits sexual relationships with patients, supervisees and students (4C). B: Consent does not remove the prohibition. C: Notifying the school does not remove the prohibition. D: It is an ethics matter under the code.",
+   "videoTimestamp": "1:11"
+  },
+  {
+   "id": "ep23-safety-ethics-q07",
+   "type": "single_best_answer",
+   "stem": "A therapist owns a company that sells braces and wants to recommend one. What must the therapist do?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Disclose it when the brace is not clinically indicated for use"
+    },
+    {
+     "id": "B",
+     "text": "Disclose it to the patient after the sale has been completed"
+    },
+    {
+     "id": "C",
+     "text": "Avoid recommending products that the company sells to patients"
+    },
+    {
+     "id": "D",
+     "text": "Fully disclose the financial interest when recommending it"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: Disclosure is required when recommending, whatever the indication. B: Disclosure must come before the decision. C: Recommending is allowed with disclosure. D is correct: Therapists must fully disclose financial interests in products or services they recommend.",
+   "videoTimestamp": "1:22"
+  },
+  {
+   "id": "ep23-safety-ethics-q08",
+   "type": "single_best_answer",
+   "stem": "A patient offers a gift at discharge. Which response fits the code?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Accept gifts when the patient insists on giving them"
+    },
+    {
+     "id": "B",
+     "text": "Accept gifts that are shared with the whole clinic team"
+    },
+    {
+     "id": "C",
+     "text": "Decline gifts that influence or seem to influence judgment"
+    },
+    {
+     "id": "D",
+     "text": "Accept gifts offered at discharge once the care has ended"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: Insistence does not change the standard. B: Sharing does not change the standard. C is correct: Therapists must not accept gifts that influence or appear to influence their judgment. D: Timing does not change the standard.",
+   "videoTimestamp": "1:26"
+  },
+  {
+   "id": "ep23-safety-ethics-q09",
+   "type": "single_best_answer",
+   "stem": "A patient has active C. difficile infection. Which precautions apply on room entry?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A mask worn during close contact with the patient"
+    },
+    {
+     "id": "B",
+     "text": "Gown and gloves on entry, plus standard precautions"
+    },
+    {
+     "id": "C",
+     "text": "An airborne isolation room with a fitted respirator"
+    },
+    {
+     "id": "D",
+     "text": "A mask and eye protection worn in the hallway"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: This describes droplet precautions. B is correct: Contact precautions call for gown and gloves on entry; examples include C. difficile, VRE and norovirus. C: This describes airborne precautions. D: This is not a contact precaution measure.",
+   "videoTimestamp": "1:47"
+  },
+  {
+   "id": "ep23-safety-ethics-q10",
+   "type": "single_best_answer",
+   "stem": "A patient has suspected tuberculosis. Which precautions apply?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Airborne infection isolation room and a respirator"
+    },
+    {
+     "id": "B",
+     "text": "Gown and gloves worn when entering the patient's room"
+    },
+    {
+     "id": "C",
+     "text": "Surgical mask during close contact with the patient"
+    },
+    {
+     "id": "D",
+     "text": "Standard precautions with routine hand hygiene practice"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Airborne precautions call for an airborne infection isolation room and a respirator. B: This describes contact precautions. C: This describes droplet precautions. D: Standard precautions apply, but do not cover airborne spread.",
+   "videoTimestamp": "1:55"
+  }
+ ]
+}

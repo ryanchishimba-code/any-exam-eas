@@ -1,0 +1,287 @@
+{
+ "episode": "ep12-pressure-injuries",
+ "title": "Pressure Injuries: Stages and Repositioning",
+ "video": "quick-bites-pt-ep12-pressure-injuries-web.mp4",
+ "questions": [
+  {
+   "id": "ep12-pressure-injuries-q01",
+   "type": "single_best_answer",
+   "stem": "Which stage has partial-thickness loss with exposed dermis and no visible fat?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Stage 1"
+    },
+    {
+     "id": "B",
+     "text": "Stage 3"
+    },
+    {
+     "id": "C",
+     "text": "Stage 2"
+    },
+    {
+     "id": "D",
+     "text": "Unstageable"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Stage 2 is partial-thickness loss with exposed dermis; fat is not visible.",
+   "videoTimestamp": "0:23"
+  },
+  {
+   "id": "ep12-pressure-injuries-q02",
+   "type": "single_best_answer",
+   "stem": "Which describes a stage 3 pressure injury?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Fat visible, with no tendon or bone exposed"
+    },
+    {
+     "id": "B",
+     "text": "Intact skin with persistent non-blanchable redness"
+    },
+    {
+     "id": "C",
+     "text": "Partial-thickness loss with a pink, moist wound bed"
+    },
+    {
+     "id": "D",
+     "text": "A wound base hidden under thick slough or eschar"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Stage 3 is full-thickness skin loss with fat visible; fascia, muscle, tendon, ligament, cartilage and bone are not exposed.",
+   "videoTimestamp": "0:41"
+  },
+  {
+   "id": "ep12-pressure-injuries-q03",
+   "type": "single_best_answer",
+   "stem": "Which finding indicates a stage 4 pressure injury?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Visible fat in the wound bed"
+    },
+    {
+     "id": "B",
+     "text": "An intact serum-filled blister on skin"
+    },
+    {
+     "id": "C",
+     "text": "Slough hiding most of the wound base"
+    },
+    {
+     "id": "D",
+     "text": "Exposed tendon, muscle or bone"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Stage 4 shows exposed or directly palpable fascia, muscle, tendon, ligament, cartilage or bone.",
+   "videoTimestamp": "0:41"
+  },
+  {
+   "id": "ep12-pressure-injuries-q04",
+   "type": "single_best_answer",
+   "stem": "Which is an unstageable pressure injury?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Intact skin with maroon discoloration"
+    },
+    {
+     "id": "B",
+     "text": "Intact skin with deep maroon discoloration"
+    },
+    {
+     "id": "C",
+     "text": "A shallow open wound with a pink bed"
+    },
+    {
+     "id": "D",
+     "text": "Redness that blanches with pressure"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Unstageable means slough or eschar obscures the extent of tissue loss.",
+   "videoTimestamp": "2:51"
+  },
+  {
+   "id": "ep12-pressure-injuries-q05",
+   "type": "single_best_answer",
+   "stem": "What should be done with stable, dry, intact heel eschar?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Do not soften or remove it"
+    },
+    {
+     "id": "B",
+     "text": "Soften it, then debride it"
+    },
+    {
+     "id": "C",
+     "text": "Cover with a moist dressing to soften"
+    },
+    {
+     "id": "D",
+     "text": "Remove it at the first visit"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Stable eschar on the heel or an ischemic limb should not be softened or removed.",
+   "videoTimestamp": "0:55"
+  },
+  {
+   "id": "ep12-pressure-injuries-q06",
+   "type": "single_best_answer",
+   "stem": "Persistent non-blanchable deep red, maroon or purple discoloration describes:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Stage 1 pressure injury"
+    },
+    {
+     "id": "B",
+     "text": "Stage 1 pressure injury of skin"
+    },
+    {
+     "id": "C",
+     "text": "Deep tissue pressure injury"
+    },
+    {
+     "id": "D",
+     "text": "Moisture-associated damage"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "That is the definition of deep tissue pressure injury. Stage 1 does not include purple or maroon color.",
+   "videoTimestamp": "0:59"
+  },
+  {
+   "id": "ep12-pressure-injuries-q07",
+   "type": "single_best_answer",
+   "stem": "Which should NOT be called a stage 2 pressure injury?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A ruptured blister with a pink bed"
+    },
+    {
+     "id": "B",
+     "text": "Incontinence-associated dermatitis"
+    },
+    {
+     "id": "C",
+     "text": "A shallow wound with exposed dermis"
+    },
+    {
+     "id": "D",
+     "text": "An intact serum-filled blister"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Moisture-associated skin damage, including incontinence-associated dermatitis, should not be staged as stage 2.",
+   "videoTimestamp": "0:31"
+  },
+  {
+   "id": "ep12-pressure-injuries-q08",
+   "type": "single_best_answer",
+   "stem": "In darker skin tones, which should be assessed rather than relying on redness alone?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Capillary refill and pulses"
+    },
+    {
+     "id": "B",
+     "text": "Wound odor and drainage"
+    },
+    {
+     "id": "C",
+     "text": "Skin redness graded by its size"
+    },
+    {
+     "id": "D",
+     "text": "Temperature, edema, firmness and pain"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "In dark skin tones, assess temperature, focal edema, tissue consistency and pain.",
+   "videoTimestamp": "1:11"
+  },
+  {
+   "id": "ep12-pressure-injuries-q09",
+   "type": "single_best_answer",
+   "stem": "A mucosal membrane pressure injury:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Is staged 1 through 4 like skin injuries"
+    },
+    {
+     "id": "B",
+     "text": "Is staged as stage 2 when shallow"
+    },
+    {
+     "id": "C",
+     "text": "Cannot be staged with this system"
+    },
+    {
+     "id": "D",
+     "text": "Is staged like a device injury"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Mucosal membrane pressure injuries should not be categorized or staged.",
+   "videoTimestamp": "1:21"
+  },
+  {
+   "id": "ep12-pressure-injuries-q10",
+   "type": "single_best_answer",
+   "stem": "On a pressure-redistributing support surface, repositioning should:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Be stopped while the surface is in use"
+    },
+    {
+     "id": "B",
+     "text": "Still occur, at 2-hourly or 3-hourly intervals for most at-risk individuals"
+    },
+    {
+     "id": "C",
+     "text": "Occur at 6-hour intervals routinely"
+    },
+    {
+     "id": "D",
+     "text": "Occur when skin changes first appear"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Reposition regardless of the support surface. The guideline suggests 2-hourly or 3-hourly intervals for most at-risk individuals on an appropriate surface (conditional, individualized), and not routinely 4 to 6 hours.",
+   "videoTimestamp": "1:31"
+  }
+ ]
+}

@@ -311,15 +311,20 @@ export function aanpFnpFeatureCards(input?: { quickBite: BoardQuickBite | null }
   return cards;
 }
 
-export function npteFeatureCards(): BoardFeatureCard[] {
-  return [
+export function npteFeatureCards(input?: { quickBite: BoardQuickBite | null }): BoardFeatureCard[] {
+  const cards: BoardFeatureCard[] = [];
+  if (input?.quickBite) {
+    cards.push(quickBitesLectureCard());
+  }
+  cards.push(
     anatomyFeatureCard(),
     explainedCard("NPTE-PT"),
     qotdCard("NPTE-PT"),
     readinessCard(),
     practiceExamsCard("NPTE-PT"),
     mobileCard(),
-  ];
+  );
+  return cards;
 }
 
 export function homeFeatureCards(input: {
@@ -402,7 +407,7 @@ export function boardFeatureCardsForExam(
     case "aanp-fnp":
       return aanpFnpFeatureCards({ quickBite: input.quickBite });
     case "npte-pt":
-      return npteFeatureCards();
+      return npteFeatureCards({ quickBite: input.quickBite });
     default:
       return [];
   }

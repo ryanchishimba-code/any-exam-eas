@@ -1,0 +1,287 @@
+{
+ "episode": "ep21-diabetes-foot-care",
+ "title": "Diabetic Foot Ulcers: Offloading and Exercise",
+ "video": "quick-bites-pt-ep21-diabetes-foot-care-web.mp4",
+ "questions": [
+  {
+   "id": "ep21-diabetes-foot-care-q01",
+   "type": "single_best_answer",
+   "stem": "A patient with diabetes has a neuropathic plantar forefoot ulcer. Which offloading device is first choice?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Removable ankle-high walker worn during daily activities"
+    },
+    {
+     "id": "B",
+     "text": "Felted foam with appropriately fitting therapeutic footwear"
+    },
+    {
+     "id": "C",
+     "text": "Non-removable knee-high device, like a total contact cast"
+    },
+    {
+     "id": "D",
+     "text": "Cushioned therapeutic shoes with custom-molded insoles"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: A removable ankle-high device is a second-choice option. B: Felted foam is third choice when devices are unavailable. C is correct: A non-removable knee-high device, a total contact cast or non-removable walker, is first choice (strong recommendation). D: Standard therapeutic footwear is not advised for offloading a healing ulcer.",
+   "videoTimestamp": "0:27"
+  },
+  {
+   "id": "ep21-diabetes-foot-care-q02",
+   "type": "single_best_answer",
+   "stem": "A patient with a plantar forefoot ulcer cannot tolerate a non-removable device. Which is the second choice?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Felted foam with appropriately fitting footwear as second choice"
+    },
+    {
+     "id": "B",
+     "text": "Therapeutic footwear worn over the offloading device in the clinic"
+    },
+    {
+     "id": "C",
+     "text": "Complete bed rest at home for the entire expected healing period"
+    },
+    {
+     "id": "D",
+     "text": "A removable knee-high or ankle-high device, for weight bearing"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: Felted foam is third choice when devices are unavailable. B: Footwear is not worn over an offloading device. C: Complete bed rest is not the recommended alternative. D is correct: A removable knee-high or ankle-high device is second choice, with encouraged use during weight bearing.",
+   "videoTimestamp": "0:34"
+  },
+  {
+   "id": "ep21-diabetes-foot-care-q03",
+   "type": "single_best_answer",
+   "stem": "A patient has a neuropathic plantar rearfoot ulcer. Which device fits the guideline?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A removable ankle-high device because rearfoot loading is lower"
+    },
+    {
+     "id": "B",
+     "text": "A non-removable knee-high device, favored over a removable one"
+    },
+    {
+     "id": "C",
+     "text": "A forefoot offloading shoe with a curved bottom, used in therapy"
+    },
+    {
+     "id": "D",
+     "text": "Felted foam with a cushioned insole before a cast is tried"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: A removable device is the lesser option here. B is correct: For rearfoot plantar ulcers, a non-removable knee-high device is suggested over a removable one. C: A forefoot shoe does not unload the heel. D: Felted foam is a last-choice option when devices are unavailable.",
+   "videoTimestamp": "0:34"
+  },
+  {
+   "id": "ep21-diabetes-foot-care-q04",
+   "type": "single_best_answer",
+   "stem": "A neuropathic plantar forefoot ulcer has moderate infection and mild ischemia. Which offloading approach fits?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Consider using a removable offloading device"
+    },
+    {
+     "id": "B",
+     "text": "Consider a non-removable knee-high cast instead"
+    },
+    {
+     "id": "C",
+     "text": "Defer offloading until the infection clears"
+    },
+    {
+     "id": "D",
+     "text": "Use felted foam with the patient's own shoes"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: When either infection or ischemia is moderate, a removable device is considered (conditional recommendation). B: A non-removable knee-high cast suits milder cases. C: Offloading is not deferred; even with more severe findings a removable device is used over none while infection or ischemia is treated. D: Felted foam is a third-choice option when devices are unavailable.",
+   "videoTimestamp": "0:34"
+  },
+  {
+   "id": "ep21-diabetes-foot-care-q05",
+   "type": "single_best_answer",
+   "stem": "A patient is fitted with a knee-high offloading device. Which addition helps comfort and balance?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A heel wedge on the same limb"
+    },
+    {
+     "id": "B",
+     "text": "A shoe lift on the opposite limb"
+    },
+    {
+     "id": "C",
+     "text": "A rocker bottom on the opposite shoe"
+    },
+    {
+     "id": "D",
+     "text": "A soft insole inside the device"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: A same-limb wedge does not address the height difference. B is correct: A shoe lift on the contralateral limb is suggested to improve comfort and balance when a knee-high or ankle-high device is used. C: A rocker sole does not equalize height. D: An insole does not address limb-length difference.",
+   "videoTimestamp": "0:34"
+  },
+  {
+   "id": "ep21-diabetes-foot-care-q06",
+   "type": "single_best_answer",
+   "stem": "Which wound care combination is standard for healing a diabetes-related foot ulcer?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Sharp debridement with basic wound dressings"
+    },
+    {
+     "id": "B",
+     "text": "Silver dressings with weekly sharp debridement"
+    },
+    {
+     "id": "C",
+     "text": "Topical antiseptic dressings with enzymatic debridement"
+    },
+    {
+     "id": "D",
+     "text": "Hydrogel dressings with a daily soaking regimen"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Standard care is sharp debridement plus basic dressings; antiseptic or antimicrobial dressings are not recommended for healing. B: Antimicrobial dressings are advised against for healing. C: Antiseptic dressings are advised against for healing. D: Soaking and hydrogels are not the standard.",
+   "videoTimestamp": "1:16"
+  },
+  {
+   "id": "ep21-diabetes-foot-care-q07",
+   "type": "single_best_answer",
+   "stem": "A colleague proposes shockwave or electrical stimulation to speed healing of a diabetes-related foot ulcer. What does the guideline say?",
+   "options": [
+    {
+     "id": "A",
+     "text": "It recommends electrical stimulation as an adjunct to dressings"
+    },
+    {
+     "id": "B",
+     "text": "It recommends ultrasound once granulation tissue appears"
+    },
+    {
+     "id": "C",
+     "text": "It advises against physical therapy modalities for wound healing"
+    },
+    {
+     "id": "D",
+     "text": "It recommends shockwave therapy once local perfusion is reduced"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: Electrical stimulation is not recommended for healing. B: Ultrasound is not recommended for healing. C is correct: The guideline strongly recommends against using physical therapy interventions for wound healing because evidence of benefit was limited. D: Shockwave is not recommended for healing.",
+   "videoTimestamp": "1:20"
+  },
+  {
+   "id": "ep21-diabetes-foot-care-q08",
+   "type": "single_best_answer",
+   "stem": "Which aerobic target do adult diabetes standards recommend?",
+   "options": [
+    {
+     "id": "A",
+     "text": "At least 60 minutes weekly of light activity, spread over 2 days total"
+    },
+    {
+     "id": "B",
+     "text": "At least 300 minutes weekly of vigorous activity, spread over 5 days"
+    },
+    {
+     "id": "C",
+     "text": "At least 90 minutes weekly of moderate activity, spread over 7 days"
+    },
+    {
+     "id": "D",
+     "text": "At least 150 minutes weekly, moderate to vigorous, over 3 or more days"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: This is below the target in amount and intensity. B: This exceeds the recommended minimum and intensity. C: This is below the recommended minimum. D is correct: Adults should do at least 150 minutes a week of moderate to vigorous aerobic activity over at least 3 days.",
+   "videoTimestamp": "1:40"
+  },
+  {
+   "id": "ep21-diabetes-foot-care-q09",
+   "type": "single_best_answer",
+   "stem": "A desk worker with type 2 diabetes sits through most of the workday. How often should sitting be interrupted?",
+   "options": [
+    {
+     "id": "A",
+     "text": "At least every 90 minutes"
+    },
+    {
+     "id": "B",
+     "text": "At least every 30 minutes"
+    },
+    {
+     "id": "C",
+     "text": "At least every 2 hours"
+    },
+    {
+     "id": "D",
+     "text": "At least every 3 hours"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: This is too infrequent. B is correct: Prolonged sitting should be interrupted at least every 30 minutes. C: This is too infrequent. D: This is too infrequent.",
+   "videoTimestamp": "1:50"
+  },
+  {
+   "id": "ep21-diabetes-foot-care-q10",
+   "type": "single_best_answer",
+   "stem": "Which resistance exercise schedule is recommended for adults with diabetes?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 to 3 sessions weekly, on nonconsecutive days"
+    },
+    {
+     "id": "B",
+     "text": "Daily sessions, performed on consecutive days"
+    },
+    {
+     "id": "C",
+     "text": "4 sessions weekly, performed on consecutive days"
+    },
+    {
+     "id": "D",
+     "text": "1 session monthly, performed on a fixed day"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Resistance exercise is 2 to 3 sessions a week on nonconsecutive days. B: Daily consecutive-day sessions exceed the recommendation. C: Consecutive days do not allow the recommended recovery. D: This is far too infrequent.",
+   "videoTimestamp": "1:46"
+  }
+ ]
+}

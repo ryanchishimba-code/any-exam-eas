@@ -1,0 +1,287 @@
+{
+ "episode": "ep24-research-evidence",
+ "title": "Research Literacy: PEDro, CONSORT and MDC",
+ "video": "quick-bites-pt-ep24-research-evidence-web.mp4",
+ "questions": [
+  {
+   "id": "ep24-research-evidence-q01",
+   "type": "single_best_answer",
+   "stem": "Which PEDro item is not used to calculate the PEDro score?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Allocation was concealed"
+    },
+    {
+     "id": "B",
+     "text": "Assessors were blinded"
+    },
+    {
+     "id": "C",
+     "text": "Eligibility criteria were specified"
+    },
+    {
+     "id": "D",
+     "text": "Between-group comparisons were reported"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: Concealed allocation is scored. B: Assessor blinding is scored. C is correct: Item 1, eligibility criteria, is not scored; it bears on external validity. D: Between-group comparisons are scored.",
+   "videoTimestamp": "2:16"
+  },
+  {
+   "id": "ep24-research-evidence-q02",
+   "type": "single_best_answer",
+   "stem": "What is the possible range of the PEDro score?",
+   "options": [
+    {
+     "id": "A",
+     "text": "0 to 5"
+    },
+    {
+     "id": "B",
+     "text": "0 to 10"
+    },
+    {
+     "id": "C",
+     "text": "0 to 11"
+    },
+    {
+     "id": "D",
+     "text": "1 to 100"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: This range is too small. B is correct: The scale lists 11 items but item 1 is unscored, so the total is out of 10. C: Eleven items are listed, but one is unscored. D: This range is far too large.",
+   "videoTimestamp": "0:20"
+  },
+  {
+   "id": "ep24-research-evidence-q03",
+   "type": "single_best_answer",
+   "stem": "In a trial, 20 of 100 randomized participants were lost before the outcome measurement. Which PEDro item fails?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Allocation to groups was concealed before assignment"
+    },
+    {
+     "id": "B",
+     "text": "Groups were similar at baseline on key prognostic markers"
+    },
+    {
+     "id": "C",
+     "text": "Therapists delivering the intervention were blinded"
+    },
+    {
+     "id": "D",
+     "text": "Outcomes measured in over 85 percent of subjects"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: Concealment is unrelated to attrition. B: Baseline similarity is unrelated to attrition. C: Therapist blinding is unrelated to attrition. D is correct: Losing 20 percent leaves 80 percent follow-up, below the 85 percent needed.",
+   "videoTimestamp": "0:38"
+  },
+  {
+   "id": "ep24-research-evidence-q04",
+   "type": "single_best_answer",
+   "stem": "Which description matches intention-to-treat analysis?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Analyzing participants who completed the protocol"
+    },
+    {
+     "id": "B",
+     "text": "Analyzing participants in their randomly assigned groups"
+    },
+    {
+     "id": "C",
+     "text": "Analyzing participants by treatment they received"
+    },
+    {
+     "id": "D",
+     "text": "Analyzing participants with complete outcome data"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "B is correct: Intention-to-treat analyzes participants in the groups to which they were randomized. A: This is a per-protocol analysis. C: This is an as-treated analysis. D: This is a complete-case analysis.",
+   "videoTimestamp": "0:42"
+  },
+  {
+   "id": "ep24-research-evidence-q05",
+   "type": "single_best_answer",
+   "stem": "Which reporting guideline for randomized trials includes a participant flow diagram?",
+   "options": [
+    {
+     "id": "A",
+     "text": "CONSORT statement"
+    },
+    {
+     "id": "B",
+     "text": "STARD statement"
+    },
+    {
+     "id": "C",
+     "text": "RoB 2 tool"
+    },
+    {
+     "id": "D",
+     "text": "PEDro scale"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: CONSORT guides reporting of randomized trials; the 2025 update has a 30-item checklist and a flow diagram. B: STARD guides reporting of diagnostic accuracy studies. C: RoB 2 assesses risk of bias in trials. D: PEDro scores methodological quality, not reporting.",
+   "videoTimestamp": "0:54"
+  },
+  {
+   "id": "ep24-research-evidence-q06",
+   "type": "single_best_answer",
+   "stem": "A paper evaluates how accurately a special test identifies a ligament tear, using MRI as the comparison. Which reporting guideline applies?",
+   "options": [
+    {
+     "id": "A",
+     "text": "CONSORT"
+    },
+    {
+     "id": "B",
+     "text": "RoB 2"
+    },
+    {
+     "id": "C",
+     "text": "PEDro"
+    },
+    {
+     "id": "D",
+     "text": "STARD"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: This guides randomized trial reporting. B: This assesses bias in randomized trials. C: This scores trial quality. D is correct: STARD guides reporting of diagnostic accuracy studies.",
+   "videoTimestamp": "0:54"
+  },
+  {
+   "id": "ep24-research-evidence-q07",
+   "type": "single_best_answer",
+   "stem": "Which description fits the RoB 2 tool?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Five domains, each judged low risk, some concerns or high risk"
+    },
+    {
+     "id": "B",
+     "text": "Ten items, each scored present or absent by two reviewers"
+    },
+    {
+     "id": "C",
+     "text": "Twenty-five items, each rated on a reporting checklist form"
+    },
+    {
+     "id": "D",
+     "text": "Three domains, each judged low risk or some concerns by consensus"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: RoB 2 assesses five domains, each judged low risk, some concerns or high risk. B: This resembles PEDro scoring. C: This resembles the CONSORT checklist. D: This does not match RoB 2.",
+   "videoTimestamp": "1:15"
+  },
+  {
+   "id": "ep24-research-evidence-q08",
+   "type": "single_best_answer",
+   "stem": "A test has an MDC of 5 points and an MCID of 2 points. A patient improves by 3 points. What is the best interpretation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Real change occurred, and it exceeds the MCID of the test"
+    },
+    {
+     "id": "B",
+     "text": "The change is within measurement error, so real change is uncertain"
+    },
+    {
+     "id": "C",
+     "text": "Real change occurred, since the MDC reflects importance and 3 exceeds 2"
+    },
+    {
+     "id": "D",
+     "text": "The patient reached a clinically important improvement score"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: Exceeding the MCID does not establish real change. B is correct: A 3-point change is below the MDC of 5, so it may be measurement error, whatever the MCID. C: Real change must exceed the full MDC. D: Importance cannot be inferred from a change within error.",
+   "videoTimestamp": "1:31"
+  },
+  {
+   "id": "ep24-research-evidence-q09",
+   "type": "single_best_answer",
+   "stem": "What does the MCID represent?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The smallest change a patient or clinician would consider important"
+    },
+    {
+     "id": "B",
+     "text": "The smallest change that exceeds the measurement error range"
+    },
+    {
+     "id": "C",
+     "text": "The average change in the outcome seen in the treated group"
+    },
+    {
+     "id": "D",
+     "text": "The smallest difference between group means that is significant"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: MCID is the smallest change that might be considered important by the patient or clinician. B: This defines MDC. C: This is a group mean, not the MCID. D: This describes statistical significance.",
+   "videoTimestamp": "1:35"
+  },
+  {
+   "id": "ep24-research-evidence-q10",
+   "type": "single_best_answer",
+   "stem": "Which statement separates MDC from MCID?",
+   "options": [
+    {
+     "id": "A",
+     "text": "MDC reflects importance; MCID reflects measurement error"
+    },
+    {
+     "id": "B",
+     "text": "Both reflect measurement error across repeated testing"
+    },
+    {
+     "id": "C",
+     "text": "MDC reflects measurement error; MCID reflects importance"
+    },
+    {
+     "id": "D",
+     "text": "Both reflect statistical significance of group differences"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: This reverses the terms. B: Only MDC reflects measurement error. C is correct: MDC is the change needed to exceed measurement error; MCID is the smallest change that matters. D: Neither reflects group significance.",
+   "videoTimestamp": "1:31"
+  }
+ ]
+}

@@ -16,6 +16,11 @@ describe("Quick Bites board routes", () => {
     expect(QUICK_BITE_BOARDS.naplex.route).toBe("/naplex/quick-bites");
     expect(QUICK_BITE_BOARDS["aanp-fnp"].route).toBe("/aanp-fnp/quick-bites");
     expect(QUICK_BITE_BOARDS.pance.route).toBe("/pance/quick-bites");
+    expect(QUICK_BITE_BOARDS["npte-pt"]).toMatchObject({
+      series: "pt",
+      route: "/npte-pt/quick-bites",
+      navLabel: "Quick Bites: PT",
+    });
     expect(quickBiteRouteForLegacyHash("#video-quick-bites-pharmacy")).toBe("/naplex/quick-bites");
     expect(quickBiteRouteForLegacyHash("")).toBeNull();
     expect(isQuickBitePath("/nclex/quick-bites")).toBe(true);

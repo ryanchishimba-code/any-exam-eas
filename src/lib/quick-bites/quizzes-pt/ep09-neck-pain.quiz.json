@@ -1,0 +1,287 @@
+{
+ "episode": "ep09-neck-pain",
+ "title": "Neck Pain: Screening and Treatment by Category",
+ "video": "quick-bites-pt-ep09-neck-pain-web.mp4",
+ "questions": [
+  {
+   "id": "ep09-neck-pain-q01",
+   "type": "single_best_answer",
+   "stem": "Which finding is a red flag to screen for in neck pain?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Suspected arterial insufficiency"
+    },
+    {
+     "id": "B",
+     "text": "Reduced cervical rotation on testing"
+    },
+    {
+     "id": "C",
+     "text": "Pain with prolonged sitting at work"
+    },
+    {
+     "id": "D",
+     "text": "Morning neck stiffness that eases"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Arterial insufficiency, along with infection, cancer, cardiac involvement, upper cervical ligamentous insufficiency and fracture, is a red flag. Limited rotation or stiffness is a mobility finding.",
+   "videoTimestamp": "0:20"
+  },
+  {
+   "id": "ep09-neck-pain-q02",
+   "type": "single_best_answer",
+   "stem": "Which tools help decide about imaging after neck trauma?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Spurling test and neck distraction test"
+    },
+    {
+     "id": "B",
+     "text": "Neck Disability Index and PSFS scores"
+    },
+    {
+     "id": "C",
+     "text": "Canadian C-spine rule and NEXUS criteria"
+    },
+    {
+     "id": "D",
+     "text": "Cervical flexion-rotation findings on exam"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "The Canadian cervical spine rule and NEXUS criteria help rule out the need for radiographs after trauma.",
+   "videoTimestamp": "0:27"
+  },
+  {
+   "id": "ep09-neck-pain-q03",
+   "type": "single_best_answer",
+   "stem": "Which is one of the guideline's four neck pain categories?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Segmental instability disorders"
+    },
+    {
+     "id": "B",
+     "text": "Movement coordination impairments"
+    },
+    {
+     "id": "C",
+     "text": "Postural fatigue neck pain"
+    },
+    {
+     "id": "D",
+     "text": "Degenerative disc disease with arm pain"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "The categories are mobility deficits, movement coordination impairments (including whiplash), headaches, and radiating pain.",
+   "videoTimestamp": "0:47"
+  },
+  {
+   "id": "ep09-neck-pain-q04",
+   "type": "single_best_answer",
+   "stem": "Which is recommended for acute neck pain with mobility deficits?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A cervical collar with several days of rest"
+    },
+    {
+     "id": "B",
+     "text": "Mechanical intermittent traction"
+    },
+    {
+     "id": "C",
+     "text": "Dry needling"
+    },
+    {
+     "id": "D",
+     "text": "Thoracic manipulation and neck exercises"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Acute mobility deficits: thoracic manipulation, neck range of motion exercises, and scapulothoracic and upper extremity strengthening.",
+   "videoTimestamp": "0:58"
+  },
+  {
+   "id": "ep09-neck-pain-q05",
+   "type": "single_best_answer",
+   "stem": "Which is recommended for subacute neck pain with mobility deficits?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Short-term use of a cervical collar"
+    },
+    {
+     "id": "B",
+     "text": "Neck and shoulder endurance exercises"
+    },
+    {
+     "id": "C",
+     "text": "Dry needling to the neck muscles"
+    },
+    {
+     "id": "D",
+     "text": "Mechanical intermittent traction"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Subacute mobility deficits call for neck and shoulder girdle endurance exercises.",
+   "videoTimestamp": "1:05"
+  },
+  {
+   "id": "ep09-neck-pain-q06",
+   "type": "single_best_answer",
+   "stem": "Which advice fits acute whiplash-associated disorder?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Wear a collar until the pain is gone"
+    },
+    {
+     "id": "B",
+     "text": "Avoid neck motion for the first three weeks"
+    },
+    {
+     "id": "C",
+     "text": "Resume usual activity; limit collar use"
+    },
+    {
+     "id": "D",
+     "text": "Rest in bed for the first week or so"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Educate the patient to return to normal activity as soon as possible and minimize cervical collar use.",
+   "videoTimestamp": "1:24"
+  },
+  {
+   "id": "ep09-neck-pain-q07",
+   "type": "single_best_answer",
+   "stem": "After whiplash, when is recovery expected, per the guideline?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Within the first 2 to 3 months"
+    },
+    {
+     "id": "B",
+     "text": "Within the first 2 to 3 weeks"
+    },
+    {
+     "id": "C",
+     "text": "After the first 6 to 12 months"
+    },
+    {
+     "id": "D",
+     "text": "With surgical stabilization"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Reassure the patient that recovery is expected within the first 2 to 3 months.",
+   "videoTimestamp": "1:30"
+  },
+  {
+   "id": "ep09-neck-pain-q08",
+   "type": "single_best_answer",
+   "stem": "Which is recommended for subacute neck pain with headache?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Mechanical intermittent traction"
+    },
+    {
+     "id": "B",
+     "text": "Short-term use of a cervical collar"
+    },
+    {
+     "id": "C",
+     "text": "Rest until the headache fully resolves"
+    },
+    {
+     "id": "D",
+     "text": "Cervical manipulation and mobilization"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Subacute neck pain with headache: cervical manipulation and mobilization. Acute headache calls for supervised active mobility exercise.",
+   "videoTimestamp": "1:41"
+  },
+  {
+   "id": "ep09-neck-pain-q09",
+   "type": "single_best_answer",
+   "stem": "Which is recommended for chronic neck pain with radiating pain?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Short-term use of a cervical collar"
+    },
+    {
+     "id": "B",
+     "text": "Intermittent traction plus exercise"
+    },
+    {
+     "id": "C",
+     "text": "Rest with avoidance of neck motion"
+    },
+    {
+     "id": "D",
+     "text": "Hot packs applied before bed"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Chronic radiating pain: intermittent mechanical traction combined with stretching, strengthening and cervical and thoracic mobilization or manipulation. Short-term collar use is for acute radiating pain.",
+   "videoTimestamp": "2:53"
+  },
+  {
+   "id": "ep09-neck-pain-q10",
+   "type": "single_best_answer",
+   "stem": "Which is recommended for acute neck pain with headache?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Cervical manipulation"
+    },
+    {
+     "id": "B",
+     "text": "Mechanical intermittent traction"
+    },
+    {
+     "id": "C",
+     "text": "Short-term use of a cervical collar"
+    },
+    {
+     "id": "D",
+     "text": "Supervised active mobility exercise"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Acute neck pain with headache: supervised instruction in active mobility exercise.",
+   "videoTimestamp": "1:38"
+  }
+ ]
+}

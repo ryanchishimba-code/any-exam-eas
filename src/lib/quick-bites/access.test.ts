@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   canPlayFnpQuickBiteEpisode,
   canPlayPanceQuickBiteEpisode,
+  canPlayPtQuickBiteEpisode,
   canPlayQuickBiteEpisode,
   canPlayQuickBites,
 } from "./access";
 import { OPEN_FNP_QUICK_BITE_SLUG } from "./fnp-catalog";
 import { OPEN_PANCE_QUICK_BITE_SLUG } from "./pance-catalog";
+import { OPEN_PT_QUICK_BITE_SLUG } from "./pt-catalog";
 import type { UserAccess } from "@/lib/access-control";
 
 function access(
@@ -64,6 +66,12 @@ describe("canPlayQuickBites", () => {
     expect(canPlayPanceQuickBiteEpisode(free, OPEN_PANCE_QUICK_BITE_SLUG)).toBe(true);
     expect(canPlayPanceQuickBiteEpisode(trial, "quick-bites-pance-ep02-rhythms-valves-congenital")).toBe(
       false
+    );
+    expect(canPlayPtQuickBiteEpisode(trial, OPEN_PT_QUICK_BITE_SLUG)).toBe(true);
+    expect(canPlayPtQuickBiteEpisode(free, OPEN_PT_QUICK_BITE_SLUG)).toBe(true);
+    expect(canPlayPtQuickBiteEpisode(trial, "quick-bites-pt-ep03-low-back-pain")).toBe(false);
+    expect(canPlayPtQuickBiteEpisode(access("subscriber", "active"), "quick-bites-pt-ep03-low-back-pain")).toBe(
+      true
     );
   });
 });

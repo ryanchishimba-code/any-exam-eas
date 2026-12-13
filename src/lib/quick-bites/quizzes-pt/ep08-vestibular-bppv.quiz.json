@@ -1,0 +1,287 @@
+{
+ "episode": "ep08-vestibular-bppv",
+ "title": "Dizziness: BPPV and Vestibular Hypofunction",
+ "video": "quick-bites-pt-ep08-vestibular-bppv-web.mp4",
+ "questions": [
+  {
+   "id": "ep08-vestibular-bppv-q01",
+   "type": "single_best_answer",
+   "stem": "Which test is used to diagnose posterior canal BPPV?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Supine roll test"
+    },
+    {
+     "id": "B",
+     "text": "Head impulse test"
+    },
+    {
+     "id": "C",
+     "text": "Dix-Hallpike"
+    },
+    {
+     "id": "D",
+     "text": "Romberg test"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "The Dix-Hallpike maneuver diagnoses posterior canal BPPV. The supine roll test checks the lateral canal.",
+   "videoTimestamp": "0:20"
+  },
+  {
+   "id": "ep08-vestibular-bppv-q02",
+   "type": "single_best_answer",
+   "stem": "Which finding confirms posterior canal BPPV on Dix-Hallpike?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Vertigo with upbeating, torsional nystagmus"
+    },
+    {
+     "id": "B",
+     "text": "Purely downbeating nystagmus with no vertigo"
+    },
+    {
+     "id": "C",
+     "text": "Vertigo after the head returns upright"
+    },
+    {
+     "id": "D",
+     "text": "Nystagmus that is horizontal and persistent"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Vertigo with torsional, upbeating nystagmus is the diagnostic finding. Horizontal or absent nystagmus leads to a supine roll test.",
+   "videoTimestamp": "0:29"
+  },
+  {
+   "id": "ep08-vestibular-bppv-q03",
+   "type": "single_best_answer",
+   "stem": "What head and neck position is used for the Dix-Hallpike?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Turned 90 degrees, neck flexed 20 degrees"
+    },
+    {
+     "id": "B",
+     "text": "Turned 45 degrees, neck flexed 20 degrees"
+    },
+    {
+     "id": "C",
+     "text": "Turned 20 degrees, neck extended 45 degrees"
+    },
+    {
+     "id": "D",
+     "text": "Turned 45 degrees, neck extended 20 degrees"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "The head is turned 45 degrees and the neck extended 20 degrees with the affected ear down.",
+   "videoTimestamp": "0:25"
+  },
+  {
+   "id": "ep08-vestibular-bppv-q04",
+   "type": "single_best_answer",
+   "stem": "The first Dix-Hallpike is negative. What is the next step?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Rule out BPPV and stop further testing"
+    },
+    {
+     "id": "B",
+     "text": "Repeat it with the opposite ear down"
+    },
+    {
+     "id": "C",
+     "text": "Order brain imaging right away"
+    },
+    {
+     "id": "D",
+     "text": "Start a vestibular suppressant drug"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "The guideline says to repeat the maneuver with the opposite ear down if the first is negative.",
+   "videoTimestamp": "0:34"
+  },
+  {
+   "id": "ep08-vestibular-bppv-q05",
+   "type": "single_best_answer",
+   "stem": "Dix-Hallpike shows horizontal nystagmus. Which test comes next?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Repeat Dix-Hallpike on the same side"
+    },
+    {
+     "id": "B",
+     "text": "Cervical flexion-rotation test"
+    },
+    {
+     "id": "C",
+     "text": "Brain MRI"
+    },
+    {
+     "id": "D",
+     "text": "Supine roll test"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Horizontal or absent nystagmus with a compatible history calls for a supine roll test to assess the lateral canal.",
+   "videoTimestamp": "0:37"
+  },
+  {
+   "id": "ep08-vestibular-bppv-q06",
+   "type": "single_best_answer",
+   "stem": "What does the guideline say about postural restrictions after a canalith repositioning procedure?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Do not recommend them"
+    },
+    {
+     "id": "B",
+     "text": "Sleep upright for 48 hours"
+    },
+    {
+     "id": "C",
+     "text": "Avoid lying on the affected side for a week"
+    },
+    {
+     "id": "D",
+     "text": "Wear a cervical collar for two days"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Clinicians should not recommend postprocedural postural restrictions.",
+   "videoTimestamp": "0:48"
+  },
+  {
+   "id": "ep08-vestibular-bppv-q07",
+   "type": "single_best_answer",
+   "stem": "What does the BPPV guideline say about vestibular suppressant medication?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Give it before repositioning"
+    },
+    {
+     "id": "B",
+     "text": "Use it as first-line treatment"
+    },
+    {
+     "id": "C",
+     "text": "Do not use it routinely"
+    },
+    {
+     "id": "D",
+     "text": "Use it for lateral canal disease"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Clinicians should not routinely treat BPPV with suppressants such as antihistamines or benzodiazepines.",
+   "videoTimestamp": "0:52"
+  },
+  {
+   "id": "ep08-vestibular-bppv-q08",
+   "type": "single_best_answer",
+   "stem": "Which should NOT be offered as the specific exercise for gaze stability in vestibular hypofunction?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Head-turning exercises while fixating a target"
+    },
+    {
+     "id": "B",
+     "text": "Saccadic or smooth-pursuit eye movements without head movement"
+    },
+    {
+     "id": "C",
+     "text": "Gaze stabilization exercises 3 to 5 times daily"
+    },
+    {
+     "id": "D",
+     "text": "Gaze stabilization exercises plus static and dynamic balance exercises"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Saccadic or smooth-pursuit exercises, without head movement, should not be offered as specific gaze stability exercises (Action Statement 4, strong recommendation against). Gaze stabilization exercises, with or without balance exercises, are appropriate.",
+   "videoTimestamp": "1:05"
+  },
+  {
+   "id": "ep08-vestibular-bppv-q09",
+   "type": "single_best_answer",
+   "stem": "Which gaze stabilization dose fits chronic unilateral hypofunction?",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 times daily, at least 12 minutes total"
+    },
+    {
+     "id": "B",
+     "text": "Once daily, at least 5 minutes total"
+    },
+    {
+     "id": "C",
+     "text": "3 to 5 times daily, at least 20 minutes total"
+    },
+    {
+     "id": "D",
+     "text": "Twice weekly in clinic visits, no home program"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Chronic unilateral: 3 to 5 times a day, at least 20 minutes total, for 4 to 6 weeks. 12 minutes is the acute figure.",
+   "videoTimestamp": "1:17"
+  },
+  {
+   "id": "ep08-vestibular-bppv-q10",
+   "type": "single_best_answer",
+   "stem": "When may vestibular therapy be stopped?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Goals met, symptoms resolved, or progress plateaued"
+    },
+    {
+     "id": "B",
+     "text": "As soon as dizziness appears during exercise"
+    },
+    {
+     "id": "C",
+     "text": "After exactly two weeks of therapy visits"
+    },
+    {
+     "id": "D",
+     "text": "When nystagmus can no longer be seen on testing"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Goals achieved, symptom resolution, normalized function, or a plateau are the stopping reasons.",
+   "videoTimestamp": "1:51"
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "episode": "ep17-multiple-sclerosis",
+ "title": "Multiple Sclerosis: Exercise and Fatigue",
+ "video": "quick-bites-pt-ep17-multiple-sclerosis-web.mp4",
+ "questions": [
+  {
+   "id": "ep17-multiple-sclerosis-q01",
+   "type": "single_best_answer",
+   "stem": "A newly diagnosed patient with multiple sclerosis worries that exercise could trigger relapses. Which advice matches the guidance?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Encourage regular exercise, which does not harm the disease"
+    },
+    {
+     "id": "B",
+     "text": "Limit exercise because it may trigger disease relapses"
+    },
+    {
+     "id": "C",
+     "text": "Advise exercise during remission and rest during active flares"
+    },
+    {
+     "id": "D",
+     "text": "Discourage exercise until the fatigue has fully resolved"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Adults with multiple sclerosis should be encouraged to exercise; it may help and has no harmful effect on the disease. B: Exercise has not been shown to trigger relapses. C: The advice is not restricted to remission. D: Fatigue is a reason to adapt exercise, not to avoid it.",
+   "videoTimestamp": "0:20"
+  },
+  {
+   "id": "ep17-multiple-sclerosis-q02",
+   "type": "single_best_answer",
+   "stem": "A patient with multiple sclerosis reports new daily fatigue. What is the best first response?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Attribute it to the disease and teach pacing and energy conservation strategies"
+    },
+    {
+     "id": "B",
+     "text": "Assess other causes such as pain, bladder problems, infection or thyroid"
+    },
+    {
+     "id": "C",
+     "text": "Prescribe daily moderate aerobic exercise and continue until fatigue appears"
+    },
+    {
+     "id": "D",
+     "text": "Advise several days of bed rest at home until the fatigue starts to improve"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: Assuming a disease cause skips the work-up. B is correct: Fatigue should not be assumed to come from multiple sclerosis; other causes should be assessed and managed or referred. C: Exercising to fatigue ignores the need to find a cause. D: Prolonged rest is not the recommended response.",
+   "videoTimestamp": "0:39"
+  },
+  {
+   "id": "ep17-multiple-sclerosis-q03",
+   "type": "single_best_answer",
+   "stem": "A patient with multiple sclerosis feels weaker after a hot-weather walk, and strength returns after cooling. Which guidance fits?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Stop exercise for good because the weakness may signal a new relapse"
+    },
+    {
+     "id": "B",
+     "text": "Report the change as permanent disease progression to the neurology team"
+    },
+    {
+     "id": "C",
+     "text": "Heat may cause temporary symptoms; adjust conditions and keep exercising"
+    },
+    {
+     "id": "D",
+     "text": "Switch to bed rest until the weather has cooled down for several weeks"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: A transient heat effect is not a relapse. B: Symptoms that settle after cooling are not permanent progression. C is correct: Exercise may temporarily worsen symptoms in heat-sensitive patients, and heat can bring on fatigue; adapting conditions keeps exercise safe. D: Complete rest is not advised for a heat-related effect.",
+   "videoTimestamp": "1:18"
+  },
+  {
+   "id": "ep17-multiple-sclerosis-q04",
+   "type": "single_best_answer",
+   "stem": "Which aerobic prescription is the guideline starting prescription for mild to moderate multiple sclerosis?",
+   "options": [
+    {
+     "id": "A",
+     "text": "5 days a week, up to 40 minutes, perceived exertion about 15"
+    },
+    {
+     "id": "B",
+     "text": "2 to 3 days a week, 10 to 30 minutes, perceived exertion 11 to 13"
+    },
+    {
+     "id": "C",
+     "text": "3 to 4 days a week, 60 minutes, perceived exertion 13 to 14"
+    },
+    {
+     "id": "D",
+     "text": "1 day a week, five intervals at 90 to 100 percent of maximum heart rate"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "B is correct: The starting aerobic prescription is 2 to 3 days a week for 10 to 30 minutes at moderate intensity, perceived exertion 11 to 13. A: This exceeds the starting frequency and intensity. C: This exceeds the starting duration. D: Interval work near maximum heart rate is an advanced strategy, not the starting prescription.",
+   "videoTimestamp": "0:54"
+  },
+  {
+   "id": "ep17-multiple-sclerosis-q05",
+   "type": "single_best_answer",
+   "stem": "Which resistance prescription fits mild to moderate multiple sclerosis?",
+   "options": [
+    {
+     "id": "A",
+     "text": "2 to 3 times a week, 1 to 3 sets of 8 to 15 repetitions"
+    },
+    {
+     "id": "B",
+     "text": "3 to 4 times a week, 4 to 5 sets of 4 to 6 repetitions"
+    },
+    {
+     "id": "C",
+     "text": "Once weekly, 1 set of 25 to 30 repetitions"
+    },
+    {
+     "id": "D",
+     "text": "5 times a week, 3 sets of 20 to 30 repetitions"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Resistance training is 2 to 3 sessions a week, 1 to 3 sets of 8 to 15 repetitions, for 5 to 10 exercises. B: This is a heavier, higher-volume plan than recommended. C: This frequency and repetition range are outside the recommendation. D: This frequency and repetition range exceed the recommendation.",
+   "videoTimestamp": "1:01"
+  },
+  {
+   "id": "ep17-multiple-sclerosis-q06",
+   "type": "single_best_answer",
+   "stem": "Which flexibility prescription fits adults with multiple sclerosis?",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 times weekly, holding each stretch for 15 to 30 seconds"
+    },
+    {
+     "id": "B",
+     "text": "Daily, holding each stretch for 10 to 15 seconds"
+    },
+    {
+     "id": "C",
+     "text": "Twice weekly, holding each stretch for 60 to 90 seconds"
+    },
+    {
+     "id": "D",
+     "text": "Daily, holding each stretch for 30 to 60 seconds"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "D is correct: Flexibility work is daily, with holds of 30 to 60 seconds. A: The frequency is too low and the holds are short. B: The holds are too short. C: The frequency is too low and the holds are too long.",
+   "videoTimestamp": "1:10"
+  },
+  {
+   "id": "ep17-multiple-sclerosis-q07",
+   "type": "single_best_answer",
+   "stem": "A man with multiple sclerosis has suddenly worse spasticity. What is the best first step?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Increase stretching intensity to overcome the tone in the limb muscles"
+    },
+    {
+     "id": "B",
+     "text": "Look for triggers such as infection, bladder problems or skin breakdown"
+    },
+    {
+     "id": "C",
+     "text": "Hold exercise sessions until the tone returns to the baseline level"
+    },
+    {
+     "id": "D",
+     "text": "Request a higher dose of oral baclofen from the prescribing doctor today"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: Forceful stretching does not address a trigger. B is correct: Assess factors that worsen spasticity, including pressure ulcers, bladder and bowel dysfunction, infection, poor positioning and pain. C: Holding exercise skips the search for a cause. D: A drug change is considered after triggers are addressed.",
+   "videoTimestamp": "1:57"
+  },
+  {
+   "id": "ep17-multiple-sclerosis-q08",
+   "type": "single_best_answer",
+   "stem": "For which problem does the guidance suggest considering vestibular rehabilitation in multiple sclerosis?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Acute relapse with optic neuritis and eye pain"
+    },
+    {
+     "id": "B",
+     "text": "Calf spasticity that limits ankle dorsiflexion during walking"
+    },
+    {
+     "id": "C",
+     "text": "Fatigue or mobility problems with limited standing balance"
+    },
+    {
+     "id": "D",
+     "text": "Bladder urgency with frequent night-time waking and leaks"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: An acute optic relapse needs medical management. B: Spasticity is managed differently. C is correct: Consider vestibular rehabilitation for people with fatigue or mobility problems linked to limited standing balance. D: Bladder symptoms are not a vestibular indication.",
+   "videoTimestamp": "1:23"
+  },
+  {
+   "id": "ep17-multiple-sclerosis-q09",
+   "type": "single_best_answer",
+   "stem": "Which neuromotor and balance prescription is recommended for multiple sclerosis?",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 to 6 times weekly for 20 to 60 minutes, individualized"
+    },
+    {
+     "id": "B",
+     "text": "Once weekly for 20 to 30 minutes in a standing position"
+    },
+    {
+     "id": "C",
+     "text": "Daily for 60 to 90 minutes at the maximal challenge level"
+    },
+    {
+     "id": "D",
+     "text": "Twice weekly for 10 to 15 minutes in a seated position"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Neuromotor work targets falls and balance, 3 to 6 times a week for 20 to 60 minutes, individualized. B: This frequency is too low. C: This duration and challenge exceed the range. D: This is too brief, too infrequent and seated.",
+   "videoTimestamp": "1:14"
+  },
+  {
+   "id": "ep17-multiple-sclerosis-q10",
+   "type": "single_best_answer",
+   "stem": "A patient with severe multiple sclerosis disability asks about exercise. Which statement is supported?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Exercise is discouraged because the fall risk is greater than the benefit"
+    },
+    {
+     "id": "B",
+     "text": "Intensity targets rise to offset the deconditioning from severe disability"
+    },
+    {
+     "id": "C",
+     "text": "Aerobic goals stay at 10 to 30 minutes of treadmill walking sessions"
+    },
+    {
+     "id": "D",
+     "text": "Exercise stays beneficial, with specialist guidance and rest breaks"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: The guidance supports exercise at higher disability levels. B: Targets are scaled down, not raised. C: A treadmill program does not fit severe disability. D is correct: Exercise is beneficial at every level of disability, with specialist guidance and shorter sessions with rests as disability increases.",
+   "videoTimestamp": "1:40"
+  }
+ ]
+}

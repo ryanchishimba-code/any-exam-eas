@@ -2,6 +2,7 @@ import type { UserAccess } from "@/lib/access-control";
 import { isOpenQuickBite } from "@/lib/quick-bites/catalog";
 import { isOpenFnpQuickBite } from "@/lib/quick-bites/fnp-catalog";
 import { isOpenPanceQuickBite } from "@/lib/quick-bites/pance-catalog";
+import { isOpenPtQuickBite } from "@/lib/quick-bites/pt-catalog";
 import { isOpenPharmacyQuickBite } from "@/lib/quick-bites/pharmacy-catalog";
 
 type QuickBiteAccess = Pick<UserAccess, "role" | "hasPremiumAccess" | "subscription">;
@@ -37,6 +38,11 @@ export function canPlayFnpQuickBiteEpisode(access: QuickBiteAccess, slug: string
 
 export function canPlayPanceQuickBiteEpisode(access: QuickBiteAccess, slug: string): boolean {
   if (isOpenPanceQuickBite(slug)) return true;
+  return canPlayQuickBites(access);
+}
+
+export function canPlayPtQuickBiteEpisode(access: QuickBiteAccess, slug: string): boolean {
+  if (isOpenPtQuickBite(slug)) return true;
   return canPlayQuickBites(access);
 }
 

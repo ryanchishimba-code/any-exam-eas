@@ -4,7 +4,7 @@
  * The free episode for each board stays in that board's catalog.
  */
 
-export type QuickBiteSeriesId = "nursing" | "pharmacy" | "fnp" | "pance" | "usmle" | "medmath";
+export type QuickBiteSeriesId = "nursing" | "pharmacy" | "fnp" | "pance" | "usmle" | "medmath" | "pt";
 
 export type QuickBiteExam = "nclex" | "naplex" | "aanp-fnp" | "pance" | "usmle" | "npte-pt";
 
@@ -61,10 +61,10 @@ export const QUICK_BITE_BOARDS: Record<QuickBiteExam, QuickBiteBoard> = {
   },
   "npte-pt": {
     exam: "npte-pt",
-    series: "medmath",
+    series: "pt",
     route: "/npte-pt/quick-bites",
-    navId: "quick-bites-medmath",
-    navLabel: "Medical Math",
+    navId: "quick-bites-pt",
+    navLabel: "Quick Bites: PT",
     legacyHash: "video-quick-bites-medmath",
   },
 };

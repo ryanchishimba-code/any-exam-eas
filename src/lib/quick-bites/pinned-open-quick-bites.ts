@@ -17,9 +17,14 @@ import {
   OPEN_PHARMACY_QUICK_BITE_SLUG,
   PHARMACY_QUICK_BITE_EPISODES,
 } from "@/lib/quick-bites/pharmacy-catalog";
+import {
+  getPtQuickBiteBySlug,
+  OPEN_PT_QUICK_BITE_SLUG,
+  PT_QUICK_BITE_EPISODES,
+} from "@/lib/quick-bites/pt-catalog";
 
 /** Marketing / trial track id (matches `BoardQuickBite.track` and catalog separation). */
-export type QuickBiteBoardTrack = "nursing" | "pharmacy" | "fnp" | "pance";
+export type QuickBiteBoardTrack = "nursing" | "pharmacy" | "fnp" | "pance" | "pt";
 
 export type PinnedOpenQuickBite = {
   track: QuickBiteBoardTrack;
@@ -54,6 +59,11 @@ export const PINNED_OPEN_QUICK_BITES: Record<QuickBiteBoardTrack, PinnedOpenQuic
     slug: OPEN_PANCE_QUICK_BITE_SLUG,
     mediaApiBase: "/api/quick-bites-pance",
   },
+  pt: {
+    track: "pt",
+    slug: OPEN_PT_QUICK_BITE_SLUG,
+    mediaApiBase: "/api/quick-bites-pt",
+  },
 };
 
 const OWN_EPISODE_COUNT: Record<QuickBiteBoardTrack, number> = {
@@ -61,6 +71,7 @@ const OWN_EPISODE_COUNT: Record<QuickBiteBoardTrack, number> = {
   pharmacy: PHARMACY_QUICK_BITE_EPISODES.length,
   fnp: FNP_QUICK_BITE_EPISODES.length,
   pance: PANCE_QUICK_BITE_EPISODES.length,
+  pt: PT_QUICK_BITE_EPISODES.length,
 };
 
 /** True when the track has at least one episode in its own catalog (sample can be shown). */
@@ -83,6 +94,8 @@ export function pinnedEpisodeInOwnCatalog(track: QuickBiteBoardTrack) {
       return getFnpQuickBiteBySlug(pinned.slug);
     case "pance":
       return getPanceQuickBiteBySlug(pinned.slug);
+    case "pt":
+      return getPtQuickBiteBySlug(pinned.slug);
     default:
       return undefined;
   }

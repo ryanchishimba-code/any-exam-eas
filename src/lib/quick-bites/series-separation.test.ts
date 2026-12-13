@@ -22,6 +22,13 @@ import {
   panceQuickBiteVideoPath,
 } from "@/lib/quick-bites/pance-catalog";
 import {
+  PT_QUICK_BITE_EPISODES,
+  getPtQuickBiteBySlug,
+  ptQuickBiteCaptionsPath,
+  ptQuickBitePoster,
+  ptQuickBiteVideoPath,
+} from "@/lib/quick-bites/pt-catalog";
+import {
   PHARMACY_QUICK_BITE_EPISODES,
   getPharmacyQuickBiteBySlug,
   pharmacyQuickBiteCaptionsPath,
@@ -39,17 +46,20 @@ import {
 const PHARM_PREFIX = "quick-bites-pharm-";
 const FNP_PREFIX = "quick-bites-fnp-";
 const PANCE_PREFIX = "quick-bites-pance-";
+const PT_PREFIX = "quick-bites-pt-";
 const USMLE_PREFIX = "quick-bites-usmle-";
 
 const isPharmacySlug = (slug: string) => slug.startsWith(PHARM_PREFIX);
 const isFnpSlug = (slug: string) => slug.startsWith(FNP_PREFIX);
 const isPanceSlug = (slug: string) => slug.startsWith(PANCE_PREFIX);
+const isPtSlug = (slug: string) => slug.startsWith(PT_PREFIX);
 const isUsmleSlug = (slug: string) => slug.startsWith(USMLE_PREFIX);
 
 const OTHER_LOOKUPS = [
   getPharmacyQuickBiteBySlug,
   getFnpQuickBiteBySlug,
   getPanceQuickBiteBySlug,
+  getPtQuickBiteBySlug,
   getUsmleVideoQuickBiteBySlug,
 ] as const;
 
@@ -57,6 +67,7 @@ function assertNursingOnly(slug: string) {
   expect(isPharmacySlug(slug), slug).toBe(false);
   expect(isFnpSlug(slug), slug).toBe(false);
   expect(isPanceSlug(slug), slug).toBe(false);
+  expect(isPtSlug(slug), slug).toBe(false);
   for (const lookup of OTHER_LOOKUPS) {
     expect(lookup(slug), slug).toBeUndefined();
   }
@@ -78,7 +89,11 @@ const ALL_SERIES = [
     quizzes: () => readQuizzes("quizzes"),
     slugFromQuiz: (quiz: RawQuiz) => `quick-bites-${quiz.episode}`,
     isOwn: (slug: string) =>
-      !isPharmacySlug(slug) && !isFnpSlug(slug) && !isPanceSlug(slug) && !isUsmleSlug(slug),
+      !isPharmacySlug(slug) &&
+      !isFnpSlug(slug) &&
+      !isPanceSlug(slug) &&
+      !isPtSlug(slug) &&
+      !isUsmleSlug(slug),
     lookup: getQuickBiteBySlug,
     videoPath: quickBiteVideoPath,
     captionsPath: quickBiteCaptionsPath,
@@ -126,6 +141,19 @@ const ALL_SERIES = [
     publicPrefix: "/quick-bites-pance/",
   },
   {
+    label: "pt",
+    episodes: PT_QUICK_BITE_EPISODES,
+    quizzes: () => readQuizzes("quizzes-pt"),
+    slugFromQuiz: (quiz: RawQuiz) => quiz.video.replace(/-web\.mp4$/, ""),
+    isOwn: isPtSlug,
+    lookup: getPtQuickBiteBySlug,
+    videoPath: ptQuickBiteVideoPath,
+    captionsPath: ptQuickBiteCaptionsPath,
+    poster: ptQuickBitePoster,
+    blobPrefix: "quick-bites-pt/",
+    publicPrefix: "/quick-bites-pt/",
+  },
+  {
     label: "usmle",
     episodes: USMLE_VIDEO_QUICK_BITE_EPISODES,
     quizzes: () => readQuizzes("quizzes-usmle"),
@@ -170,6 +198,15 @@ describe("Quick Bites series separation", () => {
       expect(getQuickBiteBySlug(episode.slug)).toBeUndefined();
       expect(getPharmacyQuickBiteBySlug(episode.slug)).toBeUndefined();
       expect(getFnpQuickBiteBySlug(episode.slug)).toBeUndefined();
+      expect(getPtQuickBiteBySlug(episode.slug)).toBeUndefined();
+      expect(getUsmleVideoQuickBiteBySlug(episode.slug)).toBeUndefined();
+    }
+    for (const episode of PT_QUICK_BITE_EPISODES) {
+      expect(isPtSlug(episode.slug)).toBe(true);
+      expect(getQuickBiteBySlug(episode.slug)).toBeUndefined();
+      expect(getPharmacyQuickBiteBySlug(episode.slug)).toBeUndefined();
+      expect(getFnpQuickBiteBySlug(episode.slug)).toBeUndefined();
+      expect(getPanceQuickBiteBySlug(episode.slug)).toBeUndefined();
       expect(getUsmleVideoQuickBiteBySlug(episode.slug)).toBeUndefined();
     }
     for (const episode of USMLE_VIDEO_QUICK_BITE_EPISODES) {
@@ -178,6 +215,7 @@ describe("Quick Bites series separation", () => {
       expect(getPharmacyQuickBiteBySlug(episode.slug)).toBeUndefined();
       expect(getFnpQuickBiteBySlug(episode.slug)).toBeUndefined();
       expect(getPanceQuickBiteBySlug(episode.slug)).toBeUndefined();
+      expect(getPtQuickBiteBySlug(episode.slug)).toBeUndefined();
     }
   });
 
@@ -221,8 +259,9 @@ describe("Quick Bites series separation", () => {
     expect(boards).toContain('series: "pharmacy"');
     expect(boards).toContain('series: "fnp"');
     expect(boards).toContain('series: "pance"');
+    expect(boards).toContain('series: "pt"');
     expect(boards).toContain('series: "usmle"');
-    for (const exam of ["nclex", "naplex", "aanp-fnp", "pance"] as const) {
+    for (const exam of ["nclex", "naplex", "aanp-fnp", "pance", "npte-pt"] as const) {
       const route = readFileSync(
         new URL(`../../app/(app)/${exam}/quick-bites/page.tsx`, import.meta.url),
         "utf8"
