@@ -1,0 +1,287 @@
+{
+ "episode": "ep06-vitals-exercise-termination",
+ "title": "Vitals and When to Stop Exercise",
+ "video": "quick-bites-pt-ep06-vitals-exercise-termination-web.mp4",
+ "questions": [
+  {
+   "id": "ep06-vitals-exercise-termination-q01",
+   "type": "single_best_answer",
+   "stem": "Normal adult resting heart rate?",
+   "options": [
+    {
+     "id": "A",
+     "text": "40 to 60"
+    },
+    {
+     "id": "B",
+     "text": "60 to 100"
+    },
+    {
+     "id": "C",
+     "text": "100 to 120"
+    },
+    {
+     "id": "D",
+     "text": "120 to 140"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "60 to 100.",
+   "videoTimestamp": "0:23"
+  },
+  {
+   "id": "ep06-vitals-exercise-termination-q02",
+   "type": "single_best_answer",
+   "stem": "Normal adult breathing rate per minute?",
+   "options": [
+    {
+     "id": "A",
+     "text": "8 to 10"
+    },
+    {
+     "id": "B",
+     "text": "20 to 28"
+    },
+    {
+     "id": "C",
+     "text": "12 to 20"
+    },
+    {
+     "id": "D",
+     "text": "4 to 8"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "12 to 20.",
+   "videoTimestamp": "0:25"
+  },
+  {
+   "id": "ep06-vitals-exercise-termination-q03",
+   "type": "single_best_answer",
+   "stem": "Per ACSM, which resting blood pressure is a reason to hold exercise?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Over 140/90"
+    },
+    {
+     "id": "B",
+     "text": "Over 160/95"
+    },
+    {
+     "id": "C",
+     "text": "Over 200 systolic or 110 diastolic"
+    },
+    {
+     "id": "D",
+     "text": "Over 130/85"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Resting systolic over 200 or diastolic over 110 (ACSM Guidelines, 11th ed.).",
+   "videoTimestamp": "0:39"
+  },
+  {
+   "id": "ep06-vitals-exercise-termination-q04",
+   "type": "single_best_answer",
+   "stem": "Systolic pressure falls more than 10 as the workload rises. Action?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Continue at the same load"
+    },
+    {
+     "id": "B",
+     "text": "Stop the session"
+    },
+    {
+     "id": "C",
+     "text": "Raise the load slightly"
+    },
+    {
+     "id": "D",
+     "text": "Recheck in 10 minutes"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Stop.",
+   "videoTimestamp": "1:00"
+  },
+  {
+   "id": "ep06-vitals-exercise-termination-q05",
+   "type": "single_best_answer",
+   "stem": "Orthostatic hypotension: a systolic drop of at least:",
+   "options": [
+    {
+     "id": "A",
+     "text": "20"
+    },
+    {
+     "id": "B",
+     "text": "10"
+    },
+    {
+     "id": "C",
+     "text": "30"
+    },
+    {
+     "id": "D",
+     "text": "40"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "20 systolic or 10 diastolic within 3 minutes of standing.",
+   "videoTimestamp": "0:48"
+  },
+  {
+   "id": "ep06-vitals-exercise-termination-q06",
+   "type": "single_best_answer",
+   "stem": "Per ACSM test-termination criteria, stop exercise for a systolic pressure over:",
+   "options": [
+    {
+     "id": "A",
+     "text": "200"
+    },
+    {
+     "id": "B",
+     "text": "220"
+    },
+    {
+     "id": "C",
+     "text": "250"
+    },
+    {
+     "id": "D",
+     "text": "280"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Or a diastolic over 115.",
+   "videoTimestamp": "1:12"
+  },
+  {
+   "id": "ep06-vitals-exercise-termination-q07",
+   "type": "single_best_answer",
+   "stem": "Karvonen: age 50, resting heart rate 70, 60% intensity. Target?",
+   "options": [
+    {
+     "id": "A",
+     "text": "102"
+    },
+    {
+     "id": "B",
+     "text": "112"
+    },
+    {
+     "id": "C",
+     "text": "120"
+    },
+    {
+     "id": "D",
+     "text": "130"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "(170 - 70) x 0.6 + 70 = 130.",
+   "videoTimestamp": "1:58"
+  },
+  {
+   "id": "ep06-vitals-exercise-termination-q08",
+   "type": "single_best_answer",
+   "stem": "On a beta blocker, monitor intensity with:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Heart rate"
+    },
+    {
+     "id": "B",
+     "text": "Perceived exertion"
+    },
+    {
+     "id": "C",
+     "text": "Resting pulse"
+    },
+    {
+     "id": "D",
+     "text": "Pulse oximetry readings"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Beta blockers blunt the heart rate response.",
+   "videoTimestamp": "1:36"
+  },
+  {
+   "id": "ep06-vitals-exercise-termination-q09",
+   "type": "single_best_answer",
+   "stem": "Moderate intensity on the 6 to 20 Borg scale:",
+   "options": [
+    {
+     "id": "A",
+     "text": "12 to 13"
+    },
+    {
+     "id": "B",
+     "text": "8 to 9"
+    },
+    {
+     "id": "C",
+     "text": "10 to 11"
+    },
+    {
+     "id": "D",
+     "text": "16 to 17"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "12 to 13.",
+   "videoTimestamp": "1:42"
+  },
+  {
+   "id": "ep06-vitals-exercise-termination-q10",
+   "type": "single_best_answer",
+   "stem": "Which sign means stop exercise now?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Mild sweating"
+    },
+    {
+     "id": "B",
+     "text": "Breathing faster"
+    },
+    {
+     "id": "C",
+     "text": "Heart rate rising with load"
+    },
+    {
+     "id": "D",
+     "text": "Pallor and dizziness"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Poor perfusion and near fainting.",
+   "videoTimestamp": "1:04"
+  }
+ ]
+}

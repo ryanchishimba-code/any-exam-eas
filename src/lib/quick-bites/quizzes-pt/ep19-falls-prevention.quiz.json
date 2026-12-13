@@ -1,0 +1,287 @@
+{
+ "episode": "ep19-falls-prevention",
+ "title": "Falls Prevention: Risk and Exercise",
+ "video": "quick-bites-pt-ep19-falls-prevention-web.mp4",
+ "questions": [
+  {
+   "id": "ep19-falls-prevention-q01",
+   "type": "single_best_answer",
+   "stem": "Which statement describes the question \"Have you fallen in the last 12 months?\" for opportunistic case-finding?",
+   "options": [
+    {
+     "id": "A",
+     "text": "It is highly specific but misses a share of people who have fallen"
+    },
+    {
+     "id": "B",
+     "text": "It is highly sensitive but flags many people who have not fallen"
+    },
+    {
+     "id": "C",
+     "text": "It performs equally in sensitivity and specificity for older adults"
+    },
+    {
+     "id": "D",
+     "text": "It works when a physician asks it, but not when other clinicians do"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: The question is highly specific but has low sensitivity, so more people who have fallen are missed. B: This reverses its sensitivity and specificity profile. C: Its sensitivity is low. D: The guideline does not tie its accuracy to the profession of the asker.",
+   "videoTimestamp": "0:25"
+  },
+  {
+   "id": "ep19-falls-prevention-q02",
+   "type": "single_best_answer",
+   "stem": "Which gait speed cut-off predicts fall risk in the guideline?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Under 0.4 m/s"
+    },
+    {
+     "id": "B",
+     "text": "Under 0.8 m/s"
+    },
+    {
+     "id": "C",
+     "text": "Under 1.2 m/s"
+    },
+    {
+     "id": "D",
+     "text": "Under 1.6 m/s"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: This is much slower than the cut-off. B is correct: Gait speed under 0.8 m/s is the cut-off for predicting falls risk. C: This is faster than the cut-off. D: This is much faster than the cut-off.",
+   "videoTimestamp": "0:40"
+  },
+  {
+   "id": "ep19-falls-prevention-q03",
+   "type": "single_best_answer",
+   "stem": "An 80-year-old reports one non-severe fall without injury and has a gait speed of 0.7 m/s. Which classification and action fit?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Low risk; reassess annually and give primary prevention advice"
+    },
+    {
+     "id": "B",
+     "text": "High risk; start a full multifactorial falls risk assessment now"
+    },
+    {
+     "id": "C",
+     "text": "Intermediate risk; offer a strength and balance exercise program"
+    },
+    {
+     "id": "D",
+     "text": "Low risk; hold off on action until a second fall has occurred"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: Low risk requires no gait or balance problem. B: High risk requires injury, repeated falls, frailty or a long lie. C is correct: One non-severe fall plus a gait problem is intermediate risk, which warrants strength and balance exercise. D: Low risk does not apply, and deferring action is not advised.",
+   "videoTimestamp": "0:57"
+  },
+  {
+   "id": "ep19-falls-prevention-q04",
+   "type": "single_best_answer",
+   "stem": "A patient had two falls in the past 12 months. Which classification and action fit?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Intermediate risk; offer a strength and balance program"
+    },
+    {
+     "id": "B",
+     "text": "Intermediate risk; reassess at the next annual visit"
+    },
+    {
+     "id": "C",
+     "text": "Low risk; give prevention advice and reassess yearly"
+    },
+    {
+     "id": "D",
+     "text": "High risk; offer a multifactorial falls risk assessment"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: Intermediate risk applies to one non-severe fall with a gait problem. B: Two falls exceed the intermediate threshold. C: Low risk applies to no falls or one non-severe fall. D is correct: Two or more falls in 12 months is high risk, so a multifactorial falls risk assessment is offered.",
+   "videoTimestamp": "1:01"
+  },
+  {
+   "id": "ep19-falls-prevention-q05",
+   "type": "single_best_answer",
+   "stem": "Which finding places an older adult in the high-risk group?",
+   "options": [
+    {
+     "id": "A",
+     "text": "One non-severe fall without gait or balance problems"
+    },
+    {
+     "id": "B",
+     "text": "Worry about falling without a fall in the past year"
+    },
+    {
+     "id": "C",
+     "text": "Inability to get up from the floor for an hour or more"
+    },
+    {
+     "id": "D",
+     "text": "A gait speed of 0.9 m/s after a single trip"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: This is a low-risk pattern. B: Worry about falling alone does not meet the high-risk criteria. C is correct: Being unable to get up for at least an hour is a high-risk feature, along with injury, two or more falls, frailty or suspected syncope. D: A single trip with a faster gait speed is not a high-risk feature.",
+   "videoTimestamp": "1:04"
+  },
+  {
+   "id": "ep19-falls-prevention-q06",
+   "type": "single_best_answer",
+   "stem": "Which exercise dose is recommended for falls prevention in community-dwelling older adults?",
+   "options": [
+    {
+     "id": "A",
+     "text": "3 or more sessions weekly for at least 12 weeks"
+    },
+    {
+     "id": "B",
+     "text": "1 session weekly for at least 12 weeks"
+    },
+    {
+     "id": "C",
+     "text": "2 sessions weekly for about 6 weeks"
+    },
+    {
+     "id": "D",
+     "text": "3 or more sessions weekly for about 4 weeks"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Exercise should be 3 or more sessions weekly, individualized and progressed, for at least 12 weeks. B: One session weekly is too infrequent. C: Two sessions for about 6 weeks is below the recommended frequency and duration. D: Four weeks is too short.",
+   "videoTimestamp": "1:33"
+  },
+  {
+   "id": "ep19-falls-prevention-q07",
+   "type": "single_best_answer",
+   "stem": "Which exercise type is recommended for falls prevention?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Seated upper-limb resistance work combined with static stretching"
+    },
+    {
+     "id": "B",
+     "text": "Treadmill walking at a comfortable pace while using the handrails"
+    },
+    {
+     "id": "C",
+     "text": "Low-impact seated cycling to build aerobic fitness and endurance"
+    },
+    {
+     "id": "D",
+     "text": "Balance-challenging functional work, like sit-to-stand and stepping"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "A: This does not challenge balance. B: Handrail use removes the balance challenge. C: Seated cycling does not train balance. D is correct: Balance-challenging, functional exercises such as sit-to-stand and stepping are recommended.",
+   "videoTimestamp": "1:27"
+  },
+  {
+   "id": "ep19-falls-prevention-q08",
+   "type": "single_best_answer",
+   "stem": "When is vitamin D supplementation advised to prevent falls in community-dwelling older adults?",
+   "options": [
+    {
+     "id": "A",
+     "text": "For people at risk of vitamin D deficiency"
+    },
+    {
+     "id": "B",
+     "text": "For community-dwelling older adults who have fallen"
+    },
+    {
+     "id": "C",
+     "text": "For adults whose gait speed is under 0.8 m/s"
+    },
+    {
+     "id": "D",
+     "text": "For adults during the winter months of the year"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "A is correct: Supplementation for fall prevention should be reserved for those at risk of vitamin D deficiency. B: A fall history alone is not the criterion. C: Gait speed does not decide supplementation. D: Season is not the criterion.",
+   "videoTimestamp": "1:41"
+  },
+  {
+   "id": "ep19-falls-prevention-q09",
+   "type": "single_best_answer",
+   "stem": "Which statement about the Timed Up and Go test for fall prediction is correct?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A time over 10 seconds is the best-supported predictor of falls"
+    },
+    {
+     "id": "B",
+     "text": "A time over 15 seconds is an alternative with weaker evidence"
+    },
+    {
+     "id": "C",
+     "text": "A time over 15 seconds is the preferred test over gait speed here"
+    },
+    {
+     "id": "D",
+     "text": "A time over 30 seconds is the accepted cut-off for fall prediction"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "A: The guideline uses 15 seconds, and gait speed has stronger support. B is correct: A Timed Up and Go time over 15 seconds is an alternative to gait speed, with less consistent evidence (grade 1B). C: Gait speed is the strongly recommended test. D: The cut-off is 15 seconds.",
+   "videoTimestamp": "0:47"
+  },
+  {
+   "id": "ep19-falls-prevention-q10",
+   "type": "single_best_answer",
+   "stem": "A patient is classified as low risk for falls. Which statement fits?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Reassessment is unnecessary until a new fall occurs in the home"
+    },
+    {
+     "id": "B",
+     "text": "Referral for a multifactorial assessment is advised at this point"
+    },
+    {
+     "id": "C",
+     "text": "Primary prevention is still advised, as low risk is not zero risk"
+    },
+    {
+     "id": "D",
+     "text": "Exercise is withheld at this point because of the low fall risk"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "A: Annual reassessment is advised. B: Multifactorial assessment is for high-risk patients. C is correct: Low risk does not mean no risk, so primary prevention is recommended and the patient is reassessed annually. D: Primary prevention, including exercise, is still recommended.",
+   "videoTimestamp": "1:10"
+  }
+ ]
+}

@@ -26,6 +26,7 @@ import {
   OPEN_PT_QUICK_BITE_SLUG,
   PT_QUICK_BITE_EPISODES,
   PT_QUICK_BITES_MEDIA_VERSION,
+  PT_QUICK_BITES_MEDIA_VERSION_V2,
   ptQuickBiteCaptionsPath,
   ptQuickBitePoster,
   ptQuickBiteVideoPath,
@@ -131,23 +132,31 @@ describe("Quick Bites catalog integrity", () => {
     expect(duplicates(PT_QUICK_BITE_EPISODES.map((episode) => episode.slug))).toEqual([]);
     expect(duplicates(PT_QUICK_BITE_EPISODES.map((episode) => episode.title))).toEqual([]);
     expect(PT_QUICK_BITE_EPISODES.map((episode) => episode.number)).toEqual([
-      1, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24,
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
     ]);
-    expect(PT_QUICK_BITE_EPISODES).toHaveLength(20);
+    expect(PT_QUICK_BITE_EPISODES).toHaveLength(24);
     expect(OPEN_PT_QUICK_BITE_SLUG).toBe("quick-bites-pt-ep01-rotator-cuff");
+    const v2Slugs = new Set([
+      "quick-bites-pt-ep02-acl",
+      "quick-bites-pt-ep04-stroke-rehab",
+      "quick-bites-pt-ep06-vitals-exercise-termination",
+      "quick-bites-pt-ep19-falls-prevention",
+    ]);
     for (const episode of PT_QUICK_BITE_EPISODES) {
+      const version = v2Slugs.has(episode.slug)
+        ? PT_QUICK_BITES_MEDIA_VERSION_V2
+        : PT_QUICK_BITES_MEDIA_VERSION;
+      expect(episode.mediaVersion, episode.slug).toBe(version);
       expect(ptQuickBiteVideoPath(episode.slug)).toBe(
-        `quick-bites-pt/${PT_QUICK_BITES_MEDIA_VERSION}/${episode.slug}-web.mp4`
+        `quick-bites-pt/${version}/${episode.slug}-web.mp4`
       );
       expect(ptQuickBiteCaptionsPath(episode.slug)).toBe(
-        `quick-bites-pt/${PT_QUICK_BITES_MEDIA_VERSION}/${episode.slug}.vtt`
+        `quick-bites-pt/${version}/${episode.slug}.vtt`
       );
-      expect(episode.mediaVersion).toBe(PT_QUICK_BITES_MEDIA_VERSION);
     }
-    const excluded = ["ep02", "ep04", "ep06", "ep19"];
     expect(
-      PT_QUICK_BITE_EPISODES.some((episode) => excluded.some((id) => episode.slug.includes(id)))
-    ).toBe(false);
+      PT_QUICK_BITE_EPISODES.filter((episode) => episode.mediaVersion === PT_QUICK_BITES_MEDIA_VERSION)
+    ).toHaveLength(20);
     assertContinuousUniqueCatalog(
       USMLE_VIDEO_QUICK_BITE_EPISODES,
       usmleVideoQuickBiteVideoPath,
@@ -307,7 +316,7 @@ describe("Quick Bites catalog integrity", () => {
   it("rejects placeholder PT quiz timestamps and keeps the loader's video suffix", () => {
     const dir = path.join(process.cwd(), "src/lib/quick-bites/quizzes-pt");
     const files = readdirSync(dir).filter((name) => name.endsWith(".json"));
-    expect(files).toHaveLength(20);
+    expect(files).toHaveLength(24);
     const placeholders: string[] = [];
     for (const name of files) {
       const rawText = readFileSync(path.join(dir, name), "utf8");

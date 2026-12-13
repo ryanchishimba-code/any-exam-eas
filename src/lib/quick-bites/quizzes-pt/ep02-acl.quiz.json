@@ -1,0 +1,287 @@
+{
+ "episode": "ep02-acl",
+ "title": "ACL Injury and Rehab",
+ "video": "quick-bites-pt-ep02-acl-web.mp4",
+ "questions": [
+  {
+   "id": "ep02-acl-q01",
+   "type": "single_best_answer",
+   "stem": "Most sensitive exam test for an ACL tear?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Pivot shift"
+    },
+    {
+     "id": "B",
+     "text": "Lachman"
+    },
+    {
+     "id": "C",
+     "text": "Posterior drawer"
+    },
+    {
+     "id": "D",
+     "text": "McMurray"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Lachman, about 85% sensitive.",
+   "videoTimestamp": "0:41"
+  },
+  {
+   "id": "ep02-acl-q02",
+   "type": "single_best_answer",
+   "stem": "Most specific exam test for an ACL tear?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Valgus stress"
+    },
+    {
+     "id": "B",
+     "text": "Lachman"
+    },
+    {
+     "id": "C",
+     "text": "Pivot shift"
+    },
+    {
+     "id": "D",
+     "text": "Thessaly"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Pivot shift, about 98% specific.",
+   "videoTimestamp": "0:45"
+  },
+  {
+   "id": "ep02-acl-q03",
+   "type": "single_best_answer",
+   "stem": "Knee position for the Lachman test?",
+   "options": [
+    {
+     "id": "A",
+     "text": "20 to 30 degrees"
+    },
+    {
+     "id": "B",
+     "text": "60 degrees"
+    },
+    {
+     "id": "C",
+     "text": "90 degrees"
+    },
+    {
+     "id": "D",
+     "text": "Full extension"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Knee bent 20 to 30 degrees.",
+   "videoTimestamp": "0:54"
+  },
+  {
+   "id": "ep02-acl-q04",
+   "type": "single_best_answer",
+   "stem": "Typical ACL injury mechanism?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dashboard blow to the proximal tibia"
+    },
+    {
+     "id": "B",
+     "text": "Noncontact cut, valgus collapse"
+    },
+    {
+     "id": "C",
+     "text": "Direct varus blow"
+    },
+    {
+     "id": "D",
+     "text": "Fall on a flexed knee"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Noncontact cut, stop or landing with valgus collapse.",
+   "videoTimestamp": "0:26"
+  },
+  {
+   "id": "ep02-acl-q05",
+   "type": "single_best_answer",
+   "stem": "After an ACL tear, swelling usually appears within:",
+   "options": [
+    {
+     "id": "A",
+     "text": "12 hours"
+    },
+    {
+     "id": "B",
+     "text": "3 days"
+    },
+    {
+     "id": "C",
+     "text": "1 week"
+    },
+    {
+     "id": "D",
+     "text": "2 weeks"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Within 0 to 12 hours.",
+   "videoTimestamp": "0:32"
+  },
+  {
+   "id": "ep02-acl-q06",
+   "type": "single_best_answer",
+   "stem": "When should early knee movement (mobilization) start after ACL reconstruction?",
+   "options": [
+    {
+     "id": "A",
+     "text": "After the first 6 weeks"
+    },
+    {
+     "id": "B",
+     "text": "Within 1 week"
+    },
+    {
+     "id": "C",
+     "text": "After brace removal"
+    },
+    {
+     "id": "D",
+     "text": "At 4 weeks after surgery"
+    }
+   ],
+   "keys": [
+    "B"
+   ],
+   "explanation": "Within the first week.",
+   "videoTimestamp": "0:58"
+  },
+  {
+   "id": "ep02-acl-q07",
+   "type": "single_best_answer",
+   "stem": "How long is NMES used with quadriceps strengthening after ACL reconstruction?",
+   "options": [
+    {
+     "id": "A",
+     "text": "1 week"
+    },
+    {
+     "id": "B",
+     "text": "6 months"
+    },
+    {
+     "id": "C",
+     "text": "12 months"
+    },
+    {
+     "id": "D",
+     "text": "6 to 8 weeks"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Six to eight weeks.",
+   "videoTimestamp": "1:04"
+  },
+  {
+   "id": "ep02-acl-q08",
+   "type": "single_best_answer",
+   "stem": "Early priority after ACL reconstruction?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Single-leg hopping"
+    },
+    {
+     "id": "B",
+     "text": "Cutting drills"
+    },
+    {
+     "id": "C",
+     "text": "Full knee extension"
+    },
+    {
+     "id": "D",
+     "text": "Heavy loaded squats"
+    }
+   ],
+   "keys": [
+    "C"
+   ],
+   "explanation": "Get full extension early.",
+   "videoTimestamp": "1:01"
+  },
+  {
+   "id": "ep02-acl-q09",
+   "type": "single_best_answer",
+   "stem": "Which group has a higher ACL injury rate than male athletes of similar age in the same sports?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Young female athletes"
+    },
+    {
+     "id": "B",
+     "text": "Middle-aged male runners"
+    },
+    {
+     "id": "C",
+     "text": "Recreational lap swimmers"
+    },
+    {
+     "id": "D",
+     "text": "Competitive road cyclists"
+    }
+   ],
+   "keys": [
+    "A"
+   ],
+   "explanation": "Young female athletes, compared with males in the same sports.",
+   "videoTimestamp": "0:36"
+  },
+  {
+   "id": "ep02-acl-q10",
+   "type": "single_best_answer",
+   "stem": "The anterior drawer test is done with the knee at:",
+   "options": [
+    {
+     "id": "A",
+     "text": "Full extension"
+    },
+    {
+     "id": "B",
+     "text": "20 degrees"
+    },
+    {
+     "id": "C",
+     "text": "45 degrees"
+    },
+    {
+     "id": "D",
+     "text": "90 degrees"
+    }
+   ],
+   "keys": [
+    "D"
+   ],
+   "explanation": "Knee bent to 90 degrees.",
+   "videoTimestamp": "0:52"
+  }
+ ]
+}
