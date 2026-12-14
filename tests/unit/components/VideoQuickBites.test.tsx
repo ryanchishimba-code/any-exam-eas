@@ -609,4 +609,57 @@ describe("Video Quick Bites", () => {
     expect(scrollIntoView).toHaveBeenCalledTimes(2);
     expect(scrollTo).not.toHaveBeenCalled();
   });
+
+  it("does not scroll up to the first board player when Medical Math starts", async () => {
+    const user = userEvent.setup();
+    const scrollIntoView = vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(() => {});
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function rect(this: HTMLElement) {
+      const medmath = Boolean(this.closest("#video-quick-bites-medmath"));
+      const top = medmath ? 80 : -1200;
+      return {
+        x: 0,
+        y: top,
+        top,
+        left: 0,
+        bottom: top + 220,
+        right: 390,
+        width: 390,
+        height: 220,
+        toJSON() {
+          return {};
+        },
+      };
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          videoUrl: "https://example.test/medmath.mp4?vercel-blob-signature=test",
+          captionsUrl: "/api/quick-bites-medmath/episode/media?part=captions",
+        }),
+      }))
+    );
+
+    render(
+      <div>
+        <VideoQuickBitesSection
+          canPlay
+          upgradeHref="/checkout?plan=subscribe"
+          upgradeLabel="Upgrade to watch"
+        />
+        <VideoQuickBitesSection
+          series="medmath"
+          canPlay
+          upgradeHref="/checkout?plan=subscribe"
+          upgradeLabel="Upgrade to watch"
+        />
+      </div>
+    );
+
+    await user.click(screen.getByRole("button", { name: "Play 1. Dosing and Drips" }));
+    expect(await screen.findByLabelText("Dosing and Drips video")).toBeInTheDocument();
+    expect(scrollIntoView).not.toHaveBeenCalled();
+  });
 });

@@ -246,6 +246,7 @@ export function QuickBitesPlayer({
     <div className="contents">
       <div
         id="quick-bites-player"
+        data-quick-bites-player=""
         className="scroll-mt-[calc(var(--nav-height)+1rem)] [grid-area:player] [overflow-anchor:none]"
         style={{ overflowAnchor: "none" }}
       >
