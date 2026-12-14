@@ -114,7 +114,10 @@ describe("GET /api/quick-bites-fnp/[slug]/media", () => {
 
     asAccess("trial", "trialing", true);
     const trial = await mediaRequest("quick-bites-fnp-ep01-screening");
-    expect(trial.status).toBe(403);
+    expect(trial.status).toBe(200);
+    signPrivateQuickBiteGet.mockClear();
+    const past = await mediaRequest("quick-bites-fnp-ep18-role-law-evidence");
+    expect(past.status).toBe(403);
     expect(signPrivateQuickBiteGet).not.toHaveBeenCalled();
   });
 

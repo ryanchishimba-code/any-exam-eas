@@ -11,7 +11,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ slug: stri
   if (!getMedmathEpisode(slug)) {
     return NextResponse.json({ error: "Episode not found" }, { status: 404 });
   }
-  const gate = await requireMedmathPlayer(request);
+  const gate = await requireMedmathPlayer(request, slug);
   if (!gate.ok) return gate.response;
   const body = quickBiteProgressBodySchema.parse(await request.json());
   const progress = await upsertQuickBiteProgress(gate.userId, slug, body);

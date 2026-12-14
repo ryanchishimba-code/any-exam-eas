@@ -110,8 +110,10 @@ describe("GET /api/quick-bites-usmle/[slug]/media", () => {
     expect((await mediaRequest(SLUG)).status).toBe(403);
 
     asAccess("trial", "trialing", true);
-    expect((await mediaRequest(SLUG)).status).toBe(403);
+    expect((await mediaRequest(SLUG)).status).toBe(200);
+    expect((await mediaRequest(USMLE_VIDEO_QUICK_BITE_EPISODES.at(-1)!.slug)).status).toBe(403);
 
+    signPrivateQuickBiteGet.mockClear();
     loggedOut();
     expect((await mediaRequest(SLUG)).status).toBe(401);
     expect(signPrivateQuickBiteGet).not.toHaveBeenCalled();

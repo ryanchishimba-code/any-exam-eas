@@ -28,11 +28,15 @@ export function readTrialQuestionCap(raw: string | undefined): number {
 }
 
 /**
- * Fraction of each board flashcard deck a free-trial account may open.
- * The slice is the first ceil(deck size × this fraction) cards in catalog order.
- * Paid plans receive the full deck. This does not change the question-bank cap.
+ * Share of each board's live Quick Bites and flashcard feed a live free trial may open.
+ * The slice is ceil(count × this fraction), in that board's display order.
+ * Paid plans receive the full library. Signed-out visitors and expired trials do not.
+ * This does not change the question-bank cap.
  */
-export const TRIAL_FLASHCARD_FEED_FRACTION = 0.1;
+export const TRIAL_ACCESS_FRACTION = 0.3;
+
+/** Flashcard feeds use the shared trial fraction. */
+export const TRIAL_FLASHCARD_FEED_FRACTION = TRIAL_ACCESS_FRACTION;
 
 /**
  * Lifetime question cap after trial expires.

@@ -16,7 +16,7 @@ export async function GET(
   ctx: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await ctx.params;
-  const gate = await requireUsmleVideoPlayer(request);
+  const gate = await requireUsmleVideoPlayer(request, slug);
   if (!gate.ok) return gate.response;
 
   const episode = getUsmleVideoQuickBiteBySlug(slug);

@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request, ctx: { params: Promise<{ slug: string }> }) {
   const { slug } = await ctx.params;
-  const gate = await requireMedmathPlayer(request);
+  const gate = await requireMedmathPlayer(request, slug);
   if (!gate.ok) return gate.response;
 
   const episode = getMedmathEpisode(slug);

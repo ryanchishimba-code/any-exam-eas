@@ -80,7 +80,7 @@ describe("flashcard feed payloads", () => {
     resetPanceFeedCardCache();
   });
 
-  it.each(boards)("$name gives a trial the first 10% and withholds the rest", async (board) => {
+  it.each(boards)("$name gives a trial the first 30% and withholds the rest", async (board) => {
     const deck = board.cards();
     const sliceCount = trialFlashcardSliceCount(deck.length);
     const locked = deck[sliceCount]!;

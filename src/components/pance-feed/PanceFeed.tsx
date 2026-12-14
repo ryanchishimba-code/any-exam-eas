@@ -761,7 +761,7 @@ export function PanceFeed({
                     <p className="pf-gate-kicker">Pro</p>
                     <h2>The rest of this deck is on Pro</h2>
                     <p>
-                      Your free trial includes the first {total} of {deckTotal} cards in this feed.
+                      Your free trial includes a selection of Quick Bites and feed cards.
                       Start a plan to open every card.
                     </p>
                     <div className="pf-gate-actions">

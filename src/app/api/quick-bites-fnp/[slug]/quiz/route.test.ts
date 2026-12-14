@@ -63,7 +63,11 @@ describe("GET/POST /api/quick-bites-fnp/[slug]/quiz", () => {
     });
     expect(sample.status).toBe(200);
 
-    const locked = await GET(quizRequest(SLUG), { params: Promise.resolve({ slug: SLUG }) });
+    const opened = await GET(quizRequest(SLUG), { params: Promise.resolve({ slug: SLUG }) });
+    expect(opened.status).toBe(200);
+    const locked = await GET(quizRequest("quick-bites-fnp-ep18-role-law-evidence"), {
+      params: Promise.resolve({ slug: "quick-bites-fnp-ep18-role-law-evidence" }),
+    });
     expect(locked.status).toBe(403);
   });
 

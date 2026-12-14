@@ -1,7 +1,7 @@
 import { get } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { requireAuthenticatedApi } from "@/lib/api-access";
-import { canPlayQuickBites } from "@/lib/quick-bites/access";
+import { canPlayPtQuickBiteEpisode } from "@/lib/quick-bites/access";
 import {
   getPtQuickBiteBySlug,
   isOpenPtQuickBite,
@@ -29,7 +29,7 @@ export async function GET(
   if (!sample) {
     const authResult = await requireAuthenticatedApi(request);
     if (!authResult.ok) return authResult.response;
-    if (!canPlayQuickBites(authResult.access)) {
+    if (!canPlayPtQuickBiteEpisode(authResult.access, slug)) {
       return NextResponse.json(LOCKED, { status: 403 });
     }
   }

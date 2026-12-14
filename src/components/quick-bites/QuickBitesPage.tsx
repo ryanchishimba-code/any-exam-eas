@@ -6,16 +6,16 @@ import {
   postTrialCheckoutHref,
   trialUpgradeCheckoutHref,
 } from "@/lib/dashboard/upgrade-banner";
-import { canPlayQuickBites } from "@/lib/quick-bites/access";
+import { canPlayQuickBites, isLiveContentTrial } from "@/lib/quick-bites/access";
 import { QUICK_BITE_BOARDS, type QuickBiteExam } from "@/lib/quick-bites/boards";
 import { runPageDb } from "@/lib/page-access-error";
 import { requireAppPage } from "@/lib/require-premium-page";
 import { ROUTES } from "@/lib/routes";
 
 /**
- * Standalone Quick Bites library. Trial and post-trial members still see
- * posters; playback of every episode except the board's fixed free sample
- * stays on the paid check inside the section.
+ * Standalone Quick Bites library. A live trial can play the fixed selection.
+ * Signed-out visitors and expired trials keep the one free sample. Paid plans
+ * play the library.
  */
 export async function QuickBitesPage({
   exam,
@@ -36,6 +36,8 @@ export async function QuickBitesPage({
 
   const access = await runPageDb(() => requireAppPage(board.route));
 
+  const paidLibrary = canPlayQuickBites(access);
+  const trialAccess = isLiveContentTrial(access);
   const upgradeHref =
     access.role === "free"
       ? postTrialCheckoutHref(board.route)
@@ -50,7 +52,8 @@ export async function QuickBitesPage({
         <UsmleVideoQuickBites
           initialQuery={initialVideoStepQuery}
           includeHeld={includeHeldVideos}
-          canPlay={canPlayQuickBites(access)}
+          canPlay={paidLibrary}
+          trialAccess={trialAccess}
           upgradeHref={upgradeHref}
           upgradeLabel={access.role === "free" ? "Subscribe to watch" : "Upgrade to watch"}
         />
@@ -58,7 +61,8 @@ export async function QuickBitesPage({
         <VideoQuickBitesSection
           series={board.series}
           titleAs="h1"
-          canPlay={canPlayQuickBites(access)}
+          canPlay={paidLibrary}
+          trialAccess={trialAccess}
           upgradeHref={upgradeHref}
           upgradeLabel={access.role === "free" ? "Subscribe to watch" : "Upgrade to watch"}
         />
@@ -67,7 +71,8 @@ export async function QuickBitesPage({
         <VideoQuickBitesSection
           series="medmath"
           titleAs="h2"
-          canPlay={canPlayQuickBites(access)}
+          canPlay={paidLibrary}
+          trialAccess={trialAccess}
           upgradeHref={upgradeHref}
           upgradeLabel={access.role === "free" ? "Subscribe to watch" : "Upgrade to watch"}
         />

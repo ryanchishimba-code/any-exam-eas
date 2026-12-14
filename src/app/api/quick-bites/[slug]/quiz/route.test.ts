@@ -124,8 +124,8 @@ describe("GET/POST /api/quick-bites/[slug]/quiz", () => {
 
   it("returns 403 for trial and free members on locked episodes", async () => {
     asAccess("trial", "trialing", true);
-    const trial = await GET(quizRequest("quick-bites-ep03-priority"), {
-      params: Promise.resolve({ slug: "quick-bites-ep03-priority" }),
+    const trial = await GET(quizRequest("quick-bites-ep25-dosage-calc"), {
+      params: Promise.resolve({ slug: "quick-bites-ep25-dosage-calc" }),
     });
     expect(trial.status).toBe(403);
     const trialBody = await trial.text();
