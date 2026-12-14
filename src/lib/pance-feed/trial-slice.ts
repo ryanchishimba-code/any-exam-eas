@@ -1,10 +1,8 @@
-import { TRIAL_FLASHCARD_FEED_FRACTION } from "@/lib/billing-config";
+import { trialSliceCount } from "@/lib/trial/content-slice";
 
-/** First ceil(10%) of the deck, in catalog order. Stable across sessions. */
+/** First ceil(TRIAL_ACCESS_FRACTION) of the deck, in catalog order. Stable across sessions. */
 export function trialFlashcardSliceCount(deckSize: number): number {
-  if (!Number.isFinite(deckSize) || deckSize <= 0) return 0;
-  const count = Math.ceil(deckSize * TRIAL_FLASHCARD_FEED_FRACTION);
-  return Math.min(deckSize, Math.max(0, count));
+  return trialSliceCount(deckSize);
 }
 
 export function trialFlashcardSlice<T>(cards: readonly T[]): T[] {

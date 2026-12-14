@@ -11,7 +11,7 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
 
 export async function GET(request: Request, ctx: { params: Promise<{ slug: string }> }) {
   const { slug } = await ctx.params;
-  const gate = await requireMedmathPlayer(request);
+  const gate = await requireMedmathPlayer(request, slug);
   if (!gate.ok) return gate.response;
   const episode = getMedmathEpisode(slug);
   const quiz = episode && !episode.held ? getMedmathQuiz(slug) : null;
@@ -21,7 +21,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ slug: strin
 
 export async function POST(request: Request, ctx: { params: Promise<{ slug: string }> }) {
   const { slug } = await ctx.params;
-  const gate = await requireMedmathPlayer(request);
+  const gate = await requireMedmathPlayer(request, slug);
   if (!gate.ok) return gate.response;
   const quiz = getMedmathEpisode(slug) ? getMedmathQuiz(slug) : null;
   if (!quiz) return NextResponse.json({ error: "Quiz not found" }, { status: 404 });

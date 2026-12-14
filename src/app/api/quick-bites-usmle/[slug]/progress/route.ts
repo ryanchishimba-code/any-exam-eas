@@ -16,7 +16,7 @@ export async function POST(
     return NextResponse.json({ error: "Episode not found" }, { status: 404 });
   }
 
-  const gate = await requireUsmleVideoPlayer(request);
+  const gate = await requireUsmleVideoPlayer(request, slug);
   if (!gate.ok) return gate.response;
   if (!usmleHeldEpisodeIsServable(episode, gate)) {
     return NextResponse.json({ error: "Episode not found" }, { status: 404 });

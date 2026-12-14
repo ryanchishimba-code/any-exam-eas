@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAuthenticatedApi } from "@/lib/api-access";
-import { canPlayQuickBites } from "@/lib/quick-bites/access";
-import { getPanceQuickBiteBySlug, isOpenPanceQuickBite } from "@/lib/quick-bites/pance-catalog";
+import { canPlayPanceQuickBiteEpisode } from "@/lib/quick-bites/access";
+import { getPanceQuickBiteBySlug } from "@/lib/quick-bites/pance-catalog";
 import { quickBiteProgressBodySchema } from "@/lib/quick-bites/progress-body";
 import { upsertQuickBiteProgress } from "@/lib/quick-bites/progress-server";
 
@@ -20,8 +20,7 @@ export async function POST(
   const authResult = await requireAuthenticatedApi(request);
   if (!authResult.ok) return authResult.response;
 
-  const sample = isOpenPanceQuickBite(slug);
-  if (!sample && !canPlayQuickBites(authResult.access)) {
+  if (!canPlayPanceQuickBiteEpisode(authResult.access, slug)) {
     return NextResponse.json({ error: "Quick Bites require a paid membership." }, { status: 403 });
   }
 

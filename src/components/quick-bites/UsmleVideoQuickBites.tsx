@@ -50,12 +50,14 @@ function StepSwitch({
 export function UsmleVideoQuickBites({
   initialQuery,
   canPlay,
+  trialAccess = false,
   upgradeHref,
   upgradeLabel,
   includeHeld = false,
 }: {
   initialQuery: string | null;
   canPlay: boolean;
+  trialAccess?: boolean;
   upgradeHref: string;
   upgradeLabel: string;
   /** Staff review while the release flag is off. Students never receive this. */
@@ -86,6 +88,7 @@ export function UsmleVideoQuickBites({
       series="usmle"
       titleAs="h1"
       canPlay={canPlay}
+      trialAccess={trialAccess}
       upgradeHref={upgradeHref}
       upgradeLabel={upgradeLabel}
       stepSlot={<StepSwitch step={step} onChange={choose} />}

@@ -163,16 +163,20 @@ describe("GET /api/quick-bites/[slug]/media", () => {
     signPrivateQuickBiteGet.mockClear();
     getBlob.mockClear();
     asAccess("trial", "trialing", true);
-    const locked = await mediaRequest("quick-bites-ep03-priority");
+    const opened = await mediaRequest("quick-bites-ep03-priority");
+    expect(opened.status).toBe(200);
+    signPrivateQuickBiteGet.mockClear();
+    getBlob.mockClear();
+    const locked = await mediaRequest("quick-bites-ep25-dosage-calc");
     expect(locked.status).toBe(403);
     expect(await locked.json()).toMatchObject({ code: "QUICK_BITES_LOCKED" });
     expect(signPrivateQuickBiteGet).not.toHaveBeenCalled();
     expect(getBlob).not.toHaveBeenCalled();
   });
 
-  it("returns 403 for a trial member", async () => {
+  it("returns 403 for a trial member outside the selection", async () => {
     asAccess("trial", "trialing", true);
-    const response = await mediaRequest("quick-bites-ep03-priority");
+    const response = await mediaRequest("quick-bites-ep25-dosage-calc");
     expect(response.status).toBe(403);
     expect(await response.json()).toMatchObject({ code: "QUICK_BITES_LOCKED" });
     expect(signPrivateQuickBiteGet).not.toHaveBeenCalled();

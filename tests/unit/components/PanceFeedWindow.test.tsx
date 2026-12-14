@@ -128,7 +128,7 @@ describe("PanceFeed window", () => {
       "href",
       "/pricing?paywall=1"
     );
-    expect(screen.getByText(/first 1 of 200 cards/)).toBeInTheDocument();
+    expect(screen.getByText(/a selection of Quick Bites and feed cards/)).toBeInTheDocument();
     expect(screen.queryByText("Front 2")).not.toBeInTheDocument();
     await new Promise((resolve) => setTimeout(resolve, 300));
     expect(fetchMock.mock.calls.some((call) => call[1]?.method === "PUT")).toBe(false);

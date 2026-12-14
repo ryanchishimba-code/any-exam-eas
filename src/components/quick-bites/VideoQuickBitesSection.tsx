@@ -61,6 +61,7 @@ import {
   useQuickBiteResumeSnapshot,
   type QuickBiteProgressClient,
 } from "@/lib/quick-bites/use-quick-bite-progress";
+import { isTrialQuickBiteSlug, type QuickBiteLibraryId } from "@/lib/quick-bites/trial-library";
 import { usmleVideoStepLabel } from "@/lib/quick-bites/usmle-video-catalog";
 import { dbUi } from "@/lib/study/dashboard-ui";
 import { cn } from "@/lib/utils";
@@ -313,11 +314,14 @@ export function VideoQuickBitesSection({
   stepSlot,
   limitToSlugs,
   allowHeld = false,
+  trialAccess = false,
 }: {
   canPlay: boolean;
   upgradeHref: string;
   upgradeLabel: string;
-  series?: "nursing" | "pharmacy" | "fnp" | "pance" | "usmle" | "medmath" | "pt";
+  /** Live free trial. Unlocks the fixed selection. Signed-out and expired trials stay on the sample. */
+  trialAccess?: boolean;
+  series?: QuickBiteLibraryId;
   /** Standalone page uses h1. The old dashboard embed used h2. */
   titleAs?: "h1" | "h2";
   /** USMLE page only. Other boards omit this. */
@@ -345,7 +349,8 @@ export function VideoQuickBitesSection({
   const playable = (episode: QuickBiteEpisode, can: boolean) => {
     if (episode.held && !allowHeld) return false;
     if (episode.held && allowHeld) return can;
-    return config.isPlayable(episode, can);
+    if (config.isPlayable(episode, can)) return true;
+    return trialAccess && episode.held !== true && isTrialQuickBiteSlug(series, episode.slug);
   };
   const limited = limitToSlugs ? new Set(limitToSlugs) : null;
   const groups = limited
@@ -364,19 +369,15 @@ export function VideoQuickBitesSection({
   const active =
     visibleEpisodes.find((episode) => episode.slug === activeSlug && playable(episode, canPlay)) ??
     null;
-  const nextEpisode = limited
-    ? nextVisible(visibleEpisodes, active?.slug, canPlay, playable, "next")
-    : active
-      ? config.nextEpisode(active.slug, canPlay)
-      : null;
-  const previousEpisode = limited
-    ? nextVisible(visibleEpisodes, active?.slug, canPlay, playable, "previous")
-    : active
-      ? config.previousEpisode(active.slug, canPlay)
-      : null;
+  const nextEpisode = active
+    ? nextVisible(visibleEpisodes, active.slug, canPlay, playable, "next")
+    : null;
+  const previousEpisode = active
+    ? nextVisible(visibleEpisodes, active.slug, canPlay, playable, "previous")
+    : null;
   const { progress, mergeProgress, progressLoaded } = useQuickBiteProgressMap({
     apiBase: config.apiBase,
-    enabled: canPlay,
+    enabled: canPlay || trialAccess,
   });
   const { snapshot: resumeSnapshot, ready: resumeSnapshotReady } = useQuickBiteResumeSnapshot(
     active ? `${session}:${active.slug}` : "",
@@ -448,7 +449,11 @@ export function VideoQuickBitesSection({
         <p className="text-[13px] text-[var(--color-ink-muted)]">Choose an episode to play.</p>
       ) : (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[14px] leading-relaxed text-[var(--color-ink)]">{config.lockedMessage}</p>
+          <p className="text-[14px] leading-relaxed text-[var(--color-ink)]">
+            {trialAccess
+              ? "A selection of Quick Bites is included with your trial. Upgrade to watch every episode."
+              : config.lockedMessage}
+          </p>
           <Link href={upgradeHref} className={cn(dbUi.primaryBtn, "min-h-11 w-full sm:w-auto")}>
             {upgradeLabel}
           </Link>

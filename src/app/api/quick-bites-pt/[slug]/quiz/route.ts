@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAuthenticatedApi } from "@/lib/api-access";
-import { canPlayQuickBites } from "@/lib/quick-bites/access";
+import { canPlayPtQuickBiteEpisode } from "@/lib/quick-bites/access";
 import { getPtQuickBiteBySlug, isOpenPtQuickBite } from "@/lib/quick-bites/pt-catalog";
 import { getPtQuickBiteQuiz } from "@/lib/quick-bites/pt-quiz-data";
 import { gradeQuickBiteAnswer, publicQuickBiteQuiz } from "@/lib/quick-bites/quiz-data";
@@ -22,7 +22,7 @@ async function requirePlayer(request: Request, slug: string) {
   if (episode && episode.held !== true && isOpenPtQuickBite(slug)) {
     return { ok: true as const };
   }
-  if (!canPlayQuickBites(authResult.access)) {
+  if (!canPlayPtQuickBiteEpisode(authResult.access, slug)) {
     return { ok: false as const, response: NextResponse.json(LOCKED, { status: 403 }) };
   }
   return { ok: true as const };
