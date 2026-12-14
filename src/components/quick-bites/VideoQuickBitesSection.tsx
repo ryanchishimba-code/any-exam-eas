@@ -361,6 +361,11 @@ export function VideoQuickBitesSection({
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [session, setSession] = useState(0);
   const scrollRequest = useRef(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  function playerInThisSection(): HTMLElement | null {
+    return sectionRef.current?.querySelector<HTMLElement>("[data-quick-bites-player]") ?? null;
+  }
   const active =
     visibleEpisodes.find((episode) => episode.slug === activeSlug && playable(episode, canPlay)) ??
     null;
@@ -386,8 +391,10 @@ export function VideoQuickBitesSection({
   );
 
   function selectFromLibrary(slug: string) {
-    const player = document.getElementById("quick-bites-player");
-    // One smooth scroll only when the player is actually off-screen.
+    const player = playerInThisSection();
+    // One smooth scroll only when this section's player is actually off-screen.
+    // Do not use getElementById: every board page also renders Medical Math,
+    // and a duplicate player id would scroll back to the first section.
     scrollRequest.current = !!player && !isQuickBitesPlayerInView(player);
     setActiveSlug(slug);
     setSession((current) => current + 1);
@@ -410,7 +417,7 @@ export function VideoQuickBitesSection({
   useLayoutEffect(() => {
     if (!scrollRequest.current) return;
     scrollRequest.current = false;
-    const player = document.getElementById("quick-bites-player");
+    const player = playerInThisSection();
     if (!player || isQuickBitesPlayerInView(player)) return;
     try {
       player.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -421,6 +428,7 @@ export function VideoQuickBitesSection({
 
   return (
     <section
+      ref={sectionRef}
       id={config.id}
       aria-labelledby={config.headingId}
       className={cn(
