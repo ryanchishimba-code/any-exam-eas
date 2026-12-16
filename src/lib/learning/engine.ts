@@ -7,6 +7,7 @@ import { prioritizeForReview } from "@/lib/questions/adaptive";
 import type { StudyQuestion } from "@/lib/questions/types";
 import { buildLearningInsight } from "./insights";
 import { analyzeMistake } from "./mistake-analysis";
+import { recordMissedReviewForAttempt } from "./missed-item-review";
 import { getLearningProfileSnapshot, recordAttemptWithMastery } from "./profile-service";
 import { buildRemediationRecommendations } from "./recommendations";
 import type { AttemptInput, ProcessAttemptResult } from "./types";
@@ -36,6 +37,9 @@ export async function processLearningAttempt(
     attemptId = result.attemptId;
     persisted = true;
     alreadySaved = result.alreadySaved;
+    if (!result.alreadySaved) {
+      await recordMissedReviewForAttempt(gradedInput);
+    }
   } catch (error) {
     console.error("[session-persist] attempt write failed", {
       userId: input.userId,

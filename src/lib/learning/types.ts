@@ -24,6 +24,8 @@ export type AttemptInput = {
   studyMode?: string;
   /** NGN or case deliberate practice. Stored on the attempt for Analytics. */
   practiceFormat?: "ngn" | "case";
+  /** Browser IANA zone for the missed-question calendar. A stored zone wins. */
+  timeZone?: string | null;
 };
 
 export type MistakeAnalysis = {

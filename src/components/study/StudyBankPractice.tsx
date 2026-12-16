@@ -178,6 +178,8 @@ import {
   resolveReviewOpenQueueTotal,
   reviewIncorrectSessionRationale,
 } from "@/lib/study/review-incorrect-queue-label";
+import { DUE_REVIEW_ADVANCE_LINE } from "@/lib/learning/missed-item-schedule";
+import { browserStudyTimeZone } from "@/lib/learning/today-set";
 import { PanceTaskFocus } from "./question-bank/PanceTaskFocus";
 import { useSubjectCounts } from "@/hooks/use-subject-counts";
 import { useCoverageHeatmap } from "@/hooks/use-coverage-heatmap";
@@ -461,6 +463,8 @@ export function StudyBankPractice({
   } | null>(null);
   const [heldChecked, setHeldChecked] = useState(() => !searchParams.get(STUDY_SESSION_QUERY));
   const [clinicalSession, setClinicalSession] = useState<ClinicalSessionPayload | null>(null);
+  const [dueReviewLine, setDueReviewLine] = useState<string | null>(null);
+  const [reviewSessionId, setReviewSessionId] = useState<string | null>(null);
   const [sessionEpoch, setSessionEpoch] = useState(0);
   const autostartRequested = searchParams.get("autostart") === "1";
   const autostartAttempted = useRef(false);
@@ -544,6 +548,7 @@ export function StudyBankPractice({
     setHeldChecked(true);
     setQuestions(null);
     setClinicalSession(null);
+    setReviewSessionId(null);
     setAdaptiveMeta(null);
     setError("");
     setUpgradeHref(null);
@@ -1428,6 +1433,7 @@ export function StudyBankPractice({
       await persistUsmleStepPreference(fieldId);
     }
     setClinicalSession(null);
+    setReviewSessionId(null);
     setAdaptiveMeta(null);
     setSessionEpoch((epoch) => epoch + 1);
     try {
@@ -1739,12 +1745,16 @@ export function StudyBankPractice({
         // Send the canonical field id. The visible label (NAPLEX) is not the
         // attempt field (pharmacy); querying the label misses the saved miss.
         const reviewField = fieldId || field;
+        const timeZone = browserStudyTimeZone();
         let reviewSubject = effectiveSubjectId;
         const examSessionId = searchParams.get("examSessionId")?.trim() || undefined;
+        const missedDue = searchParams.get("missedDue") === "1";
         // The question-bank page already counted an open board queue. Skip the
         // extra preflight round trip and go straight to the sitting.
         // An exam-scoped review must not use that account-wide count.
+        // A due missed-question set has its own count, so it always preflights.
         const knownBoardQueue =
+          !missedDue &&
           !examSessionId &&
           unscopedReviewSubject(reviewSubject) &&
           typeof resolvedOpenCount === "number" &&
@@ -1755,7 +1765,15 @@ export function StudyBankPractice({
         if (!knownBoardQueue) {
           preflight = await fetchJson(
             "/api/study/review-incorrect",
-            { field: reviewField, subjectId: reviewSubject, count: limit, preflight: true, examSessionId },
+            {
+              field: reviewField,
+              subjectId: reviewSubject,
+              count: limit,
+              preflight: true,
+              examSessionId,
+              dueSchedule: missedDue,
+              timeZone,
+            },
             8000
           );
           if (!preflight.ok && redirectToUpgradeIfTrialCapReached(preflight.data)) return;
@@ -1772,7 +1790,15 @@ export function StudyBankPractice({
             reviewSubject = MIXED_SUBJECT_ID;
             preflight = await fetchJson(
               "/api/study/review-incorrect",
-              { field: reviewField, subjectId: reviewSubject, count: limit, preflight: true, examSessionId },
+              {
+                field: reviewField,
+                subjectId: reviewSubject,
+                count: limit,
+                preflight: true,
+                examSessionId,
+                dueSchedule: missedDue,
+                timeZone,
+              },
               8000
             );
             if (!preflight.ok && redirectToUpgradeIfTrialCapReached(preflight.data)) return;
@@ -1801,7 +1827,14 @@ export function StudyBankPractice({
         }
         const launched = await fetchJson(
           "/api/study/review-incorrect",
-          { field: reviewField, subjectId: reviewSubject, count: launchCount, examSessionId },
+          {
+            field: reviewField,
+            subjectId: reviewSubject,
+            count: launchCount,
+            examSessionId,
+            dueSchedule: missedDue,
+            timeZone,
+          },
           20000
         );
         if (!launched.ok) {
@@ -1836,9 +1869,16 @@ export function StudyBankPractice({
         if (clinical) {
           if (isStale()) return;
           rememberLaunchOutcome(null);
+          setDueReviewLine(missedDue ? DUE_REVIEW_ADVANCE_LINE : null);
+          setReviewSessionId(
+            missedDue && typeof launched.data.reviewSessionId === "string"
+              ? launched.data.reviewSessionId
+              : null
+          );
           setClinicalSession(clinical);
           return;
         }
+        setDueReviewLine(null);
         const metaIds = (launched.data.bankItemIds as string[] | undefined) ?? [];
         const raw = ((launched.data.questions as ExamQuestion[] | undefined) ?? []).map((q, i) => ({
           ...q,
@@ -1853,19 +1893,30 @@ export function StudyBankPractice({
         const openQueueTotal = resolveReviewOpenQueueTotal({
           sittingSize: raw.length,
           boardOpenTotal:
-            examSessionId || !unscopedReviewSubject(reviewSubject) ? null : resolvedOpenCount,
+            missedDue || examSessionId || !unscopedReviewSubject(reviewSubject)
+              ? null
+              : resolvedOpenCount,
           preflightAvailable:
             decision && decision.status === "launch" ? decision.available : null,
           payloads: [preflight?.data, launched.data],
           headerTotals: [preflight?.openQueueTotal, launched.openQueueTotal],
         });
-        const openLine = "Open remediation — a single correct does not clear this item.";
+        const openLine = missedDue
+          ? DUE_REVIEW_ADVANCE_LINE
+          : "Open remediation — a single correct does not clear this item.";
+        setReviewSessionId(
+          missedDue && typeof launched.data.reviewSessionId === "string"
+            ? launched.data.reviewSessionId
+            : null
+        );
         setAdaptiveMeta({
           openQueueTotal,
-          sessionRationale: reviewIncorrectSessionRationale({
-            sittingSize: raw.length,
-            openTotal: openQueueTotal,
-          }),
+          sessionRationale: missedDue
+            ? DUE_REVIEW_ADVANCE_LINE
+            : reviewIncorrectSessionRationale({
+                sittingSize: raw.length,
+                openTotal: openQueueTotal,
+              }),
           questionReasoning: Object.fromEntries(
             raw.flatMap((q) => {
               const pairs: [string, string][] = [[String(q.id), openLine]];
@@ -2315,8 +2366,14 @@ export function StudyBankPractice({
   if (clinicalSession) {
     return (
       <div className="space-y-4">
+        {dueReviewLine ? (
+          <p className="px-1 text-[15px] font-medium leading-relaxed text-[var(--color-ink)]">
+            {dueReviewLine}
+          </p>
+        ) : null}
         <ClinicalBankSession
           session={clinicalSession}
+          sessionId={reviewSessionId ?? undefined}
           reviewQueue={effectiveBankStyle === "review_incorrect"}
           onExit={resetPracticeSession}
         />
@@ -2417,6 +2474,7 @@ export function StudyBankPractice({
           mode={sessionStudyMode}
           practiceFormat={launchFormat ?? undefined}
           reviewQueue={effectiveBankStyle === "review_incorrect"}
+          sessionId={reviewSessionId ?? undefined}
           title={title}
           adaptiveMeta={adaptiveMeta ?? undefined}
           timedSessionSeconds={

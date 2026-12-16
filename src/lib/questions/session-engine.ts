@@ -22,15 +22,17 @@ export function createStudySession(params: {
   shuffleOrder?: boolean;
   timedSecondsPerQuestion?: number;
   timedSessionSeconds?: number;
+  sessionId?: string;
 }): { session: StudySessionState; questions: StudyQuestion[] } {
   const prepared = prepareQuestionsForSession(params.questions, {
     shuffleOrder: params.shuffleOrder ?? true,
   });
 
   const sessionId =
-    typeof crypto !== "undefined" && crypto.randomUUID
+    params.sessionId?.trim() ||
+    (typeof crypto !== "undefined" && crypto.randomUUID
       ? crypto.randomUUID()
-      : `sess-${Date.now()}`;
+      : `sess-${Date.now()}`);
 
   const now = new Date().toISOString();
   const session: StudySessionState = {

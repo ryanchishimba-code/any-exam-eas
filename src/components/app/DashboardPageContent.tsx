@@ -18,6 +18,7 @@ import { DashboardWeakTopicChips } from "@/components/dashboard/DashboardWeakTop
 import { DashboardViewSections } from "@/components/app/DashboardViewSections";
 import { EXAM_CATALOG, studentFacingExamName } from "@/lib/edtech/exams";
 import { DashboardTodayBlock } from "@/components/dashboard/DashboardTodayBlock";
+import { DashboardMissedQuestions } from "@/components/dashboard/DashboardMissedQuestions";
 import { RemediationPanel } from "@/components/dashboard/RemediationPanel";
 import { buildPracticeReadinessSummary } from "@/lib/learning/honest-readiness";
 import { sharedPracticeRead } from "@/lib/learning/practice-estimate";
@@ -74,6 +75,7 @@ export function DashboardPageContent({
   stats,
   weakTopics,
   spacedReview,
+  missedDueCount = 0,
   roadmap,
   recentTests,
   userName,
@@ -101,6 +103,8 @@ export function DashboardPageContent({
   stats: StudyHubQuickStats;
   weakTopics: WeakTopicRow[];
   spacedReview: SpacedReviewSummary;
+  /** Due missed-question set. Zero hides the card. */
+  missedDueCount?: number;
   roadmap: ExamRoadmapData | null;
   recentTests: RecentTestRow[];
   userName?: string | null;
@@ -272,6 +276,8 @@ export function DashboardPageContent({
           A lower exam score moves it down. It is not a pass prediction.
         </p>
       ) : null}
+
+      {fieldId ? <DashboardMissedQuestions fieldId={fieldId} dueCount={missedDueCount} /> : null}
 
       {examDayPlan ? (
         <DashboardTodayBlock

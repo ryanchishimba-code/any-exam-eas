@@ -39,6 +39,7 @@ const bodySchema = z.object({
   completed: z.boolean().optional(),
   endedEarly: z.boolean().optional(),
   score: z.number().min(0).max(100).optional(),
+  timeZone: z.string().max(80).nullish(),
 });
 
 export async function POST(req: Request) {
@@ -68,6 +69,7 @@ export async function POST(req: Request) {
       studyMode: body.session.mode,
       practiceFormat: body.session.practiceFormat ?? undefined,
       subjectId: body.session.subjectId,
+      timeZone: body.timeZone,
       drafts: attempts as SessionAttemptDraft[],
     });
 

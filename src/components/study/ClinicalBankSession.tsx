@@ -9,6 +9,7 @@ import type { ClinicalSessionPayload } from "@/lib/assessment/clinical-session";
 import { draftForNgnItem } from "@/lib/assessment/attempt-grade";
 import type { NgnItem } from "@/lib/assessment/types";
 import type { SessionAttemptDraft } from "@/lib/learning/session-attempt-plan";
+import { browserStudyTimeZone } from "@/lib/learning/today-set";
 import { SessionCompletionCard, SessionPersistGate } from "@/components/study/SessionCompletionCard";
 import type { SessionReceipt } from "@/components/study/SessionCompletionCard";
 
@@ -16,6 +17,7 @@ type Props = {
   session: ClinicalSessionPayload;
   mode?: "tutor" | "timed";
   reviewQueue?: boolean;
+  sessionId?: string;
   onExit: () => void;
 };
 
@@ -25,7 +27,7 @@ function caseKey(id: string, version: number): string {
   return `${id}:${version}`;
 }
 
-export function ClinicalBankSession({ session, reviewQueue = false, onExit }: Props) {
+export function ClinicalBankSession({ session, reviewQueue = false, sessionId: sessionIdProp, onExit }: Props) {
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<UnitPhase>("answer");
   const [responses, setResponses] = useState<Record<string, unknown>>({});
@@ -38,6 +40,8 @@ export function ClinicalBankSession({ session, reviewQueue = false, onExit }: Pr
   const [saving, setSaving] = useState<"idle" | "saving" | "error" | "done">("idle");
   const [receipt, setReceipt] = useState<SessionReceipt | null>(null);
   const [sessionId] = useState(() => {
+    const provided = sessionIdProp?.trim();
+    if (provided) return provided;
     if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
     return `ngn-${Date.now()}`;
   });
@@ -116,6 +120,7 @@ export function ClinicalBankSession({ session, reviewQueue = false, onExit }: Pr
           },
           attempts: allDrafts,
           completed: true,
+          timeZone: browserStudyTimeZone(),
           score: allDrafts.length
             ? Math.round((allDrafts.filter((draft) => draft.correct).length / allDrafts.length) * 100)
             : 0,

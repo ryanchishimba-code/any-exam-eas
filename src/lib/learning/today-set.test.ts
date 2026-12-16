@@ -14,6 +14,7 @@ import {
   fitTodayComposition,
   formatTodayMixLine,
   mergeDailyHabitDay,
+  latestStoredStudyTimeZone,
   mergeStoredTodaySet,
   priorTodaySetIds,
   questionAllowanceFromUsage,
@@ -408,6 +409,24 @@ describe("study calendar day", () => {
     expect(resolveStudyTimeZone(null)).toBe("America/Chicago");
     expect(resolveStudyTimeZone("Not/AZone")).toBe("America/Chicago");
     expect(resolveStudyTimeZone("America/New_York")).toBe("America/New_York");
+    const metadata = mergeStoredTodaySet(null, "nursing", {
+      date: "2026-12-15",
+      timeZone: "America/Chicago",
+      requestedSize: 10,
+      reviewIncorrectIds: [],
+      spacedReviewIds: [],
+      newIds: [],
+    });
+    const later = mergeStoredTodaySet(metadata, "pharmacy", {
+      date: "2026-12-16",
+      timeZone: "America/Los_Angeles",
+      requestedSize: 10,
+      reviewIncorrectIds: [],
+      spacedReviewIds: [],
+      newIds: [],
+    });
+    expect(latestStoredStudyTimeZone(later)).toBe("America/Los_Angeles");
+    expect(latestStoredStudyTimeZone(null)).toBeNull();
     expect(calendarDateKey(new Date("2026-09-28T02:30:00.000Z"), "America/Chicago")).toBe(
       "2026-09-27"
     );

@@ -7,6 +7,18 @@ type ScopedBankRow = {
   stepLevel?: string | null;
 };
 
+/**
+ * Bank field ids that can hold a row for this practice field.
+ * Step 3 also reads step-2 rows whose stepLevel is step3. The row still has to
+ * pass {@link bankRowMatchesPracticeField}.
+ */
+export function bankFieldIdsForPractice(fieldId: string): string[] {
+  const target = normalizeFieldId(fieldId);
+  const ids = new Set<string>([target]);
+  if (target === "usmle-step-3") ids.add("usmle-step-2");
+  return [...ids];
+}
+
 /** Whether a DB row belongs in the requested practice field (incl. USMLE step rules). */
 export function bankRowMatchesPracticeField(row: ScopedBankRow, fieldId: string): boolean {
   const target = normalizeFieldId(fieldId);

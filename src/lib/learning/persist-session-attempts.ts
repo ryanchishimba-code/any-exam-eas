@@ -6,6 +6,7 @@ import { resolveQuestionBankFieldId } from "@/lib/edtech/question-bank-scope";
 import { prisma } from "@/lib/prisma";
 import { getSubjectsForFieldId } from "@/lib/subjects/subject-catalog";
 import { invalidateStudentReadCaches } from "@/lib/learning/invalidate-read-caches";
+import { clearServedLinksForSession, recordMissedReviewForAttempt } from "@/lib/learning/missed-item-review";
 import {
   recordAttemptWithMastery,
   refreshLearningProfile,
@@ -54,6 +55,7 @@ export function draftToAttemptInput(params: {
   sessionId: string;
   studyMode?: string;
   practiceFormat?: "ngn" | "case";
+  timeZone?: string | null;
   draft: SessionAttemptDraft;
 }): AttemptInput {
   const { draft } = params;
@@ -81,6 +83,7 @@ export function draftToAttemptInput(params: {
       tags: draft.tags,
       difficulty: draft.difficulty,
     },
+    timeZone: params.timeZone,
   };
 }
 
@@ -97,6 +100,8 @@ export async function persistCompletedSessionAttempts(params: {
   subjectId?: string | null;
   /** Set for a full-exam completion so Review incorrect stays on that sitting. */
   examSessionId?: string | null;
+  /** Browser IANA zone. A stored account zone wins when the app has one. */
+  timeZone?: string | null;
   drafts: SessionAttemptDraft[];
 }): Promise<SessionPersistResult> {
   const fieldId = resolveQuestionBankFieldId(params.field);
@@ -133,6 +138,7 @@ export async function persistCompletedSessionAttempts(params: {
       sessionId: params.sessionId,
       studyMode: params.studyMode,
       practiceFormat: params.practiceFormat,
+      timeZone: params.timeZone,
       draft,
     });
     const questionKey = (draft.bankItemId ?? draft.questionKey).trim();
@@ -140,6 +146,9 @@ export async function persistCompletedSessionAttempts(params: {
       refreshProfile: false,
       skipExistenceCheck: !alreadyStored.has(questionKey),
     });
+    if (!result.alreadySaved) {
+      await recordMissedReviewForAttempt(input);
+    }
     if (result.alreadySaved) {
       alreadySaved += 1;
       continue;
@@ -190,6 +199,8 @@ export async function persistCompletedSessionAttempts(params: {
         incorrectCount: drafts.filter((draft) => draft.correct === false).length,
       }
     : undefined);
+
+  await clearServedLinksForSession(params.userId, params.sessionId);
 
   console.info("[session-persist] session saved", {
     userId: params.userId,

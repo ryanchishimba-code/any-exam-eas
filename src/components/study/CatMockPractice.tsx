@@ -16,6 +16,7 @@ import {
   type CatSessionState,
 } from "@/lib/questions/cat-engine";
 import { serializeStudySelectedAnswer } from "@/lib/learning/attempt-selection";
+import { browserStudyTimeZone } from "@/lib/learning/today-set";
 import { examQuestionToStudy, isAnswerCorrect } from "@/lib/questions/prepare";
 import type { ExamQuestion } from "@/lib/ai";
 import type { StudyQuestion } from "@/lib/questions/types";
@@ -61,6 +62,7 @@ export function CatMockPractice() {
   const [insight, setInsight] = useState<LearningInsight | null>(null);
   const [remediation, setRemediation] = useState<RemediationRecommendation[]>([]);
   const startedAt = useRef(Date.now());
+  const sessionIdRef = useRef("");
 
   const subjects = useMemo(() => getSubjectsForField(field), [field]);
 
@@ -128,6 +130,10 @@ export function CatMockPractice() {
       if (items.length < 20) {
         throw new Error("Need at least 20 questions in bank to start a CAT mock.");
       }
+      sessionIdRef.current =
+        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `cat-${Date.now()}`;
       setPool(items);
       setStarted(true);
       setCatState(initCatSession());
@@ -174,6 +180,8 @@ export function CatMockPractice() {
         confidence,
         durationMs,
         selectedAnswer: serializeStudySelectedAnswer(current, selected),
+        sessionId: sessionIdRef.current,
+        timeZone: browserStudyTimeZone(),
       }),
     }).then(async (res) => {
       if (res.ok) {

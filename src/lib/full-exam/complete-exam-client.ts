@@ -1,3 +1,5 @@
+import { browserStudyTimeZone } from "@/lib/learning/today-set";
+
 export type CompleteExamPayload = {
   complete: true;
   endedEarly?: boolean;
@@ -28,7 +30,7 @@ export async function patchCompleteExamSession(
       const res = await fetch(`/api/exam-sessions/${sessionId}/answer`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, timeZone: browserStudyTimeZone() }),
       });
       const data = (await res.json().catch(() => ({}))) as CompleteExamResponse & {
         error?: string;
