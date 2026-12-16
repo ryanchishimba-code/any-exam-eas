@@ -439,6 +439,12 @@ model QuestionBankItem {
   stateCode       String?  @db.Char(2)
   /// 1 (easiest) – 5 (hardest); aligns with adaptive engine weighting.
   difficulty      Int?     @db.SmallInt
+  /// Calibrated item logit. Null until the dry-run proposal is applied by hand.
+  difficultyLogit Float?
+  /// Scored attempts behind difficultyLogit.
+  calibrationN    Int?
+  /// When difficultyLogit was last written.
+  calibratedAt    DateTime?
   /// High-level topic slug (e.g. controlled-substances, med-surg).
   topicCategory   String?
   /// Exam blueprint domain (NAPLEX 2025, NCLEX-NGN, USMLE, MPJE/UMPJE).
