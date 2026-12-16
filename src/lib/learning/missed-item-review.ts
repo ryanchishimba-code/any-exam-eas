@@ -137,6 +137,43 @@ async function findScheduleRow(db: ScheduleClient, userId: string, fieldId: stri
  * A unique-index race reapplies the event on the row that won. A sibling swap
  * moves the row only here, when the answer is saved.
  */
+/** Server-side schedule write. Do not import this module from a client component. */
+export async function recordMissedReviewForAttempt(input: {
+  userId: string;
+  fieldId: string;
+  correct: boolean;
+  sessionId?: string | null;
+  question: {
+    bankItemId?: string | null;
+    blueprintTopic?: string | null;
+    topicCategory?: string | null;
+    subjectId?: string | null;
+  };
+  reviewScheduleItemId?: string | null;
+}): Promise<void> {
+  const servedId = input.question.bankItemId ?? null;
+  try {
+    await recordMissedReviewFromAttempt({
+      userId: input.userId,
+      fieldId: input.fieldId,
+      itemId: input.reviewScheduleItemId?.trim() || servedId,
+      serveId: servedId,
+      topicKey: missedReviewTopicKey({
+        blueprintTopic: input.question.blueprintTopic,
+        topicCategory: input.question.topicCategory,
+        subjectId: input.question.subjectId,
+      }),
+      correct: input.correct,
+      sessionId: input.sessionId,
+    });
+  } catch (error) {
+    console.warn(
+      "[missed-item-review] schedule write failed",
+      error instanceof Error ? error.message : error
+    );
+  }
+}
+
 export async function recordMissedReviewFromAttempt(input: {
   userId: string;
   fieldId: string;

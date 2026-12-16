@@ -6,6 +6,7 @@ import { resolveQuestionBankFieldId } from "@/lib/edtech/question-bank-scope";
 import { prisma } from "@/lib/prisma";
 import { getSubjectsForFieldId } from "@/lib/subjects/subject-catalog";
 import { invalidateStudentReadCaches } from "@/lib/learning/invalidate-read-caches";
+import { recordMissedReviewForAttempt } from "@/lib/learning/missed-item-review";
 import {
   recordAttemptWithMastery,
   refreshLearningProfile,
@@ -141,6 +142,9 @@ export async function persistCompletedSessionAttempts(params: {
       refreshProfile: false,
       skipExistenceCheck: !alreadyStored.has(questionKey),
     });
+    if (!result.alreadySaved) {
+      await recordMissedReviewForAttempt(input);
+    }
     if (result.alreadySaved) {
       alreadySaved += 1;
       continue;
