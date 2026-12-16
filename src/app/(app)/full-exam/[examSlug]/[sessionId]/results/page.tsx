@@ -151,6 +151,7 @@ async function FullExamResultsContent({
         answeredCount={analysis.answeredCount}
         plannedQuestionCount={analysis.sessionConfig.questionCount}
         catStopReason={analysis.catOutcome?.stopReason}
+        hidePercent={Boolean(analysis.catOutcome?.call)}
         answers={reviewAnswers}
       />
       <FullExamResults
@@ -174,7 +175,11 @@ async function FullExamResultsContent({
         <SocialShareBar
           entityType="result"
           entityId={sessionId}
-          text={`I scored ${displayScore}% on my ${examSlug.toUpperCase()} mock exam with AnyExamEasy! 🎓`}
+          text={
+            analysis.catOutcome?.call
+              ? `I finished a ${exam.shortName} practice exam on AnyExamEasy.`
+              : `I scored ${displayScore}% on my ${examSlug.toUpperCase()} mock exam with AnyExamEasy! 🎓`
+          }
           url="https://www.anyexameasy.com"
         />
       </div>
