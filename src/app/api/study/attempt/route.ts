@@ -42,6 +42,7 @@ const bodySchema = z.object({
   sessionId: z.string().optional(),
   studyMode: z.string().optional(),
   practiceFormat: z.enum(["ngn", "case"]).optional(),
+  timeZone: z.string().max(80).nullish(),
 });
 
 export async function POST(req: Request) {
@@ -69,6 +70,7 @@ export async function POST(req: Request) {
       fieldId,
       studyMode: body.studyMode,
       practiceFormat: body.practiceFormat,
+      timeZone: body.timeZone,
     });
 
     if (!result.persisted) {

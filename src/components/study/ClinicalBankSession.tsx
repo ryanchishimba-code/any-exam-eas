@@ -9,6 +9,7 @@ import type { ClinicalSessionPayload } from "@/lib/assessment/clinical-session";
 import { draftForNgnItem } from "@/lib/assessment/attempt-grade";
 import type { NgnItem } from "@/lib/assessment/types";
 import type { SessionAttemptDraft } from "@/lib/learning/session-attempt-plan";
+import { browserStudyTimeZone } from "@/lib/learning/today-set";
 import { SessionCompletionCard, SessionPersistGate } from "@/components/study/SessionCompletionCard";
 import type { SessionReceipt } from "@/components/study/SessionCompletionCard";
 
@@ -116,6 +117,7 @@ export function ClinicalBankSession({ session, reviewQueue = false, onExit }: Pr
           },
           attempts: allDrafts,
           completed: true,
+          timeZone: browserStudyTimeZone(),
           score: allDrafts.length
             ? Math.round((allDrafts.filter((draft) => draft.correct).length / allDrafts.length) * 100)
             : 0,

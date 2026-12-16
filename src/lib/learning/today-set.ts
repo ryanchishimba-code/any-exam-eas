@@ -888,6 +888,31 @@ function parseStoredTodaySet(value: unknown): StoredTodaySet | null {
   };
 }
 
+/**
+ * Time zone saved with the student's most recent daily set, if one is stored.
+ * The raw value is returned so an invalid zone can fall through to the request.
+ */
+export function latestStoredStudyTimeZone(metadata: unknown): string | null {
+  const boards = todaySetBoards(metadata);
+  if (!boards) return null;
+  let bestDate = "";
+  let bestZone: string | null = null;
+  for (const board of Object.values(boards)) {
+    const days = board?.days;
+    if (!Array.isArray(days)) continue;
+    for (const day of days) {
+      if (!day || typeof day !== "object" || Array.isArray(day)) continue;
+      const row = day as { date?: unknown; timeZone?: unknown };
+      if (typeof row.date !== "string" || !DATE_RE.test(row.date)) continue;
+      if (typeof row.timeZone !== "string" || !row.timeZone.trim()) continue;
+      if (row.date < bestDate) continue;
+      bestDate = row.date;
+      bestZone = row.timeZone;
+    }
+  }
+  return bestZone;
+}
+
 export function readStoredTodaySets(metadata: unknown, fieldId: string): StoredTodaySet[] {
   const days = todaySetBoards(metadata)?.[fieldId]?.days;
   if (!Array.isArray(days)) return [];

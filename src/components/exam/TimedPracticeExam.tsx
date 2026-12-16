@@ -10,6 +10,7 @@ import { RationaleDisclosureText } from "@/components/study/questions/Collapsibl
 import { QuestionIssueFooter } from "@/components/study/QuestionIssueFooter";
 import { buildReportContext } from "@/components/study/ReportQuestionDialog";
 import { fetchRevealedAnswer } from "@/lib/client/fetch-revealed-answer";
+import { browserStudyTimeZone } from "@/lib/learning/today-set";
 import { formatHms } from "@/lib/full-exam/config";
 import { assertExactQuestionCount } from "@/lib/exam/session-count";
 import { redirectToUpgradeIfTrialCapReached } from "@/lib/study/usage-limit-messages";
@@ -159,6 +160,7 @@ export function TimedPracticeExam({
         complete: true,
         endedEarly,
         score: finalScore,
+        timeZone: browserStudyTimeZone(),
         weakAreas,
         analysis: endedEarly
           ? {

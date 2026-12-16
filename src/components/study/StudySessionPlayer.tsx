@@ -465,6 +465,7 @@ export function StudySessionPlayer({
           ...(sessionState.practiceFormat
             ? { practiceFormat: sessionState.practiceFormat }
             : {}),
+          timeZone: browserStudyTimeZone(),
         }),
       });
       if (res.ok) {

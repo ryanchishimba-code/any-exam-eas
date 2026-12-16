@@ -12,13 +12,14 @@ import {
   DUE_REVIEW_ADVANCE_LINE,
   isMissedReviewDue,
   MISSED_REVIEW_DAY_LENGTH,
-  MISSED_REVIEW_DAY_MS,
+  MISSED_REVIEW_FALLBACK_TIME_ZONE,
   MISSED_REVIEW_INTERVAL_DAYS,
   MISSED_REVIEW_SET_LIMIT,
   MISSED_REVIEW_TOPIC_CAP,
   missedReviewTopicKey,
   passesServeGate,
   picksCommittedOnSave,
+  resolveMissedReviewTimeZone,
   selectDueReviewRows,
   staysInReviewIncorrect,
   type MissedReviewState,
@@ -61,12 +62,12 @@ describe("missed question schedule", () => {
     expect(MISSED_REVIEW_TOPIC_CAP).toBe(3);
   });
 
-  it("does not bring a miss back until one day later", () => {
+  it("does not bring a miss back until the next local midnight", () => {
     const state = miss("item-a", T0, "sitting-1");
     expect(state.stage).toBe(0);
-    expect(state.nextDue.toISOString()).toBe(new Date(T0.getTime() + DAY).toISOString());
-    expect(isMissedReviewDue(state, new Date(T0.getTime() + DAY - 1))).toBe(false);
-    expect(isMissedReviewDue(state, new Date(T0.getTime() + DAY))).toBe(true);
+    expect(state.nextDue.toISOString()).toBe("2026-12-17T06:00:00.000Z");
+    expect(isMissedReviewDue(state, new Date(state.nextDue.getTime() - 1))).toBe(false);
+    expect(isMissedReviewDue(state, state.nextDue)).toBe(true);
     expect(staysInReviewIncorrect(state)).toBe(true);
   });
 
@@ -430,13 +431,64 @@ describe("every board", () => {
         topicKey: "shared-topic",
       });
       expect(state?.stage).toBe(0);
-      expect(state && state.nextDue.getTime() - T0.getTime()).toBe(MISSED_REVIEW_DAY_MS);
+      expect(state?.nextDue.toISOString()).toBe("2026-12-17T06:00:00.000Z");
       expect(fieldId.trim().length).toBeGreaterThan(0);
     }
-    expect(MISSED_REVIEW_DAY_LENGTH).toBe("hours");
-    expect(addReviewDays(T0, 1).getTime() - T0.getTime()).toBe(MISSED_REVIEW_DAY_MS);
+    expect(MISSED_REVIEW_DAY_LENGTH).toBe("calendar");
+    expect(addReviewDays(T0, 1).toISOString()).toBe("2026-12-17T06:00:00.000Z");
     expect(addCalendarDays(T0, 1, "UTC").toISOString()).toBe("2026-12-17T15:00:00.000Z");
     expect(DUE_REVIEW_ADVANCE_LINE).toContain("3 days, then 7");
+  });
+});
+
+describe("calendar days", () => {
+  it("makes an 11:59 PM miss due at the next local midnight", () => {
+    const at = new Date("2026-12-17T04:59:00.000Z");
+    const state = applyMissedReviewEvent(null, {
+      itemId: "late",
+      correct: false,
+      at,
+      sessionId: "sitting-1",
+      topicKey: "sepsis",
+      timeZone: "America/New_York",
+    });
+    expect(state?.nextDue.toISOString()).toBe("2026-12-17T05:00:00.000Z");
+    expect(state && state.nextDue.getTime() - at.getTime()).toBe(60_000);
+    expect(isMissedReviewDue(state!, at)).toBe(false);
+    expect(isMissedReviewDue(state!, state!.nextDue)).toBe(true);
+  });
+
+  it("keeps 3 and 7 as local midnights across the spring-forward and fall-back", () => {
+    const spring = new Date("2026-03-08T05:59:00.000Z");
+    expect(addReviewDays(spring, 1, "America/Chicago").toISOString()).toBe("2026-03-08T06:00:00.000Z");
+    expect(addReviewDays(spring, 3, "America/Chicago").toISOString()).toBe("2026-03-10T05:00:00.000Z");
+    expect(addReviewDays(spring, 7, "America/Chicago").toISOString()).toBe("2026-03-14T05:00:00.000Z");
+
+    const fall = new Date("2026-11-01T03:59:00.000Z");
+    expect(addReviewDays(fall, 1, "America/New_York").toISOString()).toBe("2026-11-01T04:00:00.000Z");
+    expect(addReviewDays(fall, 3, "America/New_York").toISOString()).toBe("2026-11-03T05:00:00.000Z");
+    expect(addReviewDays(fall, 7, "America/New_York").toISOString()).toBe("2026-11-07T05:00:00.000Z");
+  });
+
+  it("uses a stored zone, then the request, then Chicago", () => {
+    const at = new Date("2026-12-17T06:30:00.000Z");
+    expect(MISSED_REVIEW_FALLBACK_TIME_ZONE).toBe("America/Chicago");
+    expect(
+      resolveMissedReviewTimeZone({ stored: "America/Denver", requested: "America/New_York" })
+    ).toBe("America/Denver");
+    expect(resolveMissedReviewTimeZone({ stored: null, requested: "America/Denver" })).toBe(
+      "America/Denver"
+    );
+    expect(resolveMissedReviewTimeZone({ stored: "Not/AZone", requested: "America/Denver" })).toBe(
+      "America/Denver"
+    );
+    expect(resolveMissedReviewTimeZone({ stored: "Not/AZone", requested: "" })).toBe(
+      "America/Chicago"
+    );
+    expect(resolveMissedReviewTimeZone({ stored: null, requested: null })).toBe("America/Chicago");
+    expect(addReviewDays(at, 1, "America/Denver").toISOString()).toBe("2026-12-17T07:00:00.000Z");
+    expect(addReviewDays(at, 1).toISOString()).toBe("2026-12-18T06:00:00.000Z");
+    expect(addReviewDays(at, 1, "Not/AZone").toISOString()).toBe(addReviewDays(at, 1, null).toISOString());
   });
 });
 

@@ -1,6 +1,7 @@
 import type { StudyQuestion, StudySessionState } from "@/lib/questions/types";
 import { summarizeSession } from "@/lib/questions/session-engine";
 import { draftsFromSession } from "@/lib/learning/session-attempt-plan";
+import { browserStudyTimeZone } from "@/lib/learning/today-set";
 import type { SessionReceipt } from "@/components/study/SessionCompletionCard";
 
 export type SessionPersistReceipt = SessionReceipt & {
@@ -61,6 +62,7 @@ export async function persistCompletedStudySession(params: {
         completed: params.completed ?? false,
         endedEarly: params.endedEarly ?? false,
         score,
+        timeZone: browserStudyTimeZone(),
       }),
     });
     data = (await res.json().catch(() => ({}))) as typeof data;

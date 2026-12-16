@@ -1,10 +1,11 @@
 /**
  * Board-agnostic schedule for missed questions.
  *
- * A miss is due after 1 day. A correct answer on that due review moves it to
- * 3 days, then to 7 days, then clears it. A correct answer in the same sitting,
- * or before the item is due, leaves the stage where it is. A new miss starts
- * the schedule over at 1 day.
+ * A miss is due at the start of the student's next local day. A correct answer
+ * on that due review moves it to the start of the local day 3 days later, then
+ * 7 days, then clears it. A correct answer in the same sitting, or before the
+ * item is due, leaves the stage where it is. A new miss starts over at the
+ * next local midnight.
  *
  * No board name belongs in this file. Callers pass a field id and a topic key.
  */
@@ -27,12 +28,15 @@ export const MISSED_REVIEW_SIBLING_CANDIDATES = 40;
 /**
  * Length of one schedule day.
  * "hours" is {@link MISSED_REVIEW_DAY_MS} (24 hours).
- * "calendar" is the next calendar day via {@link addCalendarDays}.
+ * "calendar" is local midnight that many calendar days later.
  * Changing this constant is the whole switch.
  */
-export const MISSED_REVIEW_DAY_LENGTH: "hours" | "calendar" = "hours";
+export const MISSED_REVIEW_DAY_LENGTH: "hours" | "calendar" = "calendar";
 
 export const MISSED_REVIEW_DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Used when the account has no time zone and the request did not send a valid one. */
+export const MISSED_REVIEW_FALLBACK_TIME_ZONE = "America/Chicago";
 
 export const MISSED_QUESTIONS_CARD_LINE =
   "Questions you missed come back after 1 day, then 3, then 7. Up to 10 a day.";
@@ -61,6 +65,8 @@ export type MissedReviewEvent = {
   at: Date;
   sessionId?: string | null;
   topicKey?: string | null;
+  /** IANA zone for this answer. Invalid and missing zones use America/Chicago. */
+  timeZone?: string | null;
 };
 
 export type ServeGateInput = {
@@ -126,18 +132,10 @@ function zonedParts(at: Date, timeZone: string): {
   };
 }
 
-/** Move a wall-clock time by whole calendar days in `timeZone`. */
-export function addCalendarDays(at: Date, days: number, timeZone = "UTC"): Date {
-  const wall = zonedParts(at, timeZone);
-  const shifted = new Date(Date.UTC(wall.year, wall.month - 1, wall.day + days));
-  const target = {
-    year: shifted.getUTCFullYear(),
-    month: shifted.getUTCMonth() + 1,
-    day: shifted.getUTCDate(),
-    hour: wall.hour,
-    minute: wall.minute,
-    second: wall.second,
-  };
+function zonedInstant(
+  timeZone: string,
+  target: { year: number; month: number; day: number; hour: number; minute: number; second: number }
+): Date {
   let guess = Date.UTC(target.year, target.month - 1, target.day, target.hour, target.minute, target.second);
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const got = zonedParts(new Date(guess), timeZone);
@@ -150,8 +148,63 @@ export function addCalendarDays(at: Date, days: number, timeZone = "UTC"): Date 
   return new Date(guess);
 }
 
-export function addReviewDays(at: Date, days: number, timeZone = "UTC"): Date {
-  if (MISSED_REVIEW_DAY_LENGTH === "calendar") return addCalendarDays(at, days, timeZone);
+export function isValidIanaTimeZone(input: string): boolean {
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: input }).format(0);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Stored zone wins. Otherwise the request zone. Anything Intl rejects,
+ * including a missing value, is America/Chicago.
+ */
+export function resolveMissedReviewTimeZone(input?: {
+  stored?: string | null;
+  requested?: string | null;
+}): string {
+  for (const candidate of [input?.stored, input?.requested]) {
+    const trimmed = candidate?.trim() ?? "";
+    if (!trimmed || trimmed.length > 80) continue;
+    if (isValidIanaTimeZone(trimmed)) return trimmed;
+  }
+  return MISSED_REVIEW_FALLBACK_TIME_ZONE;
+}
+
+/** Move a wall-clock time by whole calendar days in `timeZone`. */
+export function addCalendarDays(at: Date, days: number, timeZone = "UTC"): Date {
+  const zone = resolveMissedReviewTimeZone({ requested: timeZone });
+  const wall = zonedParts(at, zone);
+  const shifted = new Date(Date.UTC(wall.year, wall.month - 1, wall.day + days));
+  return zonedInstant(zone, {
+    year: shifted.getUTCFullYear(),
+    month: shifted.getUTCMonth() + 1,
+    day: shifted.getUTCDate(),
+    hour: wall.hour,
+    minute: wall.minute,
+    second: wall.second,
+  });
+}
+
+/** UTC instant of local midnight `days` calendar days after `at`. */
+export function calendarMidnightAfter(at: Date, days: number, timeZone?: string | null): Date {
+  const zone = resolveMissedReviewTimeZone({ requested: timeZone });
+  const wall = zonedParts(at, zone);
+  const shifted = new Date(Date.UTC(wall.year, wall.month - 1, wall.day + days));
+  return zonedInstant(zone, {
+    year: shifted.getUTCFullYear(),
+    month: shifted.getUTCMonth() + 1,
+    day: shifted.getUTCDate(),
+    hour: 0,
+    minute: 0,
+    second: 0,
+  });
+}
+
+export function addReviewDays(at: Date, days: number, timeZone?: string | null): Date {
+  if (MISSED_REVIEW_DAY_LENGTH === "calendar") return calendarMidnightAfter(at, days, timeZone);
   return new Date(at.getTime() + days * MISSED_REVIEW_DAY_MS);
 }
 
@@ -224,7 +277,7 @@ export function applyMissedReviewEvent(
       itemId: event.itemId,
       topicKey,
       stage: 0,
-      nextDue: addReviewDays(at, MISSED_REVIEW_INTERVAL_DAYS[0]),
+      nextDue: addReviewDays(at, MISSED_REVIEW_INTERVAL_DAYS[0], event.timeZone),
       lastSessionId: sessionId,
       clearedAt: null,
       lastMissAt: at,
@@ -253,7 +306,7 @@ export function applyMissedReviewEvent(
   return {
     ...reviewed,
     stage: nextStage,
-    nextDue: addReviewDays(at, MISSED_REVIEW_INTERVAL_DAYS[nextStage]),
+    nextDue: addReviewDays(at, MISSED_REVIEW_INTERVAL_DAYS[nextStage], event.timeZone),
     clearedAt: null,
   };
 }

@@ -28,6 +28,8 @@ const bodySchema = z.object({
   examSessionId: z.string().min(1).max(80).optional(),
   /** Today's 1/3/7 missed-question set, served by this same player. */
   dueSchedule: z.boolean().optional(),
+  /** Browser IANA zone. The attempt save uses it when the account has none stored. */
+  timeZone: z.string().max(80).nullish(),
 });
 
 function reviewQueueResponse(

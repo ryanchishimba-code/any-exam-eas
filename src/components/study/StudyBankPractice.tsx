@@ -179,6 +179,7 @@ import {
   reviewIncorrectSessionRationale,
 } from "@/lib/study/review-incorrect-queue-label";
 import { DUE_REVIEW_ADVANCE_LINE } from "@/lib/learning/missed-item-schedule";
+import { browserStudyTimeZone } from "@/lib/learning/today-set";
 import { PanceTaskFocus } from "./question-bank/PanceTaskFocus";
 import { useSubjectCounts } from "@/hooks/use-subject-counts";
 import { useCoverageHeatmap } from "@/hooks/use-coverage-heatmap";
@@ -1741,6 +1742,7 @@ export function StudyBankPractice({
         // Send the canonical field id. The visible label (NAPLEX) is not the
         // attempt field (pharmacy); querying the label misses the saved miss.
         const reviewField = fieldId || field;
+        const timeZone = browserStudyTimeZone();
         let reviewSubject = effectiveSubjectId;
         const examSessionId = searchParams.get("examSessionId")?.trim() || undefined;
         const missedDue = searchParams.get("missedDue") === "1";
@@ -1767,6 +1769,7 @@ export function StudyBankPractice({
               preflight: true,
               examSessionId,
               dueSchedule: missedDue,
+              timeZone,
             },
             8000
           );
@@ -1791,6 +1794,7 @@ export function StudyBankPractice({
                 preflight: true,
                 examSessionId,
                 dueSchedule: missedDue,
+                timeZone,
               },
               8000
             );
@@ -1826,6 +1830,7 @@ export function StudyBankPractice({
             count: launchCount,
             examSessionId,
             dueSchedule: missedDue,
+            timeZone,
           },
           20000
         );

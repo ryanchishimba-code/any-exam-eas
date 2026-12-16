@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { isTourSchemaGap } from "@/lib/onboarding/tour-record";
 import {
+  latestStoredStudyTimeZone,
   mergeDailyHabitDay,
   mergeStoredTodaySet,
   utcDateKey,
@@ -50,6 +51,12 @@ export async function recordDailyHabitDay(
     }
     return { ok: false, persisted: false };
   }
+}
+
+/** The account's saved study zone, or null when no daily set has stored one. */
+export async function readStoredStudyTimeZone(userId: string): Promise<string | null> {
+  const metadata = await readTodaySetMetadata(userId);
+  return latestStoredStudyTimeZone(metadata);
 }
 
 export async function readTodaySetMetadata(userId: string): Promise<unknown> {

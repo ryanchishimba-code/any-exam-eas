@@ -16,6 +16,7 @@ import {
   type CatSessionState,
 } from "@/lib/questions/cat-engine";
 import { serializeStudySelectedAnswer } from "@/lib/learning/attempt-selection";
+import { browserStudyTimeZone } from "@/lib/learning/today-set";
 import { examQuestionToStudy, isAnswerCorrect } from "@/lib/questions/prepare";
 import type { ExamQuestion } from "@/lib/ai";
 import type { StudyQuestion } from "@/lib/questions/types";
@@ -174,6 +175,7 @@ export function CatMockPractice() {
         confidence,
         durationMs,
         selectedAnswer: serializeStudySelectedAnswer(current, selected),
+        timeZone: browserStudyTimeZone(),
       }),
     }).then(async (res) => {
       if (res.ok) {

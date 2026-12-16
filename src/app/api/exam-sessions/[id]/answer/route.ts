@@ -159,6 +159,7 @@ export async function PATCH(
       sessionId: id,
       examSessionId: id,
       studyMode: fullExamStudyMode(analysis),
+      timeZone: typeof body.timeZone === "string" ? body.timeZone : null,
       drafts,
     });
 

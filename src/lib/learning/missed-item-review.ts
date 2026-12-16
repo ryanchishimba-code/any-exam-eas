@@ -10,10 +10,12 @@ import {
   MISSED_REVIEW_TOPIC_SCAN,
   MISSED_REVIEW_UNTOPICED_SCAN,
   missedReviewTopicKey,
+  resolveMissedReviewTimeZone,
   selectDueReviewRows,
   type DueReviewPick,
   type MissedReviewState,
 } from "@/lib/learning/missed-item-schedule";
+import { readStoredStudyTimeZone } from "@/lib/learning/today-set-preference";
 import { classifyDueItem } from "@/lib/learning/missed-item-classify";
 import { prisma } from "@/lib/prisma";
 import { normalizeFieldId } from "@/lib/subjects/field-ids";
@@ -141,8 +143,19 @@ export async function recordMissedReviewForAttempt(input: {
     subjectId?: string | null;
   };
   reviewScheduleItemId?: string | null;
+  /** Browser IANA zone. A stored account zone wins when the app has one. */
+  timeZone?: string | null;
 }): Promise<void> {
   const servedId = input.question.bankItemId ?? null;
+  let storedZone: string | null = null;
+  try {
+    storedZone = await readStoredStudyTimeZone(input.userId);
+  } catch (error) {
+    console.warn(
+      "[missed-item-review] time zone lookup failed",
+      error instanceof Error ? error.message : error
+    );
+  }
   try {
     await recordMissedReviewFromAttempt({
       userId: input.userId,
@@ -156,6 +169,10 @@ export async function recordMissedReviewForAttempt(input: {
       }),
       correct: input.correct,
       sessionId: input.sessionId,
+      timeZone: resolveMissedReviewTimeZone({
+        stored: storedZone,
+        requested: input.timeZone,
+      }),
     });
   } catch (error) {
     console.warn(
@@ -225,6 +242,7 @@ async function mergeOntoDestination(
     at: Date;
     sessionId?: string | null;
     topicKey: string | null;
+    timeZone?: string | null;
   }
 ): Promise<void> {
   const base = stateFromRow(destination);
@@ -235,6 +253,7 @@ async function mergeOntoDestination(
         at: event.at,
         sessionId: event.sessionId,
         topicKey: event.topicKey,
+        timeZone: event.timeZone,
       })
     : null;
   if (merged) {
@@ -266,6 +285,7 @@ export async function recordMissedReviewFromAttempt(input: {
   correct: boolean;
   sessionId?: string | null;
   at?: Date;
+  timeZone?: string | null;
 }): Promise<void> {
   const itemId = input.itemId?.trim() ?? "";
   const fieldId = normalizeFieldId(input.fieldId.trim());
@@ -287,6 +307,7 @@ export async function recordMissedReviewFromAttempt(input: {
       at,
       sessionId: input.sessionId,
       topicKey,
+      timeZone: input.timeZone,
     });
     const state = next ?? current;
     if (!state) return;
@@ -302,6 +323,7 @@ export async function recordMissedReviewFromAttempt(input: {
       at,
       sessionId: input.sessionId,
       topicKey,
+      timeZone: input.timeZone,
     };
 
     if (!existing) {
@@ -343,6 +365,7 @@ export async function recordMissedReviewFromAttempt(input: {
       at,
       sessionId: input.sessionId,
       topicKey,
+      timeZone: input.timeZone,
     });
     if (!replay) return;
     const replayId = serveId !== fresh.itemId ? serveId : replay.itemId;

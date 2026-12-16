@@ -26,6 +26,8 @@ export type AttemptInput = {
   practiceFormat?: "ngn" | "case";
   /** Schedule row to update when the served question is a sibling. */
   reviewScheduleItemId?: string | null;
+  /** Browser IANA zone for the missed-question calendar. A stored zone wins. */
+  timeZone?: string | null;
 };
 
 export type MistakeAnalysis = {

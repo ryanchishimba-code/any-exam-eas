@@ -55,6 +55,7 @@ export function draftToAttemptInput(params: {
   sessionId: string;
   studyMode?: string;
   practiceFormat?: "ngn" | "case";
+  timeZone?: string | null;
   draft: SessionAttemptDraft;
 }): AttemptInput {
   const { draft } = params;
@@ -83,6 +84,7 @@ export function draftToAttemptInput(params: {
       difficulty: draft.difficulty,
     },
     reviewScheduleItemId: draft.reviewScheduleItemId,
+    timeZone: params.timeZone,
   };
 }
 
@@ -99,6 +101,8 @@ export async function persistCompletedSessionAttempts(params: {
   subjectId?: string | null;
   /** Set for a full-exam completion so Review incorrect stays on that sitting. */
   examSessionId?: string | null;
+  /** Browser IANA zone. A stored account zone wins when the app has one. */
+  timeZone?: string | null;
   drafts: SessionAttemptDraft[];
 }): Promise<SessionPersistResult> {
   const fieldId = resolveQuestionBankFieldId(params.field);
@@ -135,6 +139,7 @@ export async function persistCompletedSessionAttempts(params: {
       sessionId: params.sessionId,
       studyMode: params.studyMode,
       practiceFormat: params.practiceFormat,
+      timeZone: params.timeZone,
       draft,
     });
     const questionKey = (draft.bankItemId ?? draft.questionKey).trim();
