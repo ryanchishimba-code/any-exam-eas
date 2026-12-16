@@ -26,6 +26,8 @@ const bodySchema = z.object({
   count: z.number().int().min(1).max(100).default(25),
   preflight: z.boolean().optional(),
   examSessionId: z.string().min(1).max(80).optional(),
+  /** Today's 1/3/7 missed-question set, served by this same player. */
+  dueSchedule: z.boolean().optional(),
 });
 
 function reviewQueueResponse(
@@ -122,6 +124,13 @@ export async function POST(req: Request) {
         ? (examSession.answers as ExamAnswerRecord[])
         : [];
       incorrectIds = missedIdsForExamSession(answers, analysis.prefetchedQuestionIds);
+    } else if (body.dueSchedule) {
+      const { loadDueMissedReviewIds } = await import("@/lib/learning/missed-item-review");
+      const fieldId = resolveQuestionBankFieldId(body.field);
+      incorrectIds = await loadDueMissedReviewIds({
+        userId: premium.userId,
+        fieldId,
+      });
     } else {
       const fieldId = resolveQuestionBankFieldId(body.field);
       incorrectIds = await loadStillIncorrectBankItemIds({

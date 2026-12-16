@@ -31,6 +31,7 @@ import { buildTrialNextStepModel } from "@/lib/trial/trial-next-step";
 import type { TrialNextStepModel } from "@/lib/trial/trial-next-step";
 import { DashboardUpgradeRedirect } from "@/app/(app)/dashboard/upgrade-redirect";
 import { getStudentDashboardData } from "@/lib/learning/student-dashboard";
+import { countDueMissedReviews } from "@/lib/learning/missed-item-review";
 import { enrichWeakTopicsWithStudyLinks } from "@/lib/learning/enrich-weak-topics";
 import { runPageDb } from "@/lib/page-access-error";
 import type { ExamSlug } from "@/types/edtech";
@@ -103,7 +104,7 @@ async function startDashboardRead(userId: string, examSlug: ExamSlug) {
         )
       : fieldIdForExamSlug(examSlug);
 
-  const [stats, dashboard, inventory, roadmap, metadata, mastery, drugsCompletedToday, servedBank] =
+  const [stats, dashboard, inventory, roadmap, metadata, mastery, drugsCompletedToday, servedBank, missedDueCount] =
     await runPageDb(() => {
       const masteryPromise =
         examSlug === "nclex"
@@ -154,6 +155,7 @@ async function startDashboardRead(userId: string, examSlug: ExamSlug) {
         masteryPromise,
         settled(isDrugSafetyPathComplete(userId, examSlug), false, "drug safety path"),
         settled(getCachedPracticeBankStats(fieldId), null, "served bank"),
+        settled(countDueMissedReviews({ userId, fieldId }), 0, "missed questions"),
       ]);
     });
 
@@ -179,6 +181,7 @@ async function startDashboardRead(userId: string, examSlug: ExamSlug) {
     mastery,
     drugsCompletedToday,
     servedBank,
+    missedDueCount,
     tourSeen,
     accountAttemptCount,
     studyCompletionPromise,
@@ -257,6 +260,7 @@ async function DashboardContent({
     mastery,
     drugsCompletedToday,
     servedBank,
+    missedDueCount,
     tourSeen,
     accountAttemptCount,
     studyCompletionPromise,
@@ -339,6 +343,7 @@ async function DashboardContent({
       stats={stats}
       weakTopics={weakTopics}
       spacedReview={dashboard.spacedReview}
+      missedDueCount={missedDueCount}
       roadmap={roadmap}
       recentTests={dashboard.recentTests}
       userName={userName}

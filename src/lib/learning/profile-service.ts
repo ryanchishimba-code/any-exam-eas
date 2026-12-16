@@ -1,5 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { persistQuestionMastery } from "@/lib/core/prisma-adapter";
+import { missedReviewTopicKey } from "@/lib/learning/missed-item-schedule";
+import { recordMissedReviewFromAttempt } from "@/lib/learning/missed-item-review";
 import { prisma } from "@/lib/prisma";
 import {
   applyRetentionDecay,
@@ -192,6 +194,26 @@ export async function recordAttemptWithMastery(
     });
   } catch {
     /* non-blocking */
+  }
+
+  try {
+    await recordMissedReviewFromAttempt({
+      userId: input.userId,
+      fieldId: input.fieldId,
+      itemId: input.question.bankItemId ?? null,
+      topicKey: missedReviewTopicKey({
+        blueprintTopic: input.question.blueprintTopic,
+        topicCategory: input.question.topicCategory,
+        subjectId: input.question.subjectId,
+      }),
+      correct,
+      sessionId: input.sessionId,
+    });
+  } catch (error) {
+    console.warn(
+      "[missed-item-review] schedule write failed",
+      error instanceof Error ? error.message : error
+    );
   }
 
   if (opts?.refreshProfile !== false) {

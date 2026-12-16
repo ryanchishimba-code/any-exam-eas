@@ -1741,10 +1741,13 @@ export function StudyBankPractice({
         const reviewField = fieldId || field;
         let reviewSubject = effectiveSubjectId;
         const examSessionId = searchParams.get("examSessionId")?.trim() || undefined;
+        const missedDue = searchParams.get("missedDue") === "1";
         // The question-bank page already counted an open board queue. Skip the
         // extra preflight round trip and go straight to the sitting.
         // An exam-scoped review must not use that account-wide count.
+        // A due missed-question set has its own count, so it always preflights.
         const knownBoardQueue =
+          !missedDue &&
           !examSessionId &&
           unscopedReviewSubject(reviewSubject) &&
           typeof resolvedOpenCount === "number" &&
@@ -1755,7 +1758,14 @@ export function StudyBankPractice({
         if (!knownBoardQueue) {
           preflight = await fetchJson(
             "/api/study/review-incorrect",
-            { field: reviewField, subjectId: reviewSubject, count: limit, preflight: true, examSessionId },
+            {
+              field: reviewField,
+              subjectId: reviewSubject,
+              count: limit,
+              preflight: true,
+              examSessionId,
+              dueSchedule: missedDue,
+            },
             8000
           );
           if (!preflight.ok && redirectToUpgradeIfTrialCapReached(preflight.data)) return;
@@ -1772,7 +1782,14 @@ export function StudyBankPractice({
             reviewSubject = MIXED_SUBJECT_ID;
             preflight = await fetchJson(
               "/api/study/review-incorrect",
-              { field: reviewField, subjectId: reviewSubject, count: limit, preflight: true, examSessionId },
+              {
+                field: reviewField,
+                subjectId: reviewSubject,
+                count: limit,
+                preflight: true,
+                examSessionId,
+                dueSchedule: missedDue,
+              },
               8000
             );
             if (!preflight.ok && redirectToUpgradeIfTrialCapReached(preflight.data)) return;
@@ -1801,7 +1818,13 @@ export function StudyBankPractice({
         }
         const launched = await fetchJson(
           "/api/study/review-incorrect",
-          { field: reviewField, subjectId: reviewSubject, count: launchCount, examSessionId },
+          {
+            field: reviewField,
+            subjectId: reviewSubject,
+            count: launchCount,
+            examSessionId,
+            dueSchedule: missedDue,
+          },
           20000
         );
         if (!launched.ok) {
@@ -1853,13 +1876,17 @@ export function StudyBankPractice({
         const openQueueTotal = resolveReviewOpenQueueTotal({
           sittingSize: raw.length,
           boardOpenTotal:
-            examSessionId || !unscopedReviewSubject(reviewSubject) ? null : resolvedOpenCount,
+            missedDue || examSessionId || !unscopedReviewSubject(reviewSubject)
+              ? null
+              : resolvedOpenCount,
           preflightAvailable:
             decision && decision.status === "launch" ? decision.available : null,
           payloads: [preflight?.data, launched.data],
           headerTotals: [preflight?.openQueueTotal, launched.openQueueTotal],
         });
-        const openLine = "Open remediation — a single correct does not clear this item.";
+        const openLine = missedDue
+          ? "Missed questions due today. A correct answer on a due review schedules the next one."
+          : "Open remediation — a single correct does not clear this item.";
         setAdaptiveMeta({
           openQueueTotal,
           sessionRationale: reviewIncorrectSessionRationale({
