@@ -36,10 +36,6 @@ const bankSelect = {
   subjectId: true,
 } as const;
 
-function isUniqueViolation(error: unknown): boolean {
-  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002";
-}
-
 function stateFromRow(row: {
   itemId: string;
   topicKey: string | null;
@@ -132,11 +128,6 @@ async function findScheduleRow(db: ScheduleClient, userId: string, fieldId: stri
   });
 }
 
-/**
- * Writes the schedule from a saved attempt. Read and write share one transaction.
- * A unique-index race reapplies the event on the row that won. A sibling swap
- * moves the row only here, when the answer is saved.
- */
 /** Server-side schedule write. Do not import this module from a client component. */
 export async function recordMissedReviewForAttempt(input: {
   userId: string;
@@ -174,6 +165,97 @@ export async function recordMissedReviewForAttempt(input: {
   }
 }
 
+type ScheduleRow = NonNullable<Awaited<ReturnType<typeof findScheduleRow>>>;
+
+/**
+ * Move a row onto a new item id only when that id is still free.
+ * A failing INSERT/UPDATE aborts the Postgres transaction, so conflicts are
+ * expressed as zero rows instead of a unique-index error.
+ */
+async function retargetIfFree(
+  tx: Prisma.TransactionClient,
+  existing: Pick<ScheduleRow, "id" | "itemId" | "stage" | "nextDue">,
+  data: ReturnType<typeof scheduleData>
+): Promise<boolean> {
+  if (data.itemId === existing.itemId) {
+    const updated = await tx.missedItemReview.updateMany({
+      where: {
+        id: existing.id,
+        itemId: existing.itemId,
+        stage: existing.stage,
+        nextDue: existing.nextDue,
+      },
+      data,
+    });
+    return updated.count > 0;
+  }
+  const moved = await tx.$executeRaw`
+    UPDATE "MissedItemReview" AS src
+    SET
+      "itemId" = ${data.itemId},
+      "topicKey" = ${data.topicKey},
+      "stage" = ${data.stage},
+      "nextDue" = ${data.nextDue},
+      "lastSessionId" = ${data.lastSessionId},
+      "lastMissAt" = ${data.lastMissAt},
+      "lastReviewAt" = ${data.lastReviewAt},
+      "clearedAt" = ${data.clearedAt},
+      "updatedAt" = NOW()
+    WHERE src."id" = ${existing.id}
+      AND src."itemId" = ${existing.itemId}
+      AND src."stage" = ${existing.stage}
+      AND src."nextDue" = ${existing.nextDue}
+      AND NOT EXISTS (
+        SELECT 1 FROM "MissedItemReview" AS dest
+        WHERE dest."userId" = src."userId"
+          AND dest."fieldId" = src."fieldId"
+          AND dest."itemId" = ${data.itemId}
+          AND dest."id" <> src."id"
+      )
+  `;
+  return Number(moved) > 0;
+}
+
+async function mergeOntoDestination(
+  tx: Prisma.TransactionClient,
+  destination: ScheduleRow,
+  sourceId: string,
+  event: {
+    correct: boolean;
+    at: Date;
+    sessionId?: string | null;
+    topicKey: string | null;
+  }
+): Promise<void> {
+  const base = stateFromRow(destination);
+  const merged = base
+    ? applyMissedReviewEvent(base, {
+        itemId: destination.itemId,
+        correct: event.correct,
+        at: event.at,
+        sessionId: event.sessionId,
+        topicKey: event.topicKey,
+      })
+    : null;
+  if (merged) {
+    await tx.missedItemReview.update({
+      where: { id: destination.id },
+      data: scheduleData(merged, destination.itemId),
+    });
+  }
+  if (sourceId !== destination.id) {
+    await tx.missedItemReview.update({
+      where: { id: sourceId },
+      data: { clearedAt: event.at },
+    });
+  }
+}
+
+/**
+ * Read and write share one transaction. A unique-index race reapplies the
+ * event on the row that won, including when a sibling was the question served.
+ * The due set itself is chosen earlier and is not shortened here.
+ */
 export async function recordMissedReviewFromAttempt(input: {
   userId: string;
   fieldId: string;
@@ -193,12 +275,12 @@ export async function recordMissedReviewFromAttempt(input: {
   const hintedTopic = missedReviewTopicKey({ blueprintTopic: input.topicKey });
   const lookedUpTopic =
     hintedTopic || input.correct ? null : await topicForNewMiss(itemId, fieldId);
+  const at = input.at ?? new Date();
 
   await prisma.$transaction(async (tx) => {
     const existing = await findScheduleRow(tx, input.userId, fieldId, itemId);
     const current = existing ? stateFromRow(existing) : null;
     const topicKey = hintedTopic ?? lookedUpTopic ?? current?.topicKey ?? null;
-    const at = input.at ?? new Date();
     const next = applyMissedReviewEvent(current, {
       itemId,
       correct: input.correct,
@@ -211,61 +293,64 @@ export async function recordMissedReviewFromAttempt(input: {
     if (current && next && samePersistedState(current, next) && serveId === itemId) return;
 
     const targetId = serveId !== itemId ? serveId : state.itemId;
-    const data = scheduleData({ ...state, itemId: targetId, topicKey: state.topicKey ?? topicKey }, targetId);
+    const data = scheduleData(
+      { ...state, itemId: targetId, topicKey: state.topicKey ?? topicKey },
+      targetId
+    );
+    const event = {
+      correct: input.correct,
+      at,
+      sessionId: input.sessionId,
+      topicKey,
+    };
 
     if (!existing) {
-      try {
-        await tx.missedItemReview.create({
-          data: { userId: input.userId, fieldId, ...data },
-        });
-      } catch (error) {
-        if (!isUniqueViolation(error)) throw error;
-        const winner = await findScheduleRow(tx, input.userId, fieldId, targetId);
-        if (!winner) throw error;
-        const merged = applyMissedReviewEvent(stateFromRow(winner), {
-          itemId: targetId,
-          correct: input.correct,
-          at,
-          sessionId: input.sessionId,
-          topicKey,
-        });
-        if (!merged) return;
-        await tx.missedItemReview.update({
-          where: { id: winner.id },
-          data: scheduleData(merged, targetId),
-        });
-      }
+      const created = await tx.missedItemReview.createMany({
+        data: [{ userId: input.userId, fieldId, ...data }],
+        skipDuplicates: true,
+      });
+      if (created.count > 0) return;
+      const winner = await findScheduleRow(tx, input.userId, fieldId, targetId);
+      if (!winner) return;
+      await mergeOntoDestination(tx, winner, winner.id, event);
       return;
     }
 
-    try {
-      await tx.missedItemReview.update({
-        where: { id: existing.id },
-        data,
-      });
-    } catch (error) {
-      if (!isUniqueViolation(error) || targetId === existing.itemId) throw error;
+    if (targetId !== existing.itemId) {
       const destination = await findScheduleRow(tx, input.userId, fieldId, targetId);
-      if (!destination) throw error;
-      const merged =
-        applyMissedReviewEvent(stateFromRow(destination), {
-          itemId: targetId,
-          correct: input.correct,
-          at,
-          sessionId: input.sessionId,
-          topicKey,
-        }) ?? stateFromRow(destination);
-      if (merged) {
-        await tx.missedItemReview.update({
-          where: { id: destination.id },
-          data: scheduleData(merged, targetId),
-        });
+      if (destination && destination.id !== existing.id) {
+        await mergeOntoDestination(tx, destination, existing.id, event);
+        return;
       }
-      await tx.missedItemReview.update({
-        where: { id: existing.id },
-        data: { clearedAt: at },
-      });
     }
+
+    if (await retargetIfFree(tx, existing, data)) return;
+
+    const destination =
+      targetId === existing.itemId
+        ? null
+        : await findScheduleRow(tx, input.userId, fieldId, targetId);
+    if (destination && destination.id !== existing.id) {
+      await mergeOntoDestination(tx, destination, existing.id, event);
+      return;
+    }
+
+    const fresh = await findScheduleRow(tx, input.userId, fieldId, itemId);
+    if (!fresh) return;
+    const replay = applyMissedReviewEvent(stateFromRow(fresh), {
+      itemId: fresh.itemId,
+      correct: input.correct,
+      at,
+      sessionId: input.sessionId,
+      topicKey,
+    });
+    if (!replay) return;
+    const replayId = serveId !== fresh.itemId ? serveId : replay.itemId;
+    await retargetIfFree(
+      tx,
+      fresh,
+      scheduleData({ ...replay, itemId: replayId, topicKey: replay.topicKey ?? topicKey }, replayId)
+    );
   });
 }
 
