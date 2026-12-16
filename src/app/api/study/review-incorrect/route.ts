@@ -137,7 +137,7 @@ export async function POST(req: Request) {
     let incorrectIds: string[];
     let servedAs: Record<string, string> | undefined;
     if (body.dueSchedule) {
-      const { countDueMissedReviews, planDueMissedReviews } = await import(
+      const { countDueMissedReviews, planDueMissedReviews, rememberServedLinks } = await import(
         "@/lib/learning/missed-item-review"
       );
       if (body.preflight) {
@@ -162,6 +162,11 @@ export async function POST(req: Request) {
       const plan = await planDueMissedReviews({
         userId: premium.userId,
         fieldId,
+      });
+      await rememberServedLinks({
+        userId: premium.userId,
+        fieldId,
+        picks: plan.picks,
       });
       incorrectIds = plan.picks.map((pick) => pick.serveId);
       servedAs = Object.fromEntries(

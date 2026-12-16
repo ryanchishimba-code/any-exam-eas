@@ -14,6 +14,7 @@ import {
   MISSED_REVIEW_DAY_LENGTH,
   MISSED_REVIEW_FALLBACK_TIME_ZONE,
   MISSED_REVIEW_INTERVAL_DAYS,
+  MISSED_REVIEW_MIN_GAP_MS,
   MISSED_REVIEW_SET_LIMIT,
   MISSED_REVIEW_TOPIC_CAP,
   missedReviewTopicKey,
@@ -165,6 +166,7 @@ describe("missed question schedule", () => {
     expect(noSession).toEqual(opened);
 
     const untracked = miss("item-b", T0, "");
+    expect(untracked.lastSessionId).toBeNull();
     const later = applyMissedReviewEvent(untracked, {
       itemId: "item-b",
       correct: true,
@@ -172,7 +174,44 @@ describe("missed question schedule", () => {
       sessionId: "sitting-2",
       topicKey: "sepsis",
     });
-    expect(later).toEqual(untracked);
+    expect(later?.stage).toBe(1);
+    expect(later?.lastSessionId).toBe("sitting-2");
+  });
+
+  it("advances a CAT miss on a later sitting once it is due", () => {
+    const opened = applyMissedReviewEvent(null, {
+      itemId: "cat-item",
+      correct: false,
+      at: T0,
+      sessionId: "cat-sitting",
+      topicKey: "sepsis",
+    });
+    const sameMock = applyMissedReviewEvent(opened, {
+      itemId: "cat-item",
+      correct: true,
+      at: opened!.nextDue,
+      sessionId: "cat-sitting",
+      topicKey: "sepsis",
+    });
+    expect(sameMock).toEqual(opened);
+
+    const untracked = miss("cat-old", T0, "");
+    const nextMock = applyMissedReviewEvent(untracked, {
+      itemId: "cat-old",
+      correct: true,
+      at: untracked.nextDue,
+      sessionId: "cat-sitting-2",
+      topicKey: "sepsis",
+    });
+    expect(nextMock?.stage).toBe(1);
+    const early = applyMissedReviewEvent(untracked, {
+      itemId: "cat-old",
+      correct: true,
+      at: new Date(untracked.nextDue.getTime() - 1),
+      sessionId: "cat-sitting-2",
+      topicKey: "sepsis",
+    });
+    expect(early).toEqual(untracked);
   });
 
   it("does not let a second correct in the review sitting skip a stage", () => {
@@ -327,6 +366,23 @@ describe("clinical and step scope", () => {
     });
     expect(picks.map((pick) => pick.serveId).sort()).toEqual(["bank-1", "ngn:airway:v2"]);
     expect(picks.every((pick) => pick.serveId === pick.scheduleItemId)).toBe(true);
+
+    const swapped = chooseDueReviewSet({
+      due: [retired],
+      siblingsByTopic: new Map([["sepsis", ["bank-sibling"]]]),
+      clinicalSiblingsByTopic: new Map([["sepsis", ["ngn:live:v3"]]]),
+      now: dueAt,
+    });
+    expect(swapped).toEqual([
+      { serveId: "ngn:live:v3", scheduleItemId: "ngn:retired:v1", topicKey: "sepsis" },
+    ]);
+    expect(
+      chooseDueReviewSet({
+        due: [retired],
+        siblingsByTopic: new Map([["sepsis", ["bank-sibling"]]]),
+        now: dueAt,
+      })
+    ).toEqual([]);
   });
 
   it("serves a Step 3 row stored on the step 2 field when stepLevel is step3", () => {
@@ -442,51 +498,100 @@ describe("every board", () => {
 });
 
 describe("calendar days", () => {
-  it("makes an 11:59 PM miss due at the next local midnight", () => {
-    const at = new Date("2026-12-17T04:59:00.000Z");
-    const state = applyMissedReviewEvent(null, {
+  it("gives a 9 AM miss the next calendar day and an 11:59 PM miss the day after", () => {
+    expect(MISSED_REVIEW_MIN_GAP_MS).toBe(12 * 60 * 60 * 1000);
+    const morning = new Date("2026-12-16T15:00:00.000Z");
+    const morningDue = applyMissedReviewEvent(null, {
+      itemId: "morning",
+      correct: false,
+      at: morning,
+      sessionId: "sitting-1",
+      topicKey: "sepsis",
+      timeZone: "America/Chicago",
+    });
+    expect(morningDue?.nextDue.toISOString()).toBe("2026-12-17T06:00:00.000Z");
+    expect(morningDue && morningDue.nextDue.getTime() - morning.getTime()).toBeGreaterThanOrEqual(
+      MISSED_REVIEW_MIN_GAP_MS
+    );
+
+    const late = new Date("2026-12-17T04:59:00.000Z");
+    const lateDue = applyMissedReviewEvent(null, {
       itemId: "late",
       correct: false,
-      at,
+      at: late,
       sessionId: "sitting-1",
       topicKey: "sepsis",
       timeZone: "America/New_York",
     });
-    expect(state?.nextDue.toISOString()).toBe("2026-12-17T05:00:00.000Z");
-    expect(state && state.nextDue.getTime() - at.getTime()).toBe(60_000);
-    expect(isMissedReviewDue(state!, at)).toBe(false);
-    expect(isMissedReviewDue(state!, state!.nextDue)).toBe(true);
+    expect(lateDue?.nextDue.toISOString()).toBe("2026-12-18T05:00:00.000Z");
+    expect(lateDue && lateDue.nextDue.getTime() - late.getTime()).toBeGreaterThanOrEqual(
+      MISSED_REVIEW_MIN_GAP_MS
+    );
+    expect(isMissedReviewDue(lateDue!, late)).toBe(false);
   });
 
   it("keeps 3 and 7 as local midnights across the spring-forward and fall-back", () => {
     const spring = new Date("2026-03-08T05:59:00.000Z");
-    expect(addReviewDays(spring, 1, "America/Chicago").toISOString()).toBe("2026-03-08T06:00:00.000Z");
+    expect(addReviewDays(spring, 1, "America/Chicago").toISOString()).toBe("2026-03-09T05:00:00.000Z");
     expect(addReviewDays(spring, 3, "America/Chicago").toISOString()).toBe("2026-03-10T05:00:00.000Z");
     expect(addReviewDays(spring, 7, "America/Chicago").toISOString()).toBe("2026-03-14T05:00:00.000Z");
 
     const fall = new Date("2026-11-01T03:59:00.000Z");
-    expect(addReviewDays(fall, 1, "America/New_York").toISOString()).toBe("2026-11-01T04:00:00.000Z");
+    expect(addReviewDays(fall, 1, "America/New_York").toISOString()).toBe("2026-11-02T05:00:00.000Z");
     expect(addReviewDays(fall, 3, "America/New_York").toISOString()).toBe("2026-11-03T05:00:00.000Z");
     expect(addReviewDays(fall, 7, "America/New_York").toISOString()).toBe("2026-11-07T05:00:00.000Z");
   });
 
-  it("uses a stored zone, then the request, then Chicago", () => {
+  it("starts a skipped midnight at the first valid time, then applies the 12-hour gap", () => {
+    const zones = [
+      {
+        zone: "America/Santiago",
+        morning: "2026-09-05T13:00:00.000Z",
+        morningDue: "2026-09-06T04:00:00.000Z",
+        late: "2026-09-06T03:59:00.000Z",
+        lateDue: "2026-09-07T03:00:00.000Z",
+      },
+      {
+        zone: "America/Havana",
+        morning: "2026-03-07T14:00:00.000Z",
+        morningDue: "2026-03-08T05:00:00.000Z",
+        late: "2026-03-08T04:59:00.000Z",
+        lateDue: "2026-03-09T04:00:00.000Z",
+      },
+      {
+        zone: "Atlantic/Azores",
+        morning: "2026-03-28T10:00:00.000Z",
+        morningDue: "2026-03-29T01:00:00.000Z",
+        late: "2026-03-29T00:59:00.000Z",
+        lateDue: "2026-03-30T00:00:00.000Z",
+      },
+    ];
+    for (const row of zones) {
+      expect(addReviewDays(new Date(row.morning), 1, row.zone).toISOString()).toBe(row.morningDue);
+      expect(addReviewDays(new Date(row.late), 1, row.zone).toISOString()).toBe(row.lateDue);
+      expect(addReviewDays(new Date(row.morning), 3, row.zone).getTime()).toBeGreaterThan(
+        new Date(row.morningDue).getTime()
+      );
+    }
+  });
+
+  it("uses a valid browser zone, then the saved zone, then Chicago", () => {
     const at = new Date("2026-12-17T06:30:00.000Z");
     expect(MISSED_REVIEW_FALLBACK_TIME_ZONE).toBe("America/Chicago");
     expect(
       resolveMissedReviewTimeZone({ stored: "America/Denver", requested: "America/New_York" })
-    ).toBe("America/Denver");
-    expect(resolveMissedReviewTimeZone({ stored: null, requested: "America/Denver" })).toBe(
+    ).toBe("America/New_York");
+    expect(resolveMissedReviewTimeZone({ stored: "America/Denver", requested: "Not/AZone" })).toBe(
       "America/Denver"
     );
-    expect(resolveMissedReviewTimeZone({ stored: "Not/AZone", requested: "America/Denver" })).toBe(
+    expect(resolveMissedReviewTimeZone({ stored: null, requested: "America/Denver" })).toBe(
       "America/Denver"
     );
     expect(resolveMissedReviewTimeZone({ stored: "Not/AZone", requested: "" })).toBe(
       "America/Chicago"
     );
     expect(resolveMissedReviewTimeZone({ stored: null, requested: null })).toBe("America/Chicago");
-    expect(addReviewDays(at, 1, "America/Denver").toISOString()).toBe("2026-12-17T07:00:00.000Z");
+    expect(addReviewDays(at, 1, "America/Denver").toISOString()).toBe("2026-12-18T07:00:00.000Z");
     expect(addReviewDays(at, 1).toISOString()).toBe("2026-12-18T06:00:00.000Z");
     expect(addReviewDays(at, 1, "Not/AZone").toISOString()).toBe(addReviewDays(at, 1, null).toISOString());
   });

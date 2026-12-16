@@ -35,6 +35,13 @@ export const MISSED_REVIEW_DAY_LENGTH: "hours" | "calendar" = "calendar";
 
 export const MISSED_REVIEW_DAY_MS = 24 * 60 * 60 * 1000;
 
+/**
+ * The first return is the next local day, but never sooner than this after the miss.
+ * A miss at 11:59 PM waits until the day after next. A miss at 9 AM is due the next day.
+ * The 3-day and 7-day steps do not use this gap.
+ */
+export const MISSED_REVIEW_MIN_GAP_MS = 12 * 60 * 60 * 1000;
+
 /** Used when the account has no time zone and the request did not send a valid one. */
 export const MISSED_REVIEW_FALLBACK_TIME_ZONE = "America/Chicago";
 
@@ -158,14 +165,14 @@ export function isValidIanaTimeZone(input: string): boolean {
 }
 
 /**
- * Stored zone wins. Otherwise the request zone. Anything Intl rejects,
- * including a missing value, is America/Chicago.
+ * A real IANA zone from the browser wins. An invalid or missing browser zone
+ * falls back to the saved zone, then America/Chicago.
  */
 export function resolveMissedReviewTimeZone(input?: {
   stored?: string | null;
   requested?: string | null;
 }): string {
-  for (const candidate of [input?.stored, input?.requested]) {
+  for (const candidate of [input?.requested, input?.stored]) {
     const trimmed = candidate?.trim() ?? "";
     if (!trimmed || trimmed.length > 80) continue;
     if (isValidIanaTimeZone(trimmed)) return trimmed;
@@ -188,24 +195,55 @@ export function addCalendarDays(at: Date, days: number, timeZone = "UTC"): Date 
   });
 }
 
-/** UTC instant of local midnight `days` calendar days after `at`. */
+function localDateKey(at: Date, timeZone: string): string {
+  const wall = zonedParts(at, timeZone);
+  const month = String(wall.month).padStart(2, "0");
+  const day = String(wall.day).padStart(2, "0");
+  return `${wall.year}-${month}-${day}`;
+}
+
+/** First valid instant of a local calendar day. Skipped midnights start at the next real time. */
+export function startOfLocalDay(year: number, month: number, day: number, timeZone: string): Date {
+  const target = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  let hi = Date.UTC(year, month - 1, day, 18, 0, 0);
+  for (let step = 0; step < 48 && localDateKey(new Date(hi), timeZone) !== target; step += 1) {
+    hi += 60 * 60 * 1000;
+  }
+  let lo = hi - 48 * 60 * 60 * 1000;
+  while (hi - lo > 1) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (localDateKey(new Date(mid), timeZone) === target) hi = mid;
+    else lo = mid;
+  }
+  return new Date(hi);
+}
+
+/** UTC instant when the local day `days` calendar days after `at` begins. */
 export function calendarMidnightAfter(at: Date, days: number, timeZone?: string | null): Date {
   const zone = resolveMissedReviewTimeZone({ requested: timeZone });
   const wall = zonedParts(at, zone);
   const shifted = new Date(Date.UTC(wall.year, wall.month - 1, wall.day + days));
-  return zonedInstant(zone, {
-    year: shifted.getUTCFullYear(),
-    month: shifted.getUTCMonth() + 1,
-    day: shifted.getUTCDate(),
-    hour: 0,
-    minute: 0,
-    second: 0,
-  });
+  return startOfLocalDay(
+    shifted.getUTCFullYear(),
+    shifted.getUTCMonth() + 1,
+    shifted.getUTCDate(),
+    zone
+  );
 }
 
 export function addReviewDays(at: Date, days: number, timeZone?: string | null): Date {
-  if (MISSED_REVIEW_DAY_LENGTH === "calendar") return calendarMidnightAfter(at, days, timeZone);
-  return new Date(at.getTime() + days * MISSED_REVIEW_DAY_MS);
+  if (MISSED_REVIEW_DAY_LENGTH !== "calendar") {
+    return new Date(at.getTime() + days * MISSED_REVIEW_DAY_MS);
+  }
+  const firstStep = MISSED_REVIEW_INTERVAL_DAYS[0];
+  let due = calendarMidnightAfter(at, days, timeZone);
+  if (days !== firstStep) return due;
+  let extra = 0;
+  while (due.getTime() - at.getTime() < MISSED_REVIEW_MIN_GAP_MS && extra < 2) {
+    extra += 1;
+    due = calendarMidnightAfter(at, days + extra, timeZone);
+  }
+  return due;
 }
 
 export function intervalDaysForStage(stage: MissedReviewStage): number {
@@ -252,7 +290,8 @@ function cleanTopic(topicKey: string | null | undefined): string | null {
 }
 
 function sameSitting(state: MissedReviewState, sessionId: string | null): boolean {
-  if (!sessionId || !state.lastSessionId) return true;
+  if (!sessionId) return true;
+  if (!state.lastSessionId) return false;
   return state.lastSessionId === sessionId;
 }
 
@@ -360,6 +399,8 @@ export function picksCommittedOnSave(
 export function chooseDueReviewSet(input: {
   due: readonly DueReviewCandidate[];
   siblingsByTopic: ReadonlyMap<string, readonly string[]>;
+  /** Published clinical keys by topic. Used only for an unservable clinical miss. */
+  clinicalSiblingsByTopic?: ReadonlyMap<string, readonly string[]>;
   now: Date;
   limit?: number;
   maxPerTopic?: number;
@@ -381,9 +422,11 @@ export function chooseDueReviewSet(input: {
   const chosen = new Set<string>();
   const picks: DueReviewPick[] = [];
 
-  const takeSibling = (topicKey: string | null): string | null => {
+  const takeSibling = (topicKey: string | null, clinical: boolean): string | null => {
     if (!topicKey) return null;
-    const pool = input.siblingsByTopic.get(topicKey) ?? [];
+    const pool = clinical
+      ? (input.clinicalSiblingsByTopic?.get(topicKey) ?? [])
+      : (input.siblingsByTopic.get(topicKey) ?? []);
     let index = siblingCursor.get(topicKey) ?? 0;
     while (index < pool.length) {
       const id = pool[index]!;
@@ -401,7 +444,7 @@ export function chooseDueReviewSet(input: {
     const bucket = topicBucket(row);
     if ((topicCounts.get(bucket) ?? 0) >= maxPerTopic) continue;
 
-    const serveId = row.servable ? row.itemId : row.clinical ? null : takeSibling(row.topicKey);
+    const serveId = row.servable ? row.itemId : takeSibling(row.topicKey, row.clinical === true);
     if (!serveId || chosen.has(serveId)) continue;
 
     chosen.add(serveId);

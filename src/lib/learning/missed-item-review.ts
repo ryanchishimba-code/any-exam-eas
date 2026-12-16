@@ -1,4 +1,3 @@
-import { Prisma } from "@prisma/client";
 import { sqlQuery } from "@/lib/db";
 import { bankFieldIdsForPractice, bankRowMatchesPracticeField } from "@/lib/edtech/exam-item-scope";
 import { STUDENT_ELIGIBLE_SQL } from "@/lib/exam-prep/student-eligibility-sql";
@@ -160,8 +159,7 @@ export async function recordMissedReviewForAttempt(input: {
     await recordMissedReviewFromAttempt({
       userId: input.userId,
       fieldId: input.fieldId,
-      itemId: input.reviewScheduleItemId?.trim() || servedId,
-      serveId: servedId,
+      itemId: servedId,
       topicKey: missedReviewTopicKey({
         blueprintTopic: input.question.blueprintTopic,
         topicCategory: input.question.topicCategory,
@@ -182,19 +180,85 @@ export async function recordMissedReviewForAttempt(input: {
   }
 }
 
-type ScheduleRow = NonNullable<Awaited<ReturnType<typeof findScheduleRow>>>;
+function answerCounted(current: MissedReviewState | null, next: MissedReviewState | null): boolean {
+  if (!next) return false;
+  if (!current) return true;
+  return !samePersistedState(current, next);
+}
 
 /**
- * Move a row onto a new item id only when that id is still free.
- * A failing INSERT/UPDATE aborts the Postgres transaction, so conflicts are
- * expressed as zero rows instead of a unique-index error.
+ * Read and write share one transaction. The answered question id is resolved
+ * to a schedule row through `servedItemId` when the review set served a sibling.
+ * A client-sent schedule id is not an input. A unique-index race reapplies the
+ * event on the row that won. An answer that does not move the stage leaves the
+ * row, including its served link, unchanged.
  */
-async function retargetIfFree(
-  tx: Prisma.TransactionClient,
-  existing: Pick<ScheduleRow, "id" | "itemId" | "stage" | "nextDue">,
-  data: ReturnType<typeof scheduleData>
-): Promise<boolean> {
-  if (data.itemId === existing.itemId) {
+export async function recordMissedReviewFromAttempt(input: {
+  userId: string;
+  fieldId: string;
+  /** Question the student answered. */
+  itemId: string | null;
+  topicKey?: string | null;
+  correct: boolean;
+  sessionId?: string | null;
+  at?: Date;
+  timeZone?: string | null;
+}): Promise<void> {
+  const answeredId = input.itemId?.trim() ?? "";
+  const fieldId = normalizeFieldId(input.fieldId.trim());
+  if (!answeredId || !fieldId) return;
+
+  const hintedTopic = missedReviewTopicKey({ blueprintTopic: input.topicKey });
+  const at = input.at ?? new Date();
+  const fieldIds = reviewFieldIdsForQuery(fieldId);
+
+  await prisma.$transaction(async (tx) => {
+    const linked = await tx.missedItemReview.findFirst({
+      where: {
+        userId: input.userId,
+        fieldId: { in: fieldIds },
+        clearedAt: null,
+        servedItemId: answeredId,
+      },
+    });
+    const scheduleItemId = linked?.itemId ?? answeredId;
+    const existing =
+      linked ?? (await findScheduleRow(tx, input.userId, fieldId, scheduleItemId));
+    const current = existing ? stateFromRow(existing) : null;
+    const topicKey =
+      hintedTopic ??
+      current?.topicKey ??
+      (!input.correct ? await topicForNewMiss(scheduleItemId, fieldId) : null);
+    const event = {
+      itemId: scheduleItemId,
+      correct: input.correct,
+      at,
+      sessionId: input.sessionId,
+      topicKey,
+      timeZone: input.timeZone,
+    };
+    const next = applyMissedReviewEvent(current, event);
+    if (!answerCounted(current, next) || !next) return;
+
+    const data = { ...scheduleData(next, scheduleItemId), servedItemId: null };
+
+    if (!existing) {
+      const created = await tx.missedItemReview.createMany({
+        data: [{ userId: input.userId, fieldId, ...data }],
+        skipDuplicates: true,
+      });
+      if (created.count > 0) return;
+      const winner = await findScheduleRow(tx, input.userId, fieldId, scheduleItemId);
+      if (!winner) return;
+      const replay = applyMissedReviewEvent(stateFromRow(winner), event);
+      if (!answerCounted(stateFromRow(winner), replay) || !replay) return;
+      await tx.missedItemReview.update({
+        where: { id: winner.id },
+        data: { ...scheduleData(replay, winner.itemId), servedItemId: null },
+      });
+      return;
+    }
+
     const updated = await tx.missedItemReview.updateMany({
       where: {
         id: existing.id,
@@ -204,177 +268,79 @@ async function retargetIfFree(
       },
       data,
     });
-    return updated.count > 0;
-  }
-  const moved = await tx.$executeRaw`
-    UPDATE "MissedItemReview" AS src
-    SET
-      "itemId" = ${data.itemId},
-      "topicKey" = ${data.topicKey},
-      "stage" = ${data.stage},
-      "nextDue" = ${data.nextDue},
-      "lastSessionId" = ${data.lastSessionId},
-      "lastMissAt" = ${data.lastMissAt},
-      "lastReviewAt" = ${data.lastReviewAt},
-      "clearedAt" = ${data.clearedAt},
-      "updatedAt" = NOW()
-    WHERE src."id" = ${existing.id}
-      AND src."itemId" = ${existing.itemId}
-      AND src."stage" = ${existing.stage}
-      AND src."nextDue" = ${existing.nextDue}
-      AND NOT EXISTS (
-        SELECT 1 FROM "MissedItemReview" AS dest
-        WHERE dest."userId" = src."userId"
-          AND dest."fieldId" = src."fieldId"
-          AND dest."itemId" = ${data.itemId}
-          AND dest."id" <> src."id"
-      )
-  `;
-  return Number(moved) > 0;
-}
+    if (updated.count > 0) return;
 
-async function mergeOntoDestination(
-  tx: Prisma.TransactionClient,
-  destination: ScheduleRow,
-  sourceId: string,
-  event: {
-    correct: boolean;
-    at: Date;
-    sessionId?: string | null;
-    topicKey: string | null;
-    timeZone?: string | null;
-  }
-): Promise<void> {
-  const base = stateFromRow(destination);
-  const merged = base
-    ? applyMissedReviewEvent(base, {
-        itemId: destination.itemId,
-        correct: event.correct,
-        at: event.at,
-        sessionId: event.sessionId,
-        topicKey: event.topicKey,
-        timeZone: event.timeZone,
-      })
-    : null;
-  if (merged) {
-    await tx.missedItemReview.update({
-      where: { id: destination.id },
-      data: scheduleData(merged, destination.itemId),
+    const fresh = await findScheduleRow(tx, input.userId, fieldId, existing.itemId);
+    if (!fresh) return;
+    const replay = applyMissedReviewEvent(stateFromRow(fresh), {
+      ...event,
+      itemId: fresh.itemId,
     });
-  }
-  if (sourceId !== destination.id) {
-    await tx.missedItemReview.update({
-      where: { id: sourceId },
-      data: { clearedAt: event.at },
+    if (!answerCounted(stateFromRow(fresh), replay) || !replay) return;
+    await tx.missedItemReview.updateMany({
+      where: { id: fresh.id, stage: fresh.stage, nextDue: fresh.nextDue },
+      data: { ...scheduleData(replay, fresh.itemId), servedItemId: null },
     });
-  }
+  });
 }
 
 /**
- * Read and write share one transaction. A unique-index race reapplies the
- * event on the row that won, including when a sibling was the question served.
- * The due set itself is chosen earlier and is not shortened here.
+ * Remember which sibling stands in for each retired row in this due set.
+ * Preflight must not call this. A later answer on that sibling updates the retired row.
  */
-export async function recordMissedReviewFromAttempt(input: {
+export async function rememberServedLinks(params: {
   userId: string;
   fieldId: string;
-  itemId: string | null;
-  /** Question the student actually answered, when it differs from the schedule row. */
-  serveId?: string | null;
-  topicKey?: string | null;
-  correct: boolean;
-  sessionId?: string | null;
-  at?: Date;
-  timeZone?: string | null;
+  picks: readonly DueReviewPick[];
 }): Promise<void> {
-  const itemId = input.itemId?.trim() ?? "";
-  const fieldId = normalizeFieldId(input.fieldId.trim());
-  const serveId = input.serveId?.trim() || itemId;
-  if (!itemId || !fieldId) return;
-
-  const hintedTopic = missedReviewTopicKey({ blueprintTopic: input.topicKey });
-  const lookedUpTopic =
-    hintedTopic || input.correct ? null : await topicForNewMiss(itemId, fieldId);
-  const at = input.at ?? new Date();
-
-  await prisma.$transaction(async (tx) => {
-    const existing = await findScheduleRow(tx, input.userId, fieldId, itemId);
-    const current = existing ? stateFromRow(existing) : null;
-    const topicKey = hintedTopic ?? lookedUpTopic ?? current?.topicKey ?? null;
-    const next = applyMissedReviewEvent(current, {
-      itemId,
-      correct: input.correct,
-      at,
-      sessionId: input.sessionId,
-      topicKey,
-      timeZone: input.timeZone,
-    });
-    const state = next ?? current;
-    if (!state) return;
-    if (current && next && samePersistedState(current, next) && serveId === itemId) return;
-
-    const targetId = serveId !== itemId ? serveId : state.itemId;
-    const data = scheduleData(
-      { ...state, itemId: targetId, topicKey: state.topicKey ?? topicKey },
-      targetId
-    );
-    const event = {
-      correct: input.correct,
-      at,
-      sessionId: input.sessionId,
-      topicKey,
-      timeZone: input.timeZone,
-    };
-
-    if (!existing) {
-      const created = await tx.missedItemReview.createMany({
-        data: [{ userId: input.userId, fieldId, ...data }],
-        skipDuplicates: true,
-      });
-      if (created.count > 0) return;
-      const winner = await findScheduleRow(tx, input.userId, fieldId, targetId);
-      if (!winner) return;
-      await mergeOntoDestination(tx, winner, winner.id, event);
-      return;
-    }
-
-    if (targetId !== existing.itemId) {
-      const destination = await findScheduleRow(tx, input.userId, fieldId, targetId);
-      if (destination && destination.id !== existing.id) {
-        await mergeOntoDestination(tx, destination, existing.id, event);
-        return;
+  const fieldId = normalizeFieldId(params.fieldId.trim());
+  const fieldIds = reviewFieldIdsForQuery(fieldId);
+  if (!fieldId || fieldIds.length === 0) return;
+  try {
+    await prisma.$transaction(async (tx) => {
+      const scheduleIds = params.picks.map((pick) => pick.scheduleItemId);
+      if (scheduleIds.length > 0) {
+        await tx.missedItemReview.updateMany({
+          where: {
+            userId: params.userId,
+            fieldId: { in: fieldIds },
+            clearedAt: null,
+            servedItemId: { not: null },
+            itemId: { notIn: scheduleIds },
+          },
+          data: { servedItemId: null },
+        });
       }
-    }
-
-    if (await retargetIfFree(tx, existing, data)) return;
-
-    const destination =
-      targetId === existing.itemId
-        ? null
-        : await findScheduleRow(tx, input.userId, fieldId, targetId);
-    if (destination && destination.id !== existing.id) {
-      await mergeOntoDestination(tx, destination, existing.id, event);
-      return;
-    }
-
-    const fresh = await findScheduleRow(tx, input.userId, fieldId, itemId);
-    if (!fresh) return;
-    const replay = applyMissedReviewEvent(stateFromRow(fresh), {
-      itemId: fresh.itemId,
-      correct: input.correct,
-      at,
-      sessionId: input.sessionId,
-      topicKey,
-      timeZone: input.timeZone,
+      for (const pick of params.picks) {
+        const servedItemId = pick.serveId !== pick.scheduleItemId ? pick.serveId : null;
+        if (servedItemId) {
+          await tx.missedItemReview.updateMany({
+            where: {
+              userId: params.userId,
+              fieldId: { in: fieldIds },
+              servedItemId,
+              NOT: { itemId: pick.scheduleItemId },
+            },
+            data: { servedItemId: null },
+          });
+        }
+        await tx.missedItemReview.updateMany({
+          where: {
+            userId: params.userId,
+            fieldId: { in: fieldIds },
+            itemId: pick.scheduleItemId,
+            clearedAt: null,
+          },
+          data: { servedItemId },
+        });
+      }
     });
-    if (!replay) return;
-    const replayId = serveId !== fresh.itemId ? serveId : replay.itemId;
-    await retargetIfFree(
-      tx,
-      fresh,
-      scheduleData({ ...replay, itemId: replayId, topicKey: replay.topicKey ?? topicKey }, replayId)
+  } catch (error) {
+    console.warn(
+      "[missed-item-review] served link write failed",
+      error instanceof Error ? error.message : error
     );
-  });
+  }
 }
 
 function samePersistedState(left: MissedReviewState, right: MissedReviewState): boolean {
@@ -556,8 +522,24 @@ export async function planDueMissedReviews(params: {
     }
   }
 
+  const clinicalSiblingsByTopic = new Map<string, string[]>();
+  if (preliminary.some((row) => row.clinical && !row.servable && row.topicKey)) {
+    for (const [key, topic] of clinicalTopics) {
+      if (!topic || !published.has(key) || taken.has(key)) continue;
+      const list = clinicalSiblingsByTopic.get(topic) ?? [];
+      list.push(key);
+      clinicalSiblingsByTopic.set(topic, list);
+    }
+    for (const ids of clinicalSiblingsByTopic.values()) ids.sort();
+  }
+
   return {
-    picks: chooseDueReviewSet({ due: preliminary, siblingsByTopic, now }),
+    picks: chooseDueReviewSet({
+      due: preliminary,
+      siblingsByTopic,
+      clinicalSiblingsByTopic,
+      now,
+    }),
   };
 }
 

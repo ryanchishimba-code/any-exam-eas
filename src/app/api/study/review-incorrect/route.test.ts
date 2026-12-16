@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const order: string[] = [];
 const countDueMissedReviews = vi.hoisted(() => vi.fn());
 const planDueMissedReviews = vi.hoisted(() => vi.fn());
+const rememberServedLinks = vi.hoisted(() => vi.fn());
 const enforceQuestionBankFieldAccess = vi.hoisted(() => vi.fn());
 const loadStillIncorrectBankItemIds = vi.hoisted(() => vi.fn());
 
@@ -24,6 +25,7 @@ vi.mock("@/lib/edtech/question-bank-scope", async () => {
 vi.mock("@/lib/learning/missed-item-review", () => ({
   countDueMissedReviews,
   planDueMissedReviews,
+  rememberServedLinks,
 }));
 
 vi.mock("@/lib/learning/review-incorrect", () => ({
@@ -69,6 +71,8 @@ beforeEach(() => {
   order.length = 0;
   countDueMissedReviews.mockReset();
   planDueMissedReviews.mockReset();
+  rememberServedLinks.mockReset();
+  rememberServedLinks.mockResolvedValue(undefined);
   loadStillIncorrectBankItemIds.mockReset();
   enforceQuestionBankFieldAccess.mockReset();
   enforceQuestionBankFieldAccess.mockImplementation(async () => {
@@ -98,6 +102,7 @@ describe("review incorrect due schedule", () => {
     expect(response.status).toBe(200);
     expect(order).toEqual(["access", "count"]);
     expect(planDueMissedReviews).not.toHaveBeenCalled();
+    expect(rememberServedLinks).not.toHaveBeenCalled();
     expect(countDueMissedReviews).toHaveBeenCalledWith({ userId: "user-1", fieldId: "pharmacy" });
     const body = await response.json();
     expect(body.openQueueTotal).toBe(4);
@@ -117,9 +122,10 @@ describe("review incorrect due schedule", () => {
     expect(order).toEqual(["access"]);
     expect(countDueMissedReviews).not.toHaveBeenCalled();
     expect(planDueMissedReviews).not.toHaveBeenCalled();
+    expect(rememberServedLinks).not.toHaveBeenCalled();
   });
 
-  it("plans the set after access and returns the sibling map without writing", async () => {
+  it("plans the set after access and stores the served sibling link", async () => {
     planDueMissedReviews.mockImplementation(async () => {
       order.push("plan");
       return {
@@ -133,6 +139,11 @@ describe("review incorrect due schedule", () => {
     expect(order).toContain("plan");
     expect(countDueMissedReviews).not.toHaveBeenCalled();
     expect(planDueMissedReviews).toHaveBeenCalledWith({ userId: "user-1", fieldId: "pharmacy" });
+    expect(rememberServedLinks).toHaveBeenCalledWith({
+      userId: "user-1",
+      fieldId: "pharmacy",
+      picks: [{ serveId: "sibling", scheduleItemId: "retired", topicKey: "sepsis" }],
+    });
     const body = await response.json();
     expect(body.servedAs).toEqual({ sibling: "retired" });
     expect(body.bankItemIds).toContain("sibling");
