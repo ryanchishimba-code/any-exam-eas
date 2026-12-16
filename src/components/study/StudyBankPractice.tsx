@@ -1746,6 +1746,11 @@ export function StudyBankPractice({
         // attempt field (pharmacy); querying the label misses the saved miss.
         const reviewField = fieldId || field;
         const timeZone = browserStudyTimeZone();
+        const resumedSittingId =
+          (
+            heldSession?.session.sessionId ||
+            (sessionParam ? loadSessionLocally(sessionParam)?.session.sessionId : "")
+          )?.trim() || "";
         let reviewSubject = effectiveSubjectId;
         const examSessionId = searchParams.get("examSessionId")?.trim() || undefined;
         const missedDue = searchParams.get("missedDue") === "1";
@@ -1834,6 +1839,7 @@ export function StudyBankPractice({
             examSessionId,
             dueSchedule: missedDue,
             timeZone,
+            ...(missedDue && resumedSittingId ? { sessionId: resumedSittingId } : {}),
           },
           20000
         );
@@ -2420,6 +2426,7 @@ export function StudyBankPractice({
           mode={heldSession.session.mode}
           practiceFormat={heldSession.session.practiceFormat}
           reviewQueue={heldSession.session.mode === "review_incorrect"}
+          sessionId={heldSession.session.sessionId}
           title={heldSession.session.adaptiveMeta?.todaySet ? "Today's set" : "Question bank"}
           adaptiveMeta={heldSession.session.adaptiveMeta}
         />

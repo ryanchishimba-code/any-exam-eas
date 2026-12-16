@@ -302,7 +302,8 @@ const clearedLink = { servedItemId: null, servedSessionId: null, servedAt: null 
 
 /**
  * Store a sibling link for questions this review sitting actually delivered.
- * An empty list writes nothing. Preflight must not call this.
+ * Expired links are cleared on every call, including a launch with no new swaps.
+ * Preflight must not call this.
  */
 export async function rememberServedLinks(params: {
   userId: string;
@@ -315,10 +316,21 @@ export async function rememberServedLinks(params: {
   const sessionId = params.sessionId.trim();
   const fieldIds = reviewFieldIdsForQuery(fieldId);
   const swaps = params.picks.filter((pick) => pick.serveId !== pick.scheduleItemId);
-  if (!fieldId || !sessionId || fieldIds.length === 0 || swaps.length === 0) return;
+  if (!fieldId || fieldIds.length === 0) return;
   const at = params.at ?? new Date();
+  const expiredBefore = new Date(at.getTime() - MISSED_REVIEW_LINK_MAX_AGE_MS);
   try {
     await prisma.$transaction(async (tx) => {
+      await tx.missedItemReview.updateMany({
+        where: {
+          userId: params.userId,
+          fieldId: { in: fieldIds },
+          servedItemId: { not: null },
+          servedAt: { lt: expiredBefore },
+        },
+        data: clearedLink,
+      });
+      if (!sessionId || swaps.length === 0) return;
       for (const pick of swaps) {
         await tx.missedItemReview.updateMany({
           where: {

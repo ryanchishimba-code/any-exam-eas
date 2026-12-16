@@ -152,6 +152,24 @@ describe("review incorrect due schedule", () => {
     expect(body.bankItemIds).toContain("sibling");
   });
 
+  it("stores the link under a resumed sitting id", async () => {
+    planDueMissedReviews.mockImplementation(async () => ({
+      picks: [{ serveId: "sibling", scheduleItemId: "retired", topicKey: "sepsis" }],
+    }));
+    const response = await POST(
+      dueRequest({
+        field: "NAPLEX",
+        count: 10,
+        dueSchedule: true,
+        sessionId: "held-sitting",
+      })
+    );
+    expect(response.status).toBe(200);
+    expect(rememberServedLinks.mock.calls[0]?.[0].sessionId).toBe("held-sitting");
+    const body = await response.json();
+    expect(body.reviewSessionId).toBe("held-sitting");
+  });
+
   it("does not store a link when the due launch has no picks", async () => {
     planDueMissedReviews.mockImplementation(async () => {
       order.push("plan");
