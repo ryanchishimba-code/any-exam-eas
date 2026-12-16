@@ -106,7 +106,7 @@ describe("review incorrect due schedule", () => {
     expect(countDueMissedReviews).toHaveBeenCalledWith({ userId: "user-1", fieldId: "pharmacy" });
     const body = await response.json();
     expect(body.openQueueTotal).toBe(4);
-    expect(body.servedAs).toEqual({});
+    expect(body.servedAs).toBeUndefined();
     expect(body.fieldId).toBe("pharmacy");
   });
 
@@ -139,13 +139,41 @@ describe("review incorrect due schedule", () => {
     expect(order).toContain("plan");
     expect(countDueMissedReviews).not.toHaveBeenCalled();
     expect(planDueMissedReviews).toHaveBeenCalledWith({ userId: "user-1", fieldId: "pharmacy" });
-    expect(rememberServedLinks).toHaveBeenCalledWith({
+    expect(rememberServedLinks).toHaveBeenCalledTimes(1);
+    expect(rememberServedLinks.mock.calls[0]?.[0]).toMatchObject({
       userId: "user-1",
       fieldId: "pharmacy",
       picks: [{ serveId: "sibling", scheduleItemId: "retired", topicKey: "sepsis" }],
     });
+    expect(String(rememberServedLinks.mock.calls[0]?.[0].sessionId).length).toBeGreaterThan(8);
     const body = await response.json();
-    expect(body.servedAs).toEqual({ sibling: "retired" });
+    expect(body.servedAs).toBeUndefined();
+    expect(body.reviewSessionId).toBe(rememberServedLinks.mock.calls[0]?.[0].sessionId);
     expect(body.bankItemIds).toContain("sibling");
+  });
+
+  it("does not store a link when the due launch has no picks", async () => {
+    planDueMissedReviews.mockImplementation(async () => {
+      order.push("plan");
+      return { picks: [] };
+    });
+    const response = await POST(dueRequest({ field: "NAPLEX", count: 10, dueSchedule: true }));
+    expect(response.status).toBe(200);
+    expect(rememberServedLinks).not.toHaveBeenCalled();
+  });
+
+  it("does not store a link for a pick trimmed before delivery", async () => {
+    planDueMissedReviews.mockImplementation(async () => ({
+      picks: [
+        { serveId: "sibling", scheduleItemId: "retired", topicKey: "sepsis" },
+        { serveId: "trimmed", scheduleItemId: "other", topicKey: "fluids" },
+      ],
+    }));
+    const response = await POST(dueRequest({ field: "NAPLEX", count: 10, dueSchedule: true }));
+    expect(response.status).toBe(200);
+    expect(rememberServedLinks).toHaveBeenCalledTimes(1);
+    expect(rememberServedLinks.mock.calls[0]?.[0].picks).toEqual([
+      { serveId: "sibling", scheduleItemId: "retired", topicKey: "sepsis" },
+    ]);
   });
 });

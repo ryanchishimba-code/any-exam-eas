@@ -135,9 +135,10 @@ export async function POST(req: Request) {
     const fieldId = access.fieldId;
 
     let incorrectIds: string[];
-    let servedAs: Record<string, string> | undefined;
+    let duePicks: import("@/lib/learning/missed-item-schedule").DueReviewPick[] = [];
+    let reviewSessionId: string | null = null;
     if (body.dueSchedule) {
-      const { countDueMissedReviews, planDueMissedReviews, rememberServedLinks } = await import(
+      const { countDueMissedReviews, planDueMissedReviews } = await import(
         "@/lib/learning/missed-item-review"
       );
       if (body.preflight) {
@@ -153,7 +154,6 @@ export async function POST(req: Request) {
             mode: "review_incorrect",
             questions: [],
             bankItemIds: [],
-            servedAs: {},
             code: dueCount === 0 ? "NO_INCORRECT_ITEMS" : "OK",
           },
           dueCount
@@ -163,17 +163,9 @@ export async function POST(req: Request) {
         userId: premium.userId,
         fieldId,
       });
-      await rememberServedLinks({
-        userId: premium.userId,
-        fieldId,
-        picks: plan.picks,
-      });
+      duePicks = plan.picks;
       incorrectIds = plan.picks.map((pick) => pick.serveId);
-      servedAs = Object.fromEntries(
-        plan.picks
-          .filter((pick) => pick.serveId !== pick.scheduleItemId)
-          .map((pick) => [pick.serveId, pick.scheduleItemId])
-      );
+      if (incorrectIds.length > 0) reviewSessionId = crypto.randomUUID();
     } else if (examIncorrectIds) {
       incorrectIds = examIncorrectIds;
     } else {
@@ -194,7 +186,6 @@ export async function POST(req: Request) {
           mode: "review_incorrect",
           questions: [],
           bankItemIds: [],
-          servedAs: servedAs ?? {},
           code: incorrectIds.length === 0 ? "NO_INCORRECT_ITEMS" : "OK",
         },
         incorrectIds.length
@@ -216,6 +207,18 @@ export async function POST(req: Request) {
       adaptive: false,
     });
     if (!usageCheck.ok) return usageCheck.response;
+
+    const storeDueLinks = async (deliveredIds: readonly string[]) => {
+      if (!reviewSessionId || duePicks.length === 0) return;
+      const { deliveredSwapPicks } = await import("@/lib/learning/missed-item-schedule");
+      const { rememberServedLinks } = await import("@/lib/learning/missed-item-review");
+      await rememberServedLinks({
+        userId: premium.userId,
+        fieldId,
+        sessionId: reviewSessionId,
+        picks: deliveredSwapPicks(duePicks, deliveredIds),
+      });
+    };
 
     const sessionCount = scopedToExam
       ? serveCount
@@ -247,6 +250,7 @@ export async function POST(req: Request) {
           "bank",
           usageCheck.plan
         );
+        await storeDueLinks(fromSnapshots.bankItemIds);
         return reviewQueueResponse(
           {
             field: body.field,
@@ -255,7 +259,7 @@ export async function POST(req: Request) {
             mode: "review_incorrect",
             questions: delivered.questions,
             bankItemIds: delivered.bankItemIds,
-            servedAs: servedAs ?? {},
+            reviewSessionId,
           },
           incorrectIds.length
         );
@@ -315,6 +319,7 @@ export async function POST(req: Request) {
         ordered.map((item) => item.id)
       );
       await recordStudyQuestionsServed(premium.userId, delivered.questions.length, "bank", usageCheck.plan);
+      await storeDueLinks(ordered.map((item) => item.id).filter((id): id is string => Boolean(id)));
       return reviewQueueResponse(
         {
           field: body.field,
@@ -323,7 +328,7 @@ export async function POST(req: Request) {
           mode: "review_incorrect",
           questions: delivered.questions,
           bankItemIds: delivered.bankItemIds,
-          servedAs: servedAs ?? {},
+          reviewSessionId,
         },
         incorrectIds.length
       );
@@ -369,6 +374,12 @@ export async function POST(req: Request) {
       if (!scoredUsage.ok) return scoredUsage.response;
       await recordStudyQuestionsServed(premium.userId, scored, "bank", scoredUsage.plan);
       const practiceFormat = presented.units.some((unit) => unit.kind === "case") ? "case" : "ngn";
+      const deliveredClinicalIds = units.flatMap((unit) =>
+        "items" in unit
+          ? unit.items.map((item) => `ngn:${item.id}:v${item.version}`)
+          : [`ngn:${unit.item.id}:v${unit.item.version}`]
+      );
+      await storeDueLinks(deliveredClinicalIds);
       return reviewQueueResponse(
         {
           field: body.field,
@@ -377,7 +388,7 @@ export async function POST(req: Request) {
           mode: "review_incorrect",
           questions: [],
           bankItemIds: ngnKeys.map((id) => sealCatalogQuestionKey(id)),
-          servedAs: servedAs ?? {},
+          reviewSessionId,
           practiceFormat,
           clinicalSession: {
             practiceFormat,
@@ -422,6 +433,9 @@ export async function POST(req: Request) {
       "bank",
       usageCheck.plan
     );
+    await storeDueLinks(
+      prepared.map((question) => question.bankItemId).filter((id): id is string => Boolean(id))
+    );
 
     return reviewQueueResponse(
       {
@@ -431,7 +445,7 @@ export async function POST(req: Request) {
         mode: "review_incorrect",
         questions: delivered.questions,
         bankItemIds: delivered.bankItemIds,
-        servedAs: servedAs ?? {},
+        reviewSessionId,
       },
       incorrectIds.length
     );

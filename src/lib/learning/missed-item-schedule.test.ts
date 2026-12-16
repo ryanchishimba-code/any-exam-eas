@@ -6,6 +6,8 @@ import { EXAM_FIELD_IDS } from "@/lib/subjects/field-ids";
 import { remediationProgressPct } from "./practice-measure";
 import {
   addCalendarDays,
+  deliveredSwapPicks,
+  servedLinkMatches,
   addReviewDays,
   applyMissedReviewEvent,
   chooseDueReviewSet,
@@ -461,13 +463,14 @@ describe("leaving a due review early", () => {
     const drafts = draftsFromSession(
       { answers: { "1": { revealed: true, correct: true, selected: ["Hold the dose"] } } },
       [
-        { id: "1", bankItemId: "sib", reviewScheduleItemId: "retired", stem: "Dose?" },
+        { id: "1", bankItemId: "sib", stem: "Dose?" },
         { id: "2", bankItemId: "ngn:airway:v2", stem: "Airway?" },
         { id: "3", bankItemId: "later", stem: "Fluids?" },
       ]
     );
     expect(drafts).toHaveLength(1);
-    expect(drafts[0]).toMatchObject({ bankItemId: "sib", reviewScheduleItemId: "retired" });
+    expect(drafts[0]).toMatchObject({ bankItemId: "sib" });
+    expect(drafts[0]).not.toHaveProperty("reviewScheduleItemId");
     expect(picksCommittedOnSave(picks, new Set(drafts.map((draft) => draft.bankItemId ?? ""))).map(
       (pick) => pick.scheduleItemId
     )).toEqual(["retired"]);
@@ -575,12 +578,12 @@ describe("calendar days", () => {
     }
   });
 
-  it("uses a valid browser zone, then the saved zone, then Chicago", () => {
+  it("uses the saved zone, then a valid browser zone, then Chicago", () => {
     const at = new Date("2026-12-17T06:30:00.000Z");
     expect(MISSED_REVIEW_FALLBACK_TIME_ZONE).toBe("America/Chicago");
     expect(
       resolveMissedReviewTimeZone({ stored: "America/Denver", requested: "America/New_York" })
-    ).toBe("America/New_York");
+    ).toBe("America/Denver");
     expect(resolveMissedReviewTimeZone({ stored: "America/Denver", requested: "Not/AZone" })).toBe(
       "America/Denver"
     );
@@ -594,6 +597,51 @@ describe("calendar days", () => {
     expect(addReviewDays(at, 1, "America/Denver").toISOString()).toBe("2026-12-18T07:00:00.000Z");
     expect(addReviewDays(at, 1).toISOString()).toBe("2026-12-18T06:00:00.000Z");
     expect(addReviewDays(at, 1, "Not/AZone").toISOString()).toBe(addReviewDays(at, 1, null).toISOString());
+  });
+});
+
+describe("sibling pools", () => {
+  it("keeps bank and clinical cursors apart on the same topic", () => {
+    const dueAt = new Date(T0.getTime() + DAY);
+    const picks = chooseDueReviewSet({
+      due: [
+        {
+          itemId: "ngn:old:v1",
+          topicKey: "sepsis",
+          nextDue: dueAt,
+          servable: false,
+          clinical: true,
+        },
+        {
+          itemId: "bank-old",
+          topicKey: "sepsis",
+          nextDue: dueAt,
+          servable: false,
+        },
+      ],
+      siblingsByTopic: new Map([["sepsis", ["bank-new"]]]),
+      clinicalSiblingsByTopic: new Map([["sepsis", ["ngn:new:v1"]]]),
+      now: dueAt,
+    });
+    expect(picks.map((pick) => pick.serveId).sort()).toEqual(["bank-new", "ngn:new:v1"]);
+  });
+
+  it("links only the swaps that were delivered, and only inside that sitting for a day", () => {
+    const picks = [
+      { serveId: "sibling", scheduleItemId: "retired", topicKey: "sepsis" },
+      { serveId: "trimmed", scheduleItemId: "other", topicKey: "fluids" },
+      { serveId: "kept", scheduleItemId: "kept", topicKey: "airway" },
+    ];
+    expect(deliveredSwapPicks(picks, ["sibling", "kept"])).toEqual([picks[0]]);
+    expect(deliveredSwapPicks(picks, [])).toEqual([]);
+
+    const launched = new Date("2026-12-16T15:00:00.000Z");
+    const link = { servedItemId: "sibling", servedSessionId: "review-1", servedAt: launched };
+    expect(servedLinkMatches(link, "review-1", new Date(launched.getTime() + 60_000))).toBe(true);
+    expect(servedLinkMatches(link, "practice-2", new Date(launched.getTime() + 60_000))).toBe(false);
+    expect(servedLinkMatches(link, "review-1", new Date(launched.getTime() + 25 * 60 * 60 * 1000))).toBe(
+      false
+    );
   });
 });
 

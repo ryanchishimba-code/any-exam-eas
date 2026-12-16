@@ -10,6 +10,8 @@ import {
   MISSED_REVIEW_UNTOPICED_SCAN,
   missedReviewTopicKey,
   resolveMissedReviewTimeZone,
+  servedLinkMatches,
+  MISSED_REVIEW_LINK_MAX_AGE_MS,
   selectDueReviewRows,
   type DueReviewPick,
   type MissedReviewState,
@@ -141,7 +143,6 @@ export async function recordMissedReviewForAttempt(input: {
     topicCategory?: string | null;
     subjectId?: string | null;
   };
-  reviewScheduleItemId?: string | null;
   /** Browser IANA zone. A stored account zone wins when the app has one. */
   timeZone?: string | null;
 }): Promise<void> {
@@ -212,8 +213,10 @@ export async function recordMissedReviewFromAttempt(input: {
   const at = input.at ?? new Date();
   const fieldIds = reviewFieldIdsForQuery(fieldId);
 
+  const clearedLink = { servedItemId: null, servedSessionId: null, servedAt: null };
+
   await prisma.$transaction(async (tx) => {
-    const linked = await tx.missedItemReview.findFirst({
+    const candidate = await tx.missedItemReview.findFirst({
       where: {
         userId: input.userId,
         fieldId: { in: fieldIds },
@@ -221,6 +224,17 @@ export async function recordMissedReviewFromAttempt(input: {
         servedItemId: answeredId,
       },
     });
+    let linked = candidate;
+    if (candidate && !servedLinkMatches(candidate, input.sessionId, at)) {
+      linked = null;
+      const age = candidate.servedAt ? at.getTime() - candidate.servedAt.getTime() : 0;
+      if (candidate.servedAt && age > MISSED_REVIEW_LINK_MAX_AGE_MS) {
+        await tx.missedItemReview.update({
+          where: { id: candidate.id },
+          data: clearedLink,
+        });
+      }
+    }
     const scheduleItemId = linked?.itemId ?? answeredId;
     const existing =
       linked ?? (await findScheduleRow(tx, input.userId, fieldId, scheduleItemId));
@@ -240,7 +254,7 @@ export async function recordMissedReviewFromAttempt(input: {
     const next = applyMissedReviewEvent(current, event);
     if (!answerCounted(current, next) || !next) return;
 
-    const data = { ...scheduleData(next, scheduleItemId), servedItemId: null };
+    const data = { ...scheduleData(next, scheduleItemId), ...clearedLink };
 
     if (!existing) {
       const created = await tx.missedItemReview.createMany({
@@ -254,7 +268,7 @@ export async function recordMissedReviewFromAttempt(input: {
       if (!answerCounted(stateFromRow(winner), replay) || !replay) return;
       await tx.missedItemReview.update({
         where: { id: winner.id },
-        data: { ...scheduleData(replay, winner.itemId), servedItemId: null },
+        data: { ...scheduleData(replay, winner.itemId), ...clearedLink },
       });
       return;
     }
@@ -279,51 +293,33 @@ export async function recordMissedReviewFromAttempt(input: {
     if (!answerCounted(stateFromRow(fresh), replay) || !replay) return;
     await tx.missedItemReview.updateMany({
       where: { id: fresh.id, stage: fresh.stage, nextDue: fresh.nextDue },
-      data: { ...scheduleData(replay, fresh.itemId), servedItemId: null },
+      data: { ...scheduleData(replay, fresh.itemId), ...clearedLink },
     });
   });
 }
 
+const clearedLink = { servedItemId: null, servedSessionId: null, servedAt: null };
+
 /**
- * Remember which sibling stands in for each retired row in this due set.
- * Preflight must not call this. A later answer on that sibling updates the retired row.
+ * Store a sibling link for questions this review sitting actually delivered.
+ * An empty list writes nothing. Preflight must not call this.
  */
 export async function rememberServedLinks(params: {
   userId: string;
   fieldId: string;
+  sessionId: string;
+  at?: Date;
   picks: readonly DueReviewPick[];
 }): Promise<void> {
   const fieldId = normalizeFieldId(params.fieldId.trim());
+  const sessionId = params.sessionId.trim();
   const fieldIds = reviewFieldIdsForQuery(fieldId);
-  if (!fieldId || fieldIds.length === 0) return;
+  const swaps = params.picks.filter((pick) => pick.serveId !== pick.scheduleItemId);
+  if (!fieldId || !sessionId || fieldIds.length === 0 || swaps.length === 0) return;
+  const at = params.at ?? new Date();
   try {
     await prisma.$transaction(async (tx) => {
-      const scheduleIds = params.picks.map((pick) => pick.scheduleItemId);
-      if (scheduleIds.length > 0) {
-        await tx.missedItemReview.updateMany({
-          where: {
-            userId: params.userId,
-            fieldId: { in: fieldIds },
-            clearedAt: null,
-            servedItemId: { not: null },
-            itemId: { notIn: scheduleIds },
-          },
-          data: { servedItemId: null },
-        });
-      }
-      for (const pick of params.picks) {
-        const servedItemId = pick.serveId !== pick.scheduleItemId ? pick.serveId : null;
-        if (servedItemId) {
-          await tx.missedItemReview.updateMany({
-            where: {
-              userId: params.userId,
-              fieldId: { in: fieldIds },
-              servedItemId,
-              NOT: { itemId: pick.scheduleItemId },
-            },
-            data: { servedItemId: null },
-          });
-        }
+      for (const pick of swaps) {
         await tx.missedItemReview.updateMany({
           where: {
             userId: params.userId,
@@ -331,13 +327,34 @@ export async function rememberServedLinks(params: {
             itemId: pick.scheduleItemId,
             clearedAt: null,
           },
-          data: { servedItemId },
+          data: {
+            servedItemId: pick.serveId,
+            servedSessionId: sessionId,
+            servedAt: at,
+          },
         });
       }
     });
   } catch (error) {
     console.warn(
       "[missed-item-review] served link write failed",
+      error instanceof Error ? error.message : error
+    );
+  }
+}
+
+/** Drop sibling links when the review sitting ends. */
+export async function clearServedLinksForSession(userId: string, sessionId: string): Promise<void> {
+  const sitting = sessionId.trim();
+  if (!userId.trim() || !sitting) return;
+  try {
+    await prisma.missedItemReview.updateMany({
+      where: { userId, servedSessionId: sitting },
+      data: clearedLink,
+    });
+  } catch (error) {
+    console.warn(
+      "[missed-item-review] served link clear failed",
       error instanceof Error ? error.message : error
     );
   }

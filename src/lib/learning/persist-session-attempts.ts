@@ -6,7 +6,7 @@ import { resolveQuestionBankFieldId } from "@/lib/edtech/question-bank-scope";
 import { prisma } from "@/lib/prisma";
 import { getSubjectsForFieldId } from "@/lib/subjects/subject-catalog";
 import { invalidateStudentReadCaches } from "@/lib/learning/invalidate-read-caches";
-import { recordMissedReviewForAttempt } from "@/lib/learning/missed-item-review";
+import { clearServedLinksForSession, recordMissedReviewForAttempt } from "@/lib/learning/missed-item-review";
 import {
   recordAttemptWithMastery,
   refreshLearningProfile,
@@ -83,7 +83,6 @@ export function draftToAttemptInput(params: {
       tags: draft.tags,
       difficulty: draft.difficulty,
     },
-    reviewScheduleItemId: draft.reviewScheduleItemId,
     timeZone: params.timeZone,
   };
 }
@@ -200,6 +199,8 @@ export async function persistCompletedSessionAttempts(params: {
         incorrectCount: drafts.filter((draft) => draft.correct === false).length,
       }
     : undefined);
+
+  await clearServedLinksForSession(params.userId, params.sessionId);
 
   console.info("[session-persist] session saved", {
     userId: params.userId,

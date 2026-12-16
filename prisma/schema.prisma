@@ -1146,8 +1146,10 @@ model MissedItemReview {
   userId        String
   fieldId       String
   itemId        String
-  /// Sibling served for this row. Cleared when that answer moves the schedule.
-  servedItemId  String?
+  /// Sibling served for this row. Honoured only for servedSessionId, within a day of servedAt.
+  servedItemId     String?
+  servedSessionId  String?
+  servedAt         DateTime?
   topicKey      String?
   /// 0 waits 1 day, 1 waits 3 days, 2 waits 7 days.
   stage         Int       @default(0)
@@ -1163,6 +1165,7 @@ model MissedItemReview {
   @@unique([userId, fieldId, itemId])
   @@index([userId, fieldId, clearedAt, nextDue])
   @@index([userId, fieldId, servedItemId])
+  @@index([userId, servedSessionId])
 }
 
 /// User-reported problematic questions — triaged by staff with automated QA analysis.

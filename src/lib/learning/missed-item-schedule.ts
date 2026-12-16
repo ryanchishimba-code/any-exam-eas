@@ -42,6 +42,9 @@ export const MISSED_REVIEW_DAY_MS = 24 * 60 * 60 * 1000;
  */
 export const MISSED_REVIEW_MIN_GAP_MS = 12 * 60 * 60 * 1000;
 
+/** A served-sibling link is only honoured for this long after the review launch. */
+export const MISSED_REVIEW_LINK_MAX_AGE_MS = MISSED_REVIEW_DAY_MS;
+
 /** Used when the account has no time zone and the request did not send a valid one. */
 export const MISSED_REVIEW_FALLBACK_TIME_ZONE = "America/Chicago";
 
@@ -106,6 +109,31 @@ export type DueReviewPick = {
   topicKey: string | null;
 };
 
+export type ServedLink = {
+  servedItemId?: string | null;
+  servedSessionId?: string | null;
+  servedAt?: Date | null;
+};
+
+/** True only for the review sitting that launched the sibling, and only within a day. */
+export function servedLinkMatches(link: ServedLink, sessionId: string | null | undefined, at: Date): boolean {
+  const session = sessionId?.trim() ?? "";
+  const stored = link.servedSessionId?.trim() ?? "";
+  const servedItemId = link.servedItemId?.trim() ?? "";
+  if (!servedItemId || !session || !stored || session !== stored || !link.servedAt) return false;
+  const age = at.getTime() - link.servedAt.getTime();
+  return age >= 0 && age <= MISSED_REVIEW_LINK_MAX_AGE_MS;
+}
+
+/** Swaps the student actually received. Planned picks that were trimmed are left out. */
+export function deliveredSwapPicks(
+  picks: readonly DueReviewPick[],
+  deliveredIds: readonly string[]
+): DueReviewPick[] {
+  const delivered = new Set(deliveredIds.map((id) => id.trim()).filter(Boolean));
+  return picks.filter((pick) => pick.serveId !== pick.scheduleItemId && delivered.has(pick.serveId));
+}
+
 function zonedParts(at: Date, timeZone: string): {
   year: number;
   month: number;
@@ -165,14 +193,13 @@ export function isValidIanaTimeZone(input: string): boolean {
 }
 
 /**
- * A real IANA zone from the browser wins. An invalid or missing browser zone
- * falls back to the saved zone, then America/Chicago.
+ * The saved zone wins. A valid browser zone is next. Anything else is America/Chicago.
  */
 export function resolveMissedReviewTimeZone(input?: {
   stored?: string | null;
   requested?: string | null;
 }): string {
-  for (const candidate of [input?.requested, input?.stored]) {
+  for (const candidate of [input?.stored, input?.requested]) {
     const trimmed = candidate?.trim() ?? "";
     if (!trimmed || trimmed.length > 80) continue;
     if (isValidIanaTimeZone(trimmed)) return trimmed;
@@ -427,15 +454,16 @@ export function chooseDueReviewSet(input: {
     const pool = clinical
       ? (input.clinicalSiblingsByTopic?.get(topicKey) ?? [])
       : (input.siblingsByTopic.get(topicKey) ?? []);
-    let index = siblingCursor.get(topicKey) ?? 0;
+    const cursorKey = `${clinical ? "clinical" : "bank"}:${topicKey}`;
+    let index = siblingCursor.get(cursorKey) ?? 0;
     while (index < pool.length) {
       const id = pool[index]!;
       index += 1;
-      siblingCursor.set(topicKey, index);
+      siblingCursor.set(cursorKey, index);
       if (!id || reserved.has(id) || chosen.has(id)) continue;
       return id;
     }
-    siblingCursor.set(topicKey, index);
+    siblingCursor.set(cursorKey, index);
     return null;
   };
 

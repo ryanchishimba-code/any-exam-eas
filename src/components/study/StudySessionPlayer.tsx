@@ -129,6 +129,8 @@ type Props = {
   practiceFormat?: "ngn" | "case";
   /** Local copy restored after the student leaves and comes back. */
   resume?: { session: StudySessionState; questions: StudyQuestion[] } | null;
+  /** Review sitting id minted with the due set, so sibling answers stay on that sitting. */
+  sessionId?: string;
 };
 
 function liveQuestionTopic(question: {
@@ -155,6 +157,7 @@ export function StudySessionPlayer({
   reviewQueue = false,
   practiceFormat,
   resume = null,
+  sessionId,
 }: Props) {
   useHoldPracticeSession();
   const initial = useMemo(() => {
@@ -169,6 +172,7 @@ export function StudySessionPlayer({
         sourceType,
         sourceId,
         mode,
+        sessionId,
         timedSecondsPerQuestion: mode === "timed" && !timedSessionSeconds ? 45 : undefined,
         timedSessionSeconds: mode === "timed" ? timedSessionSeconds : undefined,
       });
@@ -185,7 +189,7 @@ export function StudySessionPlayer({
       const now = new Date().toISOString();
       return {
         session: {
-          sessionId: `sess-fallback-${Date.now()}`,
+          sessionId: sessionId?.trim() || `sess-fallback-${Date.now()}`,
           mode: mode ?? "practice",
           field,
           subjectId,
@@ -201,7 +205,7 @@ export function StudySessionPlayer({
         questions: [] as StudyQuestion[],
       };
     }
-  }, [rawQuestions, field, subjectId, sourceType, sourceId, mode, adaptiveMeta, timedSessionSeconds, practiceFormat, resume]);
+  }, [rawQuestions, field, subjectId, sourceType, sourceId, mode, adaptiveMeta, timedSessionSeconds, practiceFormat, resume, sessionId]);
 
   const [sessionState, setSessionState] = useState<StudySessionState>(initial.session);
   const [questionList, setQuestionList] = useState<StudyQuestion[]>(initial.questions);

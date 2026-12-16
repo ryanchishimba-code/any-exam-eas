@@ -12,7 +12,6 @@ export const maxDuration = 30;
 const draftSchema = z.object({
   questionKey: z.string().min(1).max(512),
   bankItemId: z.string().max(512).nullish(),
-  reviewScheduleItemId: z.string().max(512).nullish(),
   subjectId: z.string().max(160).nullish(),
   questionType: z.string().max(64).nullish(),
   stemPreview: z.string().max(500).nullish(),
@@ -56,9 +55,6 @@ export async function POST(req: Request) {
       ...draft,
       questionKey: canonicalStoredQuestionKey(draft.questionKey),
       bankItemId: draft.bankItemId ? canonicalStoredQuestionKey(draft.bankItemId) : draft.bankItemId,
-      reviewScheduleItemId: draft.reviewScheduleItemId
-        ? canonicalStoredQuestionKey(draft.reviewScheduleItemId)
-        : draft.reviewScheduleItemId,
     }));
     sessionId = body.session.sessionId;
     answered = attempts.length;

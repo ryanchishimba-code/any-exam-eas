@@ -7,6 +7,8 @@ type ScheduleRow = {
   fieldId: string;
   itemId: string;
   servedItemId: string | null;
+  servedSessionId: string | null;
+  servedAt: Date | null;
   topicKey: string | null;
   stage: number;
   nextDue: Date;
@@ -158,6 +160,8 @@ function dueRow(overrides: Partial<ScheduleRow> = {}): ScheduleRow {
     fieldId: "nursing",
     itemId: "retired",
     servedItemId: "sibling",
+    servedSessionId: "review-2",
+    servedAt: new Date(),
     topicKey: "sepsis",
     stage: 0,
     nextDue: new Date("2026-12-01T06:00:00.000Z"),
@@ -187,7 +191,6 @@ describe("sibling answer through /api/study/attempt", () => {
           selectedAnswer: serializeStudySelectedAnswer(question, ["Hold the dose"]),
           sessionId: "review-2",
           timeZone: "America/Chicago",
-          reviewScheduleItemId: "not-the-retired-row",
         }),
       })
     );
@@ -196,6 +199,7 @@ describe("sibling answer through /api/study/attempt", () => {
     expect(rows[0]).toMatchObject({
       itemId: "retired",
       servedItemId: null,
+      servedSessionId: null,
       stage: 1,
       lastSessionId: "review-2",
       clearedAt: null,
@@ -205,7 +209,11 @@ describe("sibling answer through /api/study/attempt", () => {
 
   it("leaves the retired row in place when the answer does not count", async () => {
     const { recordMissedReviewFromAttempt } = await import("@/lib/learning/missed-item-review");
-    const row = dueRow({ nextDue: new Date("2026-12-20T06:00:00.000Z") });
+    const row = dueRow({
+      nextDue: new Date("2026-12-20T06:00:00.000Z"),
+      servedSessionId: "review-1",
+      servedAt: new Date("2026-12-20T05:00:00.000Z"),
+    });
     rows.push(row);
     await recordMissedReviewFromAttempt({
       userId: "user-1",
@@ -224,6 +232,65 @@ describe("sibling answer through /api/study/attempt", () => {
       stage: 0,
       clearedAt: null,
     });
+  });
+
+  it("gives a later miss on the sibling its own row and leaves the retired row", async () => {
+    const { recordMissedReviewFromAttempt } = await import("@/lib/learning/missed-item-review");
+    rows.push(dueRow({ stage: 1, nextDue: new Date(Date.now() - 60_000) }));
+    await recordMissedReviewFromAttempt({
+      userId: "user-1",
+      fieldId: "nursing",
+      itemId: "sibling",
+      topicKey: "sepsis",
+      correct: false,
+      sessionId: "practice-9",
+      at: new Date(),
+      timeZone: "America/Chicago",
+    });
+    expect(rows).toHaveLength(2);
+    expect(rows.find((row) => row.itemId === "retired")).toMatchObject({
+      stage: 1,
+      servedItemId: "sibling",
+      servedSessionId: "review-2",
+    });
+    expect(rows.find((row) => row.itemId === "sibling")).toMatchObject({
+      stage: 0,
+      servedItemId: null,
+    });
+  });
+
+  it("does not apply a correct answer on the sibling outside the review sitting", async () => {
+    const { recordMissedReviewFromAttempt } = await import("@/lib/learning/missed-item-review");
+    rows.push(dueRow({ nextDue: new Date(Date.now() + 86_400_000) }));
+    await recordMissedReviewFromAttempt({
+      userId: "user-1",
+      fieldId: "nursing",
+      itemId: "sibling",
+      topicKey: "sepsis",
+      correct: true,
+      sessionId: "practice-9",
+      at: new Date(),
+      timeZone: "America/Chicago",
+    });
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({
+      itemId: "retired",
+      stage: 0,
+      servedItemId: "sibling",
+      servedSessionId: "review-2",
+    });
+  });
+
+  it("stores no link when a launch has no picks", async () => {
+    const { rememberServedLinks } = await import("@/lib/learning/missed-item-review");
+    rows.push(dueRow({ servedItemId: null, servedSessionId: null, servedAt: null }));
+    await rememberServedLinks({
+      userId: "user-1",
+      fieldId: "nursing",
+      sessionId: "review-2",
+      picks: [],
+    });
+    expect(rows[0]).toMatchObject({ servedItemId: null, servedSessionId: null });
   });
 
   it("records a miss on the answered item when no sibling link is stored", async () => {
