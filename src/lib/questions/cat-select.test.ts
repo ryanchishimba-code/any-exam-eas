@@ -13,10 +13,15 @@ describe("mapDifficultyToCatBand", () => {
     expect(mapDifficultyToCatBand("medium", 0)).toBe("medium");
   });
 
-  it("falls back to index banding when unknown", () => {
-    expect(mapDifficultyToCatBand(undefined, 0)).toBe("easy");
+  it("reads the stored 1–5 tag and leaves a missing tag medium", () => {
+    expect(mapDifficultyToCatBand(1, 2)).toBe("easy");
+    expect(mapDifficultyToCatBand(2, 0)).toBe("easy");
+    expect(mapDifficultyToCatBand(3, 0)).toBe("medium");
+    expect(mapDifficultyToCatBand("4", 0)).toBe("hard");
+    expect(mapDifficultyToCatBand(5, 1)).toBe("hard");
+    expect(mapDifficultyToCatBand(undefined, 0)).toBe("medium");
     expect(mapDifficultyToCatBand("mystery", 1)).toBe("medium");
-    expect(mapDifficultyToCatBand("", 2)).toBe("hard");
+    expect(mapDifficultyToCatBand("", 2)).toBe("medium");
   });
 });
 

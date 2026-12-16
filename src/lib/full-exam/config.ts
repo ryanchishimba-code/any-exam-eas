@@ -200,12 +200,21 @@ export function buildSessionConfig(
       ? NCLEX_CAT_TIME_LIMIT_SEC
       : 0
     : computeTimeLimitSec(examSlug, questionCount, timed, opts?.fieldId);
+  const liveAdaptive =
+    preset === "full" &&
+    (examSlug === "usmle" ||
+      examSlug === "naplex" ||
+      examSlug === "pance" ||
+      examSlug === "aanp-fnp" ||
+      examSlug === "npte-pt" ||
+      nclexCat);
   return {
     lengthPreset: preset,
     questionCount,
     timed,
     timeLimitSec,
-    adaptive: (preset === "full" && examSlug !== "nclex" && examSlug !== "pance") || nclexCat,
+    adaptive: liveAdaptive,
+    liveAdaptive,
     ...(examSlug === "nclex"
       ? { nclexLength: opts?.nclexLength ?? "minimum", nclexCat, nclexExamMode, nclexCaseShape }
       : {}),

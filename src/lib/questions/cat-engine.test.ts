@@ -39,14 +39,46 @@ describe("cat-engine", () => {
     expect(s.questionNumber).toBe(CAT_MIN_QUESTIONS);
   });
 
-  it("runs an 83 percent sitting to the maximum length", () => {
+  it("stops a run of hard correct answers at the minimum, above the line", () => {
     let s = initCatSession();
-    for (let i = 0; i < 150; i++) {
-      s = updateCatSession(s, i % 6 !== 0, "medium");
+    for (let i = 0; i < CAT_MIN_QUESTIONS; i++) {
+      s = updateCatSession(s, true, "hard");
+    }
+    expect(s.isComplete).toBe(true);
+    expect(s.stopReason).toBe("confidence");
+    expect(s.questionNumber).toBe(CAT_MIN_QUESTIONS);
+    expect(s.call).toBe("above");
+  });
+
+  it("stops a run of misses at the minimum, below the line", () => {
+    let s = initCatSession();
+    for (let i = 0; i < CAT_MIN_QUESTIONS; i++) {
+      s = updateCatSession(s, false, "medium");
+    }
+    expect(s.isComplete).toBe(true);
+    expect(s.stopReason).toBe("confidence");
+    expect(s.call).toBe("below");
+  });
+
+  it("runs an even mix to the maximum and stays too close", () => {
+    let s = initCatSession();
+    for (let i = 0; i < 150 && !s.isComplete; i++) {
+      s = updateCatSession(s, i % 2 === 0, "medium");
     }
     expect(s.questionNumber).toBe(150);
     expect(s.stopReason).toBe("maximum");
+    expect(s.call).toBe("too_close");
+  });
+
+  it("does not stop in the middle of a case", () => {
+    let s = initCatSession();
+    for (let i = 0; i < CAT_MIN_QUESTIONS; i++) {
+      s = updateCatSession(s, true, "hard", { caseOpen: i >= CAT_MIN_QUESTIONS - 3 });
+    }
+    expect(s.isComplete).toBe(false);
+    s = updateCatSession(s, true, "hard", { caseOpen: false });
     expect(s.isComplete).toBe(true);
+    expect(s.call).toBe("above");
   });
 
   it("targets harder difficulty when ability is high", () => {

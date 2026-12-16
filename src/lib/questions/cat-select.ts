@@ -2,9 +2,9 @@
 
 import { entityShareCap, nursingConditionCap, pharmacyDrugCap } from "@/lib/exam-prep/entity-cap";
 import { narrowTopicShareCap } from "@/lib/exam-prep/narrow-topic";
+import { resolveDifficultyBand } from "@/lib/questions/session-quality";
 import {
   CAT_MAX_QUESTIONS,
-  difficultyForQuestion,
   targetDifficulty,
   type CatDifficulty,
   type CatSessionState,
@@ -57,16 +57,29 @@ export type CatFormatHint = {
   >;
 };
 
-/** Map bank difficulty strings (or index fallback) onto CAT bands. */
+/**
+ * Map a stored 1–5 tag, or a word label, onto a band.
+ * A missing or unknown tag stays medium. The list index is not a difficulty.
+ */
 export function mapDifficultyToCatBand(
-  difficulty: string | undefined | null,
-  fallbackIndex: number
+  difficulty: string | number | undefined | null,
+  _fallbackIndex = 0
 ): CatDifficulty {
-  const raw = (difficulty ?? "").trim().toLowerCase();
-  if (raw === "easy" || raw === "beginner" || raw === "low") return "easy";
-  if (raw === "hard" || raw === "advanced" || raw === "high" || raw === "expert") return "hard";
-  if (raw === "medium" || raw === "moderate" || raw === "intermediate") return "medium";
-  return difficultyForQuestion(fallbackIndex);
+  if (typeof difficulty === "number" && Number.isFinite(difficulty)) {
+    return resolveDifficultyBand({ difficulty });
+  }
+  const raw = String(difficulty ?? "").trim();
+  if (!raw) return "medium";
+  const asNumber = Number(raw);
+  if (Number.isFinite(asNumber) && /^\d+(\.\d+)?$/.test(raw)) {
+    return resolveDifficultyBand({ difficulty: asNumber });
+  }
+  const word = raw.toLowerCase();
+  if (word === "easy" || word === "beginner" || word === "low" || word.includes("easy")) return "easy";
+  if (word === "hard" || word === "advanced" || word === "high" || word === "expert" || word.includes("hard")) {
+    return "hard";
+  }
+  return resolveDifficultyBand({ difficultyLabel: raw });
 }
 
 function pickFrom<T extends CatSelectableItem>(items: T[], random: () => number): T | null {
@@ -277,8 +290,9 @@ export function catPracticeProgressPct(input: {
 export function catStopReasonLabel(
   reason: CatSessionState["stopReason"]
 ): string | null {
-  if (reason === "confidence") return "Practice confidence threshold reached";
-  if (reason === "maximum") return "Reached maximum practice length (150)";
+  if (reason === "confidence") return "The pattern was stable";
+  if (reason === "maximum") return "Reached the end of the practice exam";
   if (reason === "minimum") return "Minimum practice length reached";
+  if (reason === "time") return "Time ran out";
   return null;
 }

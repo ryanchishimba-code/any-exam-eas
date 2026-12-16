@@ -112,5 +112,5 @@ export function administeredReviewLength(input: {
 export function isNaturalCatStop(
   reason: CatSessionState["stopReason"] | string | null | undefined
 ): boolean {
-  return reason === "confidence" || reason === "maximum" || reason === "minimum";
+  return reason === "confidence" || reason === "maximum" || reason === "minimum" || reason === "time";
 }

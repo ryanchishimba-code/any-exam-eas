@@ -33,6 +33,8 @@ import {
   practiceResultsTotals,
   practiceScorePercent
 } from "@/lib/full-exam/administered-score";
+import { adaptiveExamProfile, type AdaptiveExamProfile } from "@/lib/full-exam/adaptive-profile";
+import { pickAdaptiveNext, sequentialCaseOpen } from "@/lib/full-exam/adaptive-pick";
 import { fullExamResultsHref } from "@/lib/full-exam/config";
 import { nclexCatQuestionRange, nclexFullPracticeLengthLabel } from "@/lib/full-exam/nclex-length-label";
 import {
@@ -104,6 +106,13 @@ const NGN_STUDY_TYPES = new Set([
 
 type CatPoolItem = StudyQuestion & {
   difficultyBand: CatDifficulty;
+  role?: "case" | "knowledge" | "bow_tie" | "trend" | null;
+  calculation?: boolean;
+  blueprintKey?: string | null;
+  logit?: number | null;
+  active?: boolean;
+  qaPassed?: boolean;
+  codeHidden?: boolean;
   ngn?: boolean;
   setId?: string;
   stepIndex?: number;
@@ -116,6 +125,28 @@ type CatPoolItem = StudyQuestion & {
   conditionKeys?: readonly string[] | null;
   repeatKeys?: readonly string[] | null;
 };
+
+function pickFromExamPool(
+  profile: AdaptiveExamProfile,
+  state: CatSessionState,
+  pool: readonly CatPoolItem[],
+  used: ReadonlySet<string>,
+  delivered: readonly CatPoolItem[]
+): CatPoolItem | null {
+  return pickAdaptiveNext<CatPoolItem>({
+    state,
+    pool,
+    used,
+    delivered,
+    weights: profile.weights,
+    calculationShare: profile.calculationShare,
+    plannedLength: profile.maxItems,
+    shape: profile.shape
+      ? (context) => (profile.shape?.(context) as CatPoolItem | null) ?? null
+      : null,
+    reserved: profile.reserved,
+  });
+}
 
 function narrowTopicForQuestion(question: StudyQuestion): string | null {
   return narrowTopicKey({
@@ -244,6 +275,11 @@ export function FullExamSimulator({
   const router = useRouter();
   const exam = EXAM_CATALOG[examSlug];
   const isCatMode = Boolean(config.nclexCat);
+  const liveAdaptive = Boolean(config.liveAdaptive);
+  const adaptiveProfile = useMemo(
+    () => (liveAdaptive ? adaptiveExamProfile({ examSlug, fieldId }) : null),
+    [liveAdaptive, examSlug, fieldId]
+  );
 
   const [questions, setQuestions] = useState<StudyQuestion[]>([]);
   const [catPool, setCatPool] = useState<CatPoolItem[]>([]);
@@ -293,7 +329,7 @@ export function FullExamSimulator({
   const [reportOpen, setReportOpen] = useState(false);
   const [catTipDismissed, setCatTipDismissed] = useState(false);
   const [lockedThrough, setLockedThrough] = useState(initialLockedThrough);
-  const examMode = Boolean(config.nclexExamMode);
+  const examMode = Boolean(config.nclexExamMode || liveAdaptive);
   const examNextRef = useRef<() => void>(() => undefined);
   const [encouragement] = useState(
     () => ENCOURAGEMENT[Math.floor(Math.random() * ENCOURAGEMENT.length)]
@@ -409,7 +445,7 @@ export function FullExamSimulator({
       }
 
       function applyLoaded(items: StudyQuestion[]) {
-        if (isCatMode || config.nclexExamMode) {
+        if (isCatMode || config.nclexExamMode || config.liveAdaptive) {
           const clusters = assignSittingClusters(
             items.map((q) => ({
               id: q.id,
@@ -435,17 +471,55 @@ export function FullExamSimulator({
               ngnPayload: q.ngnPayload,
               chartData: q.chartData
 };
+            const tagged = adaptiveExamProfile({ examSlug, fieldId })?.tag({
+              ...q,
+              setId: catFormatFields(q).setId,
+              stepIndex: catFormatFields(q).stepIndex,
+            });
+            const format = catFormatFields(q);
             return {
               ...q,
-              ...catFormatFields(q),
+              ...format,
               narrowTopic: narrowTopicForQuestion(q),
-              difficultyBand: mapDifficultyToCatBand(q.difficulty, i),
+              difficultyBand: mapDifficultyToCatBand(q.storedDifficulty ?? q.difficulty, i),
+              role: tagged?.role,
+              calculation: tagged?.calculation ?? false,
+              blueprintKey: tagged?.blueprintKey ?? null,
               entityKey: sittingCapEntityKey(source, fieldId),
               askKey: sittingAskKey(q.stem) ?? sittingAskKey(text),
               clusterId: clusters[i],
               ...sittingCapTags(source, fieldId)
 };
           });
+          const profile = config.liveAdaptive ? adaptiveExamProfile({ examSlug, fieldId }) : null;
+          if (config.liveAdaptive && profile) {
+            setCatPool(pool);
+            const restored = restoreCatSessionFromAnswers({
+              pool,
+              records: initialAnswers,
+              bandForQuestion: (q) => mapDifficultyToCatBand(q.storedDifficulty ?? q.difficulty, 0),
+            });
+            if (restored) {
+              Object.assign(serverCorrectRef.current, restored.serverCorrect);
+              setCatState(restored.catState);
+              setCatCommittedCount(restored.committed);
+              setLockedThrough(initialLockedThrough);
+              setQuestions(restored.questions);
+              setIndex(restored.index);
+              setAnswers((prev) => ({ ...prev, ...hydrateAnswers(initialAnswers) }));
+              return;
+            }
+            const first = pickFromExamPool(profile, initCatSession(), pool, new Set(), []);
+            if (!first) {
+              throw new Error("Could not start the practice exam — empty question pool.");
+            }
+            setCatState(initCatSession());
+            setCatCommittedCount(0);
+            setLockedThrough(initialLockedThrough);
+            setQuestions([first]);
+            setIndex(0);
+            return;
+          }
           if (config.nclexExamMode) {
             setCatPool(isCatMode ? pool : []);
             setCatState(initCatSession());
@@ -459,7 +533,7 @@ export function FullExamSimulator({
           const restored = restoreCatSessionFromAnswers({
             pool,
             records: initialAnswers,
-            bandForQuestion: (q) => mapDifficultyToCatBand(q.difficulty, 0)
+            bandForQuestion: (q) => mapDifficultyToCatBand(q.storedDifficulty ?? q.difficulty, 0)
 });
           if (restored) {
             Object.assign(serverCorrectRef.current, restored.serverCorrect);
@@ -544,6 +618,7 @@ export function FullExamSimulator({
       cancelled = true;
     };
   }, [
+    examSlug,
     fieldId,
     config.questionCount,
     config.adaptive,
@@ -551,6 +626,7 @@ export function FullExamSimulator({
     config.focusAreas,
     config.nclexCat,
     config.nclexExamMode,
+    config.liveAdaptive,
     loadAttempt,
     sessionId,
     isCatMode,
@@ -693,12 +769,18 @@ export function FullExamSimulator({
             : serverKnown === false
               ? false
               : isAnswerCorrect(q, a.selected);
-        nextState = updateCatSession(nextState, correct, bandForQuestion(q));
+        const tagged = q as CatPoolItem;
+        nextState = updateCatSession(nextState, correct, bandForQuestion(q), {
+          minItems: adaptiveProfile?.minItems,
+          maxItems: adaptiveProfile?.maxItems,
+          logit: tagged.logit,
+          caseOpen: sequentialCaseOpen(tagged, catPool),
+        });
         nextCommitted = i + 1;
       }
       return { state: nextState, committed: nextCommitted };
     },
-    [bandForQuestion]
+    [adaptiveProfile, bandForQuestion, catPool]
   );
 
   const goToCatReview = useCallback((state: CatSessionState) => {
@@ -912,7 +994,7 @@ export function FullExamSimulator({
 
       let finalCatState = catState;
       let finalCommitted = catCommittedCount;
-      if (isCatMode) {
+      if (isCatMode || liveAdaptive) {
         const finalized = commitCatThrough(
           scored.length - 1,
           catState,
@@ -957,10 +1039,17 @@ export function FullExamSimulator({
         catNaturalStop: isCatMode && isNaturalCatStop(finalCatState.stopReason)
 });
 
-      const catOutcome: FullExamCatOutcome | undefined = isCatMode
+      if ((isCatMode || liveAdaptive) && endedEarly && finalCatState.stopReason !== "confidence" && finalCatState.stopReason !== "maximum") {
+        finalCatState = { ...finalCatState, isComplete: true, stopReason: "time" };
+      }
+
+      const catOutcome: FullExamCatOutcome | undefined = isCatMode || liveAdaptive
         ? {
             ...finalCatState,
-            practiceBand: catPracticeBand(finalCatState)
+            practiceBand: catPracticeBand(finalCatState),
+            ...(adaptiveProfile
+              ? { profileId: adaptiveProfile.id, itemCount: finalCatState.questionNumber }
+              : {}),
 }
         : undefined;
 
@@ -1050,6 +1139,8 @@ export function FullExamSimulator({
       exam.name,
       examSlug,
       isCatMode,
+      liveAdaptive,
+      adaptiveProfile,
       catState,
       catCommittedCount,
       commitCatThrough,
@@ -1189,6 +1280,54 @@ export function FullExamSimulator({
     setAdvancing(true);
     void (async () => {
     try {
+    if (liveAdaptive && adaptiveProfile) {
+      await persistAnswer(index, ans);
+      const committed = commitCatThrough(
+        index,
+        catState,
+        catCommittedCount,
+        questions,
+        answersRef.current
+      );
+      setCatCommittedCount(committed.committed);
+      setCatState(committed.state);
+      if (committed.state.isComplete) {
+        setNextHint("Submitting your exam…");
+        setSubmitting(true);
+        void submitExam();
+        return;
+      }
+      const used = new Set(questions.map((question) => question.id));
+      const picked = pickFromExamPool(
+        adaptiveProfile,
+        committed.state,
+        catPool,
+        used,
+        questions as CatPoolItem[]
+      );
+      if (!picked) {
+        setNextHint("Submitting your exam…");
+        setSubmitting(true);
+        void submitExam();
+        return;
+      }
+      setQuestions((prev) => [...prev, picked]);
+      const advanced = lockAnswerOnNext(index, index + 2);
+      if (advanced === "submit") {
+        setNextHint("Submitting your exam…");
+        setSubmitting(true);
+        void submitExam();
+        return;
+      }
+      setLockedThrough(advanced.lockedThrough);
+      setIndex(advanced.index);
+      void fetch(`/api/exam-sessions/${sessionId}/answer`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lockThrough: advanced.lockedThrough }),
+      });
+      return;
+    }
     let stop = false;
     if (isCatMode) {
       await persistAnswer(index, ans);
@@ -1302,7 +1441,11 @@ export function FullExamSimulator({
     );
   }
 
-  const displayTotal = isCatMode ? CAT_MAX_QUESTIONS : questions.length;
+  const displayTotal = isCatMode
+    ? CAT_MAX_QUESTIONS
+    : liveAdaptive && adaptiveProfile
+      ? adaptiveProfile.maxItems
+      : questions.length;
   const progressPct = ((index + 1) / Math.max(1, displayTotal)) * 100;
 
   if (phase === "review") {
@@ -1432,7 +1575,7 @@ export function FullExamSimulator({
               {index + 1}
               <span className="font-normal text-[var(--color-ink-muted)]">
                 {" "}
-                / {isCatMode ? nclexCatQuestionRange() : questions.length}
+                / {isCatMode ? nclexCatQuestionRange() : displayTotal}
               </span>
             </p>
             {panceBlockLabel(index, questions.length) ? (
@@ -1501,7 +1644,7 @@ export function FullExamSimulator({
         <main className="min-w-0 flex-1 px-4 py-5 pb-36 sm:px-6 lg:pb-32">
           <p className="mb-3 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-ink-muted)] lg:hidden">
             Question {index + 1}
-            {isCatMode ? ` of ${nclexCatQuestionRange()}` : ` of ${questions.length}`}
+            {isCatMode ? ` of ${nclexCatQuestionRange()}` : ` of ${displayTotal}`}
           </p>
 
           {isCatMode && !catTipDismissed ? (
@@ -1617,7 +1760,7 @@ export function FullExamSimulator({
                 disabled={advancing || submitting}
                 aria-busy={advancing || submitting}
                 onClick={() => (examMode ? goExamNext() : isCatMode ? advanceCat() : setIndex((i) => i + 1))}
-                className={feUi.footerBtnDark}
+                className={cn(feUi.footerBtnDark, examMode && "min-h-12 flex-1 sm:flex-none")}
               >
                 {advancing || submitting ? "Working…" : "Next"} <ChevronRight className="h-4 w-4" />
               </button>
