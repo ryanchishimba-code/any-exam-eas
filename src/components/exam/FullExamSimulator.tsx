@@ -84,6 +84,7 @@ import type {
 } from "@/types/full-exam";
 import { ExamLoadingProgress } from "@/components/exam/ExamLoadingProgress";
 import { useLongRunningProgress } from "@/hooks/use-long-running-progress";
+import { examHeaderShowsStudyHints } from "@/lib/full-exam/exam-header-hints";
 import { feUi } from "@/lib/study/full-exam-ui";
 import { cn } from "@/lib/utils";
 
@@ -279,6 +280,7 @@ export function FullExamSimulator({
   const exam = EXAM_CATALOG[examSlug];
   const isCatMode = Boolean(config.nclexCat);
   const liveAdaptive = Boolean(config.liveAdaptive);
+  const showStudyHints = examHeaderShowsStudyHints(config);
   const adaptiveProfile = useMemo(
     () => (liveAdaptive ? adaptiveExamProfile({ examSlug, fieldId }) : null),
     [liveAdaptive, examSlug, fieldId]
@@ -1582,7 +1584,9 @@ export function FullExamSimulator({
         <div className="mx-auto flex max-w-[1400px] items-center gap-4 px-4 py-3 sm:px-6">
           <div className="min-w-0 flex-1">
             <p className="truncate text-[14px] font-semibold text-[var(--color-ink)]">{exam.name}</p>
-            <p className="truncate text-[12px] text-[var(--color-ink-muted)]">{encouragement}</p>
+            {showStudyHints ? (
+              <p className="truncate text-[12px] text-[var(--color-ink-muted)]">{encouragement}</p>
+            ) : null}
           </div>
           <div className="text-right">
             <p className="text-[13px] font-semibold tabular-nums text-[var(--color-ink)]">
@@ -1597,7 +1601,7 @@ export function FullExamSimulator({
                 {panceBlockLabel(index, questions.length)}
               </p>
             ) : null}
-            {current?.topicCategory || current?.subjectId ? (
+            {showStudyHints && (current?.topicCategory || current?.subjectId) ? (
               <p className="max-w-[14rem] text-[11px] font-medium text-[var(--color-ink-muted)]">
                 {studentFacingConceptLabel(current.topicCategory || current.subjectId || "") ?? "General"}
               </p>
