@@ -1,27 +1,28 @@
-import { filterBankRowsForPracticeField } from "@/lib/edtech/exam-item-scope";
-import { ineligibleServedIds } from "@/lib/exam-prep/student-eligibility";
+import { Prisma } from "@prisma/client";
+import { sqlQuery } from "@/lib/db";
+import { bankFieldIdsForPractice, bankRowMatchesPracticeField } from "@/lib/edtech/exam-item-scope";
+import { STUDENT_ELIGIBLE_SQL } from "@/lib/exam-prep/student-eligibility-sql";
 import { reviewFieldIdsForQuery } from "@/lib/learning/review-queue-launch";
 import {
   applyMissedReviewEvent,
   chooseDueReviewSet,
-  MISSED_REVIEW_DUE_SCAN_LIMIT,
+  classifyDueItem,
+  MISSED_REVIEW_SIBLING_CANDIDATES,
+  MISSED_REVIEW_TOPIC_SCAN,
+  MISSED_REVIEW_UNTOPICED_SCAN,
   missedReviewTopicKey,
-  passesServeGate,
-  type DueReviewCandidate,
+  selectDueReviewRows,
+  type DueReviewPick,
   type MissedReviewState,
 } from "@/lib/learning/missed-item-schedule";
 import { prisma } from "@/lib/prisma";
 import { normalizeFieldId } from "@/lib/subjects/field-ids";
 
-type BankFact = {
-  id: string;
+type DueRow = {
   fieldId: string;
-  stepLevel: string | null;
-  active: boolean;
-  qaPassed: boolean;
-  blueprintTopic: string | null;
-  topicCategory: string | null;
-  subjectId: string | null;
+  itemId: string;
+  topicKey: string | null;
+  nextDue: Date;
 };
 
 const bankSelect = {
@@ -34,6 +35,10 @@ const bankSelect = {
   topicCategory: true,
   subjectId: true,
 } as const;
+
+function isUniqueViolation(error: unknown): boolean {
+  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002";
+}
 
 function stateFromRow(row: {
   itemId: string;
@@ -58,6 +63,19 @@ function stateFromRow(row: {
   };
 }
 
+function scheduleData(state: MissedReviewState, itemId: string) {
+  return {
+    itemId,
+    topicKey: state.topicKey,
+    stage: state.stage,
+    nextDue: state.nextDue,
+    lastSessionId: state.lastSessionId,
+    lastMissAt: state.lastMissAt,
+    lastReviewAt: state.lastReviewAt,
+    clearedAt: state.clearedAt,
+  };
+}
+
 async function topicFromBank(itemId: string): Promise<string | null> {
   const row = await prisma.questionBankItem.findUnique({
     where: { id: itemId },
@@ -67,14 +85,64 @@ async function topicFromBank(itemId: string): Promise<string | null> {
   return missedReviewTopicKey(row);
 }
 
+/** Topic on a published clinical item, keyed by `ngn:<id>:v<n>`. */
+export async function publishedClinicalTopics(fieldId: string): Promise<Map<string, string | null>> {
+  const { loadSlimPublishedCatalog } = await import("@/lib/marketing/clinical-extra-http");
+  const { ngnQuestionKey } = await import("@/lib/assessment/question-key");
+  const catalog = await loadSlimPublishedCatalog(fieldId);
+  const topics = new Map<string, string | null>();
+  for (const unit of catalog.standalones) {
+    topics.set(
+      ngnQuestionKey(unit.item.id, unit.item.version),
+      missedReviewTopicKey({
+        blueprintTopic: unit.item.clientNeeds?.subcategory,
+        subjectId: unit.subjectId,
+      })
+    );
+  }
+  for (const unit of catalog.cases) {
+    const topic = missedReviewTopicKey({
+      blueprintTopic: unit.caseDoc.primaryClientNeed,
+      subjectId: unit.subjectId,
+    });
+    for (const item of unit.items) {
+      topics.set(ngnQuestionKey(item.id, item.version), topic);
+    }
+  }
+  return topics;
+}
+
+async function topicForNewMiss(itemId: string, fieldId: string): Promise<string | null> {
+  if (itemId.startsWith("ngn:")) {
+    try {
+      return (await publishedClinicalTopics(fieldId)).get(itemId) ?? null;
+    } catch (error) {
+      console.warn("[missed-item-review] clinical topic lookup failed", error);
+      return null;
+    }
+  }
+  return topicFromBank(itemId);
+}
+
+type ScheduleClient = Pick<typeof prisma, "missedItemReview">;
+
+async function findScheduleRow(db: ScheduleClient, userId: string, fieldId: string, itemId: string) {
+  return db.missedItemReview.findFirst({
+    where: { userId, fieldId: { in: reviewFieldIdsForQuery(fieldId) }, itemId },
+  });
+}
+
 /**
- * Writes the schedule from a saved attempt. A correct answer on an item the
- * student has never missed does not create a row. QuestionMastery is not touched.
+ * Writes the schedule from a saved attempt. Read and write share one transaction.
+ * A unique-index race reapplies the event on the row that won. A sibling swap
+ * moves the row only here, when the answer is saved.
  */
 export async function recordMissedReviewFromAttempt(input: {
   userId: string;
   fieldId: string;
   itemId: string | null;
+  /** Question the student actually answered, when it differs from the schedule row. */
+  serveId?: string | null;
   topicKey?: string | null;
   correct: boolean;
   sessionId?: string | null;
@@ -82,50 +150,85 @@ export async function recordMissedReviewFromAttempt(input: {
 }): Promise<void> {
   const itemId = input.itemId?.trim() ?? "";
   const fieldId = normalizeFieldId(input.fieldId.trim());
+  const serveId = input.serveId?.trim() || itemId;
   if (!itemId || !fieldId) return;
 
-  const existing = await prisma.missedItemReview.findUnique({
-    where: { userId_fieldId_itemId: { userId: input.userId, fieldId, itemId } },
-  });
-  const current = existing ? stateFromRow(existing) : null;
-  const topicKey =
-    missedReviewTopicKey({ blueprintTopic: input.topicKey }) ??
-    current?.topicKey ??
-    (input.correct ? null : await topicFromBank(itemId));
+  const hintedTopic = missedReviewTopicKey({ blueprintTopic: input.topicKey });
+  const lookedUpTopic =
+    hintedTopic || input.correct ? null : await topicForNewMiss(itemId, fieldId);
 
-  const next = applyMissedReviewEvent(current, {
-    itemId,
-    correct: input.correct,
-    at: input.at ?? new Date(),
-    sessionId: input.sessionId,
-    topicKey,
-  });
-  if (!next) return;
-  if (current && samePersistedState(current, next)) return;
+  await prisma.$transaction(async (tx) => {
+    const existing = await findScheduleRow(tx, input.userId, fieldId, itemId);
+    const current = existing ? stateFromRow(existing) : null;
+    const topicKey = hintedTopic ?? lookedUpTopic ?? current?.topicKey ?? null;
+    const at = input.at ?? new Date();
+    const next = applyMissedReviewEvent(current, {
+      itemId,
+      correct: input.correct,
+      at,
+      sessionId: input.sessionId,
+      topicKey,
+    });
+    const state = next ?? current;
+    if (!state) return;
+    if (current && next && samePersistedState(current, next) && serveId === itemId) return;
 
-  await prisma.missedItemReview.upsert({
-    where: { userId_fieldId_itemId: { userId: input.userId, fieldId, itemId: next.itemId } },
-    create: {
-      userId: input.userId,
-      fieldId,
-      itemId: next.itemId,
-      topicKey: next.topicKey,
-      stage: next.stage,
-      nextDue: next.nextDue,
-      lastSessionId: next.lastSessionId,
-      lastMissAt: next.lastMissAt,
-      lastReviewAt: next.lastReviewAt,
-      clearedAt: next.clearedAt,
-    },
-    update: {
-      topicKey: next.topicKey,
-      stage: next.stage,
-      nextDue: next.nextDue,
-      lastSessionId: next.lastSessionId,
-      lastMissAt: next.lastMissAt,
-      lastReviewAt: next.lastReviewAt,
-      clearedAt: next.clearedAt,
-    },
+    const targetId = serveId !== itemId ? serveId : state.itemId;
+    const data = scheduleData({ ...state, itemId: targetId, topicKey: state.topicKey ?? topicKey }, targetId);
+
+    if (!existing) {
+      try {
+        await tx.missedItemReview.create({
+          data: { userId: input.userId, fieldId, ...data },
+        });
+      } catch (error) {
+        if (!isUniqueViolation(error)) throw error;
+        const winner = await findScheduleRow(tx, input.userId, fieldId, targetId);
+        if (!winner) throw error;
+        const merged = applyMissedReviewEvent(stateFromRow(winner), {
+          itemId: targetId,
+          correct: input.correct,
+          at,
+          sessionId: input.sessionId,
+          topicKey,
+        });
+        if (!merged) return;
+        await tx.missedItemReview.update({
+          where: { id: winner.id },
+          data: scheduleData(merged, targetId),
+        });
+      }
+      return;
+    }
+
+    try {
+      await tx.missedItemReview.update({
+        where: { id: existing.id },
+        data,
+      });
+    } catch (error) {
+      if (!isUniqueViolation(error) || targetId === existing.itemId) throw error;
+      const destination = await findScheduleRow(tx, input.userId, fieldId, targetId);
+      if (!destination) throw error;
+      const merged =
+        applyMissedReviewEvent(stateFromRow(destination), {
+          itemId: targetId,
+          correct: input.correct,
+          at,
+          sessionId: input.sessionId,
+          topicKey,
+        }) ?? stateFromRow(destination);
+      if (merged) {
+        await tx.missedItemReview.update({
+          where: { id: destination.id },
+          data: scheduleData(merged, targetId),
+        });
+      }
+      await tx.missedItemReview.update({
+        where: { id: existing.id },
+        data: { clearedAt: at },
+      });
+    }
   });
 }
 
@@ -135,35 +238,77 @@ function samePersistedState(left: MissedReviewState, right: MissedReviewState): 
     left.topicKey === right.topicKey &&
     left.nextDue.getTime() === right.nextDue.getTime() &&
     left.lastSessionId === right.lastSessionId &&
-    left.clearedAt?.getTime() === right.clearedAt?.getTime() &&
-    left.lastMissAt?.getTime() === right.lastMissAt?.getTime() &&
-    left.lastReviewAt?.getTime() === right.lastReviewAt?.getTime()
+    (left.clearedAt?.getTime() ?? null) === (right.clearedAt?.getTime() ?? null) &&
+    (left.lastMissAt?.getTime() ?? null) === (right.lastMissAt?.getTime() ?? null) &&
+    (left.lastReviewAt?.getTime() ?? null) === (right.lastReviewAt?.getTime() ?? null)
   );
 }
 
-function servableFact(row: BankFact | undefined, fieldId: string, blocked: ReadonlySet<string>): boolean {
-  if (!row) return false;
-  if (!filterBankRowsForPracticeField([row], fieldId).length) return false;
-  return passesServeGate({
-    active: row.active,
-    qaPassed: row.qaPassed,
-    studentEligible: !blocked.has(row.id),
-  });
+/** Eligibility for the ids we might serve. Not the whole field. */
+export async function eligibleServedIds(ids: readonly string[]): Promise<Set<string>> {
+  const unique = [...new Set(ids.map((id) => id.trim()).filter((id) => id && !id.startsWith("ngn:")))];
+  if (unique.length === 0) return new Set();
+  const rows = await sqlQuery<Array<{ id: string }>>(
+    `
+    SELECT id
+    FROM "QuestionBankItem"
+    WHERE id = ANY($1::text[])
+      AND active = true
+      AND "qaPassed" = true
+      AND ${STUDENT_ELIGIBLE_SQL}
+    `,
+    [unique]
+  );
+  return new Set(rows.map((row) => row.id));
 }
 
-async function siblingIdsForTopic(params: {
+async function loadDueRows(userId: string, fieldId: string, now: Date): Promise<DueRow[]> {
+  const fieldIds = reviewFieldIdsForQuery(fieldId);
+  if (fieldIds.length === 0) return [];
+  const rows = await sqlQuery<DueRow[]>(
+    `
+    SELECT "fieldId", "itemId", "topicKey", "nextDue"
+    FROM (
+      SELECT
+        "fieldId",
+        "itemId",
+        "topicKey",
+        "nextDue",
+        CASE WHEN "topicKey" IS NULL OR btrim("topicKey") = '' THEN 1 ELSE 0 END AS untopic,
+        ROW_NUMBER() OVER (
+          PARTITION BY CASE
+            WHEN "topicKey" IS NULL OR btrim("topicKey") = '' THEN ''
+            ELSE "topicKey"
+          END
+          ORDER BY "nextDue" ASC, "itemId" ASC
+        ) AS rn
+      FROM "MissedItemReview"
+      WHERE "userId" = $1
+        AND "fieldId" = ANY($2::text[])
+        AND "clearedAt" IS NULL
+        AND "nextDue" <= $3
+    ) ranked
+    WHERE (untopic = 1 AND rn <= $4) OR (untopic = 0 AND rn <= $5)
+    ORDER BY "nextDue" ASC, "itemId" ASC
+    `,
+    [userId, fieldIds, now, MISSED_REVIEW_UNTOPICED_SCAN, MISSED_REVIEW_TOPIC_SCAN]
+  );
+  return rows.map((row) => ({
+    ...row,
+    nextDue: row.nextDue instanceof Date ? row.nextDue : new Date(row.nextDue),
+  }));
+}
+
+async function siblingCandidates(params: {
   fieldId: string;
   topicKey: string;
-  excludeIds: readonly string[];
-  blocked: ReadonlySet<string>;
+  excludeIds: ReadonlySet<string>;
 }): Promise<string[]> {
-  const excluded = new Set(params.excludeIds);
   const rows = await prisma.questionBankItem.findMany({
     where: {
-      fieldId: params.fieldId,
+      fieldId: { in: bankFieldIdsForPractice(params.fieldId) },
       active: true,
       qaPassed: true,
-      id: excluded.size > 0 ? { notIn: [...excluded] } : undefined,
       OR: [
         { blueprintTopic: params.topicKey },
         { topicCategory: params.topicKey },
@@ -171,136 +316,112 @@ async function siblingIdsForTopic(params: {
       ],
     },
     select: bankSelect,
-    take: 8,
-    orderBy: { id: "asc" },
+    take: MISSED_REVIEW_SIBLING_CANDIDATES,
   });
   return rows
+    .filter((row) => bankRowMatchesPracticeField(row, params.fieldId))
     .filter((row) => missedReviewTopicKey(row) === params.topicKey)
-    .filter((row) => servableFact(row, params.fieldId, params.blocked))
+    .filter((row) => !params.excludeIds.has(row.id))
     .map((row) => row.id);
 }
 
-async function planDueSet(params: {
+/**
+ * Read-only due set. Page loads and preflight must not write.
+ * A retired bank item is paired with a sibling in `serveId`. The schedule row
+ * moves only when that answer is saved.
+ */
+export async function planDueMissedReviews(params: {
   userId: string;
   fieldId: string;
-  now: Date;
-}): Promise<{ picks: ReturnType<typeof chooseDueReviewSet>; fieldByItem: Map<string, string> }> {
+  now?: Date;
+}): Promise<{ picks: DueReviewPick[] }> {
   const fieldId = normalizeFieldId(params.fieldId.trim());
-  const fieldIds = reviewFieldIdsForQuery(fieldId);
-  if (!fieldId || fieldIds.length === 0) {
-    return { picks: [], fieldByItem: new Map() };
+  if (!fieldId || reviewFieldIdsForQuery(fieldId).length === 0) return { picks: [] };
+  const now = params.now ?? new Date();
+  const dueRows = selectDueReviewRows(await loadDueRows(params.userId, fieldId, now));
+  if (dueRows.length === 0) return { picks: [] };
+
+  const ngnIds = dueRows.filter((row) => row.itemId.startsWith("ngn:")).map((row) => row.itemId);
+  let published = new Set<string>();
+  let clinicalTopics = new Map<string, string | null>();
+  if (ngnIds.length > 0) {
+    try {
+      const { loadPublishedClinicalKeys } = await import("@/lib/marketing/clinical-extra-http");
+      published = await loadPublishedClinicalKeys(fieldId);
+      clinicalTopics = await publishedClinicalTopics(fieldId);
+    } catch (error) {
+      console.warn("[missed-item-review] published clinical lookup failed", error);
+    }
   }
 
-  const dueRows = await prisma.missedItemReview.findMany({
-    where: {
-      userId: params.userId,
-      fieldId: { in: fieldIds },
-      clearedAt: null,
-      nextDue: { lte: params.now },
-    },
-    orderBy: [{ nextDue: "asc" }, { itemId: "asc" }],
-    take: MISSED_REVIEW_DUE_SCAN_LIMIT,
-    select: { fieldId: true, itemId: true, topicKey: true, nextDue: true },
-  });
-  if (dueRows.length === 0) return { picks: [], fieldByItem: new Map() };
+  const bankIds = dueRows.filter((row) => !row.itemId.startsWith("ngn:")).map((row) => row.itemId);
+  const bankRows = bankIds.length
+    ? await prisma.questionBankItem.findMany({
+        where: { id: { in: bankIds } },
+        select: bankSelect,
+      })
+    : [];
+  const bankById = new Map(bankRows.map((row) => [row.id, row]));
+  const dueEligible = await eligibleServedIds(bankIds);
 
-  const blocked = new Set(await ineligibleServedIds(fieldId));
-  const facts = await prisma.questionBankItem.findMany({
-    where: { id: { in: dueRows.map((row) => row.itemId) } },
-    select: bankSelect,
+  const preliminary = dueRows.map((row) => {
+    const bank = bankById.get(row.itemId);
+    return classifyDueItem(
+      {
+        itemId: row.itemId,
+        topicKey: row.topicKey,
+        nextDue: row.nextDue instanceof Date ? row.nextDue : new Date(row.nextDue),
+        active: bank?.active,
+        qaPassed: bank?.qaPassed,
+        fieldId: bank?.fieldId,
+        stepLevel: bank?.stepLevel,
+        studentEligible: bank ? dueEligible.has(bank.id) : false,
+        publishedClinical: published.has(row.itemId),
+        clinicalTopic: clinicalTopics.get(row.itemId) ?? null,
+      },
+      fieldId
+    );
   });
-  const byId = new Map(facts.map((row) => [row.id, row]));
-  const candidates: DueReviewCandidate[] = dueRows.map((row) => ({
-    itemId: row.itemId,
-    topicKey: row.topicKey,
-    nextDue: row.nextDue,
-    servable: servableFact(byId.get(row.itemId), fieldId, blocked),
-  }));
 
-  const needsSibling = candidates.some((row) => !row.servable && row.topicKey);
+  const topics = [
+    ...new Set(
+      preliminary.flatMap((row) => (!row.servable && !row.clinical && row.topicKey ? [row.topicKey] : []))
+    ),
+  ];
+  const taken = new Set(dueRows.map((row) => row.itemId));
   const siblingsByTopic = new Map<string, string[]>();
-  if (needsSibling) {
-    const taken = await prisma.missedItemReview.findMany({
-      where: { userId: params.userId, fieldId: { in: fieldIds } },
-      select: { itemId: true },
-    });
-    const excludeIds = taken.map((row) => row.itemId);
-    const topics = [
-      ...new Set(
-        candidates.flatMap((row) => (!row.servable && row.topicKey ? [row.topicKey] : []))
-      ),
-    ];
-    await Promise.all(
+  if (topics.length > 0) {
+    const pools = await Promise.all(
       topics.map(async (topicKey) => {
-        siblingsByTopic.set(
+        const ids = await siblingCandidates({
+          fieldId,
           topicKey,
-          await siblingIdsForTopic({ fieldId, topicKey, excludeIds, blocked })
-        );
+          excludeIds: taken,
+        });
+        return [topicKey, ids] as const;
       })
     );
+    const siblingIds = pools.flatMap(([, ids]) => ids);
+    const siblingEligible = await eligibleServedIds(siblingIds);
+    for (const [topicKey, ids] of pools) {
+      siblingsByTopic.set(
+        topicKey,
+        ids.filter((id) => siblingEligible.has(id))
+      );
+    }
   }
 
   return {
-    picks: chooseDueReviewSet({
-      due: candidates,
-      siblingsByTopic,
-      now: params.now,
-    }),
-    fieldByItem: new Map(dueRows.map((row) => [row.itemId, row.fieldId])),
+    picks: chooseDueReviewSet({ due: preliminary, siblingsByTopic, now }),
   };
 }
 
-/** How many missed questions are due, after the serve gate and the 10 / 3 caps. */
+/** How many missed questions are due. Read-only. */
 export async function countDueMissedReviews(params: {
   userId: string;
   fieldId: string;
   now?: Date;
 }): Promise<number> {
-  const plan = await planDueSet({
-    userId: params.userId,
-    fieldId: params.fieldId,
-    now: params.now ?? new Date(),
-  });
+  const plan = await planDueMissedReviews(params);
   return plan.picks.length;
-}
-
-/**
- * Questions for today's missed-question review. A retired item is pointed at a
- * servable same-topic sibling before the ids are returned, so the answer updates
- * the same schedule row.
- */
-export async function loadDueMissedReviewIds(params: {
-  userId: string;
-  fieldId: string;
-  now?: Date;
-}): Promise<string[]> {
-  const plan = await planDueSet({
-    userId: params.userId,
-    fieldId: params.fieldId,
-    now: params.now ?? new Date(),
-  });
-  const serveIds: string[] = [];
-  for (const pick of plan.picks) {
-    if (pick.serveId !== pick.scheduleItemId) {
-      const fieldId = plan.fieldByItem.get(pick.scheduleItemId);
-      if (!fieldId) continue;
-      try {
-        await prisma.missedItemReview.update({
-          where: {
-            userId_fieldId_itemId: {
-              userId: params.userId,
-              fieldId,
-              itemId: pick.scheduleItemId,
-            },
-          },
-          data: { itemId: pick.serveId },
-        });
-      } catch (error) {
-        console.warn("[missed-item-review] sibling swap skipped", error);
-        continue;
-      }
-    }
-    serveIds.push(pick.serveId);
-  }
-  return serveIds;
 }

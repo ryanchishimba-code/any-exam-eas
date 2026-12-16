@@ -7,6 +7,7 @@ import type { StudyQuestion } from "@/lib/questions/types";
 export type SessionAttemptDraft = {
   questionKey: string;
   bankItemId?: string;
+  reviewScheduleItemId?: string;
   subjectId?: string;
   questionType?: string;
   stemPreview?: string;
@@ -34,6 +35,7 @@ type AnswerLike = {
 type QuestionLike = {
   id: string;
   bankItemId?: string;
+  reviewScheduleItemId?: string;
   subjectId?: string;
   type?: string;
   stem?: string;
@@ -69,6 +71,7 @@ export function draftsFromSession(
     drafts.push({
       questionKey,
       bankItemId: question.bankItemId || undefined,
+      reviewScheduleItemId: question.reviewScheduleItemId,
       subjectId,
       questionType: question.type,
       stemPreview: question.stem?.slice(0, 200),

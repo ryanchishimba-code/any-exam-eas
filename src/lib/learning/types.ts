@@ -24,6 +24,8 @@ export type AttemptInput = {
   studyMode?: string;
   /** NGN or case deliberate practice. Stored on the attempt for Analytics. */
   practiceFormat?: "ngn" | "case";
+  /** Schedule row to update when the served question is a sibling. */
+  reviewScheduleItemId?: string | null;
 };
 
 export type MistakeAnalysis = {

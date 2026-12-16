@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BarChart3, Layers } from "lucide-react";
-import { DashboardMissedQuestions } from "@/components/dashboard/DashboardMissedQuestions";
 import { PracticeGoalsMenu } from "@/components/dashboard/PracticeGoalsMenu";
 import {
   listedWeakTopics,
@@ -57,7 +56,6 @@ export function StudentAnalyticsDashboard({
   practice = null,
   practiceRead = null,
   servedSubjectCounts = null,
-  missedDueCount = 0,
 }: {
   examSlug: ExamSlug;
   examName: string;
@@ -71,8 +69,6 @@ export function StudentAnalyticsDashboard({
   practiceRead?: ReturnType<typeof sharedPracticeRead> | null;
   /** Serve-ready subject counts. When set, an empty weak area hides its practice link. */
   servedSubjectCounts?: Record<string, number> | null;
-  /** Due missed questions. Zero hides the card. */
-  missedDueCount?: number;
 }) {
   const [data, setData] = useState<AnalyticsPayload | null>(initialData ?? null);
   const [loading, setLoading] = useState(!initialData);
@@ -267,8 +263,6 @@ export function StudentAnalyticsDashboard({
         fieldId={fieldId}
         formats={formats}
       />
-
-      {fieldId ? <DashboardMissedQuestions fieldId={fieldId} dueCount={missedDueCount} /> : null}
 
       {srsDue > 0 ? (
         <section className={cn(studyUi.panel, studyUi.panelPad, "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between")}>

@@ -304,6 +304,7 @@ export function examQuestionToStudy(
     blueprintDomain: q.blueprintDomain,
     blueprintTopic: q.blueprintTopic,
     bankItemId: q.bankItemId,
+    reviewScheduleItemId: q.reviewScheduleItemId,
     qualityScore: q.qualityScore,
     difficulty: q.difficultyLabel?.toLowerCase(),
     storedDifficulty: storedDifficultyValue(q.difficulty),

@@ -56,7 +56,7 @@ export const studyUi = {
   sessionProgressFill:
     "h-full bg-[var(--color-accent)] transition-[width] duration-200 ease-out",
   sessionPrimaryBtn:
-    "inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08)] transition hover:opacity-95 hover:shadow-[0_2px_8px_rgba(15,23,42,0.12)] active:scale-[0.98] disabled:opacity-40",
+    "rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(15,23,42,0.08)] transition hover:opacity-95 hover:shadow-[0_2px_8px_rgba(15,23,42,0.12)] active:scale-[0.98] disabled:opacity-40",
   sessionGhostBtn:
     "rounded-full border border-[var(--color-border)]/80 px-5 py-2.5 text-sm font-medium text-[var(--color-ink)] transition hover:border-[var(--color-accent)]/35 hover:bg-[var(--color-surface)]/80 active:scale-[0.98] disabled:opacity-30",
   keyboardHint:

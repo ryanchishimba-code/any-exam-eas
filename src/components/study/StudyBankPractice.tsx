@@ -178,6 +178,7 @@ import {
   resolveReviewOpenQueueTotal,
   reviewIncorrectSessionRationale,
 } from "@/lib/study/review-incorrect-queue-label";
+import { DUE_REVIEW_ADVANCE_LINE } from "@/lib/learning/missed-item-schedule";
 import { PanceTaskFocus } from "./question-bank/PanceTaskFocus";
 import { useSubjectCounts } from "@/hooks/use-subject-counts";
 import { useCoverageHeatmap } from "@/hooks/use-coverage-heatmap";
@@ -461,6 +462,7 @@ export function StudyBankPractice({
   } | null>(null);
   const [heldChecked, setHeldChecked] = useState(() => !searchParams.get(STUDY_SESSION_QUERY));
   const [clinicalSession, setClinicalSession] = useState<ClinicalSessionPayload | null>(null);
+  const [dueReviewLine, setDueReviewLine] = useState<string | null>(null);
   const [sessionEpoch, setSessionEpoch] = useState(0);
   const autostartRequested = searchParams.get("autostart") === "1";
   const autostartAttempted = useRef(false);
@@ -1859,9 +1861,11 @@ export function StudyBankPractice({
         if (clinical) {
           if (isStale()) return;
           rememberLaunchOutcome(null);
+          setDueReviewLine(missedDue ? DUE_REVIEW_ADVANCE_LINE : null);
           setClinicalSession(clinical);
           return;
         }
+        setDueReviewLine(null);
         const metaIds = (launched.data.bankItemIds as string[] | undefined) ?? [];
         const raw = ((launched.data.questions as ExamQuestion[] | undefined) ?? []).map((q, i) => ({
           ...q,
@@ -1885,16 +1889,26 @@ export function StudyBankPractice({
           headerTotals: [preflight?.openQueueTotal, launched.openQueueTotal],
         });
         const openLine = missedDue
-          ? "Missed questions due today. A correct answer on a due review schedules the next one."
+          ? DUE_REVIEW_ADVANCE_LINE
           : "Open remediation — a single correct does not clear this item.";
+        const servedAs =
+          launched.data.servedAs && typeof launched.data.servedAs === "object"
+            ? (launched.data.servedAs as Record<string, string>)
+            : {};
+        const stamped = raw.map((question) => {
+          const scheduleItemId = question.bankItemId ? servedAs[question.bankItemId] : undefined;
+          return scheduleItemId ? { ...question, reviewScheduleItemId: scheduleItemId } : question;
+        });
         setAdaptiveMeta({
           openQueueTotal,
-          sessionRationale: reviewIncorrectSessionRationale({
-            sittingSize: raw.length,
-            openTotal: openQueueTotal,
-          }),
+          sessionRationale: missedDue
+            ? DUE_REVIEW_ADVANCE_LINE
+            : reviewIncorrectSessionRationale({
+                sittingSize: raw.length,
+                openTotal: openQueueTotal,
+              }),
           questionReasoning: Object.fromEntries(
-            raw.flatMap((q) => {
+            stamped.flatMap((q) => {
               const pairs: [string, string][] = [[String(q.id), openLine]];
               if (q.bankItemId) pairs.push([q.bankItemId, openLine]);
               return pairs;
@@ -1903,7 +1917,7 @@ export function StudyBankPractice({
         });
         if (isStale()) return;
         rememberLaunchOutcome(null);
-        setQuestions(raw);
+        setQuestions(stamped);
         return;
       }
 
@@ -2342,6 +2356,11 @@ export function StudyBankPractice({
   if (clinicalSession) {
     return (
       <div className="space-y-4">
+        {dueReviewLine ? (
+          <p className="px-1 text-[15px] font-medium leading-relaxed text-[var(--color-ink)]">
+            {dueReviewLine}
+          </p>
+        ) : null}
         <ClinicalBankSession
           session={clinicalSession}
           reviewQueue={effectiveBankStyle === "review_incorrect"}

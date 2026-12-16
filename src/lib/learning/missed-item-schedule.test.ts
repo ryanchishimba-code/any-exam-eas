@@ -1,14 +1,26 @@
 import { describe, expect, it } from "vitest";
+import { draftsFromSession } from "./session-attempt-plan";
+import { bankFieldIdsForPractice } from "@/lib/edtech/exam-item-scope";
+import { USMLE_FIELD_IDS } from "@/lib/exam-prep/usmle/steps";
+import { EXAM_FIELD_IDS } from "@/lib/subjects/field-ids";
 import { remediationProgressPct } from "./practice-measure";
 import {
+  addCalendarDays,
+  addReviewDays,
   applyMissedReviewEvent,
   chooseDueReviewSet,
+  classifyDueItem,
+  DUE_REVIEW_ADVANCE_LINE,
   isMissedReviewDue,
+  MISSED_REVIEW_DAY_LENGTH,
+  MISSED_REVIEW_DAY_MS,
   MISSED_REVIEW_INTERVAL_DAYS,
   MISSED_REVIEW_SET_LIMIT,
   MISSED_REVIEW_TOPIC_CAP,
   missedReviewTopicKey,
   passesServeGate,
+  picksCommittedOnSave,
+  selectDueReviewRows,
   staysInReviewIncorrect,
   type MissedReviewState,
 } from "./missed-item-schedule";
@@ -140,6 +152,28 @@ describe("missed question schedule", () => {
     ).toBeNull();
   });
 
+  it("treats a missing session id as the same sitting", () => {
+    const opened = miss("item-a", T0, "sitting-1");
+    const noSession = applyMissedReviewEvent(opened, {
+      itemId: "item-a",
+      correct: true,
+      at: opened.nextDue,
+      sessionId: null,
+      topicKey: "sepsis",
+    });
+    expect(noSession).toEqual(opened);
+
+    const untracked = miss("item-b", T0, "");
+    const later = applyMissedReviewEvent(untracked, {
+      itemId: "item-b",
+      correct: true,
+      at: untracked.nextDue,
+      sessionId: "sitting-2",
+      topicKey: "sepsis",
+    });
+    expect(later).toEqual(untracked);
+  });
+
   it("does not let a second correct in the review sitting skip a stage", () => {
     const opened = miss("item-a", T0, "sitting-1");
     const once = review(opened, opened.nextDue, "sitting-2");
@@ -245,6 +279,164 @@ describe("serve gate", () => {
     expect(missedReviewTopicKey({ blueprintTopic: "  ", topicCategory: "fluids" })).toBe("fluids");
     expect(missedReviewTopicKey({ subjectId: "__mixed__" })).toBeNull();
     expect(missedReviewTopicKey({})).toBeNull();
+  });
+});
+
+describe("clinical and step scope", () => {
+  const dueAt = new Date(T0.getTime() + DAY);
+
+  it("keeps a published NGN miss on the clinical branch and does not swap it", () => {
+    const ngn = classifyDueItem(
+      {
+        itemId: "ngn:airway:v2",
+        topicKey: null,
+        nextDue: dueAt,
+        publishedClinical: true,
+        clinicalTopic: "management-of-care",
+      },
+      "nursing"
+    );
+    const retired = classifyDueItem(
+      {
+        itemId: "ngn:retired:v1",
+        topicKey: "sepsis",
+        nextDue: dueAt,
+        publishedClinical: false,
+      },
+      "nursing"
+    );
+    const bank = classifyDueItem(
+      {
+        itemId: "bank-1",
+        topicKey: "fluids",
+        nextDue: dueAt,
+        active: true,
+        qaPassed: true,
+        fieldId: "nursing",
+        studentEligible: true,
+      },
+      "nursing"
+    );
+    expect(ngn).toMatchObject({ servable: true, clinical: true, topicKey: "management-of-care" });
+    expect(retired).toMatchObject({ servable: false, clinical: true });
+    const picks = chooseDueReviewSet({
+      due: [ngn, retired, bank],
+      siblingsByTopic: new Map([["sepsis", ["bank-sibling"]]]),
+      now: dueAt,
+    });
+    expect(picks.map((pick) => pick.serveId).sort()).toEqual(["bank-1", "ngn:airway:v2"]);
+    expect(picks.every((pick) => pick.serveId === pick.scheduleItemId)).toBe(true);
+  });
+
+  it("serves a Step 3 row stored on the step 2 field when stepLevel is step3", () => {
+    expect(bankFieldIdsForPractice("usmle-step-3")).toContain("usmle-step-2");
+    const step3 = classifyDueItem(
+      {
+        itemId: "step3-row",
+        topicKey: "ethics",
+        nextDue: dueAt,
+        active: true,
+        qaPassed: true,
+        fieldId: "usmle-step-2",
+        stepLevel: "step3",
+        studentEligible: true,
+      },
+      "usmle-step-3"
+    );
+    const notStep3 = classifyDueItem(
+      {
+        itemId: "step2-row",
+        topicKey: "ethics",
+        nextDue: dueAt,
+        active: true,
+        qaPassed: true,
+        fieldId: "usmle-step-2",
+        stepLevel: "step2",
+        studentEligible: true,
+      },
+      "usmle-step-3"
+    );
+    expect(step3.servable).toBe(true);
+    expect(notStep3.servable).toBe(false);
+  });
+});
+
+describe("topic scan", () => {
+  it("does not let one topic crowd the others out, and gives each untopiced item its own bucket", () => {
+    const crowded = Array.from({ length: 30 }, (_, index) => ({
+      itemId: `crowd-${index}`,
+      topicKey: "sepsis",
+      nextDue: new Date(T0.getTime() + index * 1000),
+    }));
+    const other = {
+      itemId: "fluids-1",
+      topicKey: "fluids",
+      nextDue: new Date(T0.getTime() + 60_000),
+    };
+    const untopiced = Array.from({ length: 4 }, (_, index) => ({
+      itemId: `plain-${index}`,
+      topicKey: null,
+      nextDue: new Date(T0.getTime() + index * 1000),
+    }));
+    const scanned = selectDueReviewRows([...crowded, other, ...untopiced]);
+    expect(scanned.filter((row) => row.topicKey === "sepsis")).toHaveLength(12);
+    expect(scanned.some((row) => row.itemId === "fluids-1")).toBe(true);
+    expect(scanned.filter((row) => row.topicKey == null)).toHaveLength(4);
+
+    const picks = chooseDueReviewSet({
+      due: scanned.map((row) => ({ ...row, servable: true })),
+      siblingsByTopic: new Map(),
+      now: new Date(T0.getTime() + DAY),
+    });
+    expect(picks.filter((pick) => pick.topicKey === "sepsis")).toHaveLength(3);
+    expect(picks.filter((pick) => pick.topicKey == null)).toHaveLength(4);
+    expect(picks.some((pick) => pick.serveId === "fluids-1")).toBe(true);
+  });
+});
+
+describe("leaving a due review early", () => {
+  it("commits only the answers that were saved", () => {
+    const picks = [
+      { serveId: "sib", scheduleItemId: "retired", topicKey: "sepsis" },
+      { serveId: "ngn:airway:v2", scheduleItemId: "ngn:airway:v2", topicKey: "airway" },
+      { serveId: "later", scheduleItemId: "later", topicKey: "fluids" },
+    ];
+    const drafts = draftsFromSession(
+      { answers: { "1": { revealed: true, correct: true, selected: ["Hold the dose"] } } },
+      [
+        { id: "1", bankItemId: "sib", reviewScheduleItemId: "retired", stem: "Dose?" },
+        { id: "2", bankItemId: "ngn:airway:v2", stem: "Airway?" },
+        { id: "3", bankItemId: "later", stem: "Fluids?" },
+      ]
+    );
+    expect(drafts).toHaveLength(1);
+    expect(drafts[0]).toMatchObject({ bankItemId: "sib", reviewScheduleItemId: "retired" });
+    expect(picksCommittedOnSave(picks, new Set(drafts.map((draft) => draft.bankItemId ?? ""))).map(
+      (pick) => pick.scheduleItemId
+    )).toEqual(["retired"]);
+  });
+});
+
+describe("every board", () => {
+  it("records a miss on the same 1, 3, and 7 day clock for every practice field", () => {
+    const fields = [...new Set([...EXAM_FIELD_IDS, ...USMLE_FIELD_IDS])];
+    expect(fields.length).toBeGreaterThanOrEqual(8);
+    for (const fieldId of fields) {
+      const state = applyMissedReviewEvent(null, {
+        itemId: `${fieldId}-item`,
+        correct: false,
+        at: T0,
+        sessionId: "sitting-1",
+        topicKey: "shared-topic",
+      });
+      expect(state?.stage).toBe(0);
+      expect(state && state.nextDue.getTime() - T0.getTime()).toBe(MISSED_REVIEW_DAY_MS);
+      expect(fieldId.trim().length).toBeGreaterThan(0);
+    }
+    expect(MISSED_REVIEW_DAY_LENGTH).toBe("hours");
+    expect(addReviewDays(T0, 1).getTime() - T0.getTime()).toBe(MISSED_REVIEW_DAY_MS);
+    expect(addCalendarDays(T0, 1, "UTC").toISOString()).toBe("2026-12-17T15:00:00.000Z");
+    expect(DUE_REVIEW_ADVANCE_LINE).toContain("3 days, then 7");
   });
 });
 

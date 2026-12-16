@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { missedQuestionsReviewHref } from "@/lib/learning/missed-item-review-launch";
+import { MISSED_QUESTIONS_CARD_LINE } from "@/lib/learning/missed-item-schedule";
 
 /**
  * Home card for missed questions that are due. Hidden when the set is empty.
@@ -32,7 +33,7 @@ export function DashboardMissedQuestions({
         {due} missed {noun} {due === 1 ? "is" : "are"} due
       </p>
       <p className="mt-1 text-[13px] leading-relaxed text-[var(--color-ink-muted)]">
-        They come back on their own. This is a short review.
+        {MISSED_QUESTIONS_CARD_LINE}
       </p>
       <Link
         href={missedQuestionsReviewHref(fieldId)}

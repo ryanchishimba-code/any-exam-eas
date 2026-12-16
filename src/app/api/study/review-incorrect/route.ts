@@ -85,16 +85,16 @@ export async function POST(req: Request) {
   try {
     const body = bodySchema.parse(await req.json());
     const requestedCount = resolveQuestionBankSessionCount(body.count);
-    const { resolveQuestionBankFieldId, enforceQuestionBankFieldAccess } = await import(
+    const { enforceQuestionBankFieldAccess } = await import(
       "@/lib/edtech/question-bank-scope"
     );
 
     const subjectId =
       body.subjectId && body.subjectId !== MIXED_SUBJECT_ID ? body.subjectId : null;
 
-    let incorrectIds: string[];
+    let examIncorrectIds: string[] | null = null;
     let trustedSessionFieldId: string | null = null;
-    if (body.examSessionId) {
+    if (body.examSessionId && !body.dueSchedule) {
       const examSession = await getExamSession(body.examSessionId, premium.userId);
       if (!examSession) {
         return NextResponse.json({ error: "Exam session not found." }, { status: 404 });
@@ -123,22 +123,7 @@ export async function POST(req: Request) {
       const answers = Array.isArray(examSession.answers)
         ? (examSession.answers as ExamAnswerRecord[])
         : [];
-      incorrectIds = missedIdsForExamSession(answers, analysis.prefetchedQuestionIds);
-    } else if (body.dueSchedule) {
-      const { loadDueMissedReviewIds } = await import("@/lib/learning/missed-item-review");
-      const fieldId = resolveQuestionBankFieldId(body.field);
-      incorrectIds = await loadDueMissedReviewIds({
-        userId: premium.userId,
-        fieldId,
-      });
-    } else {
-      const fieldId = resolveQuestionBankFieldId(body.field);
-      incorrectIds = await loadStillIncorrectBankItemIds({
-        userId: premium.userId,
-        fieldId,
-        subjectId,
-        limit: 300,
-      });
+      examIncorrectIds = missedIdsForExamSession(answers, analysis.prefetchedQuestionIds);
     }
 
     const access = await enforceQuestionBankFieldAccess(premium.userId, body.field, {
@@ -146,6 +131,52 @@ export async function POST(req: Request) {
     });
     if (!access.ok) return access.response;
     const fieldId = access.fieldId;
+
+    let incorrectIds: string[];
+    let servedAs: Record<string, string> | undefined;
+    if (body.dueSchedule) {
+      const { countDueMissedReviews, planDueMissedReviews } = await import(
+        "@/lib/learning/missed-item-review"
+      );
+      if (body.preflight) {
+        const dueCount = await countDueMissedReviews({
+          userId: premium.userId,
+          fieldId,
+        });
+        return reviewQueueResponse(
+          {
+            field: body.field,
+            fieldId,
+            subjectId: subjectId ?? MIXED_SUBJECT_ID,
+            mode: "review_incorrect",
+            questions: [],
+            bankItemIds: [],
+            servedAs: {},
+            code: dueCount === 0 ? "NO_INCORRECT_ITEMS" : "OK",
+          },
+          dueCount
+        );
+      }
+      const plan = await planDueMissedReviews({
+        userId: premium.userId,
+        fieldId,
+      });
+      incorrectIds = plan.picks.map((pick) => pick.serveId);
+      servedAs = Object.fromEntries(
+        plan.picks
+          .filter((pick) => pick.serveId !== pick.scheduleItemId)
+          .map((pick) => [pick.serveId, pick.scheduleItemId])
+      );
+    } else if (examIncorrectIds) {
+      incorrectIds = examIncorrectIds;
+    } else {
+      incorrectIds = await loadStillIncorrectBankItemIds({
+        userId: premium.userId,
+        fieldId,
+        subjectId,
+        limit: 300,
+      });
+    }
 
     if (body.preflight || incorrectIds.length === 0) {
       return reviewQueueResponse(
@@ -156,6 +187,7 @@ export async function POST(req: Request) {
           mode: "review_incorrect",
           questions: [],
           bankItemIds: [],
+          servedAs: servedAs ?? {},
           code: incorrectIds.length === 0 ? "NO_INCORRECT_ITEMS" : "OK",
         },
         incorrectIds.length
@@ -216,6 +248,7 @@ export async function POST(req: Request) {
             mode: "review_incorrect",
             questions: delivered.questions,
             bankItemIds: delivered.bankItemIds,
+            servedAs: servedAs ?? {},
           },
           incorrectIds.length
         );
@@ -283,6 +316,7 @@ export async function POST(req: Request) {
           mode: "review_incorrect",
           questions: delivered.questions,
           bankItemIds: delivered.bankItemIds,
+          servedAs: servedAs ?? {},
         },
         incorrectIds.length
       );
@@ -336,6 +370,7 @@ export async function POST(req: Request) {
           mode: "review_incorrect",
           questions: [],
           bankItemIds: ngnKeys.map((id) => sealCatalogQuestionKey(id)),
+          servedAs: servedAs ?? {},
           practiceFormat,
           clinicalSession: {
             practiceFormat,
@@ -389,6 +424,7 @@ export async function POST(req: Request) {
         mode: "review_incorrect",
         questions: delivered.questions,
         bankItemIds: delivered.bankItemIds,
+        servedAs: servedAs ?? {},
       },
       incorrectIds.length
     );

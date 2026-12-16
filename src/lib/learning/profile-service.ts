@@ -197,10 +197,12 @@ export async function recordAttemptWithMastery(
   }
 
   try {
+    const servedId = input.question.bankItemId ?? null;
     await recordMissedReviewFromAttempt({
       userId: input.userId,
       fieldId: input.fieldId,
-      itemId: input.question.bankItemId ?? null,
+      itemId: input.reviewScheduleItemId?.trim() || servedId,
+      serveId: servedId,
       topicKey: missedReviewTopicKey({
         blueprintTopic: input.question.blueprintTopic,
         topicCategory: input.question.topicCategory,

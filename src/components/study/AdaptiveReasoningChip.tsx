@@ -9,6 +9,7 @@ export function specificQuestionReason(reasoning: string | null | undefined): st
   const text = reasoning?.trim() ?? "";
   if (!text || /adaptive selection based on your weak areas/i.test(text)) return null;
   if (/missed before|previously missed|answered incorrectly/i.test(text)) return "Missed before";
+  if (/push this question further out/i.test(text)) return "Due review";
   if (/due for review|spaced repetition/i.test(text)) return "Due for review";
   if (/weak area|topic gap/i.test(text)) return "Weak area";
   if (/unseen|new topic|broadens coverage/i.test(text)) return "New topic";

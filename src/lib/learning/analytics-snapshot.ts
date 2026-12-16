@@ -9,7 +9,6 @@ import { loadCoverageInventory } from "@/lib/learning/load-coverage-heatmap";
 import { getCachedPracticeBankStats } from "@/lib/learning/served-bank-stats-cache";
 import { getCachedActiveInventory } from "@/lib/marketing/question-bank-counts";
 import { getStudentDashboardData } from "@/lib/learning/student-dashboard";
-import { countDueMissedReviews } from "@/lib/learning/missed-item-review";
 import { sharedPracticeRead, type RoadmapPracticeSource } from "@/lib/learning/practice-estimate";
 import { countOnTopicWeakArea, getSubjectServedCountsWithRetry } from "@/lib/question-bank-db";
 import { servedWeakAreaTarget } from "@/lib/learning/weak-areas-from-attempts";
@@ -35,8 +34,6 @@ export type AnalyticsSnapshot = {
   practiceRead: ReturnType<typeof sharedPracticeRead> | null;
   /** Serve-ready counts from the same gate as the question bank topic picker. */
   servedSubjectCounts: Record<string, number> | null;
-  /** Due missed-question set after the 10-item and 3-per-topic caps. */
-  missedDueCount: number;
 };
 
 /** Same reads the analytics page used to await before the first HTML byte. */
@@ -48,7 +45,7 @@ export async function loadAnalyticsSnapshot(
   const fieldId = canonicalPracticeFieldId(examSlug, metadata?.usmleFieldId);
   const examName = studentFacingExamName(examSlug, fieldId);
 
-  const [dashboard, profile, roadmap, inventory, activeInventory, servedBank, servedSubjectCounts, missedDueCount] =
+  const [dashboard, profile, roadmap, inventory, activeInventory, servedBank, servedSubjectCounts] =
     await Promise.all([
     getStudentDashboardData(userId, [fieldId]),
     getLearningProfileSnapshot(userId),
@@ -59,7 +56,6 @@ export async function loadAnalyticsSnapshot(
     getCachedActiveInventory().catch(() => null),
     getCachedPracticeBankStats(fieldId).catch(() => null),
     getSubjectServedCountsWithRetry(fieldId).catch(() => null),
-    countDueMissedReviews({ userId, fieldId }).catch(() => 0),
   ]);
 
   const onTopicCounts = await correctlyTaggedWeakAreaCounts(
@@ -111,7 +107,6 @@ export async function loadAnalyticsSnapshot(
         })
       : null,
     servedSubjectCounts: servedCounts,
-    missedDueCount,
   };
 }
 

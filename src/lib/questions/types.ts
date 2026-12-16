@@ -81,6 +81,8 @@ export type StudyQuestion = {
   blueprintDomain?: string;
   blueprintTopic?: string;
   bankItemId?: string;
+  /** Schedule row behind a sibling that was served in its place. */
+  reviewScheduleItemId?: string;
   difficulty?: string;
   /** Stored bank difficulty. Absent when the row has no difficulty field. */
   storedDifficulty?: number;
@@ -151,6 +153,7 @@ export type SessionSummary = {
 
 export type RawQuestionInput = ExamQuestion & {
   bankItemId?: string;
+  reviewScheduleItemId?: string;
   field?: string;
   subjectId?: string;
   expertRationale?: import("@/lib/engine/rationale/expert-rationale-types").ExpertStructuredRationale;

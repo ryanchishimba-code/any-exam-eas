@@ -12,6 +12,9 @@ describe("DashboardMissedQuestions", () => {
     render(<DashboardMissedQuestions fieldId="pharmacy" dueCount={8} />);
     expect(screen.getByRole("heading", { name: "Missed questions" })).toBeInTheDocument();
     expect(screen.getByText("8 missed questions are due")).toBeInTheDocument();
+    expect(
+      screen.getByText("Questions you missed come back after 1 day, then 3, then 7. Up to 10 a day.")
+    ).toBeInTheDocument();
     const buttons = screen.getAllByRole("link");
     expect(buttons).toHaveLength(1);
     const start = screen.getByRole("link", { name: "Start review" });

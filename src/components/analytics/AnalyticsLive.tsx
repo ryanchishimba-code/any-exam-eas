@@ -97,7 +97,6 @@ export function AnalyticsLive({ examSlug }: { examSlug: ExamSlug }) {
           practice={snapshot.readiness}
           practiceRead={snapshot.practiceRead}
           servedSubjectCounts={snapshot.servedSubjectCounts}
-          missedDueCount={snapshot.missedDueCount}
         />
       </div>
     </div>

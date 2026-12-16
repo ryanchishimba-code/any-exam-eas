@@ -9,21 +9,38 @@
  * No board name belongs in this file. Callers pass a field id and a topic key.
  */
 
+import { bankRowMatchesPracticeField } from "@/lib/edtech/exam-item-scope";
+
 export const MISSED_REVIEW_INTERVAL_DAYS = [1, 3, 7] as const;
 
 export const MISSED_REVIEW_SET_LIMIT = 10;
 
 export const MISSED_REVIEW_TOPIC_CAP = 3;
 
+/** Soonest rows kept per topic before the serve cap. Leaves room for a sibling swap. */
+export const MISSED_REVIEW_TOPIC_SCAN = 12;
+
+/** Soonest rows kept when the item has no topic. Each of these is its own cap bucket. */
+export const MISSED_REVIEW_UNTOPICED_SCAN = MISSED_REVIEW_SET_LIMIT;
+
+/** Sibling rows read for one topic before the serve filter. */
+export const MISSED_REVIEW_SIBLING_CANDIDATES = 40;
+
 /**
- * Due rows read before the set cap and the topic cap.
- * Large enough that one topic cannot crowd every other due topic out of the read.
+ * Length of one schedule day.
+ * "hours" is {@link MISSED_REVIEW_DAY_MS} (24 hours).
+ * "calendar" is the next calendar day via {@link addCalendarDays}.
+ * Changing this constant is the whole switch.
  */
-export const MISSED_REVIEW_DUE_SCAN_LIMIT = 200;
+export const MISSED_REVIEW_DAY_LENGTH: "hours" | "calendar" = "hours";
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+export const MISSED_REVIEW_DAY_MS = 24 * 60 * 60 * 1000;
 
-const UNLABELED_TOPIC = "\0";
+export const MISSED_QUESTIONS_CARD_LINE =
+  "Questions you missed come back after 1 day, then 3, then 7. Up to 10 a day.";
+
+export const DUE_REVIEW_ADVANCE_LINE =
+  "Answer correctly to push this question further out: 3 days, then 7.";
 
 const BLOCKED_TOPIC_KEYS = new Set(["", "mixed", "__mixed__"]);
 
@@ -60,6 +77,27 @@ export type DueReviewCandidate = {
   topicKey: string | null;
   nextDue: Date;
   servable: boolean;
+  /** Published clinical items stay on the clinical branch. They are not swapped for a bank row. */
+  clinical?: boolean;
+};
+
+export type DueScanRow = {
+  itemId: string;
+  topicKey: string | null;
+  nextDue: Date;
+};
+
+export type ClassifiedDueItem = {
+  itemId: string;
+  topicKey: string | null;
+  nextDue: Date;
+  active?: boolean;
+  qaPassed?: boolean;
+  fieldId?: string | null;
+  stepLevel?: string | null;
+  studentEligible?: boolean;
+  publishedClinical?: boolean;
+  clinicalTopic?: string | null;
 };
 
 export type DueReviewPick = {
@@ -70,8 +108,66 @@ export type DueReviewPick = {
   topicKey: string | null;
 };
 
-export function addReviewDays(at: Date, days: number): Date {
-  return new Date(at.getTime() + days * DAY_MS);
+function zonedParts(at: Date, timeZone: string): {
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  minute: number;
+  second: number;
+} {
+  const bag = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      hourCycle: "h23",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    })
+      .formatToParts(at)
+      .map((part) => [part.type, part.value])
+  );
+  const hour = Number(bag.hour);
+  return {
+    year: Number(bag.year),
+    month: Number(bag.month),
+    day: Number(bag.day),
+    hour: hour === 24 ? 0 : hour,
+    minute: Number(bag.minute),
+    second: Number(bag.second),
+  };
+}
+
+/** Move a wall-clock time by whole calendar days in `timeZone`. */
+export function addCalendarDays(at: Date, days: number, timeZone = "UTC"): Date {
+  const wall = zonedParts(at, timeZone);
+  const shifted = new Date(Date.UTC(wall.year, wall.month - 1, wall.day + days));
+  const target = {
+    year: shifted.getUTCFullYear(),
+    month: shifted.getUTCMonth() + 1,
+    day: shifted.getUTCDate(),
+    hour: wall.hour,
+    minute: wall.minute,
+    second: wall.second,
+  };
+  let guess = Date.UTC(target.year, target.month - 1, target.day, target.hour, target.minute, target.second);
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    const got = zonedParts(new Date(guess), timeZone);
+    const delta =
+      Date.UTC(target.year, target.month - 1, target.day, target.hour, target.minute, target.second) -
+      Date.UTC(got.year, got.month - 1, got.day, got.hour, got.minute, got.second);
+    if (delta === 0) return new Date(guess);
+    guess += delta;
+  }
+  return new Date(guess);
+}
+
+export function addReviewDays(at: Date, days: number, timeZone = "UTC"): Date {
+  if (MISSED_REVIEW_DAY_LENGTH === "calendar") return addCalendarDays(at, days, timeZone);
+  return new Date(at.getTime() + days * MISSED_REVIEW_DAY_MS);
 }
 
 export function intervalDaysForStage(stage: MissedReviewStage): number {
@@ -118,7 +214,8 @@ function cleanTopic(topicKey: string | null | undefined): string | null {
 }
 
 function sameSitting(state: MissedReviewState, sessionId: string | null): boolean {
-  return state.lastSessionId != null && sessionId != null && state.lastSessionId === sessionId;
+  if (!sessionId || !state.lastSessionId) return true;
+  return state.lastSessionId === sessionId;
 }
 
 function isStage(value: number): value is MissedReviewStage {
@@ -176,8 +273,75 @@ export function applyMissedReviewEvent(
   };
 }
 
-function topicBucket(topicKey: string | null): string {
-  return topicKey ?? UNLABELED_TOPIC;
+function topicBucket(row: Pick<DueReviewCandidate, "itemId" | "topicKey">): string {
+  const topic = row.topicKey?.trim();
+  if (topic) return `topic:${topic}`;
+  return `item:${row.itemId}`;
+}
+
+/**
+ * Keep the soonest rows of every topic. Untopiced rows share a scan window,
+ * then each one is its own cap bucket in {@link chooseDueReviewSet}.
+ */
+export function selectDueReviewRows<T extends DueScanRow>(
+  rows: readonly T[],
+  options?: { perTopic?: number; untopiced?: number }
+): T[] {
+  const perTopic = options?.perTopic ?? MISSED_REVIEW_TOPIC_SCAN;
+  const untopiced = options?.untopiced ?? MISSED_REVIEW_UNTOPICED_SCAN;
+  const groups = new Map<string, T[]>();
+  for (const row of rows) {
+    const key = row.topicKey?.trim() || "";
+    const list = groups.get(key) ?? [];
+    list.push(row);
+    groups.set(key, list);
+  }
+  const kept: T[] = [];
+  for (const [key, list] of groups) {
+    list.sort((a, b) => a.nextDue.getTime() - b.nextDue.getTime() || a.itemId.localeCompare(b.itemId));
+    kept.push(...list.slice(0, key ? perTopic : untopiced));
+  }
+  kept.sort((a, b) => a.nextDue.getTime() - b.nextDue.getTime() || a.itemId.localeCompare(b.itemId));
+  return kept;
+}
+
+/** Bank row or published clinical key, classified for the due set. */
+export function classifyDueItem(facts: ClassifiedDueItem, practiceFieldId: string): DueReviewCandidate {
+  const clinical = facts.itemId.startsWith("ngn:");
+  if (clinical) {
+    return {
+      itemId: facts.itemId,
+      topicKey: facts.topicKey ?? facts.clinicalTopic ?? null,
+      nextDue: facts.nextDue,
+      servable: facts.publishedClinical === true,
+      clinical: true,
+    };
+  }
+  const inField = bankRowMatchesPracticeField(
+    { fieldId: facts.fieldId, stepLevel: facts.stepLevel },
+    practiceFieldId
+  );
+  return {
+    itemId: facts.itemId,
+    topicKey: facts.topicKey,
+    nextDue: facts.nextDue,
+    servable:
+      inField &&
+      passesServeGate({
+        active: facts.active === true,
+        qaPassed: facts.qaPassed === true,
+        studentEligible: facts.studentEligible === true,
+      }),
+    clinical: false,
+  };
+}
+
+/** Answers that were saved. A student who leaves early does not commit the rest. */
+export function picksCommittedOnSave(
+  picks: readonly DueReviewPick[],
+  savedServeIds: ReadonlySet<string>
+): DueReviewPick[] {
+  return picks.filter((pick) => savedServeIds.has(pick.serveId));
 }
 
 /**
@@ -227,10 +391,10 @@ export function chooseDueReviewSet(input: {
 
   for (const row of ordered) {
     if (picks.length >= limit) break;
-    const bucket = topicBucket(row.topicKey);
+    const bucket = topicBucket(row);
     if ((topicCounts.get(bucket) ?? 0) >= maxPerTopic) continue;
 
-    const serveId = row.servable ? row.itemId : takeSibling(row.topicKey);
+    const serveId = row.servable ? row.itemId : row.clinical ? null : takeSibling(row.topicKey);
     if (!serveId || chosen.has(serveId)) continue;
 
     chosen.add(serveId);

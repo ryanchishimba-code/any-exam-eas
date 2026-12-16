@@ -81,6 +81,7 @@ export function draftToAttemptInput(params: {
       tags: draft.tags,
       difficulty: draft.difficulty,
     },
+    reviewScheduleItemId: draft.reviewScheduleItemId,
   };
 }
 

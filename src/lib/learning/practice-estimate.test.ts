@@ -156,6 +156,9 @@ describe("question-specific reason", () => {
     expect(specificQuestionReason("Spaced repetition — due for review")).toBe("Due for review");
     expect(specificQuestionReason("Topic is a known weak area")).toBe("Weak area");
     expect(specificQuestionReason("Unseen question — broadens coverage")).toBe("New topic");
+    expect(
+      specificQuestionReason("Answer correctly to push this question further out: 3 days, then 7.")
+    ).toBe("Due review");
     expect(specificQuestionReason("Adaptive selection based on your weak areas and review schedule.")).toBeNull();
   });
 });
