@@ -43,6 +43,10 @@ function matches(where: Record<string, unknown> | undefined, row: ScheduleRow): 
   if (where.clearedAt === null && row.clearedAt != null) return false;
   if (typeof where.stage === "number" && row.stage !== where.stage) return false;
   if (where.nextDue instanceof Date && row.nextDue.getTime() !== where.nextDue.getTime()) return false;
+  const servedAt = where.servedAt as { lt?: Date } | undefined;
+  if (servedAt?.lt instanceof Date) {
+    if (!row.servedAt || row.servedAt.getTime() >= servedAt.lt.getTime()) return false;
+  }
   const not = where.NOT as { itemId?: string } | undefined;
   if (not?.itemId && row.itemId === not.itemId) return false;
   return true;
@@ -231,6 +235,77 @@ describe("sibling answer through /api/study/attempt", () => {
       servedItemId: "sibling",
       stage: 0,
       clearedAt: null,
+    });
+  });
+
+  it("resumes a held review session and saves a sibling answer on the retired row", async () => {
+    rows.push(
+      dueRow({
+        servedSessionId: "held-sitting",
+        servedAt: new Date(),
+        lastSessionId: "earlier-miss",
+        nextDue: new Date(Date.now() - 60_000),
+      })
+    );
+    const { POST } = await import("./route");
+    const response = await POST(
+      new Request("https://example.test/api/study/attempt", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question,
+          correct: true,
+          selectedAnswer: serializeStudySelectedAnswer(question, ["Hold the dose"]),
+          sessionId: "held-sitting",
+          timeZone: "America/Chicago",
+        }),
+      })
+    );
+    expect(response.status).toBe(200);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({
+      itemId: "retired",
+      stage: 1,
+      lastSessionId: "held-sitting",
+      servedItemId: null,
+    });
+  });
+
+  it("prunes expired sibling links when a review set launches", async () => {
+    const { rememberServedLinks } = await import("@/lib/learning/missed-item-review");
+    const now = new Date("2026-12-16T18:00:00.000Z");
+    rows.push(
+      dueRow({
+        id: "expired",
+        itemId: "old-retired",
+        servedItemId: "old-sibling",
+        servedSessionId: "old-sitting",
+        servedAt: new Date(now.getTime() - 25 * 60 * 60 * 1000),
+      }),
+      dueRow({
+        id: "fresh",
+        itemId: "fresh-retired",
+        servedItemId: "fresh-sibling",
+        servedSessionId: "fresh-sitting",
+        servedAt: new Date(now.getTime() - 60 * 60 * 1000),
+      })
+    );
+    await rememberServedLinks({
+      userId: "user-1",
+      fieldId: "nursing",
+      sessionId: "held-sitting",
+      at: now,
+      picks: [],
+    });
+    expect(rows.find((row) => row.id === "expired")).toMatchObject({
+      servedItemId: null,
+      servedSessionId: null,
+      servedAt: null,
+      stage: 0,
+    });
+    expect(rows.find((row) => row.id === "fresh")).toMatchObject({
+      servedItemId: "fresh-sibling",
+      servedSessionId: "fresh-sitting",
     });
   });
 

@@ -30,6 +30,8 @@ const bodySchema = z.object({
   dueSchedule: z.boolean().optional(),
   /** Browser IANA zone. The attempt save uses it when the account has none stored. */
   timeZone: z.string().max(80).nullish(),
+  /** Sitting id the player will use. A resumed review keeps its original id. */
+  sessionId: z.string().min(1).max(80).optional(),
 });
 
 function reviewQueueResponse(
@@ -165,7 +167,9 @@ export async function POST(req: Request) {
       });
       duePicks = plan.picks;
       incorrectIds = plan.picks.map((pick) => pick.serveId);
-      if (incorrectIds.length > 0) reviewSessionId = crypto.randomUUID();
+      if (incorrectIds.length > 0) {
+        reviewSessionId = body.sessionId?.trim() || crypto.randomUUID();
+      }
     } else if (examIncorrectIds) {
       incorrectIds = examIncorrectIds;
     } else {
