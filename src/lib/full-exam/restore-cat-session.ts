@@ -1,4 +1,10 @@
-import { initCatSession, updateCatSession, type CatDifficulty, type CatSessionState } from "@/lib/questions/cat-engine";
+import {
+  initCatSession,
+  updateCatSession,
+  type CatDifficulty,
+  type CatSessionState,
+  type CatUpdateOptions,
+} from "@/lib/questions/cat-engine";
 import { isAnswerCorrect } from "@/lib/questions/prepare";
 import type { StudyQuestion } from "@/lib/questions/types";
 import type { ExamAnswerRecord } from "@/lib/exam-sessions/service";
@@ -23,19 +29,33 @@ export function restoreCatSessionFromAnswers(params: {
   pool: StudyQuestion[];
   records: ExamAnswerRecord[];
   bandForQuestion: (q: StudyQuestion) => CatDifficulty;
+  /** Picked order, including the current item that may not be answered yet. */
+  servedIds?: readonly string[] | null;
+  update?: CatUpdateOptions;
 }): CatRestoreResult | null {
   const { pool, records, bandForQuestion } = params;
-  const sorted = [...records]
+  const poolById = new Map(pool.map((q) => [q.bankItemId ?? q.id, q]));
+  const answered = [...records]
     .filter((r) => r.questionId && hasStoredSelection(r.selected))
     .sort((a, b) => a.questionIndex - b.questionIndex);
-  if (sorted.length === 0) return null;
+  const answeredById = new Map(
+    answered.map((row) => [row.questionId!.trim(), row])
+  );
 
-  const poolById = new Map(pool.map((q) => [q.bankItemId ?? q.id, q]));
   const served: StudyQuestion[] = [];
-  for (const row of sorted) {
-    const q = poolById.get(row.questionId!.trim());
-    if (!q) break;
-    served.push(q);
+  const servedIds = (params.servedIds ?? []).map((id) => id.trim()).filter(Boolean);
+  if (servedIds.length > 0) {
+    for (const id of servedIds) {
+      const question = poolById.get(id);
+      if (!question) break;
+      served.push(question);
+    }
+  } else {
+    for (const row of answered) {
+      const question = poolById.get(row.questionId!.trim());
+      if (!question) break;
+      served.push(question);
+    }
   }
   if (served.length === 0) return null;
 
@@ -44,8 +64,9 @@ export function restoreCatSessionFromAnswers(params: {
   const serverCorrect: Record<number, boolean> = {};
 
   for (let i = 0; i < served.length; i++) {
-    const row = sorted[i];
-    const q = served[i];
+    const q = served[i]!;
+    const row = answeredById.get((q.bankItemId ?? q.id).trim());
+    if (!row || !hasStoredSelection(row.selected)) break;
     const selected = deserializeExamSelection(row.selected);
     const correct =
       row.correct === true
@@ -54,7 +75,7 @@ export function restoreCatSessionFromAnswers(params: {
           ? false
           : isAnswerCorrect(q, selected);
     serverCorrect[i] = correct;
-    state = updateCatSession(state, correct, bandForQuestion(q));
+    state = updateCatSession(state, correct, bandForQuestion(q), params.update);
     committed = i + 1;
   }
 

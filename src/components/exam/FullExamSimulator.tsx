@@ -218,6 +218,8 @@ type Props = {
   fieldId: string;
   config: FullExamSessionConfig;
   initialAnswers?: ExamAnswerRecord[];
+  /** Picked item ids, including the current item that may not be answered yet. */
+  initialServedIds?: string[];
   startedAt?: string | Date | null;
   /** First question index that can still be changed. Earlier answered items stay locked. */
   initialLockedThrough?: number;
@@ -269,6 +271,7 @@ export function FullExamSimulator({
   fieldId,
   config,
   initialAnswers = [],
+  initialServedIds = [],
   startedAt = null,
   initialLockedThrough = 0
 }: Props) {
@@ -444,7 +447,7 @@ export function FullExamSimulator({
 }));
       }
 
-      function applyLoaded(items: StudyQuestion[]) {
+      async function applyLoaded(items: StudyQuestion[]) {
         if (isCatMode || config.nclexExamMode || config.liveAdaptive) {
           const clusters = assignSittingClusters(
             items.map((q) => ({
@@ -497,6 +500,8 @@ export function FullExamSimulator({
             const restored = restoreCatSessionFromAnswers({
               pool,
               records: initialAnswers,
+              servedIds: initialServedIds,
+              update: { minItems: profile.minItems, maxItems: profile.maxItems },
               bandForQuestion: (q) => mapDifficultyToCatBand(q.storedDifficulty ?? q.difficulty, 0),
             });
             if (restored) {
@@ -518,6 +523,11 @@ export function FullExamSimulator({
             setLockedThrough(initialLockedThrough);
             setQuestions([first]);
             setIndex(0);
+            await fetch(`/api/exam-sessions/${sessionId}/answer`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ servedQuestionIds: [first.bankItemId ?? first.id] }),
+            });
             return;
           }
           if (config.nclexExamMode) {
@@ -567,7 +577,7 @@ export function FullExamSimulator({
             cached.questions as RawQuestionInput[],
             cached.bankItemIds
           );
-          if (!cancelled) applyLoaded(items);
+          if (!cancelled) await applyLoaded(items);
           return;
         } catch (e) {
           if (!cancelled) {
@@ -594,7 +604,7 @@ export function FullExamSimulator({
               prefetchData.questions,
               prefetchData.bankItemIds ?? []
             );
-            if (!cancelled) applyLoaded(items);
+            if (!cancelled) await applyLoaded(items);
             return;
           }
         }
@@ -632,6 +642,7 @@ export function FullExamSimulator({
     isCatMode,
     initialLockedThrough,
     initialAnswers,
+    initialServedIds,
   ]);
 
   // Practice CAT telemetry — start once the first item is ready.
@@ -1321,10 +1332,13 @@ export function FullExamSimulator({
       }
       setLockedThrough(advanced.lockedThrough);
       setIndex(advanced.index);
-      void fetch(`/api/exam-sessions/${sessionId}/answer`, {
+      const servedQuestionIds = [...questions, picked].map(
+        (question) => question.bankItemId ?? question.id
+      );
+      await fetch(`/api/exam-sessions/${sessionId}/answer`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lockThrough: advanced.lockedThrough }),
+        body: JSON.stringify({ lockThrough: advanced.lockedThrough, servedQuestionIds }),
       });
       return;
     }
