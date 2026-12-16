@@ -361,25 +361,6 @@ export function FullExamLauncher({
               />
             </div>
 
-            {examSlug === "nclex" && preset === "full" ? (
-              <div className="mx-auto w-full max-w-sm space-y-2">
-                <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-black/[0.06] bg-white px-4 py-3 text-sm">
-                  <input
-                    type="checkbox"
-                    checked={nclexCat}
-                    onChange={(e) => setNclexCat(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded border-slate-300"
-                  />
-                  <span>
-                    <span className="font-medium text-[var(--color-ink)]">CAT-style adaptive</span>
-                    <span className="mt-0.5 block text-xs text-[var(--color-ink-muted)]">
-                      Exam mode keeps three cases before item 86. Each answer locks when you press Next. Practice only, not Pearson VUE.
-                    </span>
-                  </span>
-                </label>
-              </div>
-            ) : null}
-
             {pending ? (
               <ExamLoadingProgress
                 className="mx-auto max-w-sm"

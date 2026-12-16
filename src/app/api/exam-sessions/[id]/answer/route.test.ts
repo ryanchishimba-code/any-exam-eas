@@ -211,3 +211,48 @@ describe("NCLEX exam-mode answer lock", () => {
     expect(appendExamAnswer).toHaveBeenCalled();
   });
 });
+
+describe("live adaptive answer identity", () => {
+  beforeEach(() => {
+    appendExamAnswer.mockReset();
+    gradeExamAnswerRecords.mockReset();
+    getExamSession.mockReset();
+    updateExamSessionAnalysis.mockReset();
+    updateExamSessionAnalysis.mockResolvedValue({ id: "sess-1" });
+    gradeExamAnswerRecords.mockImplementation(async (records: { selected: string; questionId?: string }[]) =>
+      records.map((record) => ({ ...record, correct: false }))
+    );
+    getExamSession.mockResolvedValue({
+      id: "sess-1",
+      status: "in_progress",
+      analysis: {
+        sessionConfig: { liveAdaptive: true, nclexExamMode: true },
+        prefetchedQuestionIds: ["pool-first", "pool-second", "picked-item"],
+        examLock: { lockedThrough: 0 },
+      },
+      answers: [],
+    });
+  });
+
+  it("stores the picked id instead of the prefetched index", async () => {
+    appendExamAnswer.mockImplementation(async (_id: string, _user: string, answer: unknown) => [answer]);
+    const response = await patch({
+      questionIndex: 0,
+      questionId: "picked-item",
+      selected: "Alpha",
+      servedQuestionIds: ["picked-item"],
+    });
+    expect(response.status).toBe(200);
+    const saved = appendExamAnswer.mock.calls[0]?.[2] as { questionId: string };
+    expect(saved.questionId).toBe("picked-item");
+    const stored = updateExamSessionAnalysis.mock.calls.at(-1)?.[2] as { servedQuestionIds: string[] };
+    expect(stored.servedQuestionIds).toEqual(["picked-item"]);
+  });
+
+  it("rejects a served id that was not prefetched", async () => {
+    const response = await patch({ servedQuestionIds: ["not-in-pool"] });
+    expect(response.status).toBe(400);
+    expect(appendExamAnswer).not.toHaveBeenCalled();
+    expect(updateExamSessionAnalysis).not.toHaveBeenCalled();
+  });
+});

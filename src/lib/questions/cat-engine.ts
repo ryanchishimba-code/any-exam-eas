@@ -1,34 +1,46 @@
-/** Rule-based NCLEX-style CAT simulation (practice only — not Pearson VUE). */
+/** Practice adaptive sitting. The stop uses a confidence interval around ability. */
 
-export type CatDifficulty = "easy" | "medium" | "hard";
+import {
+  adaptiveStopDecision,
+  estimateAbility,
+  PRACTICE_LINE_HEADLINE,
+  practiceLineCall,
+  practiceLineSentence,
+  type AbilityBand,
+  type PracticeLineCall,
+  type ScoredResponse,
+} from "@/lib/questions/adaptive-ability";
+
+export type CatDifficulty = AbilityBand;
 
 export type CatSessionState = {
   questionNumber: number;
   ability: number;
+  /** Standard error of ability. Absent on sittings recorded before the practice line. */
+  se?: number;
+  /** Practice-line call. Absent on sittings recorded before the practice line. */
+  call?: PracticeLineCall;
+  responses?: ScoredResponse[];
   difficulty: CatDifficulty;
   correctCount: number;
   incorrectCount: number;
   isComplete: boolean;
-  stopReason?: "minimum" | "maximum" | "confidence";
+  stopReason?: "minimum" | "maximum" | "confidence" | "time";
 };
 
 export const CAT_MIN_QUESTIONS = 85;
 export const CAT_MAX_QUESTIONS = 150;
-export const CAT_CONFIDENCE_THRESHOLD = 0.72;
 
 /** Official NCLEX-RN wall clock (Candidate Bulletin) — fixed regardless of item count. */
 export const NCLEX_CAT_TIME_LIMIT_SEC = 5 * 60 * 60;
-
-const DIFFICULTY_WEIGHT: Record<CatDifficulty, number> = {
-  easy: -0.35,
-  medium: 0,
-  hard: 0.35,
-};
 
 export function initCatSession(): CatSessionState {
   return {
     questionNumber: 0,
     ability: 0,
+    se: 1,
+    call: "too_close",
+    responses: [],
     difficulty: "medium",
     correctCount: 0,
     incorrectCount: 0,
@@ -49,68 +61,69 @@ export function targetDifficulty(state: CatSessionState): CatDifficulty {
   return "medium";
 }
 
-function confidenceScore(state: CatSessionState): number {
-  const total = state.correctCount + state.incorrectCount;
-  if (total < CAT_MIN_QUESTIONS) return 0;
-  const accuracy = state.correctCount / total;
-  const volumeFactor = Math.min(1, total / 95);
-  return Math.abs(accuracy - 0.5) * 2 * volumeFactor;
-}
+export type CatUpdateOptions = {
+  minItems?: number;
+  maxItems?: number;
+  logit?: number | null;
+  caseOpen?: boolean;
+  timeUp?: boolean;
+};
 
 export function updateCatSession(
   state: CatSessionState,
   correct: boolean,
-  questionDifficulty: CatDifficulty
+  questionDifficulty: CatDifficulty,
+  options?: CatUpdateOptions
 ): CatSessionState {
-  const questionNumber = state.questionNumber + 1;
-  const expected = DIFFICULTY_WEIGHT[questionDifficulty];
-  const delta = correct ? 0.12 : -0.14;
-  const ability = clamp(state.ability + delta + expected * 0.05, -1, 1);
-
-  const correctCount = state.correctCount + (correct ? 1 : 0);
-  const incorrectCount = state.incorrectCount + (correct ? 0 : 1);
-  const difficulty = targetDifficulty({ ...state, ability });
-
-  let isComplete = false;
-  let stopReason: CatSessionState["stopReason"];
-
-  if (questionNumber >= CAT_MAX_QUESTIONS) {
-    isComplete = true;
-    stopReason = "maximum";
-  } else if (
-    questionNumber >= CAT_MIN_QUESTIONS &&
-    confidenceScore({ ...state, questionNumber, correctCount, incorrectCount }) >=
-      CAT_CONFIDENCE_THRESHOLD
-  ) {
-    isComplete = true;
-    stopReason = "confidence";
-  } else if (questionNumber >= CAT_MIN_QUESTIONS && questionNumber >= CAT_MIN_QUESTIONS + 20) {
-    const recentAccuracy = correctCount / questionNumber;
-    if (recentAccuracy >= 0.88 || recentAccuracy <= 0.42) {
-      isComplete = true;
-      stopReason = "confidence";
-    }
-  }
-
+  const responses: ScoredResponse[] = [
+    ...(state.responses ?? []),
+    { correct, band: questionDifficulty, logit: options?.logit },
+  ];
+  const { theta, se } = estimateAbility(responses);
+  const decision = adaptiveStopDecision({
+    answered: responses.length,
+    minItems: options?.minItems ?? CAT_MIN_QUESTIONS,
+    maxItems: options?.maxItems ?? CAT_MAX_QUESTIONS,
+    theta,
+    se,
+    caseOpen: options?.caseOpen === true,
+    timeUp: options?.timeUp === true,
+  });
+  const ability = theta;
   return {
-    questionNumber,
+    questionNumber: responses.length,
     ability,
-    difficulty,
-    correctCount,
-    incorrectCount,
-    isComplete,
-    stopReason,
+    se,
+    call: decision.call,
+    responses,
+    difficulty: targetDifficulty({ ...state, ability }),
+    correctCount: state.correctCount + (correct ? 1 : 0),
+    incorrectCount: state.incorrectCount + (correct ? 0 : 1),
+    isComplete: decision.stop,
+    stopReason: decision.reason,
   };
 }
 
-/** Practice band label — not a pass/fail prediction. */
+/** Sitting call. Older states without a call keep the previous practice-band words. */
 export function catPracticeBand(state: CatSessionState): {
   label: string;
   hint: string;
 } {
+  const call =
+    state.call ??
+    (typeof state.se === "number" ? practiceLineCall(state.ability, state.se) : null);
+  if (call) {
+    return {
+      label: PRACTICE_LINE_HEADLINE[call],
+      hint: practiceLineSentence({
+        call,
+        answered: state.questionNumber,
+        stopReason: state.stopReason,
+      }),
+    };
+  }
   const total = state.correctCount + state.incorrectCount;
   const accuracy = total > 0 ? state.correctCount / total : 0;
-
   if (accuracy >= 0.78 && state.ability >= 0.35) {
     return {
       label: "Strong practice band",
@@ -127,8 +140,4 @@ export function catPracticeBand(state: CatSessionState): {
     label: "Building practice band",
     hint: "Focus on tutor mode and foundational topics before another adaptive block.",
   };
-}
-
-function clamp(n: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, n));
 }

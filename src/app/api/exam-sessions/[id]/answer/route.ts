@@ -32,6 +32,12 @@ import { persistCompletedSessionAttempts } from "@/lib/learning/persist-session-
 import { invalidateStudentReadCaches } from "@/lib/learning/invalidate-read-caches";
 import { summarySaysEndedEarly } from "@/lib/full-exam/results-title";
 import { preservePresetFormOnAnalysis } from "@/lib/exam-prep/preset-form-progress";
+import {
+  analysisWithServedQuestionIds,
+  isLiveAdaptiveAnalysis,
+  readServedQuestionIds,
+  servedIdsWithinPool,
+} from "@/lib/full-exam/served-question-ids";
 import { alignAnswersToPrefetched } from "@/lib/exam-sessions/align-administered-items";
 import {
   gradeExamAnswerRecords,
@@ -107,9 +113,12 @@ export async function PATCH(
     const prefetchedQuestionIds = (
       session.analysis as { prefetchedQuestionIds?: string[] } | null
     )?.prefetchedQuestionIds;
+    const liveAdaptive = isLiveAdaptiveAnalysis(session.analysis);
+    const servedOrder = readServedQuestionIds(session.analysis);
+    const alignOrder = liveAdaptive ? (servedOrder.length > 0 ? servedOrder : null) : prefetchedQuestionIds;
     const { graded, detailsByQuestionId } =
       await gradeExamAnswerRecordsWithDetails(merged);
-    const answers = alignAnswersToPrefetched(graded, prefetchedQuestionIds);
+    const answers = alignOrder ? alignAnswersToPrefetched(graded, alignOrder) : graded;
     const snapshots = snapshotsFromAnalysis(body.analysis);
     const drafts = draftsFromFullExamAnswers({
       answers,
@@ -125,12 +134,13 @@ export async function PATCH(
     const gradedAnalysis = await overlayServerRationales(
       analysisWithAnsweredCount(body.analysis, drafts.length),
       answers,
-      prefetchedQuestionIds,
+      alignOrder,
       detailsByQuestionId
     );
     const analysis = preservePresetFormOnAnalysis(session.analysis, {
       ...(gradedAnalysis as Record<string, unknown>),
       endedEarly,
+      ...(servedOrder.length > 0 ? { servedQuestionIds: servedOrder } : {}),
     });
     const totalQuestions = administeredQuestionCount({
       snapshotCount: snapshots.length,
@@ -194,6 +204,7 @@ export async function PATCH(
   }
 
   const examMode = nclexExamMode(session.analysis);
+  const liveAdaptive = isLiveAdaptiveAnalysis(session.analysis);
   const currentLock = readLockedThrough(session.analysis);
   const requestedLock = typeof body.lockThrough === "number" ? body.lockThrough : null;
   const hasAnswerPayload =
@@ -203,6 +214,21 @@ export async function PATCH(
   const nextLock = examMode
     ? raisedLockedThrough(currentLock, incomingIndex, requestedLock)
     : currentLock;
+  const prefetchedQuestionIds = (
+    session.analysis as { prefetchedQuestionIds?: string[] } | null
+  )?.prefetchedQuestionIds;
+  let analysisForWrite: unknown = session.analysis;
+  if (Array.isArray(body.servedQuestionIds)) {
+    const accepted = servedIdsWithinPool(body.servedQuestionIds, prefetchedQuestionIds ?? []);
+    if (!accepted) {
+      return NextResponse.json(
+        { error: "That question is not in this exam.", code: "QUESTION_NOT_IN_EXAM" },
+        { status: 400 }
+      );
+    }
+    analysisForWrite = analysisWithServedQuestionIds(analysisForWrite, accepted);
+  }
+  const servedChanged = analysisForWrite !== session.analysis;
 
   if (
     examMode &&
@@ -216,8 +242,12 @@ export async function PATCH(
       incomingSelected,
     })
   ) {
-    if (nextLock !== currentLock) {
-      await updateExamSessionAnalysis(id, premium.userId, analysisWithLock(session.analysis, nextLock));
+    if (nextLock !== currentLock || servedChanged) {
+      await updateExamSessionAnalysis(
+        id,
+        premium.userId,
+        nextLock !== currentLock ? analysisWithLock(analysisForWrite, nextLock) : analysisForWrite
+      );
     }
     return NextResponse.json(
       {
@@ -229,27 +259,38 @@ export async function PATCH(
     );
   }
 
-  if (examMode && !hasAnswerPayload) {
-    if (nextLock !== currentLock) {
+  if (!hasAnswerPayload) {
+    if (nextLock !== currentLock || servedChanged) {
       const updated = await updateExamSessionAnalysis(
         id,
         premium.userId,
-        analysisWithLock(session.analysis, nextLock)
+        nextLock !== currentLock ? analysisWithLock(analysisForWrite, nextLock) : analysisForWrite
       );
       if (!updated) {
         return NextResponse.json({ error: "Session not found or already completed" }, { status: 404 });
       }
     }
-    return NextResponse.json({ lockedThrough: nextLock });
+    return NextResponse.json({
+      ...(examMode ? { lockedThrough: nextLock } : {}),
+      ...(servedChanged ? { servedQuestionIds: readServedQuestionIds(analysisForWrite) } : {}),
+    });
   }
 
-  const prefetchedQuestionIds = (
-    session.analysis as { prefetchedQuestionIds?: string[] } | null
-  )?.prefetchedQuestionIds;
   const questionIndex = Number(body.questionIndex);
   const rawQuestionId = typeof body.questionId === "string" ? body.questionId : undefined;
-  const canonicalId =
-    prefetchedQuestionIds?.[questionIndex]?.trim() || rawQuestionId?.trim() || undefined;
+  const sentId = rawQuestionId?.trim();
+  let canonicalId: string | undefined;
+  if (liveAdaptive) {
+    if (!sentId || !(prefetchedQuestionIds ?? []).includes(sentId)) {
+      return NextResponse.json(
+        { error: "That question is not in this exam.", code: "QUESTION_NOT_IN_EXAM" },
+        { status: 400 }
+      );
+    }
+    canonicalId = sentId;
+  } else {
+    canonicalId = prefetchedQuestionIds?.[questionIndex]?.trim() || sentId || undefined;
+  }
   const persistSeq =
     typeof body.persistSeq === "number" && Number.isFinite(body.persistSeq)
       ? Math.max(0, Math.floor(body.persistSeq))
@@ -270,8 +311,14 @@ export async function PATCH(
   ]);
   const answers = await appendExamAnswer(id, premium.userId, graded!);
 
-  if (answers && examMode && nextLock !== currentLock) {
-    await updateExamSessionAnalysis(id, premium.userId, analysisWithLock(session.analysis, nextLock));
+  if (answers && (servedChanged || (examMode && nextLock !== currentLock))) {
+    await updateExamSessionAnalysis(
+      id,
+      premium.userId,
+      examMode && nextLock !== currentLock
+        ? analysisWithLock(analysisForWrite, nextLock)
+        : analysisForWrite
+    );
   }
 
   if (!answers) {

@@ -37,7 +37,8 @@ describe("cat-psychology", () => {
       isComplete: true,
       stopReason: "confidence" as const,
     };
-    expect(catSessionStopSummary(state)).toMatch(/confidence/i);
+    expect(catSessionStopSummary(state)).toMatch(/pattern was stable/i);
     expect(catSessionStopSummary(state)).toMatch(/80/);
+    expect(catSessionStopSummary(state)).not.toMatch(/pass/i);
   });
 });

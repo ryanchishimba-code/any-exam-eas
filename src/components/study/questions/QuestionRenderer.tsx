@@ -145,7 +145,7 @@ export const QuestionRenderer = memo(function QuestionRenderer({
 
   return (
     <>
-      {(question.highYield || question.qualityScore != null || difficultyChipText(question.storedDifficulty)) && (
+      {!examMode && (question.highYield || question.qualityScore != null || difficultyChipText(question.storedDifficulty)) && (
         <div className="flex flex-wrap items-center gap-2">
           {difficultyChipText(question.storedDifficulty) ? (
             <span

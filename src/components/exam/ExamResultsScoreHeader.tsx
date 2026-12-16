@@ -28,6 +28,7 @@ export function ExamResultsScoreHeader({
   answeredCount,
   plannedQuestionCount,
   catStopReason,
+  hidePercent = false,
   answers,
 }: {
   examName: string;
@@ -43,6 +44,8 @@ export function ExamResultsScoreHeader({
   answeredCount?: number | null;
   plannedQuestionCount?: number;
   catStopReason?: string | null;
+  /** A practice-line sitting already states the call. The percent stays off that screen. */
+  hidePercent?: boolean;
   answers: AnswerRow[];
 }) {
   const title = resolveFullExamResultsTitle({
@@ -66,17 +69,19 @@ export function ExamResultsScoreHeader({
   return (
     <div className={feUi.pageShell}>
       <div className={cn(feUi.panel, "p-4 text-center sm:p-8")}>
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-[var(--color-accent)]/25 bg-[var(--color-surface-elevated)] sm:h-28 sm:w-28 sm:border-[6px] sm:shadow-[var(--shadow-apple-sm)]">
-          <span
-            className={cn(
-              "text-[20px] font-semibold tabular-nums tracking-[-0.03em] sm:text-3xl sm:font-bold",
-              scoreColor
-            )}
-          >
-            {score}%
-          </span>
-        </div>
-        <h1 className="mt-3 text-[22px] font-semibold tracking-[-0.03em] text-[var(--color-ink)] sm:mt-5 sm:text-[24px] sm:tracking-tight">
+        {hidePercent ? null : (
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-[var(--color-accent)]/25 bg-[var(--color-surface-elevated)] sm:h-28 sm:w-28 sm:border-[6px] sm:shadow-[var(--shadow-apple-sm)]">
+            <span
+              className={cn(
+                "text-[20px] font-semibold tabular-nums tracking-[-0.03em] sm:text-3xl sm:font-bold",
+                scoreColor
+              )}
+            >
+              {score}%
+            </span>
+          </div>
+        )}
+        <h1 className={cn("text-[22px] font-semibold tracking-[-0.03em] text-[var(--color-ink)] sm:text-[24px] sm:tracking-tight", hidePercent ? "" : "mt-3 sm:mt-5")}>
           {title}
         </h1>
         <p className="mt-1 text-[14px] leading-snug tracking-[-0.015em] text-[var(--color-ink-muted)] sm:mt-2 sm:text-[15px]">

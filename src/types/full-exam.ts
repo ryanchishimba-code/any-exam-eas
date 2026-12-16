@@ -7,6 +7,9 @@ export type FullExamLengthPreset = "50" | "100" | "full";
 /** Persisted NCLEX practice-CAT outcome (not a pass/fail prediction). */
 export type FullExamCatOutcome = CatSessionState & {
   practiceBand: { label: string; hint: string };
+  /** Profile that ran this sitting. */
+  profileId?: string;
+  itemCount?: number;
 };
 
 export type FullExamSessionConfig = {
@@ -15,6 +18,11 @@ export type FullExamSessionConfig = {
   timed: boolean;
   timeLimitSec: number;
   adaptive: boolean;
+  /**
+   * Full exam picks the next item during the sitting.
+   * Sprints and a fixed NCLEX length leave this off.
+   */
+  liveAdaptive?: boolean;
   /** NCLEX minimum (85) vs maximum (150) CAT-style length. */
   nclexLength?: "minimum" | "maximum";
   /** Blueprint category ids/labels to focus — omit for full board topic mix. */

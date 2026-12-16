@@ -432,12 +432,23 @@ export function FullExamResults({
 
   return (
     <div className="space-y-4 pb-8 sm:space-y-6">
-      <FullExamPassPathPanel
-        missCount={missCount}
-        persisted={passPathPersisted}
-        reviewHref={reviewIncorrectHref}
-        proofHref={proofHref}
-      />
+      {analysis.catOutcome?.call ? (
+        <FullExamCatPracticeBand
+          catOutcome={analysis.catOutcome}
+          action={
+            missCount > 0 && reviewIncorrectHref
+              ? { href: reviewIncorrectHref, label: "Review missed questions" }
+              : { href: "/dashboard", label: "Back to today" }
+          }
+        />
+      ) : (
+        <FullExamPassPathPanel
+          missCount={missCount}
+          persisted={passPathPersisted}
+          reviewHref={reviewIncorrectHref}
+          proofHref={proofHref}
+        />
+      )}
 
       {questions.length > 0 ? (
         <div className={cn(feUi.panel, "p-5 sm:p-6")}>
@@ -448,7 +459,10 @@ export function FullExamResults({
                 setIndex(0);
                 setView("question");
               }}
-              className={cn(feUi.footerBtnPrimary, "w-full justify-center px-6 py-3 sm:w-auto sm:min-w-[14rem]")}
+              className={cn(
+                analysis.catOutcome?.call ? feUi.footerBtn : feUi.footerBtnPrimary,
+                "w-full justify-center px-6 py-3 sm:w-auto sm:min-w-[14rem]"
+              )}
             >
               <BookOpen className="h-4 w-4" />
               Review explanations
@@ -498,7 +512,7 @@ export function FullExamResults({
         </div>
       ) : null}
 
-      {analysis.catOutcome ? (
+      {analysis.catOutcome && !analysis.catOutcome.call ? (
         <FullExamCatPracticeBand catOutcome={analysis.catOutcome} />
       ) : null}
 

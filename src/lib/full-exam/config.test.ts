@@ -69,13 +69,22 @@ describe("buildSessionConfig", () => {
     ).toBe(200);
   });
 
-  it("enables adaptive mix for full-length non-NCLEX exams", () => {
-    expect(buildSessionConfig("naplex", "full", true).adaptive).toBe(true);
+  it("enables the live picker on every full exam", () => {
+    for (const slug of ["naplex", "pance", "aanp-fnp", "npte-pt", "usmle"] as const) {
+      const full = buildSessionConfig(slug, "full", true, {
+        fieldId: slug === "usmle" ? "usmle-step-1" : undefined,
+      });
+      expect(full.liveAdaptive).toBe(true);
+      expect(full.adaptive).toBe(true);
+    }
+    expect(buildSessionConfig("nclex", "50", true).liveAdaptive).toBeFalsy();
+    expect(buildSessionConfig("pance", "100", true).liveAdaptive).toBeFalsy();
   });
 
   it("defaults NCLEX full-length to practice CAT (85–150, 5h)", () => {
     const cfg = buildSessionConfig("nclex", "full", true);
     expect(cfg.adaptive).toBe(true);
+    expect(cfg.liveAdaptive).toBe(true);
     expect(cfg.nclexCat).toBe(true);
     expect(cfg.nclexExamMode).toBe(true);
     expect(cfg.nclexCaseShape).toBe(true);
