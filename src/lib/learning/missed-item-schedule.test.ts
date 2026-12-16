@@ -9,7 +9,6 @@ import {
   addReviewDays,
   applyMissedReviewEvent,
   chooseDueReviewSet,
-  classifyDueItem,
   DUE_REVIEW_ADVANCE_LINE,
   isMissedReviewDue,
   MISSED_REVIEW_DAY_LENGTH,
@@ -24,6 +23,7 @@ import {
   staysInReviewIncorrect,
   type MissedReviewState,
 } from "./missed-item-schedule";
+import { classifyDueItem } from "./missed-item-classify";
 
 const DAY = 24 * 60 * 60 * 1000;
 const T0 = new Date("2026-12-16T15:00:00.000Z");

@@ -6,7 +6,6 @@ import { reviewFieldIdsForQuery } from "@/lib/learning/review-queue-launch";
 import {
   applyMissedReviewEvent,
   chooseDueReviewSet,
-  classifyDueItem,
   MISSED_REVIEW_SIBLING_CANDIDATES,
   MISSED_REVIEW_TOPIC_SCAN,
   MISSED_REVIEW_UNTOPICED_SCAN,
@@ -15,6 +14,7 @@ import {
   type DueReviewPick,
   type MissedReviewState,
 } from "@/lib/learning/missed-item-schedule";
+import { classifyDueItem } from "@/lib/learning/missed-item-classify";
 import { prisma } from "@/lib/prisma";
 import { normalizeFieldId } from "@/lib/subjects/field-ids";
 

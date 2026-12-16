@@ -9,8 +9,6 @@
  * No board name belongs in this file. Callers pass a field id and a topic key.
  */
 
-import { bankRowMatchesPracticeField } from "@/lib/edtech/exam-item-scope";
-
 export const MISSED_REVIEW_INTERVAL_DAYS = [1, 3, 7] as const;
 
 export const MISSED_REVIEW_SET_LIMIT = 10;
@@ -85,19 +83,6 @@ export type DueScanRow = {
   itemId: string;
   topicKey: string | null;
   nextDue: Date;
-};
-
-export type ClassifiedDueItem = {
-  itemId: string;
-  topicKey: string | null;
-  nextDue: Date;
-  active?: boolean;
-  qaPassed?: boolean;
-  fieldId?: string | null;
-  stepLevel?: string | null;
-  studentEligible?: boolean;
-  publishedClinical?: boolean;
-  clinicalTopic?: string | null;
 };
 
 export type DueReviewPick = {
@@ -303,37 +288,6 @@ export function selectDueReviewRows<T extends DueScanRow>(
   }
   kept.sort((a, b) => a.nextDue.getTime() - b.nextDue.getTime() || a.itemId.localeCompare(b.itemId));
   return kept;
-}
-
-/** Bank row or published clinical key, classified for the due set. */
-export function classifyDueItem(facts: ClassifiedDueItem, practiceFieldId: string): DueReviewCandidate {
-  const clinical = facts.itemId.startsWith("ngn:");
-  if (clinical) {
-    return {
-      itemId: facts.itemId,
-      topicKey: facts.topicKey ?? facts.clinicalTopic ?? null,
-      nextDue: facts.nextDue,
-      servable: facts.publishedClinical === true,
-      clinical: true,
-    };
-  }
-  const inField = bankRowMatchesPracticeField(
-    { fieldId: facts.fieldId, stepLevel: facts.stepLevel },
-    practiceFieldId
-  );
-  return {
-    itemId: facts.itemId,
-    topicKey: facts.topicKey,
-    nextDue: facts.nextDue,
-    servable:
-      inField &&
-      passesServeGate({
-        active: facts.active === true,
-        qaPassed: facts.qaPassed === true,
-        studentEligible: facts.studentEligible === true,
-      }),
-    clinical: false,
-  };
 }
 
 /** Answers that were saved. A student who leaves early does not commit the rest. */
