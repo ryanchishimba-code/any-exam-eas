@@ -10,7 +10,7 @@ if (!isNextBuild) {
 }
 
 /** Bump when Prisma schema adds/changes models so dev HMR replaces stale clients. */
-const PRISMA_SCHEMA_VERSION = 14;
+const PRISMA_SCHEMA_VERSION = 15;
 
 type GlobalPrisma = typeof globalThis & {
   prisma?: PrismaClient;
@@ -37,6 +37,7 @@ function isPrismaClientCurrent(client: PrismaClient | undefined): client is Pris
       typeof client.ngnImportBatch?.findUnique === "function" &&
       typeof client.blogPostRevision?.findUnique === "function" &&
       typeof client.examPassCheckIn?.findUnique === "function" &&
+      typeof client.examOutcomeReport?.findUnique === "function" &&
       typeof client.panceFeedProgress?.findUnique === "function" &&
       typeof client.examFeedProgress?.findUnique === "function" &&
       typeof client.trialUpgradeOffer?.findUnique === "function"

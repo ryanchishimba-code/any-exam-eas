@@ -19,6 +19,7 @@ import { DashboardViewSections } from "@/components/app/DashboardViewSections";
 import { EXAM_CATALOG, studentFacingExamName } from "@/lib/edtech/exams";
 import { DashboardTodayBlock } from "@/components/dashboard/DashboardTodayBlock";
 import { DashboardMissedQuestions } from "@/components/dashboard/DashboardMissedQuestions";
+import { ExamOutcomeCheckInCard } from "@/components/dashboard/ExamOutcomeCheckInCard";
 import { RemediationPanel } from "@/components/dashboard/RemediationPanel";
 import { buildPracticeReadinessSummary } from "@/lib/learning/honest-readiness";
 import { sharedPracticeRead } from "@/lib/learning/practice-estimate";
@@ -76,6 +77,7 @@ export function DashboardPageContent({
   weakTopics,
   spacedReview,
   missedDueCount = 0,
+  outcomeCheckIn = null,
   roadmap,
   recentTests,
   userName,
@@ -105,6 +107,8 @@ export function DashboardPageContent({
   spacedReview: SpacedReviewSummary;
   /** Due missed-question set. Zero hides the card. */
   missedDueCount?: number;
+  /** Shown only after the saved exam date. Null keeps the today block clear. */
+  outcomeCheckIn?: { fieldId: string; boardLabel: string; examDate: string } | null;
   roadmap: ExamRoadmapData | null;
   recentTests: RecentTestRow[];
   userName?: string | null;
@@ -278,6 +282,14 @@ export function DashboardPageContent({
       ) : null}
 
       {fieldId ? <DashboardMissedQuestions fieldId={fieldId} dueCount={missedDueCount} /> : null}
+
+      {outcomeCheckIn ? (
+        <ExamOutcomeCheckInCard
+          fieldId={outcomeCheckIn.fieldId}
+          boardLabel={outcomeCheckIn.boardLabel}
+          examDate={outcomeCheckIn.examDate}
+        />
+      ) : null}
 
       {examDayPlan ? (
         <DashboardTodayBlock

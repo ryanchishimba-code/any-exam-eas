@@ -94,6 +94,7 @@ model User {
   readinessChecks    ReadinessCheck[]
   examOutcomes       ExamOutcome[]
   examPassCheckIns   ExamPassCheckIn[]
+  examOutcomeReports ExamOutcomeReport[]
   panceFeedProgress  PanceFeedProgress?
   examFeedProgress   ExamFeedProgress[]
   trialEmailSendLogs TrialEmailSendLog[]
@@ -1899,6 +1900,34 @@ model ExamPassCheckIn {
   user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, recordedAt])
+}
+
+/// One self-reported result for a board sitting.
+/// `fieldId` is the live board (USMLE steps share `usmle` because the saved exam date is per exam).
+/// A dated row is unique per student, board, and sitting so the dashboard asks once.
+/// Undated rows are logs from settings and are not a sitting.
+/// Apply prisma/migrations/20261216220000_exam_outcome_report.
+/// Do not run that migration against production from the pull request.
+/// Rows are private. Admin reads are aggregate counts only.
+model ExamOutcomeReport {
+  id          String   @id @default(cuid())
+  userId      String
+  fieldId     String
+  /// ISO date (YYYY-MM-DD) of the sitting. Null when logged without a date.
+  examDate    String?
+  /// PASSED | FAILED | RESCHEDULED | SKIPPED
+  outcome     String
+  /// ISO date the student moved the exam to. Set only for RESCHEDULED.
+  newExamDate String?
+  /// Optional note, capped in the app. Never returned in admin aggregates.
+  notes       String?  @db.VarChar(280)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, fieldId, examDate])
+  @@index([fieldId, outcome])
+  @@index([userId, fieldId, updatedAt])
 }
 
 model SgReadingProgress {

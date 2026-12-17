@@ -14,6 +14,8 @@ import { formatDisplayName } from "@/lib/display-name";
 import { CONVERSION_EVENTS, trackConversion } from "@/lib/analytics";
 import { requestTourReplay } from "@/lib/onboarding/tour-client";
 import { SettingsExamOutcome } from "@/components/readiness/SettingsExamOutcome";
+import { SettingsExamOutcomeReport } from "@/components/settings/SettingsExamOutcomeReport";
+import type { ExamOutcomeStatus } from "@/lib/learning/exam-outcome/types";
 import { GoogleReviewPrompt } from "@/components/reviews/GoogleReviewPrompt";
 import type { ExamSlug } from "@/types/edtech";
 
@@ -21,10 +23,12 @@ export function SettingsClient({
   email,
   name,
   examSlug,
+  outcomeSettings = null,
 }: {
   email: string;
   name?: string | null;
   examSlug: ExamSlug | null;
+  outcomeSettings?: ExamOutcomeStatus | null;
 }) {
   useTransition();
   const router = useRouter();
@@ -65,6 +69,8 @@ export function SettingsClient({
           Change exam
         </Link>
       </section>
+
+      {outcomeSettings ? <SettingsExamOutcomeReport initial={outcomeSettings} /> : null}
 
       <BillingSettingsSection />
 

@@ -32,6 +32,7 @@ import type { TrialNextStepModel } from "@/lib/trial/trial-next-step";
 import { DashboardUpgradeRedirect } from "@/app/(app)/dashboard/upgrade-redirect";
 import { getStudentDashboardData } from "@/lib/learning/student-dashboard";
 import { countDueMissedReviews } from "@/lib/learning/missed-item-review";
+import { loadExamOutcomeCheckIn } from "@/lib/learning/exam-outcome/service";
 import { enrichWeakTopicsWithStudyLinks } from "@/lib/learning/enrich-weak-topics";
 import { runPageDb } from "@/lib/page-access-error";
 import type { ExamSlug } from "@/types/edtech";
@@ -267,6 +268,11 @@ async function DashboardContent({
   } = read;
 
   const testDate = metadata ? getExamTestDate(metadata, examSlug) : null;
+  const outcomeCheckIn = await settled(
+    loadExamOutcomeCheckIn({ userId, examSlug, examDate: testDate }),
+    null,
+    "exam outcome"
+  );
   const boardCounts = boardStudyCountsFromSources({
     roadmap,
     headline: dashboard.headline,
@@ -344,6 +350,7 @@ async function DashboardContent({
       weakTopics={weakTopics}
       spacedReview={dashboard.spacedReview}
       missedDueCount={missedDueCount}
+      outcomeCheckIn={outcomeCheckIn}
       roadmap={roadmap}
       recentTests={dashboard.recentTests}
       userName={userName}

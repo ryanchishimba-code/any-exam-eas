@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { requireInternalPermission } from "@/lib/internal/auth";
+import { hasPermission } from "@/lib/permissions";
 import AnalyticsDashboard from "./AnalyticsDashboard";
 import { ConversionsDashboard } from "@/components/analytics/ConversionsDashboard";
+import { ExamOutcomeAggregate } from "./ExamOutcomeAggregate";
 import { ReadinessOutcomeCounts } from "./ReadinessOutcomeCounts";
 
 export default async function InternalAnalyticsPage() {
@@ -35,6 +37,7 @@ export default async function InternalAnalyticsPage() {
       </div>
 
       <ReadinessOutcomeCounts />
+      {hasPermission(auth.role, "analytics.view_full") ? <ExamOutcomeAggregate /> : null}
     </div>
   );
 }
