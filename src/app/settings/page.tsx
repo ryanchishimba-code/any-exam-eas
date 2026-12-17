@@ -7,6 +7,7 @@ import { SettingsClient } from "@/components/settings/SettingsClient";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getUserExamPreference } from "@/lib/edtech/exam-preference";
 import { isExamSlug } from "@/lib/edtech/exams";
+import { loadExamOutcomeSettings } from "@/lib/learning/exam-outcome/service";
 import { checkAndRecordAccountIp } from "@/lib/account-ip-limit";
 import { getUserAccess } from "@/lib/access-control";
 import { isAccountDisabled } from "@/lib/account-security";
@@ -57,6 +58,17 @@ async function SettingsPageInner() {
     redirect("/login?error=account_disabled&callbackUrl=%2Fsettings");
   }
 
+  const examSlug = pref?.examSlug && isExamSlug(pref.examSlug) ? pref.examSlug : null;
+  const outcomeSettings = examSlug
+    ? await loadExamOutcomeSettings(session.user.id, examSlug).catch((error: unknown) => {
+        console.warn(
+          "[settings] exam outcome unavailable:",
+          error instanceof Error ? error.message : error
+        );
+        return null;
+      })
+    : null;
+
   return (
     <AppShell>
       <div className="mx-auto w-full max-w-2xl">
@@ -67,7 +79,8 @@ async function SettingsPageInner() {
           <SettingsClient
             email={session.user.email ?? ""}
             name={session.user.name}
-            examSlug={pref?.examSlug && isExamSlug(pref.examSlug) ? pref.examSlug : null}
+            examSlug={examSlug}
+            outcomeSettings={outcomeSettings}
           />
         </div>
       </div>
