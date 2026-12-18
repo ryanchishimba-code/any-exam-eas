@@ -8,6 +8,7 @@ import {
   fullExamSessionHref,
   parseFullExamLengthPreset,
 } from "@/lib/full-exam/hrefs";
+import { isBoardFullQuestionCount } from "@/lib/exam/board-simulator-specs";
 import {
   CAT_MAX_QUESTIONS,
   CAT_MIN_QUESTIONS,
@@ -422,7 +423,7 @@ export function resolveLengthPresetFromQuestionCount(
     ) {
       return "full";
     }
-  } else if (full && questionCount === full.questionCount) {
+  } else if (full && (questionCount === full.questionCount || isBoardFullQuestionCount(examSlug, questionCount))) {
     return "full";
   }
 

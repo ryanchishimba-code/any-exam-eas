@@ -210,6 +210,7 @@ export function enrichBankItemFromRow(row: {
   source?: string | null;
   lastReviewedAt?: Date | string | null;
   qaPassed?: boolean | null;
+  manualCorrection?: boolean | null;
   curationMeta?: unknown;
   active?: boolean | null;
   fieldId?: string | null;
@@ -264,6 +265,7 @@ export function enrichBankItemFromRow(row: {
     keyTakeaways,
     source: row.source ?? undefined,
     qaPassed: row.qaPassed ?? undefined,
+    manualCorrection: row.manualCorrection ?? undefined,
     curationMeta: isPlainRecord(row.curationMeta) ? row.curationMeta : undefined,
     fieldId: row.fieldId ?? undefined,
   };

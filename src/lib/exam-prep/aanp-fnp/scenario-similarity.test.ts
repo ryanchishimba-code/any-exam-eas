@@ -60,6 +60,15 @@ describe("AANP FNP domain mix", () => {
     });
   });
 
+  it("scales those domain weights to the 150-question sitting", () => {
+    expect(aanpFnpDomainTargets(150)).toEqual({
+      assess: 48,
+      diagnose: 40,
+      plan: 40,
+      evaluate: 22,
+    });
+  });
+
   it("moves a sitting toward those counts without repeating a scenario", () => {
     const pool = [
       ...Array.from({ length: 4 }, (_, index) =>

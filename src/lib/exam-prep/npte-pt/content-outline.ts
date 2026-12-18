@@ -369,7 +369,7 @@ export const NPTE_PT_PLATFORM_STUDY_FEATURES = [
   "Clinical vignettes — patient case → best examination, intervention, or progression",
   "System-based modules with differential diagnosis trees",
   "Safety & red-flag emphasis in every mixed block",
-  "Full-length 250-question NPTE-PT simulations (180 scored)",
+  "Full-length 225-question NPTE-PT simulations (180 scored)",
   "Roadmap tracking by FSBPT body system and process task area",
   "Image-rich contexts for gait analysis, special tests, and exercise technique",
 ] as const;

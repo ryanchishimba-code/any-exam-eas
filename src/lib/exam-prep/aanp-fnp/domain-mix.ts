@@ -23,6 +23,9 @@ export const AANP_FNP_FULL_DOMAIN_TARGETS: Record<AanpFnpDomainId, number> = {
 export function aanpFnpDomainTargets(limit: number): Record<AanpFnpDomainId, number> {
   const length = Math.max(0, Math.floor(limit) || 0);
   if (length === 135) return { ...AANP_FNP_FULL_DOMAIN_TARGETS };
+  if (length === 150) {
+    return { assess: 48, diagnose: 40, plan: 40, evaluate: 22 };
+  }
   const rows = AANP_FNP_DOMAIN_IDS.map((id) => ({
     id,
     exact: length * AANP_FNP_DOMAIN_WEIGHTS[id],

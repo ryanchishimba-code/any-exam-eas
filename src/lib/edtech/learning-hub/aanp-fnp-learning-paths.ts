@@ -44,7 +44,7 @@ export const AANP_FNP_LEARNING_STAGES: AanpFnpLearningStage[] = [
   {
     id: "board-crunch",
     label: "Board crunch",
-    description: "Timed blocks, weak-area drills, and full-length 135-question AANP FNP simulations.",
+    description: "Timed blocks, weak-area drills, and full-length 150-question AANP FNP simulations.",
     audience: "Pre-certification dedicated",
   },
 ];

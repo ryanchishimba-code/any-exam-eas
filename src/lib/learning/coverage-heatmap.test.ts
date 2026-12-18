@@ -30,7 +30,7 @@ describe("buildCoverageHeatmap", () => {
         },
         {
           id: "safety-infection",
-          label: "Safety & Infection Control",
+          label: "Safety and Infection Prevention and Control",
           blueprintWeightPct: 13,
           attempts: 20,
           accuracyPct: 80,

@@ -17,6 +17,8 @@ export type AdaptiveCandidate = CatSelectableItem & {
   calculation?: boolean;
   role?: AdaptiveRole | null;
   logit?: number | null;
+  /** Hand-corrected or guideline-referenced. Preferred after blueprint filters. */
+  verified?: boolean;
 };
 
 export type AdaptiveShapeContext<T extends AdaptiveCandidate> = {
@@ -116,6 +118,8 @@ export function pickAdaptiveNext<T extends AdaptiveCandidate>(input: {
     input.calculationShare ?? 0,
     input.plannedLength
   );
+  const verified = candidates.filter((item) => item.verified === true);
+  if (verified.length > 0) candidates = verified;
   if (candidates.length === 0) return null;
   return pickCatNext(input.state, candidates, input.used, random, { delivered: input.delivered });
 }

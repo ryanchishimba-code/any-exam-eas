@@ -48,8 +48,8 @@ const TIMED_EXAM_COUNTS: Record<Exclude<BoardExamKey, "nclex">, number> = {
   usmle: 280,
   naplex: 225,
   pance: 300,
-  "aanp-fnp": 135,
-  "npte-pt": 250,
+  "aanp-fnp": 150,
+  "npte-pt": 225,
 };
 
 const BOARD_LABELS: Record<BoardExamKey, string> = {

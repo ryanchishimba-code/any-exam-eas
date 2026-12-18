@@ -129,14 +129,14 @@ export const TOOLKIT_EXAMS: ToolkitExamBreakdown[] = [
     whatItTests:
       "Assesses entry-level competence in physical therapy — examination, evaluation, diagnosis, prognosis, intervention, and safety across the lifespan.",
     duration: "5 hours",
-    questions: "250 multiple-choice questions (180 scored + 70 pretest)",
+    questions: "225 multiple-choice questions (180 scored + 45 pretest)",
     detailBullets: [
       ...NPTE_PT_EXAM_DOMAINS.map(
         (d) => `${d.label} (${d.weightLabel}) — ${d.summary.split("—")[0]?.trim() ?? d.summary}`
       ),
       `High-yield systems: ${NPTE_PT_BODY_SYSTEMS.slice(0, 2).map((s) => s.label).join(" & ")} (~52% combined)`,
       `Focus: ${NPTE_PT_HIGH_YIELD_FOCUS_AREAS.slice(0, 2).join("; ")}`,
-      "250 MCQs over 5 hours (180 scored + 70 pretest)",
+      "225 MCQs over 5 hours (180 scored + 45 pretest)",
       NPTE_PT_OUTLINE_SOURCE,
     ],
     officialBoard: { label: "fsbpt.org", href: "https://www.fsbpt.org" },

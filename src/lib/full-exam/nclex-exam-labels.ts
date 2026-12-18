@@ -25,7 +25,7 @@ export const GENERIC_JUDGMENT_LABELS = [
 
 const CLIENT_NEEDS: ReadonlyArray<{ test: RegExp; label: string }> = [
   { test: /management of care|management-of-care/i, label: "Management of Care" },
-  { test: /safety and infection|safety & infection|safety-infection/i, label: "Safety and Infection Control" },
+  { test: /safety and infection|safety & infection|safety-infection/i, label: "Safety and Infection Prevention and Control" },
   { test: /health promotion|health-promotion/i, label: "Health Promotion and Maintenance" },
   { test: /psychosocial/i, label: "Psychosocial Integrity" },
   { test: /basic care|basic-care|comfort/i, label: "Basic Care and Comfort" },

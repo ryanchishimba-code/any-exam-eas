@@ -12,8 +12,8 @@ export const NURSING_SUBJECTS: SubjectArea[] = [
     },
     {
       id: "safety-infection",
-      label: "Safety & Infection Control",
-      contentArea: "NCLEX — Safety and Infection Control",
+      label: "Safety and Infection Prevention and Control",
+      contentArea: "NCLEX — Safety and Infection Prevention and Control",
       textbookRefs: "Open RN, CDC infection prevention",
       examHints: "standard precautions, isolation, needle safety, fall prevention, restraints",
       keywords: ["infection", "isolation", "precautions", "safety", "fall", "PPE"],

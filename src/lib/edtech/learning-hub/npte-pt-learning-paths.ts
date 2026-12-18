@@ -45,7 +45,7 @@ export const NPTE_PT_LEARNING_STAGES: NptePtLearningStage[] = [
   {
     id: "board-crunch",
     label: "Board crunch",
-    description: "Timed blocks, weak-area drills, and full-length 250-question NPTE-PT simulations.",
+    description: "Timed blocks, weak-area drills, and full-length 225-question NPTE-PT simulations.",
     audience: "Pre-NPTE dedicated",
   },
 ];

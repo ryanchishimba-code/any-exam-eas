@@ -48,7 +48,7 @@ describe("NPTE-PT content outline", () => {
   });
 
   it("describes platform study features for NPTE-PT", () => {
-    expect(NPTE_PT_PLATFORM_STUDY_FEATURES.some((f) => /250/i.test(f))).toBe(true);
+    expect(NPTE_PT_PLATFORM_STUDY_FEATURES.some((f) => /225/i.test(f))).toBe(true);
   });
 
   it("references the FSBPT blueprint with 180 scored items", () => {

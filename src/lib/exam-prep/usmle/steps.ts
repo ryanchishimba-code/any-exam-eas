@@ -1,5 +1,6 @@
 /** USMLE Step 1, Step 2 CK, and Step 3 — field ids, exam metadata, and routing helpers. */
 
+import { USMLE_STEP_SIMULATOR_SPECS } from "@/lib/exam/board-simulator-specs";
 import type { UsmleStepLevel } from "./types";
 
 export const USMLE_FIELD_IDS = [
@@ -20,6 +21,12 @@ export type UsmleStepDefinition = {
   targetQuestions: number;
   simulatedQuestionCount: number;
   simulatedDurationMin: number;
+  /** 2026 delivery: number of timed blocks on the practice form's primary day. */
+  blockCount: number;
+  blockDurationMin: number;
+  itemsPerBlockMax: number;
+  /** Official exam-day length, including breaks. */
+  examDayDurationMin: number;
   /** Minimum editorial QA score (0–10) for non-curated items at serve time. */
   serveMinQaScore: number;
 };
@@ -33,8 +40,12 @@ export const USMLE_STEPS: UsmleStepDefinition[] = [
     description:
       "Basic sciences — anatomy, physiology, pathology, pharmacology, biochemistry, and microbiology.",
     targetQuestions: 12_000,
-    simulatedQuestionCount: 280,
-    simulatedDurationMin: 420,
+    simulatedQuestionCount: USMLE_STEP_SIMULATOR_SPECS["usmle-step-1"].simulatedQuestionCount,
+    simulatedDurationMin: USMLE_STEP_SIMULATOR_SPECS["usmle-step-1"].simulatedDurationMin,
+    blockCount: USMLE_STEP_SIMULATOR_SPECS["usmle-step-1"].blockCount,
+    blockDurationMin: USMLE_STEP_SIMULATOR_SPECS["usmle-step-1"].blockDurationMin,
+    itemsPerBlockMax: USMLE_STEP_SIMULATOR_SPECS["usmle-step-1"].itemsPerBlockMax,
+    examDayDurationMin: USMLE_STEP_SIMULATOR_SPECS["usmle-step-1"].examDayDurationMin,
     serveMinQaScore: 8,
   },
   {
@@ -45,8 +56,12 @@ export const USMLE_STEPS: UsmleStepDefinition[] = [
     description:
       "Clinical vignettes — diagnosis, next-best-step management, and sequential item sets.",
     targetQuestions: 18_000,
-    simulatedQuestionCount: 280,
-    simulatedDurationMin: 240,
+    simulatedQuestionCount: USMLE_STEP_SIMULATOR_SPECS["usmle-step-2"].simulatedQuestionCount,
+    simulatedDurationMin: USMLE_STEP_SIMULATOR_SPECS["usmle-step-2"].simulatedDurationMin,
+    blockCount: USMLE_STEP_SIMULATOR_SPECS["usmle-step-2"].blockCount,
+    blockDurationMin: USMLE_STEP_SIMULATOR_SPECS["usmle-step-2"].blockDurationMin,
+    itemsPerBlockMax: USMLE_STEP_SIMULATOR_SPECS["usmle-step-2"].itemsPerBlockMax,
+    examDayDurationMin: USMLE_STEP_SIMULATOR_SPECS["usmle-step-2"].examDayDurationMin,
     serveMinQaScore: 8,
   },
   {
@@ -57,8 +72,12 @@ export const USMLE_STEPS: UsmleStepDefinition[] = [
     description:
       "Day 1 MCQs plus biostatistics, ethics, abstracts, pharmaceutical ads, and CCS-style cases.",
     targetQuestions: 18_000,
-    simulatedQuestionCount: 200,
-    simulatedDurationMin: 240,
+    simulatedQuestionCount: USMLE_STEP_SIMULATOR_SPECS["usmle-step-3"].simulatedQuestionCount,
+    simulatedDurationMin: USMLE_STEP_SIMULATOR_SPECS["usmle-step-3"].simulatedDurationMin,
+    blockCount: USMLE_STEP_SIMULATOR_SPECS["usmle-step-3"].blockCount,
+    blockDurationMin: USMLE_STEP_SIMULATOR_SPECS["usmle-step-3"].blockDurationMin,
+    itemsPerBlockMax: USMLE_STEP_SIMULATOR_SPECS["usmle-step-3"].itemsPerBlockMax,
+    examDayDurationMin: USMLE_STEP_SIMULATOR_SPECS["usmle-step-3"].examDayDurationMin,
     serveMinQaScore: 8,
   },
 ];
