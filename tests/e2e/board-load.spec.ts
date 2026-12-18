@@ -97,7 +97,7 @@ const BOARDS: Board[] = [
     fieldId: "aanp-fnp",
     subjectId: process.env.SMOKE_SUBJECT_FNP ?? "assess",
     marker: /FNP/i,
-    fullQuestionCount: 135,
+    fullQuestionCount: 150,
   },
   {
     label: "NPTE-PT",
@@ -105,7 +105,7 @@ const BOARDS: Board[] = [
     fieldId: "npte-pt",
     subjectId: "musculoskeletal",
     marker: /NPTE/i,
-    fullQuestionCount: 250,
+    fullQuestionCount: 225,
   },
   {
     label: "MPJE",

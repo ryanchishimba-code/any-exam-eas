@@ -1,5 +1,6 @@
 import type { ExamDefinition, ExamSlug } from "@/types/edtech";
 import { normalizeFieldId } from "@/lib/subjects/field-ids";
+import { BOARD_SIMULATOR_SPECS } from "@/lib/exam/board-simulator-specs";
 import {
   isUsmleFieldId,
   USMLE_COMBINED_TARGET,
@@ -16,8 +17,8 @@ export const EXAM_CATALOG: Record<ExamSlug, ExamDefinition> = {
     fieldId: "nursing",
     description: "Clinical judgment, prioritization, and Next-Gen NCLEX formats.",
     accentClass: "from-sky-500/15 to-blue-600/10 border-sky-200/70",
-    simulatedDurationMin: 300,
-    simulatedQuestionCount: 85,
+    simulatedDurationMin: BOARD_SIMULATOR_SPECS.nclex.simulatedDurationMin,
+    simulatedQuestionCount: BOARD_SIMULATOR_SPECS.nclex.simulatedQuestionCount,
   },
   usmle: {
     slug: "usmle",
@@ -27,8 +28,8 @@ export const EXAM_CATALOG: Record<ExamSlug, ExamDefinition> = {
     description:
       "Step 1, Step 2 CK, and Step 3 are separate banks. A practice set or full exam covers the step you select.",
     accentClass: "from-indigo-500/15 to-violet-600/10 border-indigo-200/70",
-    simulatedDurationMin: 240,
-    simulatedQuestionCount: 280,
+    simulatedDurationMin: BOARD_SIMULATOR_SPECS.usmle.simulatedDurationMin,
+    simulatedQuestionCount: BOARD_SIMULATOR_SPECS.usmle.simulatedQuestionCount,
   },
   naplex: {
     slug: "naplex",
@@ -37,8 +38,8 @@ export const EXAM_CATALOG: Record<ExamSlug, ExamDefinition> = {
     fieldId: "pharmacy",
     description: "Calculations, patient cases, drug therapy, and safety.",
     accentClass: "from-emerald-500/15 to-teal-600/10 border-emerald-200/70",
-    simulatedDurationMin: 360,
-    simulatedQuestionCount: 225,
+    simulatedDurationMin: BOARD_SIMULATOR_SPECS.naplex.simulatedDurationMin,
+    simulatedQuestionCount: BOARD_SIMULATOR_SPECS.naplex.simulatedQuestionCount,
   },
   pance: {
     slug: "pance",
@@ -48,8 +49,8 @@ export const EXAM_CATALOG: Record<ExamSlug, ExamDefinition> = {
     description:
       "NCCPA blueprint clinical vignettes — cardiovascular, pulmonary, GI, MSK, ID, neurology, and more.",
     accentClass: "from-rose-500/15 to-pink-600/10 border-rose-200/70",
-    simulatedDurationMin: 300,
-    simulatedQuestionCount: 300,
+    simulatedDurationMin: BOARD_SIMULATOR_SPECS.pance.simulatedDurationMin,
+    simulatedQuestionCount: BOARD_SIMULATOR_SPECS.pance.simulatedQuestionCount,
   },
   "aanp-fnp": {
     slug: "aanp-fnp",
@@ -59,8 +60,8 @@ export const EXAM_CATALOG: Record<ExamSlug, ExamDefinition> = {
     description:
       "AANPCB blueprint primary care — Assess, Diagnose, Plan, Evaluate across the lifespan.",
     accentClass: "from-violet-500/15 to-purple-600/10 border-violet-200/70",
-    simulatedDurationMin: 210,
-    simulatedQuestionCount: 135,
+    simulatedDurationMin: BOARD_SIMULATOR_SPECS["aanp-fnp"].simulatedDurationMin,
+    simulatedQuestionCount: BOARD_SIMULATOR_SPECS["aanp-fnp"].simulatedQuestionCount,
   },
   "npte-pt": {
     slug: "npte-pt",
@@ -70,8 +71,8 @@ export const EXAM_CATALOG: Record<ExamSlug, ExamDefinition> = {
     description:
       "FSBPT blueprint clinical scenarios — MSK, neuromuscular, cardiopulmonary, modalities, safety, and professional practice.",
     accentClass: "from-cyan-500/15 to-teal-600/10 border-cyan-200/70",
-    simulatedDurationMin: 300,
-    simulatedQuestionCount: 250,
+    simulatedDurationMin: BOARD_SIMULATOR_SPECS["npte-pt"].simulatedDurationMin,
+    simulatedQuestionCount: BOARD_SIMULATOR_SPECS["npte-pt"].simulatedQuestionCount,
   },
   mpje: {
     slug: "mpje",

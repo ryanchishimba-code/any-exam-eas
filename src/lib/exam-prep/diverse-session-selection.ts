@@ -10,6 +10,7 @@ import {
   type ExamUniquenessPolicy,
 } from "@/lib/exam-prep/exam-similarity";
 import { conceptKeysFor } from "@/lib/exam-prep/naplex/blueprint-selection";
+import { preferVerifiedBankItems } from "@/lib/exam-prep/verified-item";
 import { sequenceItems } from "@/lib/exam-prep/sequencing/anti-cluster-sequencer";
 import type { SequenceItem } from "@/lib/exam-prep/sequencing/types";
 
@@ -132,7 +133,7 @@ function roundRobinByDomain(
   acceptCandidate?: DiverseSessionOptions["acceptCandidate"]
 ): BankItem[] {
   const byDomain = new Map<string, BankItem[]>();
-  for (const item of shuffleWithSeed(items, seed)) {
+  for (const item of preferVerifiedBankItems(shuffleWithSeed(items, seed))) {
     const domain = sessionDomainFor(item);
     const list = byDomain.get(domain) ?? [];
     list.push(item);
@@ -230,7 +231,13 @@ export function selectDiverseSessionBankItems(
     resolveExamUniquenessPolicy(opts.requestedCount ?? cap, pool);
 
   const selected = roundRobinByDomain(pool, cap, seed, policy, opts.acceptCandidate);
-  const base = fillSessionToLimit(selected, pool, cap, policy, opts.acceptCandidate);
+  const base = fillSessionToLimit(
+    selected,
+    preferVerifiedBankItems(pool),
+    cap,
+    policy,
+    opts.acceptCandidate
+  );
   const { ordered } = sequenceItems(
     base,
     toSequenceItem,

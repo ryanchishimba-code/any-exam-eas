@@ -391,7 +391,7 @@ describe("readiness proof gaps", () => {
       topics: [
         topic({
           id: "safety",
-          label: "Safety and Infection Control",
+          label: "Safety and Infection Prevention and Control",
           blueprintWeightPct: 12,
           attempts: 40,
           accuracyPct: 80,
@@ -433,7 +433,7 @@ describe("readiness proof gaps", () => {
       topics: [
         topic({
           id: "safety",
-          label: "Safety and Infection Control",
+          label: "Safety and Infection Prevention and Control",
           blueprintWeightPct: 12,
           attempts: 20,
           accuracyPct: 70,

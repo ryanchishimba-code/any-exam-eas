@@ -490,6 +490,7 @@ export function FullExamSimulator({
               role: tagged?.role,
               calculation: tagged?.calculation ?? false,
               blueprintKey: tagged?.blueprintKey ?? null,
+              verified: Boolean(q.citations?.length),
               entityKey: sittingCapEntityKey(source, fieldId),
               askKey: sittingAskKey(q.stem) ?? sittingAskKey(text),
               clusterId: clusters[i],

@@ -5,7 +5,7 @@ import { MIXED_SUBJECT_ID } from "@/lib/study/question-bank-setup";
 
 const subjects = [
   { id: "management-of-care", label: "Management of Care" },
-  { id: "safety-infection", label: "Safety and Infection Control" },
+  { id: "safety-infection", label: "Safety and Infection Prevention and Control" },
 ];
 
 const counts = { "management-of-care": 4000, "safety-infection": 1489 };

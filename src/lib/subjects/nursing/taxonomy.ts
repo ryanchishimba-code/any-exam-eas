@@ -11,7 +11,7 @@ const ROOT: TaxonomyNode = {
       label: "Safe & Effective Care",
       children: [
         { id: "moc", label: "Management of Care", subjectId: "management-of-care" },
-        { id: "safety", label: "Safety & Infection Control", subjectId: "safety-infection" },
+        { id: "safety", label: "Safety and Infection Prevention and Control", subjectId: "safety-infection" },
       ],
     },
     {

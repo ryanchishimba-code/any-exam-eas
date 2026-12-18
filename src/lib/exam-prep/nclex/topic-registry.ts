@@ -18,7 +18,7 @@ export type NclexClientNeedsDomain = {
 /** Official 2026 Client Needs domains + NGN strategy bucket for Study Hub navigation. */
 export const NCLEX_CLIENT_NEEDS_DOMAINS: NclexClientNeedsDomain[] = [
   { id: "management-of-care", label: "Management of Care", shortLabel: "Management", weightPct: 18, sortOrder: 0 },
-  { id: "safety-infection", label: "Safety & Infection Control", shortLabel: "Safety", weightPct: 13, sortOrder: 1 },
+  { id: "safety-infection", label: "Safety and Infection Prevention and Control", shortLabel: "Safety", weightPct: 13, sortOrder: 1 },
   { id: "health-promotion", label: "Health Promotion", shortLabel: "Health Promo", weightPct: 9, sortOrder: 2 },
   { id: "psychosocial", label: "Psychosocial Integrity", shortLabel: "Psychosocial", weightPct: 9, sortOrder: 3 },
   { id: "basic-care-comfort", label: "Basic Care & Comfort", shortLabel: "Basic Care", weightPct: 9, sortOrder: 4 },

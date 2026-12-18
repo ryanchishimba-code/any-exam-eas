@@ -7,7 +7,7 @@ import type { ExamGenerationContext } from "../types";
 
 export const NPTE_PT_SYSTEM_AUGMENTATION = `
 NPTE-PT (National Physical Therapy Examination — Physical Therapist) — ${NPTE_PT_OUTLINE_SOURCE}:
-- 250 questions, 5 hours (180 scored + 70 pretest). Scenario-based clinical reasoning required (90%+ vignettes).
+- 225 questions, 5 hours (180 scored + 45 pretest). Scenario-based clinical reasoning required (90%+ vignettes).
 - Clinical Practice (~60–65%): examination, evaluation/differential diagnosis/prognosis, interventions across lifespan.
 - Foundations (~20–25%): anatomy/kinesiology, biomechanics, modalities, equipment, motor control, pain science.
 - Safety & Professionalism (~10–15%): red flags, contraindications, ethics, documentation, infection control.

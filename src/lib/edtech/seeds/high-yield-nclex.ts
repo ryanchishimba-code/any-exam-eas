@@ -4,7 +4,7 @@ import { sigCodeAbbreviationTopic } from "./sig-code-abbreviations";
 export const NCLEX_HIGH_YIELD_TOPICS = defineExamTopics("nclex", [
   {
     slug: "infection-control",
-    category: "Safety & Infection Control",
+    category: "Safety and Infection Prevention and Control",
     title: "Infection Control & PPE",
     overview:
       "Standard and transmission-based precautions — the foundation of safe nursing practice on every unit.",

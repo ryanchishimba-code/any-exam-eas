@@ -97,7 +97,7 @@ export const CROSS_EXAM_COMPARISON: CrossExamComparisonRow[] = [
     subtitle: "Physical Therapist Licensure",
     accent: EXAM_ACCENTS.nptePt,
     prepHref: examMarketingPath("npte-pt"),
-    questions: "250 (180 scored + 70 pretest)",
+    questions: "225 (180 scored + 45 pretest)",
     duration: "5 hours",
     format: "Single-best-answer clinical vignettes",
     primaryFocus: "Entry-level PT — examination, evaluation, intervention, safety",

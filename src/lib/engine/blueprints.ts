@@ -73,7 +73,7 @@ const NCLEX_RN: ExamBlueprint = {
     },
     {
       id: "safety-infection",
-      label: "Safety & Infection Control",
+      label: "Safety and Infection Prevention and Control",
       weight: 0.13,
       subjectIds: ["safety-infection"],
       highYieldTopics: [

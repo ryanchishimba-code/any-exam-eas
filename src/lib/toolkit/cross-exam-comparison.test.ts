@@ -13,9 +13,9 @@ describe("cross-exam comparison", () => {
     expect(ids).toContain("usmle");
   });
 
-  it("lists NPTE-PT as 250 questions with FSBPT blueprint axis", () => {
+  it("lists NPTE-PT as 225 questions with FSBPT blueprint axis", () => {
     const npte = CROSS_EXAM_COMPARISON.find((row) => row.id === "npte-pt");
-    expect(npte?.questions).toContain("250");
+    expect(npte?.questions).toContain("225");
     expect(npte?.blueprintAxis).toMatch(/FSBPT/i);
     expect(npte?.keyDifferentiator).toMatch(/MSK|neuro/i);
   });

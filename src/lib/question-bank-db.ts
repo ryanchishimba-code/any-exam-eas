@@ -201,9 +201,11 @@ function rowToBankItem(row: {
   curationMeta?: unknown;
   qaPassed?: boolean | null;
   active?: boolean | null;
+  manualCorrection?: boolean | null;
 }): BankItem {
   const item = enrichBankItemFromRow(row);
   if (typeof row.qaPassed === "boolean") item.qaPassed = row.qaPassed;
+  if (typeof row.manualCorrection === "boolean") item.manualCorrection = row.manualCorrection;
   if (typeof row.active === "boolean") item.active = row.active;
   if (typeof row.reviewFlag === "boolean") item.reviewFlag = row.reviewFlag;
   if (typeof row.qualityScore === "number") item.qualityScore = row.qualityScore;

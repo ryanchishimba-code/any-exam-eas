@@ -30,8 +30,8 @@ describe("buildSessionConfig", () => {
     const cases = [
       { slug: "naplex" as const, full: 225 },
       { slug: "pance" as const, full: 300 },
-      { slug: "aanp-fnp" as const, full: 135 },
-      { slug: "npte-pt" as const, full: 250 },
+      { slug: "aanp-fnp" as const, full: 150 },
+      { slug: "npte-pt" as const, full: 225 },
     ];
     for (const exam of cases) {
       const sprint = buildSessionConfig(exam.slug, "50", true);
@@ -46,9 +46,9 @@ describe("buildSessionConfig", () => {
     const step1Full = buildSessionConfig("usmle", "full", true, { fieldId: "usmle-step-1" });
     expect(step1Sprint.questionCount).toBe(50);
     expect(step1Sprint.lengthPreset).toBe("50");
-    expect(step1Sprint.timeLimitSec).toBe(4500);
+    expect(step1Sprint.timeLimitSec).toBe(Math.round((8 * 60 * 60 * 50) / 280));
     expect(step1Full.questionCount).toBe(280);
-    expect(step1Full.timeLimitSec).toBe(7 * 60 * 60);
+    expect(step1Full.timeLimitSec).toBe(8 * 60 * 60);
     expect(step1Sprint.timeLimitSec).toBeLessThan(step1Full.timeLimitSec);
 
     const step3Sprint = buildSessionConfig("usmle", "50", true, { fieldId: "usmle-step-3" });
@@ -61,8 +61,10 @@ describe("buildSessionConfig", () => {
   it("uses catalog full-length counts for full mocks", () => {
     expect(buildSessionConfig("naplex", "full", true).questionCount).toBe(225);
     expect(buildSessionConfig("pance", "full", true).questionCount).toBe(300);
-    expect(buildSessionConfig("aanp-fnp", "full", true).questionCount).toBe(135);
-    expect(buildSessionConfig("npte-pt", "full", true).questionCount).toBe(250);
+    expect(buildSessionConfig("aanp-fnp", "full", true).questionCount).toBe(150);
+    expect(buildSessionConfig("aanp-fnp", "full", true).timeLimitSec).toBe(180 * 60);
+    expect(buildSessionConfig("npte-pt", "full", true).questionCount).toBe(225);
+    expect(buildSessionConfig("npte-pt", "full", true).timeLimitSec).toBe(300 * 60);
     expect(buildSessionConfig("usmle", "full", true).questionCount).toBe(280);
     expect(
       buildSessionConfig("usmle", "full", true, { fieldId: "usmle-step-3" }).questionCount
@@ -250,6 +252,10 @@ describe("resolveLengthPresetFromQuestionCount", () => {
   it("maps full-length counts per catalog", () => {
     expect(resolveLengthPresetFromQuestionCount("naplex", 225)).toBe("full");
     expect(resolveLengthPresetFromQuestionCount("pance", 300)).toBe("full");
+    expect(resolveLengthPresetFromQuestionCount("aanp-fnp", 150)).toBe("full");
+    expect(resolveLengthPresetFromQuestionCount("aanp-fnp", 135)).toBe("full");
+    expect(resolveLengthPresetFromQuestionCount("npte-pt", 225)).toBe("full");
+    expect(resolveLengthPresetFromQuestionCount("npte-pt", 250)).toBe("full");
     expect(resolveLengthPresetFromQuestionCount("nclex", 85)).toBe("full");
     expect(resolveLengthPresetFromQuestionCount("nclex", 150, { nclexLength: "maximum" })).toBe(
       "full"

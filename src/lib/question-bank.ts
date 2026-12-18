@@ -81,6 +81,8 @@ export type BankItem = {
   /** Editorial review timestamp when the bank recorded one. */
   lastReviewedAt?: string | Date | null;
   generationMeta?: Record<string, unknown>;
+  /** Hand-corrected key or rationale. Prefer these rows when assembling a session. */
+  manualCorrection?: boolean | null;
   expertRationale?: ExpertStructuredRationale;
   clinicalReasoning?: string;
   distractorRationale?: Record<string, string>;

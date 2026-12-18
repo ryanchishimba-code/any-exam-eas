@@ -39,6 +39,8 @@ import {
 } from "@/lib/full-exam/nclex-exam-shape";
 import { composeWithinClientNeeds } from "@/lib/exam-prep/nclex-client-needs-quota";
 import { isPharmacyBlueprintField, rankSittingByBlueprint } from "@/lib/exam-prep/sitting-blueprint";
+import { balanceSittingToBlueprintWeights } from "@/lib/exam-prep/blueprint-weighted-sample";
+import { isVerifiedBankItem } from "@/lib/exam-prep/verified-item";
 
 export type SittingSelection = {
   items: BankItem[];
@@ -110,8 +112,10 @@ function pickRepresentative(
   if (block.sequential) return block.members;
   const unseen = block.members.filter((item) => !isSeen(item, seenIds));
   const pool = unseen.length > 0 ? unseen : block.members;
-  const bestScore = Math.max(...pool.map((item) => item.qualityScore ?? 0));
-  const tied = pool.filter((item) => (item.qualityScore ?? 0) === bestScore);
+  const verified = pool.filter((item) => isVerifiedBankItem(item));
+  const ranked = verified.length > 0 ? verified : pool;
+  const bestScore = Math.max(...ranked.map((item) => item.qualityScore ?? 0));
+  const tied = ranked.filter((item) => (item.qualityScore ?? 0) === bestScore);
   const index = Math.floor(random() * tied.length);
   return [tied[index]!];
 }
@@ -476,9 +480,23 @@ export function finalizeAssembledSitting(params: {
         : params.fieldId === "pance"
           ? assemblePanceSitting(ordered, params.pool, limit)
           : ordered;
+  // Pharmacy and nursing already apply their own blueprint mixers above.
+  // A second swap pass would undo NAPLEX law ceilings and NCLEX case shape.
+  const skipGenericBlueprintBalance =
+    params.fieldId === "pharmacy" || params.fieldId === "nursing";
+  const blueprintBalanced =
+    uniqueScenarios.length >= limit && !skipGenericBlueprintBalance
+      ? balanceSittingToBlueprintWeights({
+          seated: uniqueScenarios,
+          pool: params.pool,
+          limit,
+          fieldId: params.fieldId,
+          seenIds: seen,
+        })
+      : uniqueScenarios;
   // When the pool cannot fill the length without a repeat, keep the sitting
   // that already reached the length so the exam still starts.
-  let delivered = uniqueScenarios.length >= limit ? uniqueScenarios.slice(0, limit) : ordered;
+  let delivered = blueprintBalanced.length >= limit ? blueprintBalanced.slice(0, limit) : ordered;
   if (
     params.fieldId === "nursing" &&
     params.nclexExamMode === true &&

@@ -260,7 +260,7 @@ describe("nclex-polish", () => {
     const { item, changed } = polishNclexBankItem(
       broken,
       "safety-infection",
-      "Safety and Infection Control",
+      "Safety and Infection Prevention and Control",
       443
     );
     expect(changed).toBe(true);

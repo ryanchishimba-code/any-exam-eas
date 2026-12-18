@@ -24,8 +24,8 @@ const MAX_LENGTH = [
   { fieldId: "usmle-step-3", limit: 200 },
   { fieldId: "pharmacy", limit: 225 },
   { fieldId: "pance", limit: 300 },
-  { fieldId: "aanp-fnp", limit: 135 },
-  { fieldId: "npte-pt", limit: 250 },
+  { fieldId: "aanp-fnp", limit: 150 },
+  { fieldId: "npte-pt", limit: 225 },
 ] as const;
 
 const OPENINGS = [
@@ -250,7 +250,7 @@ describe("AANP full-length fill", () => {
     return pool;
   }
 
-  it("fills 135 when the strict narrow-topic cap would stop at 126, and keeps the launcher clock", () => {
+  it("fills a stored 135-item form when the strict narrow-topic cap would stop at 126", () => {
     const pool = narrowOverflowPool();
     const strict = selectSittingItems({ pool, limit: 135, seed: 4, relax: true });
     expect(strict.items).toHaveLength(126);
@@ -264,16 +264,16 @@ describe("AANP full-length fill", () => {
     expect(filled).toHaveLength(135);
 
     const launcher = buildSessionConfig("aanp-fnp", "full", true);
-    expect(launcher.questionCount).toBe(135);
-    expect(launcher.timeLimitSec).toBe(computeTimeLimitSec("aanp-fnp", 135, true));
-    expect(launcher.timeLimitSec).toBe(210 * 60);
+    expect(launcher.questionCount).toBe(150);
+    expect(launcher.timeLimitSec).toBe(computeTimeLimitSec("aanp-fnp", 150, true));
+    expect(launcher.timeLimitSec).toBe(180 * 60);
 
     const shrunk = syncSessionConfigQuestionCount(launcher, "aanp-fnp", strict.items.length);
     expect(shrunk.questionCount).toBe(126);
-    expect(shrunk.timeLimitSec).toBe(11760);
+    expect(shrunk.timeLimitSec).toBe(computeTimeLimitSec("aanp-fnp", 126, true));
 
     const stored = syncSessionConfigQuestionCount(launcher, "aanp-fnp", filled!.length);
     expect(stored.questionCount).toBe(135);
-    expect(stored.timeLimitSec).toBe(launcher.timeLimitSec);
+    expect(stored.timeLimitSec).toBe(computeTimeLimitSec("aanp-fnp", 135, true));
   });
 });

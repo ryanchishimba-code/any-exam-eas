@@ -109,7 +109,7 @@ export const EXAM_FIELD_OPTIONS: {
     fieldParam: "aanp-fnp",
     description:
       "NPCB blueprint primary care — Assess, Diagnose, Plan, Evaluate across the lifespan.",
-    timing: "135 questions · 3.5 hours",
+    timing: "150 questions · 3 hours",
     format: "Clinical vignette MCQs",
   },
   {
@@ -118,7 +118,7 @@ export const EXAM_FIELD_OPTIONS: {
     fieldParam: "npte-pt",
     description:
       "FSBPT blueprint — MSK, neuromuscular, cardiopulmonary, modalities, and safety.",
-    timing: "250 questions · 5 hours",
+    timing: "225 questions · 5 hours",
     format: "Clinical scenario MCQs",
   },
 ];

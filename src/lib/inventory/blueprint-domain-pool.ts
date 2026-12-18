@@ -16,6 +16,22 @@ export type QuestionAreaSource = {
   clientNeeds?: string | null;
 };
 
+/** Older NCLEX safety labels still stored on attempts and bank rows. */
+const NCLEX_SAFETY_LABEL_ALIASES: Record<string, string> = {
+  "safety infection control": "safety-infection",
+  "safety and infection control": "safety-infection",
+  "safety and infection prevention and control": "safety-infection",
+};
+
+function normalizeBlueprintLabel(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
 /** Blueprint category for one question. Null when it is not on the blueprint. */
 export function blueprintCategoryIdForQuestion(
   fieldId: string,
@@ -29,6 +45,8 @@ export function blueprintCategoryIdForQuestion(
       (category) => category.label.toLowerCase() === explicit.toLowerCase()
     );
     if (byLabel) return byLabel.id;
+    const alias = NCLEX_SAFETY_LABEL_ALIASES[normalizeBlueprintLabel(explicit)];
+    if (alias && isBlueprintAreaId(fieldId, alias)) return alias;
   }
   const subjectId = source.subjectId?.trim() || "unassigned";
   const match = categories.find(

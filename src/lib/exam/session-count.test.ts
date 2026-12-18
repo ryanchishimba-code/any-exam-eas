@@ -52,7 +52,7 @@ describe("syncSessionConfigQuestionCount", () => {
     const synced = syncSessionConfigQuestionCount(config, "usmle", 280, "usmle-step-1");
     expect(synced).toBe(config);
     expect(synced.questionCount).toBe(50);
-    expect(synced.timeLimitSec).not.toBe(7 * 60 * 60);
+    expect(synced.timeLimitSec).not.toBe(8 * 60 * 60);
 
     const naplex = buildSessionConfig("naplex", "50", true);
     expect(syncSessionConfigQuestionCount(naplex, "naplex", 225)).toBe(naplex);
